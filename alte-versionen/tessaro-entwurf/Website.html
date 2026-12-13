@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Tessaro Website</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0F172A}
+a{color:#3355FF}a:hover{color:#1E3BD9}
+@keyframes tfloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(-3deg)}}
+@keyframes tin{from{opacity:0;transform:scale(.6) translateY(30px)}to{opacity:1;transform:none}}
+@keyframes glow{0%,100%{opacity:.55}50%{opacity:1}}
+.tile{animation:tin .7s cubic-bezier(.2,.8,.2,1) both, tfloat 6s ease-in-out infinite;transition:filter .2s}
+.tile:hover{filter:brightness(1.25)}
+.lift{transition:transform .25s, box-shadow .25s}
+.lift:hover{transform:translateY(-6px);box-shadow:0 24px 48px -20px rgba(15,23,42,.35)}
+.chip{transition:background .2s,color .2s,border-color .2s}
+@media (prefers-reduced-motion:reduce){.tile{animation:none}}
+</style>
+</helmet>
+<div style="width: 100%; font-family: Inter, system-ui, sans-serif; color: #0F172A; background: #F4F5F8">
+
+<!-- HERO -->
+<section style="background: #0F172A; color: #FFFFFF; position: relative; overflow: hidden">
+<div style="position: absolute; right: -160px; top: -160px; width: 640px; height: 640px; border-radius: 50%; background: radial-gradient(circle, rgba(51,85,255,.45), rgba(51,85,255,0) 65%); animation: glow 6s ease-in-out infinite" aria-hidden="true"></div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 32px 0; position: relative; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<a href="Website.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #FFFFFF">
+<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="0" y="0" width="8" height="8" rx="1.6" fill="#3355FF"></rect><rect x="11" y="0" width="8" height="8" rx="1.6" fill="#3355FF"></rect><rect x="22" y="0" width="8" height="8" rx="1.6" fill="#FF8A3D"></rect><rect x="11" y="11" width="8" height="8" rx="1.6" fill="#3355FF"></rect><rect x="11" y="22" width="8" height="8" rx="1.6" fill="#3355FF"></rect></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.045em">tessaro</span>
+</a>
+<nav style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; font-size: 15px">
+<a href="Leistungen.dc.html" style="color: #CBD5E1; text-decoration: none">Leistungen</a>
+<a href="Portfolio.dc.html" style="color: #CBD5E1; text-decoration: none">Portfolio</a>
+<a href="Pakete.dc.html" style="color: #CBD5E1; text-decoration: none">Pakete</a>
+<a href="UeberUns.dc.html" style="color: #CBD5E1; text-decoration: none">Über uns</a>
+<a href="Kontakt.dc.html" style="background: #FF8A3D; color: #0F172A; text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 999px">Projekt anfragen</a>
+</nav>
+</div>
+<div id="top" style="max-width: 1200px; margin: 0 auto; padding: 88px 32px 112px; position: relative; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<p style="margin: 0; display: inline-flex; align-self: flex-start; gap: 8px; align-items: center; font-size: 14px; font-weight: 500; color: #CBD5E1; border: 1px solid #334155; padding: 8px 14px; border-radius: 999px"><span style="width: 8px; height: 8px; border-radius: 2px; background: #FF8A3D"></span>Webdesign-Agentur</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 76px; line-height: 1.0; font-weight: 700; letter-spacing: -0.04em">Websites, Stein für Stein <span style="color: #FF8A3D">gebaut.</span></h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #CBD5E1; max-width: 540px">Tessaro gestaltet und entwickelt Websites, die auffallen, schnell laden und aus Besuchern Kunden machen. Individuell statt Baukasten.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<a href="Kontakt.dc.html" style="background: #3355FF; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 16px; padding: 18px 28px; border-radius: 14px">Kostenloses Erstgespräch</a>
+<a href="#stile" style="color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 16px; padding: 17px 27px; border-radius: 14px; border: 1px solid #475569">Design-Stile ansehen</a>
+</div>
+</div>
+<div style="flex: 0 1 420px; min-width: 260px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px" aria-hidden="true">
+<div class="tile" style="aspect-ratio: 1; border-radius: 22px; background: #3355FF; animation-delay: 0s, 0s"></div>
+<div class="tile" style="aspect-ratio: 1; border-radius: 22px; background: #3355FF; animation-delay: .08s, .4s"></div>
+<div class="tile" style="aspect-ratio: 1; border-radius: 22px; background: #FF8A3D; animation-delay: .16s, .8s"></div>
+<div class="tile" style="aspect-ratio: 1; border-radius: 22px; background: #1E293B; animation-delay: .24s, 1.2s"></div>
+<div class="tile" style="aspect-ratio: 1; border-radius: 22px; background: #3355FF; animation-delay: .32s, 1.6s"></div>
+<div class="tile" style="aspect-ratio: 1; border-radius: 22px; background: #1E293B; animation-delay: .4s, 2s"></div>
+<div class="tile" style="aspect-ratio: 1; border-radius: 22px; background: #1E293B; animation-delay: .48s, 2.4s"></div>
+<div class="tile" style="aspect-ratio: 1; border-radius: 22px; background: #3355FF; animation-delay: .56s, 2.8s"></div>
+<div class="tile" style="aspect-ratio: 1; border-radius: 22px; background: #1E293B; animation-delay: .64s, 3.2s"></div>
+</div>
+</div>
+</section>
+
+<!-- LEISTUNGEN -->
+<section id="leistungen" style="max-width: 1200px; margin: 0 auto; padding: 112px 32px 48px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #3355FF">Leistungen</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 48px; line-height: 1.05; letter-spacing: -0.03em">Alles für Ihren Auftritt im Netz – aus einer Hand.</h2>
+<a href="Leistungen.dc.html" style="font-weight: 600; font-size: 16px; text-decoration: none">Alle Leistungen im Detail →</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px">
+<div class="lift" style="background: #FFFFFF; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="width: 48px; height: 48px; border-radius: 12px; background: #3355FF; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path></svg></div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Webdesign</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #475569">Individuelle Gestaltung, abgestimmt auf Ihre Marke und Zielgruppe.</p>
+</div>
+<div class="lift" style="background: #FFFFFF; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="width: 48px; height: 48px; border-radius: 12px; background: #FF8A3D; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Entwicklung</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #475569">Schnelle, responsive Websites – auf Smartphone, Tablet und Desktop.</p>
+</div>
+<div class="lift" style="background: #FFFFFF; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="width: 48px; height: 48px; border-radius: 12px; background: #0F172A; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">SEO &amp; Sichtbarkeit</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #475569">Saubere Technik und Struktur, damit Google Sie findet.</p>
+</div>
+<div class="lift" style="background: #FFFFFF; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="width: 48px; height: 48px; border-radius: 12px; background: #3355FF; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Hosting &amp; Pflege</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #475569">Updates, Sicherheit und Änderungen – wir kümmern uns.</p>
+</div>
+</div>
+</section>
+
+<!-- DESIGN-STILE -->
+<section id="stile" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 640px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #3355FF">Design-Stile</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 48px; line-height: 1.05; letter-spacing: -0.03em">Welcher Look passt zu Ihnen?</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #475569">Klicken Sie sich durch – dieselbe Website, sechs Wirkungen.</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{styles}}" as="s" hint-placeholder-count="6">
+<button class="chip" onClick="{{s.pick}}" style="{{s.chipStyle}}">{{s.name}}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
+<div style="flex: 999 1 640px; min-width: 0; background: #FFFFFF; border-radius: 22px; padding: 14px; box-shadow: 0 30px 60px -30px rgba(15,23,42,.35)">
+<div style="display: flex; gap: 7px; padding: 4px 6px 12px" aria-hidden="true"><span style="width: 11px; height: 11px; border-radius: 50%; background: #E2E6EE"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #E2E6EE"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #E2E6EE"></span></div>
+<div style="{{cur.frameStyle}}">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<span style="{{cur.logoStyle}}">ihre marke</span>
+<span style="font-size: 13px; opacity: .75">Start · Angebot · Kontakt</span>
+</div>
+<h4 style="{{cur.headStyle}}">{{cur.headline}}</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; max-width: 440px; opacity: .8">{{cur.sub}}</p>
+<span style="{{cur.btnStyle}}">Jetzt starten</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 8px">
+<div style="{{cur.cardStyle}}"></div>
+<div style="{{cur.cardStyle}}"></div>
+<div style="{{cur.cardStyle}}"></div>
+</div>
+</div>
+</div>
+<div style="flex: 1 1 280px; min-width: 0; background: #0F172A; color: #FFFFFF; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #FF8A3D">Stil {{cur.num}} / 6</p>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; letter-spacing: -0.02em">{{cur.name}}</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #CBD5E1">{{cur.desc}}</p>
+<p style="margin: 0; font-size: 14px; color: #CBD5E1"><span style="color: #FFFFFF; font-weight: 600">Ideal für:</span> {{cur.fit}}</p>
+<div style="display: flex; gap: 8px; margin-top: auto">
+<sc-for list="{{cur.swatches}}" as="c" hint-placeholder-count="3">
+<span style="{{c.style}}"></span>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ABLAUF -->
+<section id="ablauf" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 640px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #3355FF">Ablauf</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 48px; line-height: 1.05; letter-spacing: -0.03em">In vier Schritten online.</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<div style="border-top: 3px solid #3355FF; padding-top: 20px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; color: #3355FF">01</span><h3 style="margin: 0; font-size: 20px; font-family: 'Space Grotesk', sans-serif">Erstgespräch</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #475569">Wir lernen Ihr Unternehmen, Ihre Ziele und Kunden kennen.</p></div>
+<div style="border-top: 3px solid #3355FF; padding-top: 20px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; color: #3355FF">02</span><h3 style="margin: 0; font-size: 20px; font-family: 'Space Grotesk', sans-serif">Design-Entwurf</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #475569">Sie wählen den Stil, wir gestalten den ersten Entwurf.</p></div>
+<div style="border-top: 3px solid #3355FF; padding-top: 20px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; color: #3355FF">03</span><h3 style="margin: 0; font-size: 20px; font-family: 'Space Grotesk', sans-serif">Umsetzung</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #475569">Entwicklung, Texte, Bilder und Feinschliff mit Ihrem Feedback.</p></div>
+<div style="border-top: 3px solid #FF8A3D; padding-top: 20px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; color: #C2410C">04</span><h3 style="margin: 0; font-size: 20px; font-family: 'Space Grotesk', sans-serif">Livegang</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #475569">Ihre Website geht online – und wir bleiben an Ihrer Seite.</p></div>
+</div>
+</section>
+
+<!-- PAKETE -->
+<section id="pakete" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 112px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 640px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #3355FF">Pakete</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 48px; line-height: 1.05; letter-spacing: -0.03em">Klare Pakete, faire Preise.</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; align-items: stretch">
+<div class="lift" style="background: #FFFFFF; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px">Start</h3>
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700">890 €</p>
+<p style="margin: 0; font-size: 15px; color: #475569">Der professionelle Einstieg.</p>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.9; color: #0F172A"><li>One-Pager im Wunsch-Stil</li><li>Mobil optimiert</li><li>Kontaktformular</li><li>Impressum &amp; Datenschutz</li></ul>
+<a href="Kontakt.dc.html" style="margin-top: auto; text-align: center; border: 1px solid #0F172A; color: #0F172A; text-decoration: none; font-weight: 600; padding: 15px; border-radius: 12px">Anfragen</a>
+</div>
+<div class="lift" style="background: #0F172A; color: #FFFFFF; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 16px; position: relative">
+<span style="position: absolute; top: 24px; right: 24px; background: #FF8A3D; color: #0F172A; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px">Beliebt</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px">Business</h3>
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700">1.990 €</p>
+<p style="margin: 0; font-size: 15px; color: #CBD5E1">Für Unternehmen, die wachsen wollen.</p>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.9"><li>Bis zu 6 Unterseiten</li><li>Individuelles Design</li><li>SEO-Grundoptimierung</li><li>Google-Maps &amp; Bewertungen</li></ul>
+<a href="Kontakt.dc.html" style="margin-top: auto; text-align: center; background: #3355FF; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 15px; border-radius: 12px">Anfragen</a>
+</div>
+<div class="lift" style="background: #FFFFFF; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px">Premium</h3>
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700">ab 3.490 €</p>
+<p style="margin: 0; font-size: 15px; color: #475569">Maximale Wirkung, rundum betreut.</p>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.9; color: #0F172A"><li>Umfangreiche Website</li><li>Animationen &amp; Extras</li><li>Erweitertes SEO</li><li>Hosting &amp; Pflege inklusive</li></ul>
+<a href="Kontakt.dc.html" style="margin-top: auto; text-align: center; border: 1px solid #0F172A; color: #0F172A; text-decoration: none; font-weight: 600; padding: 15px; border-radius: 12px">Anfragen</a>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #475569">Alle Preise netto zzgl. gesetzlicher Umsatzsteuer. Unser Angebot richtet sich ausschließlich an Unternehmer. Es gelten unsere <a href="AGB.dc.html">AGB</a>.</p>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt" style="background: #3355FF; color: #FFFFFF; position: relative; overflow: hidden">
+<div style="position: absolute; right: 48px; bottom: -40px; display: grid; grid-template-columns: repeat(3, 70px); gap: 12px; opacity: .25" aria-hidden="true"><span style="height: 70px; border-radius: 14px; background: #FFFFFF"></span><span style="height: 70px; border-radius: 14px; background: #FFFFFF"></span><span style="height: 70px; border-radius: 14px; background: #FF8A3D"></span><span></span><span style="height: 70px; border-radius: 14px; background: #FFFFFF"></span><span></span><span></span><span style="height: 70px; border-radius: 14px; background: #FFFFFF"></span><span></span></div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; position: relative; display: flex; flex-direction: column; gap: 24px; align-items: flex-start">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 56px; line-height: 1.05; letter-spacing: -0.03em; max-width: 720px">Bereit für eine Website, die hängen bleibt?</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; max-width: 560px; color: #E0E7FF">Erzählen Sie uns von Ihrem Projekt – das Erstgespräch ist kostenlos und unverbindlich.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<a href="mailto:felixdocter@icloud.com" style="background: #FFFFFF; color: #0F172A; text-decoration: none; font-weight: 600; font-size: 16px; padding: 18px 28px; border-radius: 14px">felixdocter@icloud.com</a>
+<a href="tel:+491605006190" style="background: #0F172A; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 16px; padding: 18px 28px; border-radius: 14px">+49 160 5006190</a>
+</div>
+</div>
+</section>
+
+<footer style="background: #0F172A; color: #94A3B8">
+<div style="max-width: 1200px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; font-size: 14px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600; letter-spacing: -0.045em; color: #FFFFFF">tessaro</span>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center"><span>© 2026 Tessaro</span><a href="Kontakt.dc.html" style="color: #CBD5E1; text-decoration: none">Kontakt</a><a href="Impressum.dc.html" style="color: #CBD5E1; text-decoration: none">Impressum</a><a href="Datenschutz.dc.html" style="color: #CBD5E1; text-decoration: none">Datenschutz</a><a href="AGB.dc.html" style="color: #CBD5E1; text-decoration: none">AGB</a></div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4200}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { picked: 0 }; }
+  renderVals() {
+    const css = (str) => { const o = {}; str.split(';').forEach((d) => { const i = d.indexOf(':'); if (i < 0) return; const k = d.slice(0, i).trim().replace(/-([a-z])/g, (m, c) => c.toUpperCase()); o[k] = d.slice(i + 1).trim(); }); return o; };
+    const S = [
+      { name: 'Minimal & Clean', bg: '#FFFFFF', fg: '#0F172A', acc: '#3355FF', btnFg: '#FFFFFF', card: '#F1F5F9', font: "'Inter', sans-serif", hw: 600, r: 10, upper: false, italic: false,
+        headline: 'Weniger ist mehr.', sub: 'Viel Weißraum, klare Typografie und ein ruhiger Akzent lenken den Blick aufs Wesentliche.',
+        desc: 'Reduziert, seriös und zeitlos. Lässt Inhalte und Produkte für sich sprechen.', fit: 'Berater, Kanzleien, Praxen, Tech' },
+      { name: 'Bold & Laut', bg: '#FF8A3D', fg: '#0F172A', acc: '#0F172A', btnFg: '#FF8A3D', card: '#0F172A', font: "'Space Grotesk', sans-serif", hw: 700, r: 0, upper: true, italic: false,
+        headline: 'Laut. Klar. Mutig.', sub: 'Kräftige Farben, riesige Schrift und harte Kanten – hier schaut jeder hin.',
+        desc: 'Starke Kontraste und plakative Typografie für maximale Aufmerksamkeit.', fit: 'Events, Fitness, Startups, Gastro' },
+      { name: 'Dark Tech', bg: '#0B1020', fg: '#E2E8F0', acc: '#22D3EE', btnFg: '#0B1020', card: '#1E293B', font: "'Space Grotesk', sans-serif", hw: 600, r: 14, upper: false, italic: false,
+        headline: 'Die Zukunft ist dunkel.', sub: 'Dunkler Hintergrund mit leuchtenden Akzenten wirkt modern, technisch und hochwertig.',
+        desc: 'Moderner Dark Mode mit Neon-Akzenten. Wirkt innovativ und digital.', fit: 'Software, KI, Gaming, IT-Dienstleister' },
+      { name: 'Editorial', bg: '#F6F1E9', fg: '#1C1917', acc: '#9A3412', btnFg: '#FFFFFF', card: '#E7DFD3', font: "'Fraunces', serif", hw: 600, r: 0, upper: false, italic: false,
+        headline: 'Geschichten, schön erzählt.', sub: 'Serifenschrift und warme Papiertöne wie in einem hochwertigen Magazin.',
+        desc: 'Klassisch, warm und vertrauenswürdig – mit Magazin-Charakter.', fit: 'Handwerk, Manufakturen, Autoren, Weingüter' },
+      { name: 'Verspielt', bg: '#EEF2FF', fg: '#1E1B4B', acc: '#7C3AED', btnFg: '#FFFFFF', card: '#C7D2FE', font: "'Space Grotesk', sans-serif", hw: 700, r: 28, upper: false, italic: false,
+        headline: 'Hallo, schön dass du da bist!', sub: 'Weiche Formen, runde Ecken und freundliche Farben laden zum Entdecken ein.',
+        desc: 'Freundlich, nahbar und lebendig. Schafft sofort Sympathie.', fit: 'Kitas, Coaches, Apps, junge Marken' },
+      { name: 'Luxus', bg: '#111111', fg: '#F5F0E6', acc: '#C8A96A', btnFg: '#111111', card: '#262320', font: "'Fraunces', serif", hw: 500, r: 2, upper: false, italic: true,
+        headline: 'Exklusivität beginnt hier.', sub: 'Schwarz, Gold und elegante Kursivschrift – ruhig, edel, selbstbewusst.',
+        desc: 'Edel und zurückhaltend. Vermittelt Wertigkeit auf den ersten Blick.', fit: 'Immobilien, Schmuck, Hotels, Premium-Marken' }
+    ];
+    const p = this.state.picked;
+    const styles = S.map((s, i) => ({
+      name: s.name,
+      pick: () => this.setState({ picked: i }),
+      chipStyle: css('cursor: pointer; font: 600 15px Inter, sans-serif; padding: 12px 20px; min-height: 44px; border-radius: 999px; border: 1px solid ' + (i === p ? '#0F172A' : '#CBD5E1') + '; background: ' + (i === p ? '#0F172A' : '#FFFFFF') + '; color: ' + (i === p ? '#FFFFFF' : '#0F172A'))
+    }));
+    const s = S[p];
+    const cur = {
+      num: p + 1, name: s.name, desc: s.desc, fit: s.fit, headline: s.headline, sub: s.sub,
+      frameStyle: css('background: ' + s.bg + '; color: ' + s.fg + '; border-radius: 12px; padding: 36px 40px; display: flex; flex-direction: column; gap: 20px; font-family: Inter, sans-serif; transition: background .35s, color .35s; min-height: 440px; box-sizing: border-box'),
+      logoStyle: css('font-family: ' + s.font + '; font-weight: 700; font-size: 18px; color: ' + s.acc),
+      headStyle: css('margin: 8px 0 0; font-family: ' + s.font + '; font-weight: ' + s.hw + '; font-size: 48px; line-height: 1.05; letter-spacing: -0.02em; max-width: 560px; text-transform: ' + (s.upper ? 'uppercase' : 'none') + '; font-style: ' + (s.italic ? 'italic' : 'normal')),
+      btnStyle: css('align-self: flex-start; background: ' + s.acc + '; color: ' + s.btnFg + '; font-weight: 600; font-size: 15px; padding: 14px 24px; border-radius: ' + Math.min(s.r, 999) + 'px'),
+      cardStyle: css('height: 90px; background: ' + s.card + '; border-radius: ' + s.r + 'px'),
+      swatches: [s.bg, s.acc, s.card, s.fg].map((c) => ({ style: css('width: 36px; height: 36px; border-radius: 8px; border: 1px solid #334155; background: ' + c) }))
+    };
+    return { styles, cur };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+# Keine Verzeichnislisten
+Options -Indexes
+
+# Interne Hinweise nicht ausliefern
+<FilesMatch "^(LIESMICH\.md|\.htaccess)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Richtige Typen für Schriften und Icons
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
+  AddType image/svg+xml .svg
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
+# Zwischenspeichern von Schriften und Bildern (CSS/JS kurz, damit Änderungen schnell ankommen)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType text/css "access plus 1 day"
+  ExpiresByType application/javascript "access plus 1 day"
+</IfModule>
+
+# Service Worker immer frisch laden, damit Updates sofort ankommen
+<IfModule mod_headers.c>
+  <FilesMatch "^sw\.js$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# Immer auf https und auf die Adresse ohne www umleiten (z. B. http://www.tessaro.de/ -> https://tessaro.de/).
+# Voraussetzung: SSL-Zertifikat (Let's Encrypt) im ALL-INKL-KAS für tessaro.de UND www.tessaro.de aktiviert.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+</IfModule>

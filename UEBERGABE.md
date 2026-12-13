@@ -1,0 +1,190 @@
+# Übergabe: Nalvo und Tessaro (Websites, Web-Apps, Store-Apps)
+
+Stand: 13.12.2026. Dieses Dokument enthält alles, was ein neuer Chat zum Weiterarbeiten braucht.
+Lies danach `werkzeuge/AUFTRAG-ORIGINAL.md` (verbindliche Regeln) und die LIESMICH-Dateien.
+
+## 1. Kurzfassung
+
+Zwei fertige, statische Firmen-Websites für **Felix Docter** (Einzelunternehmen in Anmeldung, Bessenbach):
+
+- **Nalvo**: KI-Telefonie und E-Mail-Automatisierung für Immobilienmakler. Hauptaktion „Beratungstermin buchen“.
+- **Tessaro**: Webdesign-Agentur. Hauptaktion „Erstgespräch anfragen“.
+
+Beide sind zusätzlich **installierbare Web-Apps (PWA)** und als **Capacitor-Projekte für App Store und Google Play** vorbereitet.
+Alles ist mit Playwright geprüft (1440/1024/768/390/320 px, Hell/Dunkel, Links, Formulare), Barrierefreiheit mit axe-core ohne Verstöße.
+Lighthouse lag vor der Design-Überarbeitung bei 99–100 und wurde danach nicht erneut gemessen.
+
+Stand der Arbeit (Details in Abschnitt 7):
+- Design-Prüfung beider Seiten durchgeführt und umgesetzt (Tessaro: Partikel-Logo wird zur Website-Skizze, kürzeres Intro, Ich-Form, echte Stil-Vorschauen; Nalvo: Terminbuchung Tag → Uhrzeit, mobiler Buchungsbutton, ehrlicher Sprechtest).
+- Rechtliche Absicherung nach 19 Punkten: `RECHTLICHE-PRUEFLISTE.md` (Cookie-Seite, Barrierefreiheit, Erstattung, Unternehmer-Häkchen, cookielose Statistik mit gesetztem Passwort).
+- Store- und PWA-Screenshots sind auf dem aktuellen Stand.
+**Noch nicht live**: Eingestellt für **https://nalvo.de/** und **https://tessaro.de/** bei **ALL-INKL** (Anleitung `HOSTING-ALL-INKL.md`). Noch im Demo-Modus, bis die Postfächer `termine@nalvo.de` und `anfrage@tessaro.de` angelegt sind; dann `python3 werkzeuge/live-schalten.py`.
+
+## 2. Ordner
+
+```
+Projekt/
+├── UEBERGABE.md              dieses Dokument
+├── PLAN.md                   ursprünglicher Plan (Farben, Schriften, Seitenaufbau)
+├── HOSTING-ALL-INKL.md       Domain, SSL, Upload, Postfächer, Live-Schalten
+├── RECHTLICHE-PRUEFLISTE.md  19 Rechtspunkte: was umgesetzt ist, was Felix noch tun muss
+├── upload/                   fertige ZIPs zum Hochladen; neu packen: im Website-Ordner `zip -qr -X ../upload/<site>-upload.zip . -x LIESMICH.md`
+├── nalvo/                    Website Nalvo (hochladbar), LIESMICH.md darin
+│   ├── api/                  PHP-Terminbuchung: slots.php, book.php, config.php, lib.php, data/
+│   ├── app/                  Seite „Als App installieren“ (PWA)
+│   ├── manifest.webmanifest, sw.js   PWA
+│   └── assets/               style.css, main.js, config.js, fonts/, Icons, og-image.png
+├── tessaro/                  Website Tessaro (hochladbar), kontakt.php, LIESMICH.md darin
+├── apps/                     Store-Apps (Capacitor 9), LIESMICH-APPS.md, STORE-TEXTE.md
+│   ├── nalvo-app/, tessaro-app/   je ios/ (Xcode, SPM) und android/ (Gradle)
+│   └── store/                fertige Store-Screenshots und Play-Grafik
+├── werkzeuge/
+│   ├── AUFTRAG-ORIGINAL.md   ursprünglicher Auftrag mit allen Regeln
+│   ├── generator/            Python-Skripte, die alle HTML-Seiten erzeugen (erzeugen.py)
+│   ├── grafik/               Playwright-Skripte für OG-Bilder, Icons, App-Ressourcen, Store-Screenshots
+│   ├── tests/                Playwright-Testskripte (Screenshots, Links, Formulare, Überlauf)
+│   ├── app-vorschau/         Quellseite der App-Vorschau (Handy-Rahmen + Store-Entwurf)
+│   ├── statistik/            Quelle der cookielosen Besucherstatistik (hit.php, index.php), kopiert nach */stats/
+│   ├── vorschau-bauen.py     baut die Ordner für die claude.ai-Vorschauen
+│   └── live-schalten.py      Demo aus, Absender auf die Domains (--demo = zurück)
+└── alte-versionen/           Ausgangsmaterial, NICHT verändern
+```
+
+## 3. So wird gearbeitet (wichtig)
+
+### HTML nur über die Generatoren ändern
+- Alle `index.html` beider Websites werden von `werkzeuge/generator/*.py` erzeugt. Wer eine HTML-Datei direkt ändert, verliert die Änderung beim nächsten Erzeugen.
+- Ablauf: Generator-Datei ändern, dann vom Projektordner aus
+  `python3 werkzeuge/generator/erzeugen.py`. Die Ausgabe landet in `nalvo/` und `tessaro/`. Der Pfad kommt aus dem Ort der Skripte, alternativ aus der Umgebungsvariable `PROJEKT_ROOT`.
+- Zuordnung:
+  - Kopf, Fuß und Menü: `nalvo_shell.py` bzw. `tessaro_shell.py` (Funktion `page()`)
+  - Nalvo-Startseite: `nalvo_home.py`; die Postfach-Vorschau aus `nalvo_mail.py` wird dort eingesetzt
+  - Nalvo-Unterseiten: `nalvo_pages.py`; das Anrufprotokoll aus `nalvo_calls.py` wird in die Leistungsseite eingesetzt
+  - Rechtstexte: `nalvo_legal.py` bzw. `tessaro_legal.py`
+  - Tessaro: `tessaro_home.py` und `tessaro_pages.py`
+  - Tessaro-Abschluss je Seite: `closing('Überschrift')` aus `tessaro_shell.py`. Tessaro spricht in Ich-Form (Felix), Rechtstexte bleiben bei „wir“.
+  - `domain.py`: `KONTAKT` = sichtbare E-Mail-Adresse (`page()` ersetzt damit `felixdocter@icloud.com` beim Schreiben); `live-schalten.py` stellt auf kontakt@… um.
+  - `domain.py`: die Live-Adressen (einzige Stelle). Daraus canonical, `og:url`, `og:image` in `page()` und `seo_dateien.py` (`sitemap.xml`, `robots.txt`)
+  - `app_pages.py` erzeugt die Seiten `/app/`, `manifest.webmanifest` und `sw.js` (Liste `PRECACHE` automatisch) und hängt das CSS der App-Seite an
+- **`assets/style.css` und `assets/main.js` werden NICHT erzeugt**, sie werden direkt bearbeitet. `nalvo_mail.py`, `nalvo_calls.py` und `app_pages.py` enthalten CSS-Konstanten, die nur einmal angehängt werden (Prüfung über einen Kommentar-Marker).
+
+### Technische Eigenheiten
+- **Hell/Dunkel** über das Attribut `data-mode` auf `<html>` (nicht `data-theme`, weil der claude.ai-Viewer `data-theme` selbst setzt und die Wahl überschrieb). Gemerkt in localStorage (`nalvo-theme`, `tessaro-theme`), zusätzlich in `window.name`, falls localStorage gesperrt ist. Das Kopf-Skript in `page()` setzt den Modus vor dem ersten Zeichnen.
+- In beiden `style.css` steht `[hidden] { display: none !important; }`. Nicht entfernen, sonst werden Demo-Hinweise und Erfolgsmeldungen fälschlich angezeigt.
+- Tessaro-Partikel: `Field` in `particles.js` (Canvas 2D). Zwei Formen aus denselben Partikeln: `LOGO` (3×3 Steine) und `WEB` (Website-Skizze, Rechtecke in Einheiten 40×30). Hero: Logo steht, ordnet sich dann zur Website um (`morph`); Maus schiebt Partikel weg, Klick wechselt Logo/Website (`toggle`). Intro ca. 3,5 s: Logo, Zoom in den mittleren Stein, blaue Blende, Überblenden. Farben aus `--blue`, `--orange`, `--stone`, `--text`, `--line-strong`, folgt Hell/Dunkel. Pausiert außerhalb des Sichtfelds und in Hintergrund-Tabs.
+- Nalvo-Klassen `.app-*` gehören dem nachgebauten Anruf-Fenster im Hero. Die App-Installationsseite verwendet deshalb `pwa-*`.
+- **Bedienbare Vorschauen** (Postfach auf der Nalvo-Startseite `#postfach`, Anrufprotokoll auf der Leistungsseite `#anrufe`) teilen sich die Funktion `initInbox` in `nalvo/assets/main.js`, angesprochen über Datenattribute:
+  - `data-inbox` am Fenster, optional `data-pace` (Millisekunden pro Animationsschritt)
+  - `li[data-status][data-id][data-arrive]` in der Liste, `.mail-filter[data-filter]` mit `[data-count]`
+  - `[data-view]` für die Detailansicht, `data-typing0` für den ersten Tipptext
+  - `[data-step]` mit optionalem `data-typing` für die Reihenfolge der Ankunfts-Animation
+  - `[data-approve]` mit `data-to`, `data-label`, `data-done` und optional `data-keep-actions`
+  - `[data-edit]`, `[data-draft]`, `[data-why]`
+  - Der neueste Eintrag spielt beim ersten Sichtbarwerden einmal ab. Bei `prefers-reduced-motion` ist sofort alles sichtbar.
+- **Service Worker** (`sw.js`): Seiten zuerst aus dem Netz, Dateien zuerst aus dem Speicher. `api/` und `.php` sind ausgenommen. Nach jeder Änderung an der Live-Website `VERSION` hochzählen. Solange nichts live ist, bleibt `nalvo-1` bzw. `tessaro-1`. In Capacitor (`window.Capacitor`) wird er nicht registriert.
+- **Nalvo-Terminbuchung**: Der API-Vertrag ist unverändert (siehe Auftrag). `assets/config.js` hat `demo: true`; vor dem Livegang auf `false` setzen. In `api/config.php` stehen Zeiten, gesperrte Tage, Empfänger, `from_email` und `app_origins` (CORS für die Apps). Gespeichert wird in `api/data/bookings.php` mit Dateisperre, Mails haben einen `.ics`-Anhang.
+- **Tessaro-Formular**: `kontakt.php` prüft die Eingaben, nutzt ein verstecktes Feld gegen Spam und begrenzt die Anfragen pro Stunde. Es schickt eine Mail an Felix und eine Bestätigung an den Absender. Mit JavaScript antwortet es als JSON, ohne JavaScript per Weiterleitung. Einstellungen oben in der Datei.
+- Die Links auf den Websites sind relativ (`../leistungen/`). Für die claude.ai-Vorschau und die Apps werden sie auf `.../index.html` umgeschrieben, weil dort Ordner-Adressen nicht aufgelöst werden. Das erledigen `vorschau-bauen.py` bzw. `apps/*/scripts/build-web.mjs`.
+
+### Apps (Capacitor 9)
+- Braucht **Node 24 oder neuer**. In der Cloud-Umgebung war nur Node 22 installiert; Node 24 wurde als Tarball von nodejs.org in einen Arbeitsordner geladen und per `PATH` vorangestellt.
+- `npm run build` (nutzt `website` aus `app.config.json`, also nalvo.de/tessaro.de live; erst nach dem Livegang) bzw. `npm run build:vorschau` (ignoriert die Domain: Nalvo im Demo-Modus, Tessaro-Formular ohne Versand), danach jeweils `cap sync`.
+- `build-web.mjs` kopiert `../../nalvo` bzw. `../../tessaro` nach `www/`. Dabei entfernt es `app/`, `api/`, PHP-Dateien, `sw.js` und das Manifest, schreibt die Links um, bindet `assets/app.css` und `assets/native.js` ein und stellt `config.js` bzw. das Formularziel auf die Domain um.
+- `native.js`: Statusleiste folgt Hell/Dunkel, Android-Zurück-Taste, Startbildschirm ausblenden. `app.css`: Abstände für Notch und Home-Leiste.
+- Bundle-IDs `de.felixdocter.nalvo` / `de.felixdocter.tessaro` (noch zu bestätigen). iOS nur iPhone, Deutsch, `ITSAppUsesNonExemptEncryption = false`, mindestens iOS 16. Android mindestens API 26, Zielversion 37, nur INTERNET.
+- Icons und Startbildschirme: `npm run icons` (aus `resources/`), Quellen erzeugt mit `werkzeuge/grafik/appres.js`.
+- Store-Screenshots in `apps/store/<app>/ios-6.9/` (1320×2868) und `android/` (1080×2160), erzeugt mit `node werkzeuge/grafik/storeshots.js` aus den App-Paketen (vorher `npm run build:vorschau`, `apps/*-app/www` auf 8811/8812 ausliefern; Pfade relativ zum Projekt). Nalvo: Start, Anrufe, Sprechtest, Termin (mit gewähltem Termin), Postfach; Tessaro: Start, Stile, Pakete, Kontakt. Die App-Vorschau nutzt verkleinerte JPEGs davon in `werkzeuge/app-vorschau/img/` (440 × 956). Texte in `apps/STORE-TEXTE.md`.
+- Android ließ sich in der Cloud-Umgebung nicht kompilieren (dl.google.com gesperrt), iOS braucht einen Mac. Beides wurde nicht auf Geräten getestet.
+
+## 4. Testen
+
+Playwright und Chromium sind in der Cloud-Umgebung vorinstalliert. Lighthouse lief über `npm i -g lighthouse` mit `CHROME_PATH=/opt/pw-browsers/chromium-*/real/chrome-linux64/chrome`.
+
+```bash
+cd nalvo && php -S 127.0.0.1:8803
+```
+
+```bash
+cd tessaro && php -d sendmail_path=$PWD/../werkzeuge/tests/fakesendmail.sh -S 127.0.0.1:8804
+```
+
+- `tests/shot.js <url> <ordner> "pfad1/,pfad2/" 1440,390,320`: ganzseitige Screenshots plus Überlauf-Prüfung
+- `tests/links.js`: alle Links und Dateien beider Websites (erwartet 8803 und 8804)
+- `tests/functest.js`: Terminbuchung live (8805 = Kopie von nalvo mit `demo: false`), Tessaro-Formular, Hell/Dunkel, Menü
+- `tests/pwatest.js` (Service Worker, offline, installierbar), `mailtest.js`, `calltest.js`, `keeptest.js`, `apptest.js` (App-Paket mit nachgestelltem Capacitor)
+- `tests/split.py` und `strip.py` zerlegen lange Screenshots zum Ansehen
+- `tests/a11y.js`: axe-core auf allen Seiten (axe-core außerhalb des Projekts installieren, Pfad per `AXE=`)
+- `tests/formtest.js`: beide Formulare live mit Unternehmer-Häkchen und Statistik-Schalter (8805 = nalvo-Kopie mit `demo: false`, 8804 mit fakesendmail)
+- Store-Screenshots: `node werkzeuge/grafik/storeshots.js` (App-Pakete auf 8811/8812), PWA-Screenshots: `node werkzeuge/grafik/icons.js --nur-screenshots` (8803/8804)
+- `.htaccess`-Regeln lassen sich nur in echtem Apache prüfen (`apt-get install apache2`, eigener vHost mit `AllowOverride All`); `php -S` ignoriert sie.
+- Einige ältere Skripte enthalten feste Ports oder Pfade. Vor dem Einsatz prüfen.
+
+## 5. claude.ai-Vorschauen (privat, gehören dem Nutzer)
+
+| Titel | Link | Slug | Version zuletzt |
+|---|---|---|---|
+| Nalvo – Website-Vorschau | https://claude.ai/artifact/45jZ8FDUp8v8wCkoiTbAwR | 18f49da6-4ff7-416f-8dfa-ccfe721e6428 | 1797070350-fee9 |
+| Tessaro – Website-Vorschau | https://claude.ai/artifact/GRNV3HogNP7onj6iSLyMrm | 7ce02b86-6949-42fd-a124-2a1b9b92d866 | 1797070355-e2a0 |
+| App-Vorschau: Nalvo und Tessaro | https://claude.ai/artifact/QRnDXsam2X4Rbp4xtWhK1q | bdb7e7b1-b3d1-4a9c-916b-9558bacd1ee8 | 1797070363-64e1 |
+
+Aktualisieren:
+1. `python3 werkzeuge/vorschau-bauen.py` (für die App-Vorschau vorher in beiden App-Ordnern `npm run build:vorschau`).
+2. Aktuelle Version mit `get_artifact` holen.
+3. Geänderte Dateien mit `publish_files` (slug, base_version) hochladen: `vorschau/nalvo/*` bzw. `vorschau/tessaro/*` bzw. `vorschau-app/*`.
+
+In der Vorschau funktionieren PHP, Mailversand und Service Worker nicht; das ist bekannt und erwartet.
+
+## 6. Offene Punkte (vom Nutzer zu liefern oder zu entscheiden)
+
+Vollständige Liste mit Begründungen: `RECHTLICHE-PRUEFLISTE.md` (Punkte 18/19) und `HOSTING-ALL-INKL.md`.
+
+1. **Hosting**: Domains nalvo.de und tessaro.de bestellen (Verfügbarkeit nicht geprüft), SSL aktivieren, Ordner hochladen (`upload/*-upload.zip`), AVV mit ALL-INKL.
+2. **Live schalten** erst, wenn die vier Postfächer existieren: `kontakt@nalvo.de`, `termine@nalvo.de`, `kontakt@tessaro.de`, `anfrage@tessaro.de`. Dann `python3 werkzeuge/live-schalten.py` (Demo aus, Absender/Empfänger und sichtbare Adresse auf kontakt@…). Wunsch des Nutzers: nicht vorher.
+3. **Anwaltliche Prüfung** aller Rechtstexte inkl. Cookie- und Barrierefreiheitsseite, Store-Datenschutzangaben; Restrisiken Statistik ohne Einwilligung, Intro-Merker, Service Worker (Prüfliste Punkt 4/7).
+4. **Markenrecherche** „Nalvo“ und „Tessaro“ (DPMA, EUIPO) – von hier aus nicht möglich.
+5. **AVVs** (ALL-INKL, Dienste hinter Nalvo, Vorlage für Nalvo-Kunden), **Gewerbeanmeldung, USt-IdNr.** (Impressum-Kommentar), **Haftpflichtversicherung**.
+6. **Datenschutz**: Speicherdauer der Logfiles bei ALL-INKL eintragen; iCloud-Absatz anpassen, falls die neuen Postfächer nicht zu iCloud weiterleiten.
+7. **Tessaro**: Gründerfoto (`assets/felix-docter.webp`), persönlicher Text, echte Referenzprojekte (alle als Kommentar vorbereitet), optional Korrekturschleifen/Stundensatz in den AGB (§ 3); Anzahlungsregel verzichtet auf die 5-%-Pauschale (§ 648 BGB), änderbar.
+8. **Nalvo**: keine Preise auf der Website; onOffice-Texte von „geplant“ umstellen, wenn fertig; Aussagen wie „rund um die Uhr“ müssen im Betrieb stimmen.
+9. **Apps**: Bundle-IDs bestätigen, Apple- und Google-Konto, geschlossener Google-Test (12 Tester, 14 Tage), Keystore sicher aufbewahren; `npm run build` erst nach dem Livegang.
+10. **Statistik-Passwörter** sind gesetzt (in `*/stats/config.php`, nicht hier notiert). Nicht in Chats oder Dateien wiederholen.
+
+## 7. Verlauf der Wünsche (chronologisch)
+
+1. Beide Websites nach Auftrag gebaut (ein früherer Durchlauf hatte Nalvo und die Tessaro-Startseite schon begonnen). Dazu Tessaro-Unterseiten, Rechtsseiten, `kontakt.php`, OG-Bilder, Icons, LIESMICH-Dateien, Tests.
+2. ZIPs zum Herunterladen.
+3. Web-Vorschau auf claude.ai.
+4. Tessaro-Hero-Überschrift größer (bis 104 px, Tablet bis 88 px); Hell/Dunkel bleibt beim Seitenwechsel erhalten (Wechsel auf `data-mode` und `window.name`).
+5. „Handy-App“: als PWA umgesetzt, mit App-Seite, Manifest, Service Worker, Icons und Datenschutz-Ergänzung.
+6. App-Store-Version mit Capacitor vorbereitet, inklusive CORS in PHP, Store-Texten, Screenshots und Anleitung.
+7. App-Vorschau mit Handy-Rahmen und Store-Entwurf.
+8. Nalvo: Postfach-Vorschau der E-Mail-Automatisierung auf der Startseite.
+9. Nalvo: Anrufprotokoll der KI-Telefonie auf der Leistungsseite; gemeinsames Skript `initInbox`.
+10. Übergabe an einen neuen Chat (dieses Dokument).
+11. Tessaro: großes Partikel-Logo im Hero (`tessaro/assets/particles.js`, nur Startseite) und Intro beim ersten Besuch (Logo allein, dann Zoom in den mittleren Stein, Website erscheint). Einmal pro Sitzung (`sessionStorage` `tessaro-intro`), überspringbar (Knopf, Klick, Escape), Knopf „Intro abspielen“, aus bei reduzierter Bewegung und in der App (`window.Capacitor`). Markup in `tessaro_home.py` (`INTRO_HEAD`, `INTRO_LAYER`), `page()` hat dafür den Parameter `body_start`. CSS-Block „Partikel-Logo (Hero) und Intro“ in `tessaro/assets/style.css`; Sicherheitsnetz: die Intro-Ebene blendet sich per CSS nach 12 s selbst aus, falls JavaScript fehlt.
+12. Intro langsamer: Zusammensetzen ca. 2 s (spring 0.028, damp 0.9), Logo steht bis 3,4 s (`HOLD`), Zoom 2 s (`ZOOM`), Website ab ca. 4,5 s sichtbar; Hero-Logo ebenfalls ruhiger (spring 0.026). Werte in `tessaro/assets/particles.js`.
+13. Einfliegen ruhiger: statt Federphysik zeitgesteuertes Einfliegen (`Field.arrive(now, dauer, streuung)`, weich beschleunigt und abgebremst, versetzt, leicht im Bogen). Start als locker verteilte Wolke auf dem Bildschirm. Intro: Einfliegen 2,4 s + bis 0,9 s Versatz, `HOLD` 4,5 s, `ZOOM` 2 s (Ende nach ca. 6,5 s); Hero: 2,2 s + 0,8 s. Sicherheitsnetz der Intro-Ebene nach 12 s.
+
+14. Hosting-fertig für nalvo.de und tessaro.de bei ALL-INKL: `domain.py`, canonical/`og:url`/absolutes `og:image`, `sitemap.xml` und `robots.txt` (`seo_dateien.py`), Hoster in den Datenschutzerklärungen, `.htaccess` mit Umleitung auf https ohne www (in Apache 2.4 getestet), `website` in `apps/*/app.config.json`, `HOSTING-ALL-INKL.md`, `werkzeuge/live-schalten.py`, Upload-ZIPs in `upload/`. Postfächer kann Claude nicht anlegen (kein Zugang zum KAS); deshalb bleibt der Demo-Modus an. `tests/links.js` prüft jetzt auch die canonical-Links.
+
+15. Design-Prüfung beider Websites (Gutachten Nalvo 25/36, Tessaro 24/36, Messlauf ohne Fehler). Danach Tessaro überarbeitet: Hero-Partikel werden vom Logo zur Website-Skizze, Intro auf ca. 3,5 s ohne Flimmern (blaue Blende), echte Inhalte in den Stil-Vorschauen und im Portfolio, Kicker-Zeilen entfernt, Ich-Form, „Über mich“, Preis-Kurzübersicht auf der Startseite, „Eigenes Design für jede Unterseite“, Premium-Karte ausgerichtet, Business im Dunkelmodus in Blau, 49 € in Textfarbe, einheitliche Stein-Icons, Abschluss je Seite, zwei belegte FAQ (AGB § 7, § 8), Unternehmen optional, Formular wartet Mindestzeit still ab, Tap-Ziele 44 px, App-Link nur noch im Footer unten. Kontaktadresse zentral (`KONTAKT`), `live-schalten.py` stellt zusätzlich auf kontakt@nalvo.de / kontakt@tessaro.de um (auch Empfänger). Nalvo siehe Punkt 16.
+16. Nalvo nach der Design-Prüfung überarbeitet: Terminbuchung erst Tag, dann Uhrzeit (Tagesleiste `.daybtn`, Uhrzeiten `.slot`), gewählter Termin auf Touch sichtbar (Hover nur bei `hover: hover`), Handy-Leiste „Weiter zu Ihren Angaben“ (`#pick-bar`), Button „Termin buchen“ immer aktiv mit Hinweis, Bestätigungskarte `#b-done` statt Textzeile, Angaben „45 Minuten · per Telefon oder Video · mit Felix Docter“ (45 Min. aus `api/config.php`), Telefon-Hinweis im Formular; API-Vertrag unverändert, live mit PHP getestet (Buchung, 2 Mails, belegt, 409). Kopfzeile mobil mit Button „Termin“, Hell/Dunkel bis 360 px im Menü. Hero kompakter, Gespräch startet erst bei Sichtbarkeit. Kicker entfernt, Startseite zeigt die vier Schritte wie /ablauf/, Sprechtest heißt „typische Sätze anhören“ und sagt offen, dass die Stimme vom Gerät kommt (auch Store-Werbetext angepasst), Vorlagen sprechen für „Muster Immobilien“. Nachgebaute Knöpfe ohne Klick-Optik, Leistungskarten per Subgrid auf einer Höhe, Häkchen statt Strahlen-Symbol, „Zur Liste“ im Postfach auf dem Handy, Filter und Fußlinks 44 px, „Beantwortet“-Etikett mit mehr Kontrast, Abstände kleiner. PWA-Screenshots siehe Punkt 18.
+17. Store-Screenshots beider Apps neu erzeugt (18 Bilder, iPhone 6,9" und Android), Skript `storeshots.js` auf Projektpfade umgestellt, Nalvo-Bilder 2-anrufe und 5-postfach jetzt im Skript; Store-Entwurf in der App-Vorschau aktualisiert.
+18. PWA-Screenshots (`*/assets/screenshot-narrow.png` 780 × 1688, `screenshot-wide.png` 1440 × 900) neu erzeugt mit `node werkzeuge/grafik/icons.js --nur-screenshots` (Websites auf 8803/8804; ohne Schalter entstehen zusätzlich die App-Symbole). Skript auf Projektpfade umgestellt.
+19. Rechtliche Absicherung (19 Punkte, siehe `RECHTLICHE-PRUEFLISTE.md`): cookielose Besucherstatistik (`*/stats/`, Generator `stats_dateien.py`, Opt-out auf `/cookies/`, DNT/GPC, nicht in App und Vorschau), neue Seiten `/cookies/` und `/barrierefreiheit/`, Datenschutz ergänzt (Statistik, Intro-Merker, Unternehmer-Häkchen), AGB: kein Widerruf (B2B), Tessaro Kündigung bis Abnahme nach § 648 BGB mit Abrechnung nur erbrachter Leistungen und Erstattung, Nalvo Erstattung vorausbezahlter Entgelte und Einrichtung; Pflicht-Häkchen „als Unternehmer“ in beiden Formularen (Server prüft `business`), „Beliebt“ → „Meine Empfehlung“, „rechtssicher/rechtlich sauber“ entschärft, Impressum Bildnachweis, axe-core auf 23 Seiten ohne Verstöße (u. a. Name des mobilen „Termin“-Buttons behoben). Felix muss: Anwalt, Markenrecherche, AVVs, Gewerbe/USt-IdNr., Versicherung.
+20. Statistik-Passwörter gesetzt (je Website ein eigenes, zufällig, 24 Zeichen) in `*/stats/config.php`; die Passwörter stehen nur dort, nicht in dieser Datei. Login mit richtigem und falschem Passwort getestet.
+
+## 8. Stil- und Textregeln in Kürze
+
+Tessaro spricht in Ich-Form (Felix), Nalvo in Wir-Form; Rechtstexte beider Seiten in Wir-Form. Keine Kicker-Zeilen über Überschriften. Keine Aussagen wie „rechtssicher“ oder „beliebt“ ohne Beleg. Sie-Form, keine Ausrufezeichen, keine Werbefloskeln („nahtlos“, „revolutionär“, „next level“ u. ä.), nichts erfinden (keine Kunden, Bewertungen, Zahlen, Preise außer den genannten). Beispieldaten in Vorschauen tragen den Hinweis „Beispiel mit Musterdaten“; Musterfirma „Muster Immobilien“. Schriften nur lokal, keine externen Skripte. Tap-Ziele mindestens 44 px, Kontrast mindestens 4,5:1, sichtbarer Fokus, Skip-Link. Kein seitliches Scrollen bis 320 px. Bewegung nur dezent und aus bei `prefers-reduced-motion`.
+
+## 9. Hinweise für den nächsten Chat (Arbeitsumgebung)
+
+- **Node 24** wird für die Apps gebraucht; in der Cloud-Umgebung ist nur Node 22 da. Tarball von nodejs.org in den Arbeitsordner laden und per `PATH` voranstellen, dann in den App-Ordnern `npm ci`. `node_modules` liegt nicht im ZIP.
+- **Python-Zwischendateien**: Generator mit `PYTHONDONTWRITEBYTECODE=1 python3 werkzeuge/generator/erzeugen.py` aufrufen. Löschbefehle mit Variablen wurden vom Sicherheitscheck blockiert.
+- **Testreste**: `mailtest.js`/`calltest.js`/`apptest.js` legen `shots/` an, Formulartests schreiben `werkzeuge/tests/mails.log`. Beides vor dem Packen aus dem Projekt nehmen. Testbuchungen nie im echten `nalvo/api/data/` machen, sondern in einer Kopie.
+- **Statistik zählt keine Test-Browser**: Playwright meldet sich als „HeadlessChrome“ und wird bewusst ignoriert; für Tests eine normale `userAgent` setzen. `stats/config.php` wird vom Generator nie überschrieben.
+- **Vorschauen**: Nur geänderte Dateien hochladen (`publish_files` mit aktueller `base_version`, vorher `get_artifact`/`list_files`). Die App-Vorschau nutzt verkleinerte Store-JPEGs aus `werkzeuge/app-vorschau/img/`.
+- **ZIPs**: Upload-Pakete `cd <site> && zip -qr -X ../upload/<site>-upload.zip . -x LIESMICH.md`; Übergabe-ZIP vom Ordner über `projekt/` aus, ohne `vorschau*`, `node_modules`, `__pycache__`, `upload/*`. Die ZIPs enthalten die Statistik-Passwörter.
+- **Design-Skill**: Für Design-Arbeit war der Skill „impeccable“ geladen (Kontext-Skript mit `sh` aufrufen; Telemetrie wurde abgeschaltet). Kicker/Eyebrows über Überschriften sind auf beiden Seiten bewusst entfernt.
+

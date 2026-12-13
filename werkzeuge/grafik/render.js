@@ -1,0 +1,10 @@
+const { chromium } = require('playwright');
+(async () => { const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
+for (const [src, out] of [['nalvo.html','/home/user/nalvo/assets/og-image.png'],['tessaro.html','/home/user/tessaro/assets/og-image.png']]) {
+  await p.goto('file://' + __dirname + '/' + src); await p.waitForTimeout(300); await p.screenshot({ path: out }); }
+await p.setViewportSize({ width: 180, height: 180 });
+await p.setContent('<body style="margin:0;background:#0F2A44"><svg width="180" height="180" viewBox="0 0 64 64"><rect width="64" height="64" fill="#0F2A44"/><path d="M10 34 L21 24 L32 34 V47 H10 Z" fill="#14B8A6"/><path d="M38.5 26.6 A7 7 0 0 1 38.5 37.4" fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round"/><path d="M43 21.3 A14 14 0 0 1 43 42.7" fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round" opacity=".7"/><path d="M47.5 15.9 A21 21 0 0 1 47.5 48.1" fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round" opacity=".4"/></svg></body>');
+await p.screenshot({ path: '/home/user/nalvo/assets/apple-touch-icon.png' });
+await p.setContent('<body style="margin:0;background:#0F172A"><svg width="180" height="180" viewBox="-6 -6 42 42"><rect x="-6" y="-6" width="42" height="42" fill="#0F172A"/><rect x="0" y="0" width="8" height="8" rx="1.6" fill="#3355FF"/><rect x="11" y="0" width="8" height="8" rx="1.6" fill="#3355FF"/><rect x="22" y="0" width="8" height="8" rx="1.6" fill="#FF8A3D"/><rect x="0" y="11" width="8" height="8" rx="1.6" fill="#2A3757"/><rect x="11" y="11" width="8" height="8" rx="1.6" fill="#3355FF"/><rect x="22" y="11" width="8" height="8" rx="1.6" fill="#2A3757"/><rect x="0" y="22" width="8" height="8" rx="1.6" fill="#2A3757"/><rect x="11" y="22" width="8" height="8" rx="1.6" fill="#3355FF"/><rect x="22" y="22" width="8" height="8" rx="1.6" fill="#2A3757"/></svg></body>');
+await p.screenshot({ path: '/home/user/tessaro/assets/apple-touch-icon.png' });
+await b.close(); })();

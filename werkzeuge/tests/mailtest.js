@@ -1,0 +1,35 @@
+const { chromium } = require('playwright');
+(async () => { const b = await chromium.launch(); const out = 'shots/mail'; require('fs').mkdirSync(out, { recursive: true });
+const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }); const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e)));
+await p.goto('http://127.0.0.1:8803/', { waitUntil: 'networkidle' });
+const app = p.locator('#mail-app');
+await p.evaluate(() => document.getElementById('postfach').scrollIntoView());
+await p.waitForTimeout(400);
+const s0 = await p.evaluate(() => [document.querySelector('.mail-list li [data-status-tag]').textContent, !!document.querySelector('.mv-typing')]);
+await app.screenshot({ path: out + '/a-ankunft.png' });
+await p.waitForTimeout(2600);
+const s1 = await p.evaluate(() => [document.querySelector('.mail-list li [data-status-tag]').textContent, !!document.querySelector('.mv-typing'), !document.querySelector('#mv-expose .mv-reply').hidden]);
+await p.screenshot({ path: out + '/b-desktop.png' });
+console.log('Ankunft: Status', s0, '→', s1);
+await p.click('.mail-filter[data-filter=review]');
+const vis = await p.evaluate(() => [...document.querySelectorAll('.mail-list li')].filter(l => !l.hidden).map(l => l.dataset.id));
+const cur = await p.evaluate(() => document.querySelector('.mail-item[aria-current=true]').closest('li').dataset.id);
+console.log('Filter Zur Freigabe:', vis.join(','), '| geöffnet:', cur);
+await p.click('#mv-' + cur + ' [data-edit]'); const ed = await p.getAttribute('#mv-' + cur + ' [data-draft]', 'contenteditable');
+await p.keyboard.type(' Test'); await p.click('#mv-' + cur + ' [data-edit]');
+console.log('Bearbeiten: contenteditable', ed, '→', await p.getAttribute('#mv-' + cur + ' [data-draft]', 'contenteditable'));
+await p.screenshot({ path: out + '/c-freigabe.png' });
+await p.click('#mv-' + cur + ' [data-approve]');
+const after = await p.evaluate(() => ({ vis: [...document.querySelectorAll('.mail-list li')].filter(l => !l.hidden).map(l => l.dataset.id).join(','), counts: [...document.querySelectorAll('[data-count]')].map(c => c.dataset.count + '=' + c.textContent).join(' ') }));
+console.log('Nach Freigabe:', JSON.stringify(after));
+await p.click('.mail-filter[data-filter=alle]'); await p.click('.mail-list li[data-id=newsletter] .mail-item');
+console.log('Newsletter geöffnet:', await p.isVisible('#mv-newsletter'), '| Fehler:', errs);
+// Dunkel + Handy
+await p.click('[data-mode-toggle]'); await p.click('.mail-list li[data-id=angebot] .mail-item'); await p.waitForTimeout(200);
+await app.screenshot({ path: out + '/d-dunkel.png' });
+const m = await b.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+await m.goto('http://127.0.0.1:8803/#postfach', { waitUntil: 'networkidle' }); await m.waitForTimeout(300);
+await m.locator('#postfach').screenshot({ path: out + '/e-handy.png' });
+console.log('Reduzierte Bewegung, Antwort sofort sichtbar:', await m.isVisible('#mv-expose .mv-reply'));
+for (const w of [390, 320]) { await m.setViewportSize({ width: w, height: 800 }); await m.waitForTimeout(200); console.log(w, 'scrollWidth', await m.evaluate(() => document.documentElement.scrollWidth)); }
+await b.close(); })();

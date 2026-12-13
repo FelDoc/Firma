@@ -1,0 +1,8 @@
+/* Nur in der App (iOS/Android): Abstand zu Statusleiste, Notch und Home-Leiste, App-typisches Verhalten. */
+.site-header { padding-top: env(safe-area-inset-top); }
+.mobile-menu { padding-top: env(safe-area-inset-top); padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
+.site-footer { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+.wrap { padding-left: max(var(--gutter), env(safe-area-inset-left)); padding-right: max(var(--gutter), env(safe-area-inset-right)); }
+html { -webkit-tap-highlight-color: transparent; scroll-padding-top: calc(var(--header-h) + env(safe-area-inset-top)); }
+body { overscroll-behavior-y: none; -webkit-touch-callout: none; }
+a, button, .btn, nav, .brand { -webkit-user-select: none; user-select: none; }

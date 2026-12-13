@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App-Vorschau: Nalvo und Tessaro</title>
+<meta name="claude:search" content="Interaktive Vorschau der Smartphone-Apps von Nalvo und Tessaro. Die App läuft in einem Handy-Rahmen und lässt sich anklicken, umschalten zwischen iPhone und Android sowie zwischen beiden Apps. Daneben steht der Entwurf des Store-Eintrags mit Icon, Texten und Screenshots, ähnlich einer App-Store-Seite.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EDEFF3,#0D1117);--card:light-dark(#FFFFFF,#161B22);--ink:light-dark(#111827,#E6EAF0);--muted:light-dark(#5B6474,#9AA4B2);--line:light-dark(#DCE0E7,#2A313C);--accent:light-dark(#0F766E,#2DD4BF);--accent-ink:light-dark(#FFFFFF,#04231F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root.tessaro{--accent:light-dark(#3355FF,#8DA0FF);--accent-ink:light-dark(#FFFFFF,#0B1120)}
+@font-face{font-family:'Plus Jakarta Sans';src:url(nalvo/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2');font-weight:200 800}
+@font-face{font-family:'Space Grotesk';src:url(tessaro/assets/fonts/space-grotesk-latin-wght-normal.woff2) format('woff2');font-weight:300 700}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:28px 20px 56px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0 0 6px;letter-spacing:-.02em}
+.intro{color:var(--muted);margin:0 0 22px;max-width:720px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:24px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+.seg button{all:unset;cursor:pointer;min-height:40px;padding:0 16px;border-radius:9px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:8px;color:var(--muted)}
+.seg button img{width:22px;height:22px;border-radius:6px}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.seg button:focus-visible,.tool:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tool{all:unset;cursor:pointer;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px;display:inline-flex;align-items:center}
+.tool:hover{border-color:var(--muted)}
+.layout{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:start}
+.stage{display:flex;flex-direction:column;align-items:center;gap:14px;position:sticky;top:16px}
+.fit{position:relative}
+.phone{position:absolute;top:0;left:0;width:417px;height:876px;transform-origin:top left;border-radius:62px;background:#0A0C10;padding:12px;box-shadow:0 0 0 2px #2A2F38,0 40px 80px -30px rgba(0,0,0,.55)}
+.android .phone{border-radius:44px}
+.screen{position:relative;width:393px;height:852px;border-radius:50px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.android .screen{border-radius:34px}
+.status{flex:none;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 34px 0 40px;font:600 16px/1 system-ui,-apple-system,sans-serif;color:#000;position:relative;transition:background .2s,color .2s}
+.android .status{height:40px;padding:0 22px;font-size:14px}
+.status.dark{color:#fff}
+.status .glyphs{display:flex;gap:6px;align-items:center}
+.status svg{height:12px;fill:currentColor}
+.island{position:absolute;left:50%;top:11px;width:124px;height:36px;margin-left:-62px;border-radius:20px;background:#000}
+.android .island{width:14px;height:14px;top:13px;margin-left:-7px;border-radius:50%}
+iframe{flex:1;width:100%;border:0;display:block;background:#fff}
+.home{position:absolute;bottom:8px;left:50%;width:136px;height:5px;margin-left:-68px;border-radius:3px;background:rgba(0,0,0,.75);pointer-events:none;transition:background .2s}
+.home.dark{background:rgba(255,255,255,.8)}
+.android .home{width:110px;margin-left:-55px;height:4px}
+.splash{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;pointer-events:none;transition:opacity .25s}
+.splash.on{opacity:1}
+.splash svg{width:120px;height:120px}
+.splash b{color:#fff;font-size:44px;letter-spacing:-.045em}
+.hint{font-size:13.5px;color:var(--muted);text-align:center;max-width:417px}
+.store{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px}
+.head{display:flex;gap:20px;align-items:center}
+.head img{width:112px;height:112px;border-radius:25px;box-shadow:0 0 0 1px var(--line)}
+.head h2{margin:0;font-size:26px;line-height:1.15}
+.head .sub{color:var(--muted);margin:2px 0 10px}
+.get{display:inline-flex;align-items:center;min-height:34px;padding:0 20px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:15px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:22px 0;border-block:1px solid var(--line)}
+.facts div{padding:12px 8px;text-align:center;border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0}
+.facts small{display:block;color:var(--muted);font-size:12px}
+.facts b{font-size:15px}
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.shots img{flex:none;width:200px;height:auto;border-radius:16px;scroll-snap-align:start;border:1px solid var(--line)}
+.store h3{margin:24px 0 8px;font-size:18px}
+.desc{white-space:pre-line;color:var(--ink);font-size:15.5px}
+.promo{color:var(--muted);font-size:15.5px;margin:0}
+.note{font-size:13.5px;color:var(--muted);margin-top:18px}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:0;font-size:15px}
+dt{color:var(--muted)}dd{margin:0}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.stage{position:static}}
+@media(max-width:600px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}.head img{width:84px;height:84px;border-radius:19px}.head h2{font-size:21px}.store{padding:20px}}
+@media(prefers-reduced-motion:reduce){.splash,.status,.home{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>App-Vorschau</h1>
+  <p class="intro">So sehen die Apps auf dem Handy aus. Die App im Rahmen ist echt und lässt sich bedienen: Menü, Seiten, Hell/Dunkel, Sprechtest und Stil-Wähler. Daneben steht der Entwurf des Store-Eintrags.</p>
+
+  <div class="bar">
+    <div class="seg" role="group" aria-label="App wählen">
+      <button type="button" data-app="nalvo" aria-pressed="true"><img src="img/nalvo-icon.png" alt="">Nalvo</button>
+      <button type="button" data-app="tessaro" aria-pressed="false"><img src="img/tessaro-icon.png" alt="">Tessaro</button>
+    </div>
+    <div class="seg" role="group" aria-label="Gerät wählen">
+      <button type="button" data-os="ios" aria-pressed="true">iPhone</button>
+      <button type="button" data-os="android" aria-pressed="false">Android</button>
+    </div>
+    <button class="tool" type="button" id="restart">App neu starten</button>
+    <button class="tool" type="button" id="back" hidden>◁ Zurück</button>
+  </div>
+
+  <div class="layout">
+    <div class="stage" id="stage">
+      <div class="fit" id="fit">
+        <div class="phone" id="phone">
+          <div class="screen">
+            <div class="status" id="status"><span id="clock">9:41</span><span class="island" aria-hidden="true"></span><span class="glyphs" aria-hidden="true"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.3-1.4A10.4 10.4 0 0 0 8 .3 10.4 10.4 0 0 0 .7 3.2L2 4.6a8.5 8.5 0 0 1 6-2.4Zm0 3.8c1.3 0 2.5.5 3.4 1.3l1.3-1.4A6.7 6.7 0 0 0 8 4.1a6.7 6.7 0 0 0-4.7 1.8l1.3 1.4C5.5 6.5 6.7 6 8 6Zm0 3.6-2.1-2.2A3 3 0 0 1 8 7.8c.8 0 1.5.3 2.1.7L8 10.7Z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="1.8"/><rect x="24" y="4" width="2" height="4" rx="1" opacity=".4"/></svg></span></div>
+            <iframe id="app" title="App" src="nalvo/index.html"></iframe>
+            <div class="home" id="home"></div>
+            <div class="splash" id="splash" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+      <p class="hint">Terminbuchung zeigt in der Vorschau Beispieltermine, das Tessaro-Formular sendet hier nicht. In der fertigen App gehen beide an Ihren Server.</p>
+    </div>
+
+    <section class="store" aria-labelledby="st-name">
+      <div class="head">
+        <img id="st-icon" src="img/nalvo-icon.png" alt="App-Symbol">
+        <div>
+          <h2 id="st-name"></h2>
+          <p class="sub" id="st-sub"></p>
+          <span class="get">Laden</span>
+        </div>
+      </div>
+      <div class="facts">
+        <div><small>Altersfreigabe</small><b>4+</b></div>
+        <div><small>Kategorie</small><b>Wirtschaft</b></div>
+        <div><small>Preis</small><b>Gratis</b></div>
+        <div><small>Sprache</small><b>DE</b></div>
+      </div>
+      <div class="shots" id="st-shots" tabindex="0" aria-label="Screenshots"></div>
+      <h3>Werbetext</h3>
+      <p class="promo" id="st-promo"></p>
+      <h3>Beschreibung</h3>
+      <div class="desc" id="st-desc"></div>
+      <h3>App-Datenschutz</h3>
+      <dl>
+        <dt>Tracking</dt><dd>Kein Tracking, keine Werbung, keine Analyse-Tools</dd>
+        <dt>Erhobene Daten</dt><dd id="st-data"></dd>
+        <dt>Zweck</dt><dd>App-Funktionalität</dd>
+        <dt>Berechtigungen</dt><dd>Nur Internet</dd>
+      </dl>
+      <p class="note">Entwurf des Store-Eintrags. Die Texte stehen zum Kopieren in STORE-TEXTE.md im App-Paket.</p>
+    </section>
+  </div>
+</main>
+
+<script>
+{
+// Die echte App zeigt kein Website-Intro (dort gibt es den nativen Startbildschirm)
+try{sessionStorage.setItem('tessaro-intro','1');}catch(e){}
+const NSYM='<svg viewBox="0 0 64 64"><path d="M10 34 L21 24 L32 34 V47 H10 Z" fill="#14B8A6"/><path d="M38.5 26.6 A7 7 0 0 1 38.5 37.4" fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round"/><path d="M43 21.3 A14 14 0 0 1 43 42.7" fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round" opacity=".7"/><path d="M47.5 15.9 A21 21 0 0 1 47.5 48.1" fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round" opacity=".4"/></svg>';
+const TSYM='<svg viewBox="-2 -2 34 34"><rect x="0" y="0" width="8" height="8" rx="1.6" fill="#3355FF"/><rect x="11" y="0" width="8" height="8" rx="1.6" fill="#3355FF"/><rect x="22" y="0" width="8" height="8" rx="1.6" fill="#FF8A3D"/><rect x="0" y="11" width="8" height="8" rx="1.6" fill="#2A3757"/><rect x="11" y="11" width="8" height="8" rx="1.6" fill="#3355FF"/><rect x="22" y="11" width="8" height="8" rx="1.6" fill="#2A3757"/><rect x="0" y="22" width="8" height="8" rx="1.6" fill="#2A3757"/><rect x="11" y="22" width="8" height="8" rx="1.6" fill="#3355FF"/><rect x="22" y="22" width="8" height="8" rx="1.6" fill="#2A3757"/></svg>';
+const APPS={
+  nalvo:{name:'Nalvo – KI-Telefonie',sub:'Telefonassistent für Makler',splash:'#0F2A44',sym:NSYM,word:'nalvo',
+    shots:['1-start','2-anrufe','5-postfach','3-sprechtest','4-termin'],
+    promo:'Hören Sie im Sprechtest, wie Nalvo am Telefon klingt, und buchen Sie Ihren kostenlosen Beratungstermin direkt in der App.',
+    data:'Name, E-Mail, Telefon (optional) und Nachricht, nur bei einer Terminbuchung',
+    desc:'Nalvo ist ein KI-Telefonassistent für Immobilienmakler und Dienstleister mit viel Anrufaufkommen. Er nimmt Anrufe an, erfasst Name, Objekt und Rückrufnummer, beantwortet Standardfragen, trägt Besichtigungstermine ein und stellt dringende Anliegen an einen Mitarbeiter durch. Dazu kommt eine E-Mail-Automatisierung: Eingehende Mails werden sortiert und bekommen einen Antwortentwurf, Routinefälle werden automatisch beantwortet, Wichtiges bleibt zur Freigabe bei Ihnen.\n\nIn dieser App lernen Sie Nalvo kennen:\n\n• Leistungen: KI-Telefonie, E-Mail-Automatisierung und die geplante Anbindung an onOffice enterprise im Detail\n• Anrufprotokoll: ein Tag am Telefon mit Gesprächsverlauf, erfassten Angaben und fertiger Gesprächsnotiz\n• Postfach-Vorschau: wie Nalvo eingehende E-Mails sortiert, Routinefälle beantwortet und Wichtiges zur Freigabe vorlegt\n• Ablauf: was bei einem Anruf Schritt für Schritt passiert\n• Sprechtest: Text eingeben oder Vorlage wählen und hören, wie ein Satz am Telefon klingt\n• Beratungstermin: freien Termin wählen und direkt buchen, mit Bestätigung per E-Mail und Kalendereintrag\n• Rechtliches: Nalvo sagt zu Beginn jedes Gesprächs, dass ein KI-Assistent spricht (Art. 50 EU-KI-Verordnung). Die Daten Ihrer Anrufer verarbeiten wir als Auftragsverarbeiter nach Art. 28 DSGVO. Gespräche werden nur mit Einwilligung des Anrufers aufgezeichnet.\n\nDie Inhalte sind auch ohne Internet verfügbar. Für die Terminbuchung braucht die App eine Verbindung.\nKeine Anmeldung, keine Werbung, kein Tracking.\n\nDas Angebot richtet sich an Unternehmer (§ 14 BGB).'},
+  tessaro:{name:'Tessaro – Webdesign',sub:'Websites, die wirken',splash:'#0F172A',sym:TSYM,word:'tessaro',
+    shots:['1-start','2-stile','3-pakete','4-kontakt'],
+    promo:'Sechs Design-Stile zum Durchklicken, feste Paketpreise ab 890 € netto und das kostenlose Erstgespräch mit einer Nachricht angefragt.',
+    data:'Name, Unternehmen, E-Mail, Telefon (optional) und Nachricht, nur bei einer Anfrage',
+    desc:'Tessaro ist die Webdesign-Agentur von Felix Docter. Individuelle Websites statt Baukasten: Design, Entwicklung, SEO-Grundlagen, Hosting und Pflege aus einer Hand.\n\nIn dieser App:\n\n• Design-Stil-Wähler: dieselbe Beispiel-Website in sechs Stilen umschalten, von Minimal & Clean bis Luxus\n• Leistungen: Webdesign, Entwicklung, SEO & Sichtbarkeit, Hosting & Pflege, dazu Logo & Branding, Texte und Relaunch\n• Pakete mit festen Preisen: Start 890 €, Business 1.990 €, Premium ab 3.490 €, Hosting & Pflege 49 € im Monat (netto zzgl. USt.)\n• Portfolio: die sechs Design-Richtungen als große Website-Vorschauen\n• Erstgespräch anfragen: kostenlos und unverbindlich, Antwort werktags innerhalb von 24 Stunden\n\nDie Inhalte sind auch ohne Internet verfügbar. Für eine Anfrage braucht die App eine Verbindung.\nKeine Anmeldung, keine Werbung, kein Tracking.\n\nDas Angebot richtet sich an Unternehmer (§ 14 BGB).'}
+};
+const $=id=>document.getElementById(id);
+const frame=$('app'),status=$('status'),home=$('home'),splash=$('splash'),stage=$('stage'),fit=$('fit'),phone=$('phone');
+let app='nalvo',os='ios',obs=null,splashTimer=0;
+
+const showSplash=()=>{
+  const a=APPS[app];
+  splash.style.background=a.splash;
+  splash.innerHTML=a.sym+'<b style="font-family:'+(app==='nalvo'?'\'Plus Jakarta Sans\',system-ui':'\'Space Grotesk\',system-ui')+';font-weight:'+(app==='nalvo'?800:600)+'">'+a.word+'</b>';
+  splash.classList.add('on');status.classList.add('dark');home.classList.add('dark');status.style.background=a.splash;
+  clearTimeout(splashTimer);splashTimer=setTimeout(()=>{splash.classList.remove('on');syncBars();},1300);
+};
+const syncBars=()=>{
+  if(splash.classList.contains('on'))return;
+  let bg='#ffffff',dark=false;
+  try{
+    const d=frame.contentDocument;
+    const menu=d.getElementById('mobile-menu');
+    const el=(menu&&!menu.hidden)?menu:d.body;
+    bg=getComputedStyle(el).backgroundColor;
+    const m=bg.match(/\d+(\.\d+)?/g)||[255,255,255];
+    dark=(0.299*m[0]+0.587*m[1]+0.114*m[2])<140;
+  }catch(e){}
+  status.style.background=bg;status.classList.toggle('dark',dark);home.classList.toggle('dark',dark);
+};
+frame.addEventListener('load',()=>{
+  if(obs)obs.disconnect();
+  try{
+    const d=frame.contentDocument;
+    const st=d.createElement('style');st.textContent='html{scrollbar-width:none}html::-webkit-scrollbar{display:none}';d.head.appendChild(st);
+    obs=new MutationObserver(syncBars);
+    obs.observe(d.documentElement,{attributes:true,attributeFilter:['data-mode']});
+    const menu=d.getElementById('mobile-menu');
+    if(menu)obs.observe(menu,{attributes:true,attributeFilter:['hidden']});
+  }catch(e){}
+  syncBars();
+});
+const setStore=()=>{
+  const a=APPS[app];
+  document.documentElement.classList.toggle('tessaro',app==='tessaro');
+  $('st-icon').src='img/'+app+'-icon.png';
+  $('st-name').textContent=a.name;$('st-sub').textContent=a.sub;
+  $('st-promo').textContent=a.promo;$('st-desc').textContent=a.desc;$('st-data').textContent=a.data;
+  $('st-shots').innerHTML=a.shots.map((s,i)=>'<img src="img/'+app+'-'+s+'.jpg" width="440" height="956" alt="Screenshot '+(i+1)+' von '+a.shots.length+'" loading="lazy">').join('');
+};
+const start=()=>{showSplash();frame.src=app+'/index.html';};
+document.querySelectorAll('[data-app]').forEach(b=>b.addEventListener('click',()=>{
+  app=b.dataset.app;
+  document.querySelectorAll('[data-app]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  setStore();start();
+}));
+document.querySelectorAll('[data-os]').forEach(b=>b.addEventListener('click',()=>{
+  os=b.dataset.os;
+  document.querySelectorAll('[data-os]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  stage.classList.toggle('android',os==='android');
+  $('back').hidden=os!=='android';
+}));
+$('restart').addEventListener('click',start);
+$('back').addEventListener('click',()=>{
+  try{
+    const d=frame.contentDocument,menu=d.getElementById('mobile-menu');
+    if(menu&&!menu.hidden){d.getElementById('menu-close').click();return;}
+    frame.contentWindow.history.back();
+  }catch(e){}
+});
+const scale=()=>{
+  const wide=window.innerWidth>980;
+  const avail=Math.min(stage.parentElement.clientWidth,417);
+  const top=wide?Math.max(16,stage.getBoundingClientRect().top+window.scrollY):0;
+  const hint=stage.querySelector('.hint').offsetHeight+30;
+  const s=Math.max(.55,Math.min(1,avail/417,wide?(window.innerHeight-top-hint)/876:1));
+  phone.style.transform='scale('+s+')';
+  fit.style.width=(417*s)+'px';fit.style.height=(876*s)+'px';
+};
+const ro=new ResizeObserver(scale);ro.observe(document.body);
+window.addEventListener('resize',scale);
+setStore();scale();showSplash();
+}
+</script>
+</body>
+</html>

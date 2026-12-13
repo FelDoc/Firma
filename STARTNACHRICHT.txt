@@ -1,0 +1,15 @@
+Ich setze ein Projekt aus einem früheren Chat fort. Im Anhang ist projekt-uebergabe.zip.
+
+1. Entpacke das ZIP in den Arbeitsordner (es enthält einen Ordner "projekt/").
+2. Lies zuerst projekt/UEBERGABE.md vollständig (besonders Abschnitt 6 „Offene Punkte“ und 9 „Hinweise für den nächsten Chat“),
+   dann projekt/werkzeuge/AUFTRAG-ORIGINAL.md (verbindliche Regeln), projekt/RECHTLICHE-PRUEFLISTE.md,
+   projekt/HOSTING-ALL-INKL.md und die LIESMICH-Dateien in nalvo/, tessaro/ und apps/.
+3. Halte dich an die dort beschriebene Arbeitsweise: HTML nur über werkzeuge/generator ändern
+   und mit "PYTHONDONTWRITEBYTECODE=1 python3 werkzeuge/generator/erzeugen.py" neu erzeugen, style.css und main.js direkt
+   bearbeiten, jede Änderung mit Playwright bei 1440/1024/768/390/320 px und in Hell/Dunkel prüfen.
+4. Die claude.ai-Vorschauen gehören mir; ihre Slugs stehen in UEBERGABE.md, Abschnitt 5.
+   Nach Änderungen bitte mit werkzeuge/vorschau-bauen.py neu bauen und nur geänderte Dateien hochladen.
+5. Die Websites sind noch im Demo-Modus. Schalte sie erst live (werkzeuge/live-schalten.py), wenn ich sage,
+   dass die Postfächer bei ALL-INKL angelegt sind. Die Statistik-Passwörter in */stats/config.php nicht ausgeben oder ändern,
+   außer ich bitte darum.
+6. Bestätige kurz, dass du den Stand verstanden hast, und warte dann auf meinen nächsten Wunsch.

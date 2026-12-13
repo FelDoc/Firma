@@ -1,0 +1,29 @@
+{
+  "name": "nalvo-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Nalvo als App für iOS und Android (Capacitor). Inhalt kommt aus dem Website-Ordner ../../nalvo.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node scripts/build-web.mjs && cap sync",
+    "build:vorschau": "node scripts/build-web.mjs --vorschau && cap sync",
+    "icons": "capacitor-assets generate --ios --android --assetPath resources --iconBackgroundColor '#0F2A44' --iconBackgroundColorDark '#0F2A44' --splashBackgroundColor '#0F2A44' --splashBackgroundColorDark '#0F2A44'",
+    "ios": "cap open ios",
+    "android": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/ios": "^9.1.1",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@capacitor/status-bar": "^9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.1.1"
+  }
+}

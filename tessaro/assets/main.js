@@ -1,0 +1,298 @@
+/* Tessaro – Skripte der Website
+   Inhalt: Grundlagen (Jahr, Kopfzeile, Menü, Hell/Dunkel, Einblenden) · Stil-Wähler · Anfrageformular */
+(function () {
+  'use strict';
+  var SCRIPT_SRC = document.currentScript && document.currentScript.src;
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var y = $('year');
+  if (y) y.textContent = String(new Date().getFullYear());
+
+  /* ---------- Kopfzeile ---------- */
+  var header = document.querySelector('.site-header');
+  if (header) {
+    var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 8); };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  /* ---------- Menü auf dem Handy ---------- */
+  var menu = $('mobile-menu'), menuOpen = $('menu-open'), menuClose = $('menu-close');
+  if (menu && menuOpen && menuClose) {
+    var openMenu = function () {
+      menu.hidden = false;
+      menuOpen.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+      menuClose.focus();
+    };
+    var closeMenu = function (restoreFocus) {
+      menu.hidden = true;
+      menuOpen.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+      if (restoreFocus !== false) menuOpen.focus();
+    };
+    menuOpen.addEventListener('click', openMenu);
+    menuClose.addEventListener('click', function () { closeMenu(); });
+    menu.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a')) closeMenu(false); });
+    document.addEventListener('keydown', function (e) {
+      if (menu.hidden) return;
+      if (e.key === 'Escape') { closeMenu(); return; }
+      if (e.key === 'Tab') {
+        var f = menu.querySelectorAll('a[href], button:not([disabled])');
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    window.addEventListener('resize', function () { if (!menu.hidden && window.innerWidth > 960) closeMenu(false); });
+  }
+
+  /* ---------- Hell/Dunkel ---------- */
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var currentTheme = function () {
+    var a = root.getAttribute('data-mode');
+    if (a === 'dark' || a === 'light') return a;
+    return (mq && mq.matches) ? 'dark' : 'light';
+  };
+  var themeButtons = document.querySelectorAll('[data-mode-toggle]');
+  var metaTheme = document.querySelector('meta[name="theme-color"]');
+  var syncToggle = function () {
+    var dark = currentTheme() === 'dark';
+    var text = dark ? 'Helles Design einschalten' : 'Dunkles Design einschalten';
+    themeButtons.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(dark));
+      b.setAttribute('aria-label', text);
+      b.title = text;
+    });
+    if (metaTheme) metaTheme.setAttribute('content', dark ? '#0B1120' : '#FFFFFF');
+  };
+  themeButtons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var next = currentTheme() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-mode', next);
+      try { localStorage.setItem('tessaro-theme', next); } catch (e) {}
+      try { window.name = 'tessaro-theme=' + next; } catch (e) {}
+      syncToggle();
+    });
+  });
+  if (mq && mq.addEventListener) mq.addEventListener('change', syncToggle);
+  syncToggle();
+
+  /* ---------- Hero erscheint einmal ---------- */
+  var start = function () { document.querySelectorAll('[data-enter]').forEach(function (el) { el.classList.add('entered'); }); };
+  if (reduceMotion) start();
+  else window.requestAnimationFrame(function () { window.requestAnimationFrame(start); });
+
+  /* ---------- Stil-Wähler ---------- */
+  var picker = $('style-picker');
+  if (picker) {
+    var STYLES = [
+      { id: 'minimal', name: 'Minimal & Clean', fit: 'Beratung, Kanzleien, Praxen', colors: ['#FFFFFF', '#3355FF', '#F1F5F9', '#0F172A'],
+        headline: 'Weniger ist mehr.', sub: 'Viel Weißraum, klare Typografie und ein ruhiger Akzent lenken den Blick aufs Wesentliche.',
+        desc: 'Reduziert, seriös und zeitlos. Lässt Inhalte und Leistungen für sich sprechen.' },
+      { id: 'bold', name: 'Bold & Laut', fit: 'Events, Fitness, Gastro', colors: ['#FF8A3D', '#0F172A', '#0F172A', '#0F172A'],
+        headline: 'Laut. Klar. Mutig.', sub: 'Kräftige Farben, große Schrift und harte Kanten. Hier schaut jeder hin.',
+        desc: 'Starke Kontraste und plakative Typografie für maximale Aufmerksamkeit.' },
+      { id: 'dark', name: 'Dark Tech', fit: 'Software, KI, IT', colors: ['#0B1020', '#22D3EE', '#1E293B', '#E2E8F0'],
+        headline: 'Die Zukunft ist dunkel.', sub: 'Dunkler Hintergrund mit leuchtenden Akzenten wirkt modern, technisch und hochwertig.',
+        desc: 'Dunkles Design mit leuchtenden Akzenten. Wirkt technisch und digital.' },
+      { id: 'editorial', name: 'Editorial', fit: 'Handwerk, Manufakturen', colors: ['#F6F1E9', '#9A3412', '#E7DFD3', '#1C1917'],
+        headline: 'Geschichten, schön erzählt.', sub: 'Serifenschrift und warme Papiertöne wie in einem hochwertigen Magazin.',
+        desc: 'Klassisch, warm und vertrauenswürdig, mit Magazin-Charakter.' },
+      { id: 'playful', name: 'Verspielt', fit: 'Coaches, Apps, Kitas', colors: ['#EEF2FF', '#7C3AED', '#C7D2FE', '#1E1B4B'],
+        headline: 'Schön, dass Sie da sind.', sub: 'Weiche Formen, runde Ecken und freundliche Farben laden zum Entdecken ein.',
+        desc: 'Freundlich, nahbar und lebendig. Schafft sofort Sympathie.' },
+      { id: 'luxury', name: 'Luxus', fit: 'Immobilien, Hotels, Schmuck', colors: ['#111111', '#C8A96A', '#262320', '#F5F0E6'],
+        headline: 'Exklusivität beginnt hier.', sub: 'Schwarz, Gold und elegante Kursivschrift. Ruhig, edel, selbstbewusst.',
+        desc: 'Edel und zurückhaltend. Vermittelt Wertigkeit auf den ersten Blick.' }
+    ];
+    var sv = $('sv-preview');
+    var chips = picker.querySelectorAll('.style-chip');
+    var set = function (i, focus) {
+      var s = STYLES[i];
+      sv.setAttribute('data-style', s.id);
+      $('sv-h').textContent = s.headline;
+      $('sv-p').textContent = s.sub;
+      $('si-count').textContent = 'Stil ' + (i + 1) + ' von 6';
+      $('si-name').textContent = s.name;
+      $('si-desc').textContent = s.desc;
+      $('si-fit').textContent = s.fit;
+      var sw = $('si-swatches').children;
+      for (var k = 0; k < sw.length; k++) sw[k].style.backgroundColor = s.colors[k];
+      chips.forEach(function (c, j) {
+        c.setAttribute('aria-pressed', String(i === j));
+        if (i === j && focus) c.focus();
+      });
+    };
+    chips.forEach(function (c, i) {
+      c.addEventListener('click', function () { set(i); });
+      c.addEventListener('keydown', function (e) {
+        var n = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = (i + 1) % chips.length;
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = (i - 1 + chips.length) % chips.length;
+        if (n !== null) { e.preventDefault(); set(n, true); }
+      });
+    });
+  }
+
+  /* ---------- Anfrageformular ---------- */
+  var form = $('contact-form');
+  if (form) {
+    var loadedAt = Date.now();
+    var ts = $('c-ts');
+    if (ts) ts.value = String(loadedAt);
+    var msg = $('c-msg');
+    var btn = $('c-submit');
+    var setMsg = function (text, kind) { msg.textContent = text; msg.className = 'form-msg' + (kind ? ' ' + kind : ''); };
+    var fieldError = function (el, text) {
+      var err = $(el.id + '-error');
+      if (text) { el.setAttribute('aria-invalid', 'true'); if (err) { err.textContent = text; err.hidden = false; } }
+      else { el.removeAttribute('aria-invalid'); if (err) { err.textContent = ''; err.hidden = true; } }
+    };
+    ['c-name', 'c-company', 'c-email', 'c-message', 'c-business', 'c-consent'].forEach(function (id) {
+      var el = $(id);
+      el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', function () { fieldError(el, ''); });
+    });
+
+    // Paket aus der Adresse übernehmen, z. B. kontakt/?paket=business
+    var m = /[?&]paket=([a-z]+)/.exec(window.location.search);
+    if (m) {
+      var map = { start: 'Start', business: 'Business', premium: 'Premium' };
+      if (map[m[1]]) $('c-package').value = map[m[1]];
+    }
+    // Rückmeldung nach Versand ohne JavaScript (kontakt.php leitet hierher zurück)
+    if (/[?&]gesendet=1/.test(window.location.search)) showSuccess();
+    if (/[?&]fehler=1/.test(window.location.search)) setMsg('Die Anfrage konnte nicht gesendet werden. Bitte schreiben Sie mir direkt eine E-Mail.', 'error');
+
+    function showSuccess() {
+      var box = $('contact-success');
+      form.hidden = true;
+      box.hidden = false;
+      box.focus();
+    }
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var name = $('c-name'), company = $('c-company'), email = $('c-email'), text = $('c-message'), business = $('c-business'), consent = $('c-consent');
+      var bad = null;
+      if (name.value.trim().length < 2) { fieldError(name, 'Bitte geben Sie Ihren Namen an.'); bad = bad || name; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { fieldError(email, 'Bitte geben Sie eine gültige E-Mail-Adresse an.'); bad = bad || email; }
+      if (text.value.trim().length < 10) { fieldError(text, 'Bitte beschreiben Sie Ihr Projekt in ein paar Worten.'); bad = bad || text; }
+      if (!business.checked) { fieldError(business, 'Mein Angebot richtet sich nur an Unternehmer. Bitte bestätigen Sie, dass Sie als Unternehmer anfragen.'); bad = bad || business; }
+      if (!consent.checked) { fieldError(consent, 'Bitte bestätigen Sie die Datenschutzhinweise.'); bad = bad || consent; }
+      if (bad) { setMsg('Bitte prüfen Sie die markierten Angaben.', 'error'); bad.focus(); return; }
+
+      btn.disabled = true;
+      setMsg('Anfrage wird gesendet …', '');
+      var data = new FormData(form);
+      // Spamschutz verlangt mind. 3 s zwischen Laden und Absenden: bei schnellem Ausfüllen still abwarten statt Fehler zu zeigen
+      var wait = Math.max(0, 3200 - (Date.now() - loadedAt));
+      new Promise(function (res) { setTimeout(res, wait); })
+        .then(function () {
+          data.set('elapsed', String(Date.now() - loadedAt));
+          return fetch(form.getAttribute('action'), { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        })
+        .then(function (r) { return r.json().catch(function () { return null; }); })
+        .then(function (j) {
+          if (j && j.ok) { setMsg('', ''); showSuccess(); }
+          else setMsg((j && j.message) || 'Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie mir eine E-Mail.', 'error');
+        })
+        .catch(function () { setMsg('Keine Verbindung zum Server. Bitte versuchen Sie es erneut oder schreiben Sie mir eine E-Mail.', 'error'); })
+        .then(function () { btn.disabled = false; });
+    });
+  }
+  /* ---------- Eigene Besucherstatistik (ohne Cookies, ohne IP, ohne Kennung) ---------- */
+  // Zählt einen Seitenaufruf über stats/hit.php. Nicht in der App, nicht in der Vorschau, nicht bei
+  // "Do Not Track" bzw. Global Privacy Control und nicht, wenn die Statistik auf der Seite "Cookies und Speicher" abgeschaltet wurde.
+  var STATS_OFF = 'tessaro-stats-off';
+  var privacySignal = navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
+  var statsOff = function () { try { return localStorage.getItem(STATS_OFF) === '1'; } catch (e) { return false; } };
+  (function () {
+    try {
+      if (!SCRIPT_SRC || !/^https?:$/.test(location.protocol) || window.Capacitor || privacySignal || statsOff()) return;
+      var meta = document.querySelector('meta[name="stats"]');
+      if (meta && meta.getAttribute('content') === 'off') return;
+      var base = new URL('../', SCRIPT_SRC);
+      if (base.origin !== location.origin) return;
+      var p = location.pathname.indexOf(base.pathname) === 0 ? location.pathname.slice(base.pathname.length) : '';
+      p = p.replace(/index\.html$/, '').replace(/\/$/, '');
+      var ref = '';
+      try { if (document.referrer) { var r = new URL(document.referrer); if (r.host !== location.host) ref = r.hostname; } } catch (e) {}
+      var body = JSON.stringify({ p: p, r: ref });
+      var url = new URL('stats/hit.php', base).href;
+      if (navigator.sendBeacon) navigator.sendBeacon(url, new Blob([body], { type: 'application/json' }));
+      else fetch(url, { method: 'POST', body: body, keepalive: true, headers: { 'Content-Type': 'application/json' } }).catch(function () {});
+    } catch (e) {}
+  })();
+  // Schalter auf der Seite "Cookies und Speicher"
+  var statsBtn = $('stats-toggle');
+  if (statsBtn) {
+    var statsMsg = $('stats-status');
+    var showStats = function () {
+      var off = statsOff();
+      statsBtn.setAttribute('aria-pressed', String(!off));
+      statsBtn.textContent = off ? 'Statistik wieder einschalten' : 'Statistik für diesen Browser abschalten';
+      statsMsg.textContent = privacySignal
+        ? 'Ihr Browser sendet ein Datenschutz-Signal („Do Not Track“ oder „Global Privacy Control“). Ihre Aufrufe werden deshalb nicht gezählt.'
+        : (off ? 'Abgeschaltet: Aufrufe aus diesem Browser werden nicht gezählt.' : 'Eingeschaltet: Aufrufe aus diesem Browser werden anonym mitgezählt.');
+    };
+    statsBtn.addEventListener('click', function () {
+      try { if (statsOff()) localStorage.removeItem(STATS_OFF); else localStorage.setItem(STATS_OFF, '1'); } catch (e) {}
+      showStats();
+    });
+    showStats();
+  }
+  /* ---------- App: Offline-Speicher und Installation ---------- */
+  if ('serviceWorker' in navigator && SCRIPT_SRC && /^https?:$/.test(location.protocol) && !window.Capacitor) {
+    window.addEventListener('load', function () {
+      try { navigator.serviceWorker.register(new URL('../sw.js', SCRIPT_SRC).href).catch(function () {}); } catch (e) {}
+    });
+  }
+  var installBtn = $('install-btn');
+  var installStatus = $('install-status');
+  var deferredPrompt = null;
+  var isStandalone = function () {
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  };
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var showInstallState = function () {
+    if (!installStatus) return;
+    if (isStandalone()) {
+      if (installBtn) installBtn.hidden = true;
+      installStatus.textContent = 'Sie nutzen die App bereits. Sie finden sie auf Ihrem Home-Bildschirm.';
+    } else if (deferredPrompt) {
+      installBtn.hidden = false;
+      installStatus.textContent = '';
+    } else if (isIOS) {
+      installStatus.textContent = 'Auf dem iPhone installieren Sie die App über Safari: Teilen und dann „Zum Home-Bildschirm“. Die Schritte stehen unten.';
+    } else {
+      installStatus.textContent = 'Erscheint kein Button, nutzen Sie das Browser-Menü. Die Schritte stehen unten.';
+    }
+  };
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    showInstallState();
+  });
+  window.addEventListener('appinstalled', function () {
+    deferredPrompt = null;
+    if (installBtn) installBtn.hidden = true;
+    if (installStatus) installStatus.textContent = 'Installiert. Die App liegt jetzt auf Ihrem Home-Bildschirm.';
+  });
+  if (installBtn) {
+    installBtn.addEventListener('click', function () {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function (choice) {
+        if (choice && choice.outcome === 'accepted') {
+          installBtn.hidden = true;
+          installStatus.textContent = 'Wird installiert …';
+        }
+        deferredPrompt = null;
+      }).catch(function () {});
+    });
+  }
+  showInstallState();
+})();

@@ -1,0 +1,72 @@
+{
+  "id": "./",
+  "name": "Nalvo – KI-Telefonie für Immobilienmakler",
+  "short_name": "Nalvo",
+  "description": "KI-Telefonie und E-Mail-Automatisierung für Immobilienmakler: Leistungen, Ablauf, Sprechtest und Beratungstermin.",
+  "lang": "de",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F4F5F1",
+  "theme_color": "#F4F5F1",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "assets/screenshot-narrow.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Nalvo auf dem Smartphone"
+    },
+    {
+      "src": "assets/screenshot-wide.png",
+      "sizes": "1440x900",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Nalvo auf dem Desktop"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Beratungstermin buchen",
+      "url": "termin/",
+      "icons": [
+        {
+          "src": "assets/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Sprechtest",
+      "url": "sprechtest/",
+      "icons": [
+        {
+          "src": "assets/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
