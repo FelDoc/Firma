@@ -6,6 +6,10 @@ ROOT = os.environ.get('PROJEKT_ROOT') or os.path.abspath(os.path.join(os.path.di
 OUT = os.path.join(ROOT, 'tessaro')
 CTA = 'Erstgespräch anfragen'
 
+# Strukturierte Daten (nur Startseite). Angaben wie im Impressum.
+JSONLD = '''
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Tessaro","slogan":"Websites, die wirken","description":"Webdesign-Agentur von Felix Docter in Bessenbach: Design, Entwicklung, SEO-Grundlagen, Hosting und Pflege aus einer Hand.","url":"https://tessaro.de/","logo":"https://tessaro.de/assets/icon-512.png","image":"https://tessaro.de/assets/og-image.png","email":"felixdocter@icloud.com","telephone":"+49 160 5006190","founder":{"@type":"Person","name":"Felix Docter"},"address":{"@type":"PostalAddress","streetAddress":"Haidstraße 5","postalCode":"63856","addressLocality":"Bessenbach","addressCountry":"DE"},"areaServed":"DE","knowsLanguage":"de","priceRange":"ab 890 € netto"}</script>'''
+
 I = {
  'arrow': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
  'check': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
@@ -46,18 +50,15 @@ NAV = [('leistungen/', 'Leistungen', 'leistungen'), ('pakete/', 'Pakete', 'paket
 def closing(title='Erzählen Sie mir von Ihrem Projekt.'):
     """Abschluss jeder Seite mit seitenbezogener Überschrift."""
     return '''    <section class="closing" aria-labelledby="closing-title">
-      <div class="wrap closing-inner">
-        <div>
-          <div class="mosaic-line" aria-hidden="true"><i class="b"></i><i class="b"></i><i class="o"></i><i></i><i class="b"></i><i></i></div>
-          <h2 id="closing-title">''' + title + '''</h2>
-        </div>
-        <div>
+      <div class="wrap closing-grid">
+        <h2 id="closing-title">''' + title + '''</h2>
+        <div class="closing-side">
           <p>Das Erstgespräch ist kostenlos und unverbindlich. Ich antworte werktags innerhalb von 24 Stunden und schicke Ihnen danach ein festes Angebot.</p>
-          <div class="btn-row"><a class="btn" href="{P}kontakt/">''' + CTA + ' ' + I['arrow'] + '''</a></div>
-          <div class="closing-meta">
-            <a href="mailto:felixdocter@icloud.com">felixdocter@icloud.com</a>
-            <a href="tel:+491605006190">+49 160 5006190</a>
-          </div>
+          <a class="btn btn-lg" href="{P}kontakt/">''' + CTA + ' ' + I['arrow'] + '''</a>
+          <ul class="closing-meta">
+            <li><a href="mailto:felixdocter@icloud.com">felixdocter@icloud.com</a></li>
+            <li><a href="tel:+491605006190">+49 160 5006190</a></li>
+          </ul>
         </div>
       </div>
     </section>'''
@@ -82,7 +83,8 @@ def page(slug, title, desc, main, active=None, extra_head='', body_start=''):
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{full_title}</title>
   <meta name="description" content="{desc}">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B0F1A" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
   <meta property="og:site_name" content="Tessaro">
@@ -101,10 +103,10 @@ def page(slug, title, desc, main, active=None, extra_head='', body_start=''):
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Tessaro">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="preload" href="{p}assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{p}assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{p}assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{p}assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js');(function(){{var t=null;try{{t=localStorage.getItem('tessaro-theme');}}catch(e){{}}if(!t){{var m=/(?:^|;)tessaro-theme=(dark|light)/.exec(window.name||'');if(m)t=m[1];}}if(t==='dark'||t==='light')document.documentElement.setAttribute('data-mode',t);}})();</script>
-  <link rel="stylesheet" href="{p}assets/style.css">{extra_head}
+  <link rel="stylesheet" href="{p}assets/style.css">{extra_head}{JSONLD if slug == '' else ''}
   <script src="{p}assets/main.js" defer></script>
 </head>
 <body>{body_start}
@@ -117,7 +119,7 @@ def page(slug, title, desc, main, active=None, extra_head='', body_start=''):
       </nav>
       <div class="header-actions">
         {THEME_BTN}
-        <a class="btn small header-cta" href="{p}kontakt/"{cur_cta}>{CTA}</a>
+        <a class="btn btn-sm header-cta" href="{p}kontakt/"{cur_cta}>{CTA}</a>
         <button class="icon-btn menu-btn" id="menu-open" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü öffnen">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -135,7 +137,7 @@ def page(slug, title, desc, main, active=None, extra_head='', body_start=''):
 {mnav}
     </nav>
     <a class="btn" href="{p}kontakt/">{CTA}</a>
-    <div class="mm-legal"><a href="{p}impressum/">Impressum</a><a href="{p}datenschutz/">Datenschutz</a><a href="{p}agb/">AGB</a><a href="{p}cookies/">Cookies</a><a href="{p}barrierefreiheit/">Barrierefreiheit</a><a href="{p}app/">App</a></div>
+    <div class="mm-legal"><a href="{p}impressum/">Impressum</a><a href="{p}datenschutz/">Datenschutz</a><a href="{p}agb/">AGB</a><a href="{p}cookies/">Cookies</a><a href="{p}barrierefreiheit/">Barrierefreiheit</a></div>
   </div>
 
   <main id="inhalt" tabindex="-1">
@@ -150,16 +152,16 @@ def page(slug, title, desc, main, active=None, extra_head='', body_start=''):
           <p class="slogan">Websites, die wirken</p>
           <p>Webdesign-Agentur von Felix Docter in Bessenbach. Design, Entwicklung, SEO, Hosting und Pflege aus einer Hand.</p>
         </div>
-        <div>
-          <h2>Agentur</h2>
+        <nav class="footer-col" aria-label="Tessaro">
+          <h2>Tessaro</h2>
           <ul>
             <li><a href="{p}leistungen/">Leistungen</a></li>
             <li><a href="{p}pakete/">Pakete</a></li>
             <li><a href="{p}portfolio/">Portfolio</a></li>
             <li><a href="{p}ueber-uns/">Über mich</a></li>
           </ul>
-        </div>
-        <div>
+        </nav>
+        <div class="footer-col">
           <h2>Kontakt</h2>
           <ul>
             <li><a href="{p}kontakt/">{CTA}</a></li>
@@ -167,7 +169,7 @@ def page(slug, title, desc, main, active=None, extra_head='', body_start=''):
             <li><a href="tel:+491605006190">+49 160 5006190</a></li>
           </ul>
         </div>
-        <div>
+        <nav class="footer-col" aria-label="Rechtliches">
           <h2>Rechtliches</h2>
           <ul>
             <li><a href="{p}impressum/">Impressum</a></li>
@@ -176,11 +178,12 @@ def page(slug, title, desc, main, active=None, extra_head='', body_start=''):
             <li><a href="{p}cookies/">Cookies und Speicher</a></li>
             <li><a href="{p}barrierefreiheit/">Barrierefreiheit</a></li>
           </ul>
-        </div>
+        </nav>
       </div>
       <div class="footer-bottom">
-        <p>© <span id="year">2026</span> Tessaro · Felix Docter, Bessenbach · <a href="{p}app/">Als App installieren</a></p>
+        <p>© <span id="year">2026</span> Tessaro · Felix Docter, Bessenbach</p>
         <p>Alle Preise netto zzgl. USt. · Angebot nur für Unternehmer (§ 14 BGB)</p>
+        <p><a href="{p}app/">Als App installieren</a></p>
       </div>
     </div>
   </footer>

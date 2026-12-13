@@ -81,29 +81,31 @@ if __name__ == '__main__':
              ('card-t', '<b></b><span></span><span></span>'), ('card-t', '<b></b><span></span><span></span>'), ('card-t', '<b></b><span></span><span></span>'), ('strip-t', '<span></span><em></em>')]
     mosaic = ''.join(f'<div class="tile {c}" style="--i:{i}">{h}</div>' for i, (c, h) in enumerate(tiles))
 
-    chips = '\n'.join(f'''            <button class="style-chip" type="button" aria-pressed="{'true' if i == 0 else 'false'}" aria-controls="sv-preview"><span class="dot" style="background:{dot}" aria-hidden="true"></span>{name}</button>''' for i, (sid, name, fit, dot, h, s, d) in enumerate(STYLES))
+    chips = '\n'.join(f"""            <button class="style-chip" type="button" aria-pressed="{'true' if i == 0 else 'false'}" aria-controls="sv-preview"><span class="dot" style="background:{dot}" aria-hidden="true"></span><span class="sc-name">{name}</span><span class="sc-fit">{fit}</span></button>""" for i, (sid, name, fit, dot, h, s, d) in enumerate(STYLES))
 
     services = [
         # Steine wie auf /leistungen/: Das T entsteht Stein für Stein, bei Hosting & Pflege ist es das Logo
-        ('01', 'Webdesign', 'Individuelle Gestaltung, abgestimmt auf Ihre Marke und Zielgruppe.', SERVICE_STONES['webdesign'], 'webdesign'),
-        ('02', 'Entwicklung', 'Schnelle, responsive Websites für Smartphone, Tablet und Desktop.', SERVICE_STONES['entwicklung'], 'entwicklung'),
-        ('03', 'SEO & Sichtbarkeit', 'Saubere Technik und Struktur, damit Google Sie findet.', SERVICE_STONES['seo'], 'seo'),
-        ('04', 'Hosting & Pflege', 'Updates, Sicherheit, Backups und kleine Änderungen.', SERVICE_STONES['hosting'], 'hosting'),
+        ('Webdesign', 'Individuelle Gestaltung, abgestimmt auf Ihre Marke und Zielgruppe.', SERVICE_STONES['webdesign'], 'webdesign'),
+        ('Entwicklung', 'Schnelle, responsive Websites für Smartphone, Tablet und Desktop.', SERVICE_STONES['entwicklung'], 'entwicklung'),
+        ('SEO & Sichtbarkeit', 'Saubere Technik und Struktur, damit Google Sie findet.', SERVICE_STONES['seo'], 'seo'),
+        ('Hosting & Pflege', 'Updates, Sicherheit, Backups und kleine Änderungen.', SERVICE_STONES['hosting'], 'hosting'),
     ]
-    svc = '\n'.join(f'''          <a class="service" href="leistungen/#{a}">
-            {stones(*on, cls='glyph')}
-            <h3>{t}</h3>
-            <p>{d}</p>
-            <span class="more">{t} im Detail {I['arrow']}</span>
-          </a>''' for n, t, d, on, a in services)
+    svc = '\n'.join(f"""          <li>
+            <a class="svc" href="leistungen/#{a}">
+              {stones(on[0], (), cls='glyph')}
+              <h3>{t}</h3>
+              <p>{d}</p>
+              <span class="svc-more" aria-hidden="true">{I['arrow']}</span>
+            </a>
+          </li>""" for t, d, on, a in services)
 
     s0 = STYLES[0]
-    strip = '\n'.join(f'''          <li{' class="featured"' if feat else ''}><a href="pakete/#{anchor}"><span class="ps-name">{name}{'<span class="badge">Meine Empfehlung</span>' if feat else ''}</span><b>{price}</b><span class="ps-note">{note}</span></a></li>'''
-                      for name, price, note, anchor, feat in [
-                          ('Start', '890 €', 'One-Pager, fertig in ca. 2 Wochen', 'plan-start', False),
-                          ('Business', '1.990 €', 'Bis zu 6 Unterseiten, ca. 3–4 Wochen', 'plan-business', True),
-                          ('Premium', 'ab 3.490 €', 'Umfangreiche Website, 12 Monate Pflege inklusive', 'plan-premium', False),
-                          ('Hosting & Pflege', '49 €', 'pro Monat, monatlich kündbar', 'pflege', False)])
+    strip = '\n'.join(f"""          <li{' class="featured"' if feat else ''}><a href="pakete/#{anchor}"><span class="ps-name">{name}</span><span class="ps-note">{note}{'<span class="badge">Meine Empfehlung</span>' if feat else ''}</span><b class="ps-price">{price}</b><span class="ps-unit">{unit}</span></a></li>"""
+                      for name, price, unit, note, anchor, feat in [
+                          ('Start', '890 €', 'einmalig', 'One-Pager, fertig in ca. 2 Wochen', 'plan-start', False),
+                          ('Business', '1.990 €', 'einmalig', 'Bis zu 6 Unterseiten, ca. 3–4 Wochen', 'plan-business', True),
+                          ('Premium', 'ab 3.490 €', 'einmalig', 'Umfangreiche Website, 12 Monate Pflege inklusive', 'plan-premium', False),
+                          ('Hosting & Pflege', '49 €', 'pro Monat', 'Monatlich kündbar', 'pflege', False)])
     INTRO_HEAD = '''
   <script>(function(){var seen=false;try{seen=!!sessionStorage.getItem('tessaro-intro');}catch(e){}try{if(seen||window.Capacitor||location.hash||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches))return;document.documentElement.classList.add('intro');}catch(e){}})();</script>
   <script src="assets/particles.js" defer></script>'''
@@ -111,18 +113,13 @@ if __name__ == '__main__':
   <div class="intro-layer" id="intro-layer"><canvas aria-hidden="true"></canvas><button type="button" class="intro-skip" id="intro-skip">Intro überspringen</button></div>'''
     MAIN = f'''    <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
-        <div>
+        <div class="hero-copy">
           <h1 id="hero-title" data-enter style="--e:1">Websites, Stein für Stein gebaut<span class="stone" aria-hidden="true"></span></h1>
           <p class="lead" data-enter style="--e:2">Tessaro ist die Webdesign-Agentur von Felix Docter in Bessenbach. Ich gestalte und entwickle individuelle Websites für Unternehmen: Design, Entwicklung, SEO-Grundlagen, Hosting und Pflege aus einer Hand, statt Baukasten.</p>
           <div class="btn-row" data-enter style="--e:3">
             <a class="btn" href="kontakt/">{CTA} {I['arrow']}</a>
-            <a class="btn ghost" href="#stile">Design-Stile ansehen</a>
+            <a class="text-link" href="#stile"><span>Design-Stile ansehen</span>{I['arrow']}</a>
           </div>
-          <ul class="facts" data-enter style="--e:4">
-            <li>Websites ab 890 € netto</li>
-            <li>Erstgespräch kostenlos</li>
-            <li>Antwort werktags in 24 Stunden</li>
-          </ul>
         </div>
         <div class="hero-visual hero-particles" data-enter style="--e:2">
           <div class="particle-stage" data-particles>
@@ -131,70 +128,72 @@ if __name__ == '__main__':
           </div>
           <div class="particle-hint"><span class="hint-mouse">Klicken wechselt zwischen Logo und Website</span><span class="hint-touch">Antippen wechselt zwischen Logo und Website</span><button type="button" id="intro-replay">Intro erneut abspielen</button></div>
         </div>
+        <dl class="hero-facts" data-enter style="--e:4">
+          <div><dt>Websites</dt><dd>ab 890 € netto</dd></div>
+          <div><dt>Erstgespräch</dt><dd>kostenlos</dd></div>
+          <div><dt>Antwort</dt><dd>werktags in 24 Stunden</dd></div>
+        </dl>
       </div>
     </section>
 
-    <section class="section alt" aria-labelledby="leistungen-title">
+    <section class="section" aria-labelledby="leistungen-title">
       <div class="wrap">
-        <div class="section-head split">
-          <div>
-            <h2 id="leistungen-title">Alles für Ihren Auftritt im Netz, aus einer Hand</h2>
-          </div>
+        <div class="sec-head">
+          <h2 id="leistungen-title">Alles für Ihren Auftritt im Netz, aus einer Hand</h2>
+          <p>Ein fester Ansprechpartner für Gestaltung, Technik und Betrieb, vom ersten Entwurf bis zur Pflege.</p>
           <a class="text-link" href="leistungen/"><span>Alle Leistungen im Detail</span>{I['arrow']}</a>
         </div>
-        <div class="services">
+        <ul class="svc-list">
 {svc}
-        </div>
+        </ul>
       </div>
     </section>
 
-    <section class="section" id="stile" aria-labelledby="stile-title">
+    <section class="section alt" id="stile" aria-labelledby="stile-title">
       <div class="wrap">
-        <div class="section-head">
+        <div class="sec-head">
           <h2 id="stile-title">Welcher Stil passt zu Ihnen?</h2>
           <p>Dieselbe Beispiel-Website in sechs Stilen. Klicken Sie sich durch und sehen Sie, wie unterschiedlich eine Seite wirken kann.</p>
         </div>
-        <div id="style-picker">
+        <div class="picker" id="style-picker">
           <div class="style-chips" role="group" aria-label="Design-Stil wählen">
 {chips}
           </div>
-          <div class="picker">
+          <div class="picker-stage">
             {browser(sample(s0[0], s0[4], s0[5], ids=True))}
-            <aside class="style-info" aria-live="polite">
+            <div class="style-info" aria-live="polite">
               <p class="count" id="si-count">Stil 1 von 6</p>
               <h3 id="si-name">{s0[1]}</h3>
-              <p id="si-desc">{s0[6]}</p>
-              <div class="swatches" id="si-swatches" aria-hidden="true"><i style="background:#FFFFFF"></i><i style="background:#3355FF"></i><i style="background:#F1F5F9"></i><i style="background:#0F172A"></i></div>
+              <p class="si-desc" id="si-desc">{s0[6]}</p>
               <dl><dt>Ideal für</dt><dd id="si-fit">{s0[2]}</dd></dl>
+              <div class="swatches" id="si-swatches" aria-hidden="true"><i style="background:#FFFFFF"></i><i style="background:#3355FF"></i><i style="background:#F1F5F9"></i><i style="background:#0F172A"></i></div>
               <a class="text-link" href="portfolio/"><span>Alle Stile im Portfolio</span>{I['arrow']}</a>
-            </aside>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section alt" aria-labelledby="ablauf-title">
+    <section class="section" aria-labelledby="ablauf-title">
       <div class="wrap">
-        <div class="section-head">
+        <div class="sec-head">
           <h2 id="ablauf-title">In vier Schritten online</h2>
           <p>Sie wissen bei jedem Schritt, was als Nächstes passiert und was es kostet.</p>
         </div>
         <ol class="process">
-          <li style="--n:1"><span class="bar" aria-hidden="true"></span><span class="num">01</span><h3>Erstgespräch</h3><p>Ich lerne Ihr Unternehmen, Ihre Ziele und Ihre Kunden kennen. Kostenlos und unverbindlich.</p></li>
-          <li style="--n:2"><span class="bar" aria-hidden="true"></span><span class="num">02</span><h3>Design-Entwurf</h3><p>Sie wählen den Stil, ich gestalte den ersten Entwurf und stimme ihn mit Ihnen ab.</p></li>
-          <li style="--n:3"><span class="bar" aria-hidden="true"></span><span class="num">03</span><h3>Umsetzung</h3><p>Entwicklung, Texte, Bilder und Feinschliff, jeweils mit Ihrem Feedback.</p></li>
-          <li style="--n:4"><span class="bar" aria-hidden="true"></span><span class="num">04</span><h3>Livegang</h3><p>Ihre Website geht online. Auf Wunsch übernehme ich danach Hosting und Pflege.</p></li>
+          <li style="--n:1"><span class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="num">01</span><h3>Erstgespräch</h3><p>Ich lerne Ihr Unternehmen, Ihre Ziele und Ihre Kunden kennen. Kostenlos und unverbindlich.</p></li>
+          <li style="--n:2"><span class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="num">02</span><h3>Design-Entwurf</h3><p>Sie wählen den Stil, ich gestalte den ersten Entwurf und stimme ihn mit Ihnen ab.</p></li>
+          <li style="--n:3"><span class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="num">03</span><h3>Umsetzung</h3><p>Entwicklung, Texte, Bilder und Feinschliff, jeweils mit Ihrem Feedback.</p></li>
+          <li style="--n:4"><span class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="num">04</span><h3>Livegang</h3><p>Ihre Website geht online. Auf Wunsch übernehme ich danach Hosting und Pflege.</p></li>
         </ol>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="pakete-title">
+    <section class="section alt" aria-labelledby="pakete-title">
       <div class="wrap">
-        <div class="section-head split">
-          <div>
-            <h2 id="pakete-title">Klare Pakete, feste Preise</h2>
-            <p>Jedes Projekt startet mit einem kostenlosen Erstgespräch und einem festen Angebot.</p>
-          </div>
+        <div class="sec-head">
+          <h2 id="pakete-title">Klare Pakete, feste Preise</h2>
+          <p>Jedes Projekt startet mit einem kostenlosen Erstgespräch und einem festen Angebot.</p>
           <a class="text-link" href="pakete/"><span>Alle Pakete im Vergleich</span>{I['arrow']}</a>
         </div>
         <ul class="price-strip">
