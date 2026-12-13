@@ -41,14 +41,14 @@ SERVICES = [
                 <div class="field-line"><span>Rückruf</span>Heute ab 18 Uhr</div>
               </div>'''),
     ('e-mail', 'E-Mails sortieren',
-     'Eingehende Mails bekommen ein Thema und einen Antwortentwurf. Routinefälle gehen automatisch raus, Wichtiges bleibt zur Freigabe bei Ihnen.',
+     'Eingehende Mails bekommen ein Thema und einen Antwortentwurf. Routinefälle beantwortet Nalvo automatisch, wenn Sie das freigegeben haben.',
      '''<div class="mini">
                 <div class="inbox-row"><b>Exposé-Anfrage Gartenstraße</b><small>Antwort mit Exposé verschickt</small><span class="tag teal">Erledigt</span></div>
                 <div class="inbox-row"><b>Frage zur Nebenkostenabrechnung</b><small>Antwortentwurf liegt bereit</small><span class="tag warn">Freigabe</span></div>
                 <div class="inbox-row"><b>Besichtigung verschieben</b><small>Neuer Termin vorgeschlagen</small><span class="tag">Termin</span></div>
               </div>'''),
     ('telefonie', 'Dringendes durchstellen',
-     'Was nicht warten kann, verbindet Nalvo direkt mit einem Mitarbeiter. Welche Anliegen als dringend gelten, legen Sie fest.',
+     'Was nicht warten kann, verbindet Nalvo direkt mit einem Mitarbeiter. Welche Anliegen als dringend gelten, legen wir bei der Einrichtung gemeinsam mit Ihnen fest.',
      f'''<div class="mini">
                 <div class="mini-row"><span class="mini-icon">{I['phone']}</span><span><b>Miriam Sommer</b><small>Wasserschaden im Mietobjekt</small></span><span class="tag warn">Dringend</span></div>
                 <div class="mini-row"><span class="mini-icon navy">{I['forward']}</span><span><b>Wird durchgestellt</b><small>an Ihr Mobiltelefon</small></span></div>
@@ -75,9 +75,9 @@ service_rows = '\n'.join(f'''          <li>
 
 MAIN = f'''    <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
-        <h1 id="hero-title" data-enter style="--e:1">KI-Telefonie für Immobilien&shy;makler</h1>
+        <h1 id="hero-title" data-enter style="--e:1">KI-Telefonie für <span class="nowrap">Immobilienmakler</span></h1>
         <div class="hero-side">
-          <p class="lead" data-enter style="--e:2">Nalvo nimmt Ihre Anrufe rund um die Uhr an, trägt Besichtigungen ein und sortiert Ihr Postfach. Auch dann, wenn Sie gerade selbst bei einer Besichtigung sind.</p>
+          <p class="lead" data-enter style="--e:2">Nalvo nimmt Ihre Anrufe rund um die Uhr an, trägt Besichtigungen ein und sortiert Ihr Postfach, auch während Sie selbst bei einer Besichtigung sind.</p>
           <div class="btn-row" data-enter style="--e:3">
             <a class="btn" href="termin/">{CTA} {I['arrow']}</a>
             <a class="text-link" href="sprechtest/"><span>Beispielsätze anhören</span>{I['arrow']}</a>
@@ -129,6 +129,7 @@ MAIN = f'''    <section class="hero" aria-labelledby="hero-title">
         <ul class="svc-list">
 {service_rows}
         </ul>
+        <p class="svc-note">Ausschnitte: Beispiel mit Musterdaten</p>
       </div>
     </section>
 
@@ -142,8 +143,8 @@ MAIN = f'''    <section class="hero" aria-labelledby="hero-title">
         <ol class="flow">
           <li><span class="flow-no">1</span><h3>Der Anruf kommt an</h3><p>Nalvo meldet sich mit Ihrem Firmennamen und sagt offen, dass ein KI-Assistent spricht.</p></li>
           <li><span class="flow-no">2</span><h3>Das Anliegen wird erfasst</h3><p>Name, Objekt oder Thema und Rückrufnummer werden festgehalten. Standardfragen beantwortet Nalvo direkt.</p></li>
-          <li><span class="flow-no">3</span><h3>Der nächste Schritt ist klar</h3><p>Ein Termin wird eingetragen, eine Nachricht hinterlegt oder der Anruf an Sie durchgestellt.</p></li>
-          <li><span class="flow-no">4</span><h3>Ihr System ist aktuell</h3><p>Die Notiz kommt per E-Mail an Sie, mit der geplanten CRM-Anbindung direkt ins System.</p></li>
+          <li><span class="flow-no">3</span><h3>Termin, Nachricht oder Durchstellen</h3><p>Ein Termin wird eingetragen, eine Nachricht hinterlegt oder der Anruf an Sie durchgestellt.</p></li>
+          <li><span class="flow-no">4</span><h3>Die Notiz kommt bei Ihnen an</h3><p>Die Notiz kommt per E-Mail an Sie, mit der geplanten CRM-Anbindung direkt ins System.</p></li>
         </ol>
       </div>
     </section>
@@ -174,7 +175,7 @@ MAIN = f'''    <section class="hero" aria-labelledby="hero-title">
           <div><dt>Muss ich meine Telefonnummer ändern?</dt><dd>Nein. Ihre Nummer bleibt. Bei Ihrem Telefonanbieter wird eine Rufumleitung eingerichtet, damit Nalvo die Anrufe annehmen kann.</dd></div>
           <div><dt>Werden die Gespräche aufgezeichnet?</dt><dd>Nur wenn Sie das beauftragen und der Anrufer vorher ausdrücklich einwilligt. Ohne Aufzeichnung hält Nalvo das Anliegen als strukturierte Notiz fest.</dd></div>
           <div><dt>Mit welchem CRM arbeitet Nalvo zusammen?</dt><dd>Der erste Anschluss ist für onOffice enterprise geplant. Unabhängig davon bekommen Sie jede Gesprächsnotiz und jeden Termin per E-Mail.</dd></div>
-          <div><dt>Was kostet Nalvo?</dt><dd>Das hängt davon ab, welche Anrufe und E-Mails Nalvo übernehmen soll. In der Regel gibt es eine einmalige Einrichtung und eine monatliche Grundgebühr. Nach dem kostenlosen Beratungstermin erhalten Sie ein festes Angebot.</dd></div>
+          <div><dt>Was kostet Nalvo?</dt><dd>Das hängt davon ab, welche Anrufe und E-Mails Nalvo übernehmen soll. In der Regel gibt es eine einmalige Einrichtung und eine monatliche Grundgebühr, gegebenenfalls dazu nutzungsabhängige Entgelte wie Gesprächsminuten. Nach dem kostenlosen Beratungstermin erhalten Sie ein festes Angebot.</dd></div>
         </dl>
       </div>
     </section>

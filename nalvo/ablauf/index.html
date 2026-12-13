@@ -27,6 +27,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js');(function(){var t=null;try{t=localStorage.getItem('nalvo-theme');}catch(e){}if(!t){var m=/(?:^|;)nalvo-theme=(dark|light)/.exec(window.name||'');if(m)t=m[1];}if(t==='dark'||t==='light')document.documentElement.setAttribute('data-mode',t);})();</script>
   <link rel="stylesheet" href="../assets/style.css">
   <script src="../assets/main.js" defer></script>
@@ -89,7 +90,7 @@
       <div class="wrap">
         <h2 id="schritte-t" class="sr-only">Die vier Schritte</h2>
         <div class="tl-head">
-          <p class="tl-caller"><b>Anna Berger</b><span>Mobil · Besichtigung · 2:18 min</span></p>
+          <p class="tl-caller"><b>Anna Berger</b><span>Mobil · Besichtigung</span></p>
           <p class="tl-note">Beispiel mit Musterdaten</p>
         </div>
         <ol class="tl">
@@ -100,14 +101,14 @@
               <p>Nalvo meldet sich mit Ihrem Firmennamen, sagt offen, dass ein KI-Assistent spricht, und fragt nach dem Anliegen.</p>
             </div>
             <div class="tl-ex">
-              <div class="ex-row is-sys"><time>00:00</time><span class="ex-sys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Eingehender Anruf, Nalvo nimmt an</span></div><div class="ex-row ai"><time>00:01</time><span class="who">Nalvo</span><p>Guten Tag, hier spricht der KI-Assistent von Muster Immobilien. Worum geht es bei Ihrem Anruf?</p></div>
+              <div class="ex-row is-sys"><time>00:00</time><span class="ex-sys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Eingehender Anruf, Nalvo nimmt an</span></div><div class="ex-row ai"><time>00:01</time><span class="who">Nalvo</span><p>Guten Tag, hier spricht der KI-Assistent von Muster Immobilien. Wie kann ich Ihnen helfen?</p></div>
             </div>
           </li>
           <li class="tl-step">
             <div class="tl-text">
               <span class="tl-no" aria-hidden="true">2</span>
               <h3>Das Anliegen wird erfasst</h3>
-              <p>Name, Objekt oder Thema und Rückrufnummer werden strukturiert festgehalten. Standardfragen beantwortet Nalvo aus der Wissensbasis, die wir mit Ihnen anlegen.</p>
+              <p>Name, Objekt oder Thema und Rückrufnummer werden strukturiert festgehalten. Standardfragen beantwortet Nalvo aus der Wissensbasis, die wir bei der Einrichtung mit Ihnen anlegen.</p>
             </div>
             <div class="tl-ex">
               <div class="ex-row caller"><time>00:09</time><span class="who">Anruferin</span><p>Ich interessiere mich für die 3-Zimmer-Wohnung in der Gartenstraße. Kann ich sie diese Woche noch ansehen?</p></div><div class="ex-row is-card"><time>00:21</time><div class="ex-card"><div class="mini">
@@ -121,7 +122,7 @@
           <li class="tl-step">
             <div class="tl-text">
               <span class="tl-no" aria-hidden="true">3</span>
-              <h3>Der nächste Schritt ist klar</h3>
+              <h3>Termin, Nachricht oder Durchstellen</h3>
               <p>Ein Termin wird eingetragen, eine Nachricht hinterlegt oder ein Mitarbeiter angerufen. Was dringend ist und wer erreichbar sein soll, legen Sie fest.</p>
             </div>
             <div class="tl-ex">
@@ -138,15 +139,15 @@
           <li class="tl-step">
             <div class="tl-text">
               <span class="tl-no" aria-hidden="true">4</span>
-              <h3>Ihr System ist aktuell</h3>
-              <p>Die Notiz erscheint im CRM und die Bestätigung geht per E-Mail an Sie. Der erste CRM-Anschluss ist für onOffice enterprise geplant.</p>
+              <h3>Die Notiz kommt bei Ihnen an</h3>
+              <p>Die Notiz geht per E-Mail an Sie. Mit der geplanten CRM-Anbindung erscheint sie auch im CRM, zuerst für onOffice enterprise.</p>
             </div>
             <div class="tl-ex">
               <div class="ex-row is-sys"><time>02:18</time><span class="ex-sys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" opacity=".25"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>Gespräch beendet</span></div><div class="ex-row is-card"><time>02:20</time><div class="ex-card"><div class="mini">
                   <div class="crm-head"><span class="mini-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>E-Mail an Sie<span class="tag">16:44</span></div>
                   <div class="field-line"><span>Betreff</span>Neue Besichtigung: Anna Berger</div>
                   <div class="field-line"><span>Termin</span>Donnerstag, 17:30 Uhr</div>
-                  <div class="field-line"><span>Notiz</span>Im CRM am Objekt gespeichert</div>
+                  <div class="field-line"><span>Notiz</span>Im Anhang dieser E-Mail</div>
                 </div></div></div>
             </div>
           </li>

@@ -21,7 +21,7 @@ CALLS = [
                 ('ai', 'Gern. Am Donnerstag um 17:30 Uhr ist noch ein Termin frei. Passt Ihnen das?'),
                 ('caller', 'Ja, Donnerstag um halb sechs passt gut.'),
                 ('ai', 'Dann habe ich Sie für Donnerstag um 17:30 Uhr eingetragen. Bis dann, Frau Berger.')],
-         facts=[('Name', 'Anna Berger'), ('Rückrufnummer', 'Mobil, erfasst'), ('Objekt', '3-Zimmer-Wohnung, Gartenstraße'), ('Anliegen', 'Besichtigung'), ('Ergebnis', 'Besichtigung Do, 17:30 Uhr eingetragen'), ('Aufzeichnung', 'Nein, nur Notiz')],
+         facts=[('Name', 'Anna Berger'), ('Rückrufnummer', 'Mobil, erfasst'), ('Objekt', '3-Zimmer-Wohnung, Gartenstraße'), ('Anliegen', 'Besichtigung'), ('Ergebnis', 'Besichtigung Do, 17:30 Uhr eingetragen'), ('Wortlaut', 'Mit Einwilligung gespeichert')],
          result='Termin eingetragen: Do, 17:30 Uhr', rcls='teal',
          note='Anna Berger möchte die 3-Zimmer-Wohnung in der Gartenstraße besichtigen. Besichtigung am Donnerstag um 17:30 Uhr eingetragen, Rückrufnummer liegt vor.',
          action=None, why='Notiz und Termin wurden Ihnen per E-Mail geschickt.'),
@@ -33,7 +33,7 @@ CALLS = [
                 ('caller', 'Ja, genau die.'),
                 ('ai', 'Danke, Herr Keller. Das Exposé ist unterwegs. Möchten Sie auch einen Besichtigungstermin?'),
                 ('caller', 'Erst einmal nicht, danke.')],
-         facts=[('Name', 'Thomas Keller'), ('Rückrufnummer', 'Festnetz, erfasst'), ('Objekt', 'Einfamilienhaus, Waldweg'), ('Anliegen', 'Exposé anfordern'), ('Ergebnis', 'Exposé per E-Mail verschickt'), ('Aufzeichnung', 'Nein, nur Notiz')],
+         facts=[('Name', 'Thomas Keller'), ('Rückrufnummer', 'Festnetz, erfasst'), ('Objekt', 'Einfamilienhaus, Waldweg'), ('Anliegen', 'Exposé anfordern'), ('Ergebnis', 'Exposé per E-Mail verschickt'), ('Wortlaut', 'Mit Einwilligung gespeichert')],
          result='Erledigt: Exposé verschickt', rcls='teal',
          note='Thomas Keller hat das Exposé für das Einfamilienhaus am Waldweg angefordert. Es wurde an die bekannte E-Mail-Adresse geschickt. Besichtigung vorerst nicht gewünscht.',
          action=None, why='Die Notiz wurde Ihnen per E-Mail geschickt.'),
@@ -42,11 +42,11 @@ CALLS = [
          lines=[GREET,
                 ('caller', 'Bei mir im Bad tropft Wasser von der Decke. Das muss sich heute noch jemand ansehen.'),
                 ('ai', 'Das ist dringend. Ich verbinde Sie sofort mit einem Mitarbeiter. Bleiben Sie bitte dran.'),
-                ('sys', 'An Ihr Mobiltelefon durchgestellt, nach 12 Sekunden angenommen')],
-         facts=[('Name', 'Miriam Sommer'), ('Rückrufnummer', 'Mobil, erfasst'), ('Objekt', 'Mietobjekt Lindenweg'), ('Anliegen', 'Wasserschaden, dringend'), ('Ergebnis', 'An Sie durchgestellt'), ('Aufzeichnung', 'Nein, nur Notiz')],
+                ('sys', 'An Ihr Mobiltelefon durchgestellt')],
+         facts=[('Name', 'Miriam Sommer'), ('Rückrufnummer', 'Mobil, erfasst'), ('Objekt', 'Mietobjekt Lindenweg'), ('Anliegen', 'Wasserschaden, dringend'), ('Ergebnis', 'An Sie durchgestellt'), ('Wortlaut', 'Mit Einwilligung gespeichert')],
          result='An Sie durchgestellt um 14:21', rcls='warn',
          note='Miriam Sommer meldet einen Wasserschaden im Bad (Wasser tropft von der Decke). Anruf wurde als dringend erkannt und an Ihr Mobiltelefon durchgestellt.',
-         action=('Als erledigt markieren', 'done', 'Erledigt', 'Als erledigt markiert um'), why='Wann Nalvo durchstellt und an wen, legen Sie bei der Einrichtung fest.'),
+         action=('Als erledigt markieren', 'done', 'Erledigt', 'Als erledigt markiert um'), why='Wann Nalvo durchstellt und an wen, legen wir bei der Einrichtung gemeinsam mit Ihnen fest.'),
     dict(id='jonas', ini='JW', who='Jonas Weber', time='12:05', when='Mobil · heute, 12:05 · 1:52 min',
          title='Beratung Gewerbefläche', topic=('Gewerbe', ''), status='rueckruf',
          lines=[GREET,
@@ -54,7 +54,7 @@ CALLS = [
                 ('ai', 'Dafür ruft Sie ein Kollege gern zurück. Wann passt es Ihnen am besten?'),
                 ('caller', 'Morgen zwischen 9 und 11 Uhr.'),
                 ('ai', 'Ich habe den Rückruf für morgen zwischen 9 und 11 Uhr eingetragen. Vielen Dank, Herr Weber.')],
-         facts=[('Name', 'Jonas Weber'), ('Rückrufnummer', 'Mobil, erfasst'), ('Objekt', 'Gewerbefläche, Bürohaus am Markt'), ('Anliegen', 'Beratung, ca. 200 m² Bürofläche'), ('Ergebnis', 'Rückruf im Kalender eingetragen'), ('Aufzeichnung', 'Nein, nur Notiz')],
+         facts=[('Name', 'Jonas Weber'), ('Rückrufnummer', 'Mobil, erfasst'), ('Objekt', 'Gewerbefläche, Bürohaus am Markt'), ('Anliegen', 'Beratung, ca. 200 m² Bürofläche'), ('Ergebnis', 'Rückruf im Kalender eingetragen'), ('Wortlaut', 'Mit Einwilligung gespeichert')],
          result='Rückruf morgen, 9–11 Uhr', rcls='warn',
          note='Jonas Weber sucht eine Bürofläche mit etwa 200 m² und wünscht eine Beratung. Rückruf morgen zwischen 9 und 11 Uhr im Kalender eingetragen.',
          action=('Als erledigt markieren', 'done', 'Erledigt', 'Rückruf erledigt um'), why='Der Rückruf steht in Ihrem Kalender.'),
@@ -65,7 +65,7 @@ CALLS = [
                 ('ai', 'Ja, das Haus ist noch verfügbar. Am Mittwoch um 10:00 Uhr ist ein Besichtigungstermin frei. Passt Ihnen das?'),
                 ('caller', 'Mittwochvormittag passt.'),
                 ('ai', 'Dann habe ich Sie eingetragen. Bis Mittwoch, Frau Hoffmann.')],
-         facts=[('Name', 'Lena Hoffmann'), ('Rückrufnummer', 'Mobil, erfasst'), ('Objekt', 'Einfamilienhaus, Waldweg'), ('Anliegen', 'Besichtigung'), ('Ergebnis', 'Besichtigung Mi, 10:00 Uhr eingetragen'), ('Aufzeichnung', 'Nein, nur Notiz')],
+         facts=[('Name', 'Lena Hoffmann'), ('Rückrufnummer', 'Mobil, erfasst'), ('Objekt', 'Einfamilienhaus, Waldweg'), ('Anliegen', 'Besichtigung'), ('Ergebnis', 'Besichtigung Mi, 10:00 Uhr eingetragen'), ('Wortlaut', 'Mit Einwilligung gespeichert')],
          result='Termin eingetragen: Mi, 10:00 Uhr', rcls='teal',
          note='Lena Hoffmann interessiert sich für das Einfamilienhaus am Waldweg. Besichtigung am Mittwoch um 10:00 Uhr eingetragen.',
          action=None, why='Notiz und Termin wurden Ihnen per E-Mail geschickt.'),
@@ -76,10 +76,10 @@ CALLS = [
                 ('ai', 'Wir benötigen eine Selbstauskunft, die letzten drei Gehaltsnachweise und eine Kopie Ihres Ausweises. Soll ich Ihnen die Liste per E-Mail schicken?'),
                 ('caller', 'Ja, gern.'),
                 ('ai', 'Die Liste ist unterwegs. Vielen Dank für Ihren Anruf, Herr Schulz.')],
-         facts=[('Name', 'Peter Schulz'), ('Rückrufnummer', 'Festnetz, erfasst'), ('Objekt', 'kein bestimmtes'), ('Anliegen', 'Frage zu Bewerbungsunterlagen'), ('Ergebnis', 'Aus der Wissensbasis beantwortet'), ('Aufzeichnung', 'Nein, nur Notiz')],
+         facts=[('Name', 'Peter Schulz'), ('Rückrufnummer', 'Festnetz, erfasst'), ('Objekt', 'kein bestimmtes'), ('Anliegen', 'Frage zu Bewerbungsunterlagen'), ('Ergebnis', 'Aus der Wissensbasis beantwortet'), ('Wortlaut', 'Mit Einwilligung gespeichert')],
          result='Erledigt: Frage beantwortet', rcls='teal',
          note='Peter Schulz hat nach den Unterlagen für eine Mietbewerbung gefragt. Antwort aus der Wissensbasis gegeben, Liste per E-Mail geschickt.',
-         action=None, why='Die Antworten auf Standardfragen hinterlegen Sie einmal bei der Einrichtung.'),
+         action=None, why='Die Antworten auf Standardfragen legen wir bei der Einrichtung gemeinsam mit Ihnen an.'),
 ]
 
 
@@ -143,7 +143,7 @@ def block():
       <div class="wrap">
         <div class="sec-head">
           <h2 id="anrufe-t">Ein Tag am Telefon mit Nalvo</h2>
-          <p>Jeder Anruf landet mit Gesprächsverlauf und fertiger Notiz in der Übersicht. Termine sind eingetragen, Rückrufe geplant, Dringendes wurde durchgestellt. Klicken Sie sich durch das Beispiel.</p>
+          <p>Jeder Anruf landet mit fertiger Notiz in der Übersicht, je nach Anliegen mit eingetragenem Termin, geplantem Rückruf oder Hinweis aufs Durchstellen. Den Wortlaut speichert Nalvo nur, wenn Sie das beauftragt haben und der Anrufer eingewilligt hat. Klicken Sie sich durch das Beispiel.</p>
           <a class="text-link" href="../sprechtest/"><span>Typische Sätze im Sprechtest anhören</span>{I['arrow']}</a>
         </div>
         <div class="app mail-app call-app" id="call-app" data-inbox data-pace="1000">

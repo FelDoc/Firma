@@ -53,7 +53,7 @@ def closing(title='Erzählen Sie mir von Ihrem Projekt.'):
       <div class="wrap closing-grid">
         <h2 id="closing-title">''' + title + '''</h2>
         <div class="closing-side">
-          <p>Das Erstgespräch ist kostenlos und unverbindlich. Ich antworte werktags innerhalb von 24 Stunden und schicke Ihnen danach ein festes Angebot.</p>
+          <p>Das Erstgespräch ist kostenlos und unverbindlich. Ich antworte werktags innerhalb von 24 Stunden, nach dem Gespräch erhalten Sie ein festes Angebot.</p>
           <a class="btn btn-lg" href="{P}kontakt/">''' + CTA + ' ' + I['arrow'] + '''</a>
           <ul class="closing-meta">
             <li><a href="mailto:felixdocter@icloud.com">felixdocter@icloud.com</a></li>
@@ -119,7 +119,7 @@ def page(slug, title, desc, main, active=None, extra_head='', body_start=''):
       </nav>
       <div class="header-actions">
         {THEME_BTN}
-        <a class="btn btn-sm header-cta" href="{p}kontakt/"{cur_cta}>{CTA}</a>
+        <a class="btn btn-sm header-cta" href="{p}kontakt/"{cur_cta}><span class="cta-long">{CTA}</span><span class="cta-short">Anfragen</span></a>
         <button class="icon-btn menu-btn" id="menu-open" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü öffnen">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>

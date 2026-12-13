@@ -209,6 +209,9 @@ def build(site):
         rel = os.path.relpath(p, out)
         if not os.path.isfile(p) or rel.startswith(('api', 'stats')) or rel.endswith(('.php', '.md', '.txt', '.xml', '.htaccess')) or 'screenshot' in rel or 'og-image' in rel or rel == 'sw.js':
             continue
+        # Nur das Nötige vorab speichern; Rechtstexte, große Symbole, Fotos und die Schrift der Stil-Vorschauen lädt der Service Worker bei Bedarf
+        if rel.split('/')[0] in ('impressum', 'datenschutz', 'agb', 'cookies', 'barrierefreiheit') or any(k in rel for k in ('fraunces', 'icon-512', 'icon-maskable', 'apple-touch', 'OFL')) or rel.endswith(('.jpg', '.jpeg', '.webp', '.avif')):
+            continue
         if rel.endswith('index.html'):
             rel = rel[:-len('index.html')] or './'
         files.append(rel)

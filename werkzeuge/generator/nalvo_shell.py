@@ -81,6 +81,7 @@ def page(slug, title, desc, main, active=None, extra_head='', extra_scripts=''):
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="preload" href="{p}assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{p}assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{p}assets/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js');(function(){{var t=null;try{{t=localStorage.getItem('nalvo-theme');}}catch(e){{}}if(!t){{var m=/(?:^|;)nalvo-theme=(dark|light)/.exec(window.name||'');if(m)t=m[1];}}if(t==='dark'||t==='light')document.documentElement.setAttribute('data-mode',t);}})();</script>
   <link rel="stylesheet" href="{p}assets/style.css">{extra_head}{JSONLD if slug == '' else ''}
   <script src="{p}assets/main.js" defer></script>

@@ -58,7 +58,7 @@ function respond(bool $ok, string $message = '', int $status = 200): void {
         header('X-Content-Type-Options: nosniff');
         echo json_encode($ok ? ['ok' => true] : ['ok' => false, 'message' => $message], JSON_UNESCAPED_UNICODE);
     } else {
-        header('Location: kontakt/' . ($ok ? '?gesendet=1' : '?fehler=1'), true, 303);
+        header('Location: kontakt/' . ($ok ? '?gesendet=1#gesendet' : '?fehler=1#fehler'), true, 303);
     }
     exit;
 }
@@ -92,12 +92,12 @@ if (isset($_POST['elapsed']) && (int)$_POST['elapsed'] < $CFG['min_elapsed_ms'])
     respond(false, 'Bitte versuchen Sie es in ein paar Sekunden noch einmal.', 429);
 }
 
-if (mb_strlen($in['name']) < 2) respond(false, 'Bitte geben Sie Ihren Namen an.', 400);
+if (mb_strlen($in['name']) < 2) respond(false, 'Bitte geben Sie Ihren Namen an (mindestens 2 Zeichen).', 400);
 $company = $in['company'] !== '' ? $in['company'] : '(keine Angabe)'; // Feld ist optional
-if (!filter_var($in['email'], FILTER_VALIDATE_EMAIL)) respond(false, 'Bitte geben Sie eine gültige E-Mail-Adresse an.', 400);
-if (mb_strlen($in['message']) < 10) respond(false, 'Bitte beschreiben Sie Ihr Projekt in ein paar Worten.', 400);
+if (!filter_var($in['email'], FILTER_VALIDATE_EMAIL)) respond(false, 'Bitte geben Sie eine vollständige E-Mail-Adresse an, zum Beispiel name@firma.de.', 400);
+if (mb_strlen($in['message']) < 10) respond(false, 'Bitte beschreiben Sie Ihr Projekt in ein paar Worten (mindestens 10 Zeichen).', 400);
 if (($_POST['business'] ?? '') !== '1') respond(false, 'Mein Angebot richtet sich nur an Unternehmer. Bitte bestätigen Sie, dass Sie als Unternehmer anfragen.', 400);
-if (($_POST['consent'] ?? '') !== '1') respond(false, 'Bitte bestätigen Sie die Datenschutzhinweise.', 400);
+if (($_POST['consent'] ?? '') !== '1') respond(false, 'Bitte setzen Sie das Häkchen bei den Datenschutzhinweisen.', 400);
 if (!in_array($in['package'], $CFG['packages'], true)) $in['package'] = 'Noch unsicher';
 
 // Limit pro Stunde (nur ein Hash der IP-Adresse, keine Klartext-Speicherung, Datei im Temp-Ordner)

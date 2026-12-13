@@ -45,7 +45,7 @@ MAILS = [
     dict(id='newsletter', ini='IM', who='Immobilienmarkt-Newsletter', time='Gestern', when='gestern, 07:00',
          subj='Marktbericht Dezember', topic=('Newsletter', ''), status='filed',
          text=['Die wichtigsten Entwicklungen auf dem regionalen Immobilienmarkt im Überblick. Jetzt lesen.'],
-         facts=[('Thema', 'Newsletter'), ('Objekt', 'kein Bezug'), ('Priorität', 'Niedrig'), ('Nächster Schritt', 'In Ordner „Newsletter“ verschoben')],
+         facts=[('Thema', 'Newsletter'), ('Objekt', 'kein Bezug'), ('Priorität', 'Niedrig'), ('Nächster Schritt', 'Keine Antwort nötig')],
          reply=[], sent='', attach='', why=''),
 ]
 
@@ -65,7 +65,7 @@ def _view(m, first):
     if m['status'] == 'filed':
         reply = f'''                  <div class="mv-reply" data-state="filed" data-step="2">
                     <div class="mv-reply-head"><b>Keine Antwort nötig</b><span class="tag">Aussortiert</span></div>
-                    <p class="mv-why">Werbung und Newsletter sortiert Nalvo aus, damit sie Ihren Posteingang nicht füllen.</p>
+                    <p class="mv-why">Werbung und Newsletter markiert Nalvo als aussortiert. Eine Antwort ist nicht nötig.</p>
                   </div>'''
     else:
         draft = ''.join(f'<p>{p}</p>' for p in m['reply'])
@@ -75,7 +75,7 @@ def _view(m, first):
             actions = ''
         else:
             head = '<b>Antwortentwurf von Nalvo</b><span class="tag warn" data-reply-tag>Wartet auf Ihre Freigabe</span>'
-            actions = '<div class="mv-actions"><button type="button" class="btn" data-approve data-to="auto" data-label="Beantwortet" data-done="Von Ihnen freigegeben und gesendet um">Freigeben und senden</button><button type="button" class="btn ghost" data-edit aria-pressed="false">Bearbeiten</button></div>'
+            actions = '<div class="mv-actions"><button type="button" class="btn" data-approve data-to="auto" data-label="Beantwortet" data-done="Von Ihnen freigegeben und gesendet um">Freigeben und senden</button><button type="button" class="btn ghost" data-edit aria-pressed="false">Entwurf bearbeiten</button></div>'
         why = f'<p class="mv-why" data-why>{m["why"]}</p>' if m['why'] else ''
         reply = f'''                  <div class="mv-reply" data-state="{m['status']}" data-step="2">
                     <div class="mv-reply-head">{head}</div>
@@ -104,7 +104,7 @@ def section(logo_small):
       <div class="wrap">
         <div class="sec-head">
           <h2 id="postfach-title">So sortiert Nalvo Ihr Postfach</h2>
-          <p>Jede eingehende Mail bekommt ein Thema und einen Antwortentwurf. Routinefälle gehen automatisch raus, alles Wichtige wartet auf Ihre Freigabe. Klicken Sie sich durch das Beispiel.</p>
+          <p>Im Beispiel sehen Sie, welche Mails Nalvo selbst beantwortet, welche auf Ihre Freigabe warten und was aussortiert wird. Klicken Sie sich durch.</p>
           <a class="text-link" href="leistungen/#e-mail"><span>E-Mail-Automatisierung im Detail</span>{I['arrow']}</a>
         </div>
         <div class="app mail-app" id="mail-app" data-inbox>

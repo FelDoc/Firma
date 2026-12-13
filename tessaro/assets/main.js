@@ -18,6 +18,14 @@
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
+  /* ---------- Kopfzeile: Button leise, solange der Hauptbutton im Hero sichtbar ist (ein starker Button pro Bildschirm) ---------- */
+  var headCta = document.querySelector('.header-cta');
+  var heroCta = document.querySelector('.hero .btn');
+  if (headCta && heroCta && 'IntersectionObserver' in window) {
+    headCta.classList.add('is-quiet');
+    new IntersectionObserver(function (en) { headCta.classList.toggle('is-quiet', en[0].isIntersecting); }).observe(heroCta);
+  }
+
   /* ---------- Menü auf dem Handy ---------- */
   var menu = $('mobile-menu'), menuOpen = $('menu-open'), menuClose = $('menu-close');
   if (menu && menuOpen && menuClose) {
@@ -90,23 +98,23 @@
   if (picker) {
     var STYLES = [
       { id: 'minimal', name: 'Minimal & Clean', fit: 'Beratung, Kanzleien, Praxen', colors: ['#FFFFFF', '#3355FF', '#F1F5F9', '#0F172A'],
-        headline: 'Weniger ist mehr.', sub: 'Viel Weißraum, klare Typografie und ein ruhiger Akzent lenken den Blick aufs Wesentliche.',
-        desc: 'Reduziert, seriös und zeitlos. Lässt Inhalte und Leistungen für sich sprechen.' },
+        headline: 'Weniger ist mehr.', sub: 'Viel Weißraum und klare Typografie, dazu ein einziger ruhiger Akzent.',
+        desc: 'Ruhig aufgebaut, damit Ihre Inhalte und Leistungen im Vordergrund stehen.' },
       { id: 'bold', name: 'Bold & Laut', fit: 'Events, Fitness, Gastro', colors: ['#FF8A3D', '#0F172A', '#0F172A', '#0F172A'],
-        headline: 'Laut. Klar. Mutig.', sub: 'Kräftige Farben, große Schrift und harte Kanten. Hier schaut jeder hin.',
-        desc: 'Starke Kontraste und plakative Typografie für maximale Aufmerksamkeit.' },
+        headline: 'Laut. Klar. Mutig.', sub: 'Kräftige Farben, große Schrift und harte Kanten für Angebote, die auffallen sollen.',
+        desc: 'Starke Kontraste und plakative Typografie, gut für Events und Aktionen.' },
       { id: 'dark', name: 'Dark Tech', fit: 'Software, KI, IT', colors: ['#0B1020', '#22D3EE', '#1E293B', '#E2E8F0'],
-        headline: 'Die Zukunft ist dunkel.', sub: 'Dunkler Hintergrund mit leuchtenden Akzenten wirkt modern, technisch und hochwertig.',
-        desc: 'Dunkles Design mit leuchtenden Akzenten. Wirkt technisch und digital.' },
+        headline: 'Die Zukunft ist dunkel.', sub: 'Dunkler Hintergrund mit leuchtenden Akzenten, wie man es von Software kennt.',
+        desc: 'Passt zu Software, KI und IT, wo Besucher dunkle Oberflächen gewohnt sind.' },
       { id: 'editorial', name: 'Editorial', fit: 'Handwerk, Manufakturen', colors: ['#F6F1E9', '#9A3412', '#E7DFD3', '#1C1917'],
-        headline: 'Geschichten, schön erzählt.', sub: 'Serifenschrift und warme Papiertöne wie in einem hochwertigen Magazin.',
-        desc: 'Klassisch, warm und vertrauenswürdig, mit Magazin-Charakter.' },
+        headline: 'Geschichten, schön erzählt.', sub: 'Serifenschrift und warme Papiertöne, gesetzt wie ein Magazin.',
+        desc: 'Für Betriebe, die ihre Arbeit in Ruhe und mit Bildern zeigen wollen.' },
       { id: 'playful', name: 'Verspielt', fit: 'Coaches, Apps, Kitas', colors: ['#EEF2FF', '#7C3AED', '#C7D2FE', '#1E1B4B'],
-        headline: 'Schön, dass Sie da sind.', sub: 'Weiche Formen, runde Ecken und freundliche Farben laden zum Entdecken ein.',
-        desc: 'Freundlich, nahbar und lebendig. Schafft sofort Sympathie.' },
+        headline: 'Schön, dass Sie da sind.', sub: 'Weiche Formen, runde Ecken und helle Farben in freundlichem Ton.',
+        desc: 'Für Angebote, bei denen der persönliche Kontakt zählt.' },
       { id: 'luxury', name: 'Luxus', fit: 'Immobilien, Hotels, Schmuck', colors: ['#111111', '#C8A96A', '#262320', '#F5F0E6'],
-        headline: 'Exklusivität beginnt hier.', sub: 'Schwarz, Gold und elegante Kursivschrift. Ruhig, edel, selbstbewusst.',
-        desc: 'Edel und zurückhaltend. Vermittelt Wertigkeit auf den ersten Blick.' }
+        headline: 'Exklusivität beginnt hier.', sub: 'Schwarz, Gold und elegante Kursivschrift, ruhig gesetzt.',
+        desc: 'Zurückhaltend gesetzt, mit Gold als einzigem Akzent.' }
     ];
     var sv = $('sv-preview');
     var chips = picker.querySelectorAll('.style-chip');
@@ -177,11 +185,11 @@
       ev.preventDefault();
       var name = $('c-name'), company = $('c-company'), email = $('c-email'), text = $('c-message'), business = $('c-business'), consent = $('c-consent');
       var bad = null;
-      if (name.value.trim().length < 2) { fieldError(name, 'Bitte geben Sie Ihren Namen an.'); bad = bad || name; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { fieldError(email, 'Bitte geben Sie eine gültige E-Mail-Adresse an.'); bad = bad || email; }
-      if (text.value.trim().length < 10) { fieldError(text, 'Bitte beschreiben Sie Ihr Projekt in ein paar Worten.'); bad = bad || text; }
+      if (name.value.trim().length < 2) { fieldError(name, 'Bitte geben Sie Ihren Namen an (mindestens 2 Zeichen).'); bad = bad || name; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { fieldError(email, 'Bitte geben Sie eine vollständige E-Mail-Adresse an, zum Beispiel name@firma.de.'); bad = bad || email; }
+      if (text.value.trim().length < 10) { fieldError(text, 'Bitte beschreiben Sie Ihr Projekt in ein paar Worten (mindestens 10 Zeichen).'); bad = bad || text; }
       if (!business.checked) { fieldError(business, 'Mein Angebot richtet sich nur an Unternehmer. Bitte bestätigen Sie, dass Sie als Unternehmer anfragen.'); bad = bad || business; }
-      if (!consent.checked) { fieldError(consent, 'Bitte bestätigen Sie die Datenschutzhinweise.'); bad = bad || consent; }
+      if (!consent.checked) { fieldError(consent, 'Bitte setzen Sie das Häkchen bei den Datenschutzhinweisen.'); bad = bad || consent; }
       if (bad) { setMsg('Bitte prüfen Sie die markierten Angaben.', 'error'); bad.focus(); return; }
 
       btn.disabled = true;

@@ -50,10 +50,10 @@ MOD_MAIL = module('e-mail', 'E-Mail-Automatisierung',
               <div class="inbox-row"><b>Kaufpreisangebot Einfamilienhaus</b><small>Wichtig, wartet auf Sie</small><span class="tag warn">Freigabe</span></div>
             </div>''',
     f'''
-            <p class="module-link"><a class="text-link" href="../#postfach"><span>Postfach-Vorschau ansehen</span>{I['arrow']}</a></p>''')
+            <p class="module-link"><a class="text-link" href="../#postfach"><span>Postfach-Vorschau auf der Startseite ansehen</span>{I['arrow']}</a></p>''')
 
 MOD_CRM = module('crm', 'Anbindung an Ihr CRM',
-    'Gesprächsnotizen, Kontakte und Termine landen direkt in Ihrem Kundenverwaltungssystem. So müssen Sie nichts abtippen und sehen im CRM, wer angerufen hat und warum.',
+    'Gesprächsnotizen, Kontakte und Termine landen direkt in Ihrem Kundenverwaltungssystem. Mit der geplanten Anbindung entfällt das Abtippen, und im CRM steht, wer angerufen hat und warum.',
     ["Neue Kontakte mit Telefonnummer und Anliegen", "Gesprächsnotiz am richtigen Objekt", "Termine im Kalender Ihres Systems", "Zusätzlich jede Notiz per E-Mail an Sie"],
     f'''<div class="mini">
               <div class="crm-head"><span class="mini-icon">{I['db']}</span>Neuer Eintrag<span class="tag">CRM</span></div>
@@ -73,7 +73,7 @@ LEISTUNGEN = f'''    <section class="page-hero" aria-labelledby="t">
       <div class="wrap ph-grid">
         <h1 id="t" data-enter style="--e:1">Telefon, Postfach und CRM: was Nalvo übernimmt</h1>
         <div class="ph-side" data-enter style="--e:2">
-          <p class="lead">Drei Bausteine, die einzeln oder zusammen laufen. Wir richten sie gemeinsam mit Ihnen ein: Begrüßung, Wissen über Ihre Objekte, Gesprächsabläufe und Weiterleitungsregeln.</p>
+          <p class="lead">Drei Bausteine für Telefon, Postfach und CRM. Wir richten sie gemeinsam mit Ihnen ein: Begrüßung, Wissen über Ihre Objekte, Gesprächsabläufe und Weiterleitungsregeln.</p>
         </div>
         <nav class="ph-index" aria-label="Auf dieser Seite" data-enter style="--e:3">
           <ul>
@@ -128,9 +128,9 @@ STEPS = [
     ('Der Anruf kommt an',
      'Nalvo meldet sich mit Ihrem Firmennamen, sagt offen, dass ein KI-Assistent spricht, und fragt nach dem Anliegen.',
      ex_sys('00:00', 'phone', 'Eingehender Anruf, Nalvo nimmt an')
-     + ex_line('00:01', 'ai', 'Guten Tag, hier spricht der KI-Assistent von Muster Immobilien. Worum geht es bei Ihrem Anruf?')),
+     + ex_line('00:01', 'ai', 'Guten Tag, hier spricht der KI-Assistent von Muster Immobilien. Wie kann ich Ihnen helfen?')),
     ('Das Anliegen wird erfasst',
-     'Name, Objekt oder Thema und Rückrufnummer werden strukturiert festgehalten. Standardfragen beantwortet Nalvo aus der Wissensbasis, die wir mit Ihnen anlegen.',
+     'Name, Objekt oder Thema und Rückrufnummer werden strukturiert festgehalten. Standardfragen beantwortet Nalvo aus der Wissensbasis, die wir bei der Einrichtung mit Ihnen anlegen.',
      ex_line('00:09', 'caller', 'Ich interessiere mich für die 3-Zimmer-Wohnung in der Gartenstraße. Kann ich sie diese Woche noch ansehen?')
      + ex_card('00:21', '''<div class="mini">
                   <div class="field-line"><span>Name</span>Anna Berger</div>
@@ -138,7 +138,7 @@ STEPS = [
                   <div class="field-line"><span>Rückruf</span>Mobilnummer erfasst</div>
                   <div class="field-line"><span>Wunsch</span>Besichtigung diese Woche</div>
                 </div>''')),
-    ('Der nächste Schritt ist klar',
+    ('Termin, Nachricht oder Durchstellen',
      'Ein Termin wird eingetragen, eine Nachricht hinterlegt oder ein Mitarbeiter angerufen. Was dringend ist und wer erreichbar sein soll, legen Sie fest.',
      ex_sys('00:58', 'search', 'Nalvo prüft freie Besichtigungstermine')
      + ex_line('01:04', 'ai', 'Gern. Am Donnerstag um 17:30 Uhr ist noch ein Termin frei. Passt Ihnen das?')
@@ -151,14 +151,14 @@ STEPS = [
                   <li>{I['note']}<span><b>Nachricht hinterlegt</b> wenn kein Termin gewünscht ist</span></li>
                   <li>{I['forward']}<span><b>Durchstellen</b> bei dringenden Anliegen</span></li>
                 </ul>''')),
-    ('Ihr System ist aktuell',
-     'Die Notiz erscheint im CRM und die Bestätigung geht per E-Mail an Sie. Der erste CRM-Anschluss ist für onOffice enterprise geplant.',
+    ('Die Notiz kommt bei Ihnen an',
+     'Die Notiz geht per E-Mail an Sie. Mit der geplanten CRM-Anbindung erscheint sie auch im CRM, zuerst für onOffice enterprise.',
      ex_sys('02:18', 'check', 'Gespräch beendet')
      + ex_card('02:20', f'''<div class="mini">
                   <div class="crm-head"><span class="mini-icon">{I['mail']}</span>E-Mail an Sie<span class="tag">16:44</span></div>
                   <div class="field-line"><span>Betreff</span>Neue Besichtigung: Anna Berger</div>
                   <div class="field-line"><span>Termin</span>Donnerstag, 17:30 Uhr</div>
-                  <div class="field-line"><span>Notiz</span>Im CRM am Objekt gespeichert</div>
+                  <div class="field-line"><span>Notiz</span>Im Anhang dieser E-Mail</div>
                 </div>''')),
 ]
 steps_html = '\n'.join(f'''          <li class="tl-step">
@@ -185,7 +185,7 @@ ABLAUF = f'''    <section class="page-hero" aria-labelledby="t">
       <div class="wrap">
         <h2 id="schritte-t" class="sr-only">Die vier Schritte</h2>
         <div class="tl-head">
-          <p class="tl-caller"><b>Anna Berger</b><span>Mobil · Besichtigung · 2:18 min</span></p>
+          <p class="tl-caller"><b>Anna Berger</b><span>Mobil · Besichtigung</span></p>
           <p class="tl-note">Beispiel mit Musterdaten</p>
         </div>
         <ol class="tl">
@@ -232,14 +232,14 @@ SPRECHTEST = f'''    <section class="page-hero" aria-labelledby="t">
           <div class="console-bar">
             <span class="console-label" id="tpl-label">Vorlagen</span>
             <div class="chips" role="group" aria-labelledby="tpl-label">
-              <button class="chip" type="button" data-text="Guten Tag, Sie sprechen mit dem KI-Assistenten von Muster Immobilien. Worum geht es bei Ihrem Anruf?">Begrüßung</button>
+              <button class="chip" type="button" data-text="Guten Tag, hier spricht der KI-Assistent von Muster Immobilien. Wie kann ich Ihnen helfen?">Begrüßung</button>
               <button class="chip" type="button" data-text="Vielen Dank. Ich habe den Besichtigungstermin für Donnerstag um 17:30 Uhr eingetragen. Sie erhalten gleich eine Bestätigung per E-Mail.">Terminbestätigung</button>
               <button class="chip" type="button" data-text="Die Wohnung ist noch verfügbar. Ich schicke Ihnen das Exposé per E-Mail. Soll ich Ihnen gleich einen Besichtigungstermin anbieten?">Exposé-Anfrage</button>
             </div>
           </div>
           <div class="console-text">
             <label class="console-label" for="speech-text">Text zum Vorlesen</label>
-            <textarea id="speech-text" maxlength="400" rows="4">Guten Tag, hier ist der KI-Assistent von Muster Immobilien. Ich helfe Ihnen gern weiter. Möchten Sie einen Besichtigungstermin vereinbaren?</textarea>
+            <textarea id="speech-text" maxlength="400" rows="4">Guten Tag, hier spricht der KI-Assistent von Muster Immobilien. Ich helfe Ihnen gern weiter. Möchten Sie einen Besichtigungstermin vereinbaren?</textarea>
           </div>
           <div class="console-foot">
             <div class="console-voice">
@@ -247,8 +247,8 @@ SPRECHTEST = f'''    <section class="page-hero" aria-labelledby="t">
               <select id="voice-select"><option value="">Standardstimme des Browsers</option></select>
             </div>
             <div class="speech-controls">
-              <button class="btn" id="speak-btn" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Vorlesen</button>
-              <button class="btn ghost" id="stop-btn" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Stopp</button>
+              <button class="btn" id="speak-btn" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Text vorlesen</button>
+              <button class="btn ghost" id="stop-btn" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Vorlesen stoppen</button>
               <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             </div>
           </div>
@@ -258,7 +258,7 @@ SPRECHTEST = f'''    <section class="page-hero" aria-labelledby="t">
         <div class="notes">
           <div class="note-col">
             <h2>Was Sie hier hören</h2>
-            <p>Der Sprechtest zeigt, wie typische Sätze aus einem Telefonat klingen. Die Stimme kommt von Ihrem Gerät. Die Stimme, mit der Nalvo am Telefon spricht, hören Sie im Beratungstermin mit dem Thema „Demo der KI-Telefonie“.</p>
+            <p>Der Sprechtest zeigt, wie typische Sätze aus einem Telefonat klingen. Wie Nalvo selbst am Telefon klingt, hören Sie im Beratungstermin mit dem Thema „Demo der KI-Telefonie“.</p>
             <p>In der echten Anwendung meldet sich Nalvo mit dem Namen Ihrer Firma, führt ein vollständiges Gespräch und übergibt bei Bedarf an einen Mitarbeiter.</p>
           </div>
           <div class="note-col">
@@ -376,6 +376,7 @@ TERMIN = f'''    <section class="page-hero" aria-labelledby="t">
             <h2 id="b-done-title">Ihr Termin ist gebucht</h2>
             <p class="done-when" id="b-done-when"></p>
             <p id="b-done-text"></p>
+            <p class="done-next"><a class="text-link" href="../sprechtest/"><span>Bis dahin: typische Sätze anhören</span>{I['arrow']}</a></p>
             <button class="btn ghost" type="button" id="b-again">Weiteren Termin buchen</button>
           </div>
           </div>

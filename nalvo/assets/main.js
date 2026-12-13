@@ -20,6 +20,14 @@
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
+  /* ---------- Kopfzeile: Button leise, solange der Hauptbutton im Hero sichtbar ist (ein starker Button pro Bildschirm) ---------- */
+  var headCta = document.querySelector('.header-cta');
+  var heroCta = document.querySelector('.hero .btn');
+  if (headCta && heroCta && 'IntersectionObserver' in window) {
+    headCta.classList.add('is-quiet');
+    new IntersectionObserver(function (en) { headCta.classList.toggle('is-quiet', en[0].isIntersecting); }).observe(heroCta);
+  }
+
   /* ---------- Menü auf dem Handy ---------- */
   var menu = $('mobile-menu');
   var menuOpen = $('menu-open');
@@ -311,6 +319,7 @@
       var s = $('b-summary');
       s.textContent = st.selected ? 'Gewählt: ' + st.label : 'Noch kein Termin gewählt.';
       s.classList.toggle('set', !!st.selected);
+      s.classList.remove('is-error');
       submitBtn.disabled = st.busy;
       updatePickBar();
     };
@@ -493,15 +502,16 @@
       };
       if (!data.slot) {
         setMsg('Bitte wählen Sie zuerst Tag und Uhrzeit.', 'error');
+        var sumEl = $('b-summary'); if (sumEl) { sumEl.textContent = 'Bitte wählen Sie zuerst Tag und Uhrzeit.'; sumEl.classList.add('is-error'); }
         var firstFree = slotsEl.querySelector('.slot:not([disabled])');
         if (firstFree) firstFree.focus();
         return;
       }
       var firstBad = null;
-      if (data.name.length < 2) { fieldError($('b-name'), 'Bitte geben Sie Ihren Namen an.'); firstBad = firstBad || $('b-name'); }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) { fieldError($('b-email'), 'Bitte geben Sie eine gültige E-Mail-Adresse an.'); firstBad = firstBad || $('b-email'); }
+      if (data.name.length < 2) { fieldError($('b-name'), 'Bitte geben Sie Ihren Namen an (mindestens 2 Zeichen).'); firstBad = firstBad || $('b-name'); }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) { fieldError($('b-email'), 'Bitte geben Sie eine vollständige E-Mail-Adresse an, zum Beispiel name@firma.de.'); firstBad = firstBad || $('b-email'); }
       if (!data.business) { fieldError($('b-business'), 'Unser Angebot richtet sich nur an Unternehmer. Bitte bestätigen Sie, dass Sie als Unternehmer buchen.'); firstBad = firstBad || $('b-business'); }
-      if (!data.consent) { fieldError($('b-consent'), 'Bitte bestätigen Sie die Datenschutzhinweise.'); firstBad = firstBad || $('b-consent'); }
+      if (!data.consent) { fieldError($('b-consent'), 'Bitte setzen Sie das Häkchen bei den Datenschutzhinweisen.'); firstBad = firstBad || $('b-consent'); }
       if (firstBad) { setMsg('Bitte prüfen Sie die markierten Angaben.', 'error'); firstBad.focus(); return; }
       var label = st.label;
 
@@ -618,7 +628,8 @@
           var on = draft.getAttribute('contenteditable') !== 'true';
           draft.setAttribute('contenteditable', on ? 'true' : 'false');
           edit.setAttribute('aria-pressed', String(on));
-          edit.textContent = on ? 'Fertig' : 'Bearbeiten';
+          if (!edit.hasAttribute('data-label')) edit.setAttribute('data-label', edit.textContent);
+          edit.textContent = on ? 'Bearbeitung beenden' : edit.getAttribute('data-label');
           if (on) draft.focus();
         });
       }

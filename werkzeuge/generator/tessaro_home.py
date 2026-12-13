@@ -1,18 +1,18 @@
 from tessaro_shell import I, page, CTA, CLOSING, closing, stones
 
 STYLES = [
-    ('minimal', 'Minimal & Clean', 'Beratung, Kanzleien, Praxen', '#FFFFFF', 'Weniger ist mehr.', 'Viel Weißraum, klare Typografie und ein ruhiger Akzent lenken den Blick aufs Wesentliche.', 'Reduziert, seriös und zeitlos. Lässt Inhalte und Leistungen für sich sprechen.'),
-    ('bold', 'Bold & Laut', 'Events, Fitness, Gastro', '#FF8A3D', 'Laut. Klar. Mutig.', 'Kräftige Farben, große Schrift und harte Kanten. Hier schaut jeder hin.', 'Starke Kontraste und plakative Typografie für maximale Aufmerksamkeit.'),
-    ('dark', 'Dark Tech', 'Software, KI, IT', '#0B1020', 'Die Zukunft ist dunkel.', 'Dunkler Hintergrund mit leuchtenden Akzenten wirkt modern, technisch und hochwertig.', 'Dunkles Design mit leuchtenden Akzenten. Wirkt technisch und digital.'),
-    ('editorial', 'Editorial', 'Handwerk, Manufakturen', '#F6F1E9', 'Geschichten, schön erzählt.', 'Serifenschrift und warme Papiertöne wie in einem hochwertigen Magazin.', 'Klassisch, warm und vertrauenswürdig, mit Magazin-Charakter.'),
-    ('playful', 'Verspielt', 'Coaches, Apps, Kitas', '#C7D2FE', 'Schön, dass Sie da sind.', 'Weiche Formen, runde Ecken und freundliche Farben laden zum Entdecken ein.', 'Freundlich, nahbar und lebendig. Schafft sofort Sympathie.'),
-    ('luxury', 'Luxus', 'Immobilien, Hotels, Schmuck', '#111111', 'Exklusivität beginnt hier.', 'Schwarz, Gold und elegante Kursivschrift. Ruhig, edel, selbstbewusst.', 'Edel und zurückhaltend. Vermittelt Wertigkeit auf den ersten Blick.'),
+    ('minimal', 'Minimal & Clean', 'Beratung, Kanzleien, Praxen', '#FFFFFF', 'Weniger ist mehr.', 'Viel Weißraum und klare Typografie, dazu ein einziger ruhiger Akzent.', 'Ruhig aufgebaut, damit Ihre Inhalte und Leistungen im Vordergrund stehen.'),
+    ('bold', 'Bold & Laut', 'Events, Fitness, Gastro', '#FF8A3D', 'Laut. Klar. Mutig.', 'Kräftige Farben, große Schrift und harte Kanten für Angebote, die auffallen sollen.', 'Starke Kontraste und plakative Typografie, gut für Events und Aktionen.'),
+    ('dark', 'Dark Tech', 'Software, KI, IT', '#0B1020', 'Die Zukunft ist dunkel.', 'Dunkler Hintergrund mit leuchtenden Akzenten, wie man es von Software kennt.', 'Passt zu Software, KI und IT, wo Besucher dunkle Oberflächen gewohnt sind.'),
+    ('editorial', 'Editorial', 'Handwerk, Manufakturen', '#F6F1E9', 'Geschichten, schön erzählt.', 'Serifenschrift und warme Papiertöne, gesetzt wie ein Magazin.', 'Für Betriebe, die ihre Arbeit in Ruhe und mit Bildern zeigen wollen.'),
+    ('playful', 'Verspielt', 'Coaches, Apps, Kitas', '#C7D2FE', 'Schön, dass Sie da sind.', 'Weiche Formen, runde Ecken und helle Farben in freundlichem Ton.', 'Für Angebote, bei denen der persönliche Kontakt zählt.'),
+    ('luxury', 'Luxus', 'Immobilien, Hotels, Schmuck', '#111111', 'Exklusivität beginnt hier.', 'Schwarz, Gold und elegante Kursivschrift, ruhig gesetzt.', 'Zurückhaltend gesetzt, mit Gold als einzigem Akzent.'),
 ]
 
 
 def browser(inner, url='ihre-marke.de'):
     return f'''<div class="browser">
-            <div class="browser-bar" aria-hidden="true"><div class="dots"><i></i><i></i><i></i></div><div class="url">{I['lock']}{url}</div></div>
+            <div class="browser-bar" aria-hidden="true"><div class="dots"><i></i><i></i><i></i></div><div class="url">{I['lock']}{url}</div><span class="browser-note">Beispiel mit Musterdaten</span></div>
             {inner}
           </div>'''
 
@@ -43,7 +43,7 @@ def sample(style, headline, sub, ids=False, full=False):
 
 PLANS_DATA = [
     ('start', 'Start', 'Der professionelle Einstieg.', '890 €', ['One-Pager, gestaltet im Wunsch-Stil', 'Mobil optimiert', 'Kontaktformular', 'Impressum & Datenschutzseite'], 'Fertig in ca. 2 Wochen', False),
-    ('business', 'Business', 'Für Unternehmen, die wachsen wollen.', '1.990 €', ['Bis zu 6 Unterseiten', 'Eigenes Design für jede Unterseite', 'SEO-Grundoptimierung', 'Google Maps & Bewertungen', 'Terminbuchung oder Anfrageformular'], 'Fertig in ca. 3–4 Wochen', True),
+    ('business', 'Business', 'Für Unternehmen, die wachsen wollen.', '1.990 €', ['Bis zu 6 Unterseiten', 'Eigenes Design für jede Unterseite', 'SEO-Grundoptimierung', 'Google Maps & Bewertungen', 'Terminbuchung oder Anfrageformular'], 'Fertig in ca. 3–4&nbsp;Wochen', True),
     ('premium', 'Premium', 'Der große Auftritt, rundum betreut.', 'ab 3.490 €', ['Umfangreiche Website', 'Animationen & Extras', 'Erweitertes SEO', 'Texterstellung', 'Hosting & Pflege für 12 Monate'], 'Zeitplan nach Umfang', False),
 ]
 
@@ -87,7 +87,7 @@ if __name__ == '__main__':
         # Steine wie auf /leistungen/: Das T entsteht Stein für Stein, bei Hosting & Pflege ist es das Logo
         ('Webdesign', 'Individuelle Gestaltung, abgestimmt auf Ihre Marke und Zielgruppe.', SERVICE_STONES['webdesign'], 'webdesign'),
         ('Entwicklung', 'Schnelle, responsive Websites für Smartphone, Tablet und Desktop.', SERVICE_STONES['entwicklung'], 'entwicklung'),
-        ('SEO & Sichtbarkeit', 'Saubere Technik und Struktur, damit Google Sie findet.', SERVICE_STONES['seo'], 'seo'),
+        ('SEO & Sichtbarkeit', 'Seitentitel, Beschreibungen und Struktur, die Google auslesen kann.', SERVICE_STONES['seo'], 'seo'),
         ('Hosting & Pflege', 'Updates, Sicherheit, Backups und kleine Änderungen.', SERVICE_STONES['hosting'], 'hosting'),
     ]
     svc = '\n'.join(f"""          <li>
@@ -103,7 +103,7 @@ if __name__ == '__main__':
     strip = '\n'.join(f"""          <li{' class="featured"' if feat else ''}><a href="pakete/#{anchor}"><span class="ps-name">{name}</span><span class="ps-note">{note}{'<span class="badge">Meine Empfehlung</span>' if feat else ''}</span><b class="ps-price">{price}</b><span class="ps-unit">{unit}</span></a></li>"""
                       for name, price, unit, note, anchor, feat in [
                           ('Start', '890 €', 'einmalig', 'One-Pager, fertig in ca. 2 Wochen', 'plan-start', False),
-                          ('Business', '1.990 €', 'einmalig', 'Bis zu 6 Unterseiten, ca. 3–4 Wochen', 'plan-business', True),
+                          ('Business', '1.990 €', 'einmalig', 'Bis zu 6 Unterseiten, ca. 3–4&nbsp;Wochen', 'plan-business', True),
                           ('Premium', 'ab 3.490 €', 'einmalig', 'Umfangreiche Website, 12 Monate Pflege inklusive', 'plan-premium', False),
                           ('Hosting & Pflege', '49 €', 'pro Monat', 'Monatlich kündbar', 'pflege', False)])
     INTRO_HEAD = '''
@@ -114,8 +114,8 @@ if __name__ == '__main__':
     MAIN = f'''    <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <h1 id="hero-title" data-enter style="--e:1">Websites, Stein für Stein gebaut<span class="stone" aria-hidden="true"></span></h1>
-          <p class="lead" data-enter style="--e:2">Tessaro ist die Webdesign-Agentur von Felix Docter in Bessenbach. Ich gestalte und entwickle individuelle Websites für Unternehmen: Design, Entwicklung, SEO-Grundlagen, Hosting und Pflege aus einer Hand, statt Baukasten.</p>
+          <h1 id="hero-title" data-enter style="--e:1">Websites, <span class="nowrap">Stein für Stein</span> gebaut<span class="stone" aria-hidden="true"></span></h1>
+          <p class="lead" data-enter style="--e:2">Tessaro ist die Webdesign-Agentur von Felix Docter in Bessenbach. Ich gestalte und entwickle individuelle Websites für Unternehmen und übernehme Design, Entwicklung, SEO-Grundlagen, Hosting und Pflege aus einer Hand.</p>
           <div class="btn-row" data-enter style="--e:3">
             <a class="btn" href="kontakt/">{CTA} {I['arrow']}</a>
             <a class="text-link" href="#stile"><span>Design-Stile ansehen</span>{I['arrow']}</a>
@@ -139,7 +139,7 @@ if __name__ == '__main__':
     <section class="section" aria-labelledby="leistungen-title">
       <div class="wrap">
         <div class="sec-head">
-          <h2 id="leistungen-title">Alles für Ihren Auftritt im Netz, aus einer Hand</h2>
+          <h2 id="leistungen-title">Was ich für Ihre Website übernehme</h2>
           <p>Ein fester Ansprechpartner für Gestaltung, Technik und Betrieb, vom ersten Entwurf bis zur Pflege.</p>
           <a class="text-link" href="leistungen/"><span>Alle Leistungen im Detail</span>{I['arrow']}</a>
         </div>
@@ -183,7 +183,7 @@ if __name__ == '__main__':
         <ol class="process">
           <li style="--n:1"><span class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="num">01</span><h3>Erstgespräch</h3><p>Ich lerne Ihr Unternehmen, Ihre Ziele und Ihre Kunden kennen. Kostenlos und unverbindlich.</p></li>
           <li style="--n:2"><span class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="num">02</span><h3>Design-Entwurf</h3><p>Sie wählen den Stil, ich gestalte den ersten Entwurf und stimme ihn mit Ihnen ab.</p></li>
-          <li style="--n:3"><span class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="num">03</span><h3>Umsetzung</h3><p>Entwicklung, Texte, Bilder und Feinschliff, jeweils mit Ihrem Feedback.</p></li>
+          <li style="--n:3"><span class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="num">03</span><h3>Umsetzung</h3><p>Entwicklung, Einbau Ihrer Texte und Bilder, Feinschliff, jeweils mit Ihrem Feedback.</p></li>
           <li style="--n:4"><span class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="num">04</span><h3>Livegang</h3><p>Ihre Website geht online. Auf Wunsch übernehme ich danach Hosting und Pflege.</p></li>
         </ol>
       </div>

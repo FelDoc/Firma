@@ -30,7 +30,7 @@
     [2, 4.4, 4.2, 1.5, 0, .5], [24.5, 4.75, 3.2, .8, 4, .4], [29.2, 4.75, 3.2, .8, 4, .4], [33.9, 4.75, 3.2, .8, 4, .4],
     [2, 8.2, 19.5, 2.3, 3, .6], [2, 11.5, 14, 2.3, 3, .6],
     [2, 15.4, 18, .9, 4, .45], [2, 17, 13, .9, 4, .45],
-    [2, 19.6, 7.4, 2.4, 1, .7],
+    [2, 19.6, 7.4, 2.4, 0, .7],
     [25, 8.2, 6.3, 6.3, 0, 1.2], [32, 8.2, 6.3, 6.3, 2, 1.2], [25, 15.2, 6.3, 6.3, 2, 1.2], [32, 15.2, 6.3, 6.3, 0, 1.2],
     [2, 24.4, 11, 4.8, 2, .9], [14.5, 24.4, 11, 4.8, 2, .9], [27, 24.4, 11.3, 4.8, 2, .9],
     [3.2, 25.6, 2, 2, 0, .5], [15.7, 25.6, 2, 2, 0, .5], [28.2, 25.6, 2, 2, 0, .5]
@@ -184,6 +184,11 @@
       this.vx[i] = vx; this.vy[i] = vy; this.x[i] = x + vx; this.y[i] = y + vy;
     }
   };
+  // Ruhe erreicht: alle Partikel stehen (für das Anhalten der Schleife)
+  Field.prototype.calm = function () {
+    for (var i = 0; i < this.n; i++) if (Math.abs(this.vx[i]) > 0.01 || Math.abs(this.vy[i]) > 0.01 || Math.abs(this.x[i] - this.tx[i]) > 0.05 || Math.abs(this.y[i] - this.ty[i]) > 0.05) return false;
+    return true;
+  };
   Field.prototype.draw = function (cover) {
     var ctx = this.ctx, d = this.dpr, z = this.zoom, cx = this.w / 2, cy = this.h / 2;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -218,14 +223,22 @@
 
   // ---------- Hero ----------
   var stage = document.querySelector('[data-particles]');
-  var hero = null, heroVisible = true, heroActive = false, heroLoop = false, heroMorphAt = 0;
+  var hero = null, heroVisible = true, heroActive = false, heroLoop = false, heroMorphAt = 0, heroIdleAt = 0;
   var startHeroLoop = function () {
-    if (heroLoop || reduce || !hero) return;
+    if (reduce || !hero) return;
+    // Nach 6 s ohne Bewegung oder Zeiger hört das „Atmen“ auf; stehen alle Partikel, hält die Schleife an (spart Rechenzeit)
+    heroIdleAt = performance.now() + 6000; hero.breath = true;
+    if (heroLoop) return;
     heroLoop = true;
     schedule(function (now) {
       if (!heroVisible || document.hidden || !heroActive) { heroLoop = false; return false; }
-      if (heroMorphAt && now >= heroMorphAt) { heroMorphAt = 0; hero.morph('web', now, 1400, 400); }
-      hero.update(now); hero.draw(); return true;
+      if (heroMorphAt && now >= heroMorphAt) { heroMorphAt = 0; hero.morph('web', now, 1400, 400); heroIdleAt = now + 6000; }
+      hero.update(now); hero.draw();
+      if (!heroMorphAt && !hero.arr && !hero.pointer && now > heroIdleAt) {
+        hero.breath = false;
+        if (hero.calm()) { heroLoop = false; return false; }
+      }
+      return true;
     });
   };
   // Logo steht sofort, kurz danach ordnen sich die Partikel zur Website (startet erst, wenn sichtbar)
