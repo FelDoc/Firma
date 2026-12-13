@@ -149,8 +149,7 @@ def block():
           </div>
           <div class="app mail-app call-app" id="call-app" data-inbox data-pace="1000">
             <div class="app-bar" aria-hidden="true">
-              <div class="app-dots"><i></i><i></i><i></i></div>
-              <div class="app-title">{logo}Nalvo · Anrufe heute</div>
+                <div class="app-title">{logo}Nalvo · Anrufe heute</div>
               <div class="app-status"><span class="live-dot"></span><span class="long">Beispiel mit Musterdaten</span></div>
             </div>
             <div class="mail-body">

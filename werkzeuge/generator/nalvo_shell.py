@@ -30,6 +30,10 @@ THEME_BTN = '''<button class="icon-btn theme-toggle" type="button" data-mode-tog
 
 CTA = 'Beratungstermin buchen'
 
+# Strukturierte Daten (nur Startseite). Angaben wie im Impressum.
+JSONLD = '''
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Nalvo","description":"KI-Telefonie und E-Mail-Automatisierung für Immobilienmakler und Dienstleister.","url":"https://nalvo.de/","logo":"https://nalvo.de/assets/icon-512.png","image":"https://nalvo.de/assets/og-image.png","email":"felixdocter@icloud.com","telephone":"+49 160 5006190","founder":{"@type":"Person","name":"Felix Docter"},"address":{"@type":"PostalAddress","streetAddress":"Haidstraße 5","postalCode":"63856","addressLocality":"Bessenbach","addressCountry":"DE"},"areaServed":"DE","knowsLanguage":"de"}</script>'''
+
 NAV = [('leistungen/', 'Leistungen', 'leistungen'), ('ablauf/', 'Ablauf', 'ablauf'), ('sprechtest/', 'Sprechtest', 'sprechtest'), ('#fragen', 'Fragen', 'fragen')]
 
 
@@ -55,7 +59,8 @@ def page(slug, title, desc, main, active=None, extra_head='', extra_scripts=''):
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{full_title}</title>
   <meta name="description" content="{desc}">
-  <meta name="theme-color" content="#F4F5F1">
+  <meta name="theme-color" content="#F4F5F1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B1A29" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
   <meta property="og:site_name" content="Nalvo">
@@ -74,9 +79,10 @@ def page(slug, title, desc, main, active=None, extra_head='', extra_scripts=''):
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Nalvo">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="preload" href="{p}assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{p}assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{p}assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js');(function(){{var t=null;try{{t=localStorage.getItem('nalvo-theme');}}catch(e){{}}if(!t){{var m=/(?:^|;)nalvo-theme=(dark|light)/.exec(window.name||'');if(m)t=m[1];}}if(t==='dark'||t==='light')document.documentElement.setAttribute('data-mode',t);}})();</script>
-  <link rel="stylesheet" href="{p}assets/style.css">{extra_head}
+  <link rel="stylesheet" href="{p}assets/style.css">{extra_head}{JSONLD if slug == '' else ''}
   <script src="{p}assets/main.js" defer></script>
 </head>
 <body>
@@ -122,17 +128,16 @@ def page(slug, title, desc, main, active=None, extra_head='', extra_scripts=''):
           <a class="brand" href="{home}" aria-label="Nalvo, zur Startseite">{LOGO}<span>nalvo</span></a>
           <p>KI-Telefonie und E-Mail-Automatisierung für Immobilienmakler und Dienstleister.</p>
         </div>
-        <div>
+        <nav class="footer-col" aria-label="Nalvo">
           <h2>Nalvo</h2>
           <ul>
             <li><a href="{p}leistungen/">Leistungen</a></li>
             <li><a href="{p}ablauf/">Ablauf</a></li>
             <li><a href="{p}sprechtest/">Sprechtest</a></li>
             <li><a href="{href('#fragen')}">Fragen</a></li>
-            <li><a href="{p}app/">Als App installieren</a></li>
           </ul>
-        </div>
-        <div>
+        </nav>
+        <div class="footer-col">
           <h2>Kontakt</h2>
           <ul>
             <li><a href="{p}termin/">{CTA}</a></li>
@@ -140,7 +145,7 @@ def page(slug, title, desc, main, active=None, extra_head='', extra_scripts=''):
             <li><a href="mailto:felixdocter@icloud.com">felixdocter@icloud.com</a></li>
           </ul>
         </div>
-        <div>
+        <nav class="footer-col" aria-label="Rechtliches">
           <h2>Rechtliches</h2>
           <ul>
             <li><a href="{p}impressum/">Impressum</a></li>
@@ -149,11 +154,12 @@ def page(slug, title, desc, main, active=None, extra_head='', extra_scripts=''):
             <li><a href="{p}cookies/">Cookies und Speicher</a></li>
             <li><a href="{p}barrierefreiheit/">Barrierefreiheit</a></li>
           </ul>
-        </div>
+        </nav>
       </div>
       <div class="footer-bottom">
         <p>© <span id="year">2026</span> Nalvo · Felix Docter, Bessenbach</p>
         <p>Angebot ausschließlich für Unternehmer (§ 14 BGB)</p>
+        <p><a href="{p}app/">Als App installieren</a></p>
       </div>
     </div>
   </footer>{extra_scripts}

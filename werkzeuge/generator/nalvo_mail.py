@@ -100,18 +100,15 @@ def section(logo_small):
     fl = '\n'.join(f'                <button type="button" class="mail-filter" data-filter="{k}" aria-pressed="{"true" if k == "alle" else "false"}">{t} <span data-count="{k}">{n}</span></button>' for k, t, n in filters)
     items = '\n'.join(_item(m, i == 0) for i, m in enumerate(MAILS))
     views = '\n'.join(_view(m, i == 0) for i, m in enumerate(MAILS))
-    return f'''    <section class="section" id="postfach" aria-labelledby="postfach-title">
+    return f'''    <section class="section section-demo" id="postfach" aria-labelledby="postfach-title">
       <div class="wrap">
-        <div class="section-head split">
-          <div>
-            <h2 id="postfach-title">So sortiert Nalvo Ihr Postfach</h2>
-            <p>Jede eingehende Mail bekommt ein Thema und einen Antwortentwurf. Routinefälle gehen automatisch raus, alles Wichtige wartet auf Ihre Freigabe. Klicken Sie sich durch das Beispiel.</p>
-          </div>
+        <div class="sec-head">
+          <h2 id="postfach-title">So sortiert Nalvo Ihr Postfach</h2>
+          <p>Jede eingehende Mail bekommt ein Thema und einen Antwortentwurf. Routinefälle gehen automatisch raus, alles Wichtige wartet auf Ihre Freigabe. Klicken Sie sich durch das Beispiel.</p>
           <a class="text-link" href="leistungen/#e-mail"><span>E-Mail-Automatisierung im Detail</span>{I['arrow']}</a>
         </div>
         <div class="app mail-app" id="mail-app" data-inbox>
           <div class="app-bar" aria-hidden="true">
-            <div class="app-dots"><i></i><i></i><i></i></div>
             <div class="app-title">{logo_small}Nalvo · Postfach</div>
             <div class="app-status"><span class="live-dot"></span><span class="long">Beispiel mit Musterdaten</span></div>
           </div>

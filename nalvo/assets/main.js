@@ -91,11 +91,24 @@
   var start = function () {
     document.querySelectorAll('[data-enter]').forEach(function (el) { el.classList.add('entered'); });
     // Gespräch im App-Fenster erst abspielen, wenn es zu sehen ist (auf dem Handy liegt es unter dem ersten Bildschirm)
+    /* Gesprächsdauer zählt hoch, solange die Seite sichtbar ist (höchstens 3 Minuten) */
+    var runTimer = function (root) {
+      var t = root.querySelector('[data-timer]');
+      if (!t) return;
+      var s = 0;
+      var fmt = function (n) { return (n < 10 ? '0' : '') + n; };
+      t.textContent = '00:00';
+      var id = window.setInterval(function () {
+        if (document.hidden) return;
+        s += 1; t.textContent = fmt(Math.floor(s / 60)) + ':' + fmt(s % 60);
+        if (s >= 180) window.clearInterval(id);
+      }, 1000);
+    };
     var app = document.querySelector('[data-play]');
     if (!app) return;
     if (reduceMotion || !('IntersectionObserver' in window)) { app.classList.add('play'); return; }
     var io = new IntersectionObserver(function (en) {
-      if (en[0].isIntersecting) { app.classList.add('play'); io.disconnect(); }
+      if (en[0].isIntersecting) { app.classList.add('play'); io.disconnect(); runTimer(app); }
     }, { threshold: 0.35 });
     io.observe(app);
   };
