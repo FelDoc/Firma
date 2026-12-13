@@ -943,3 +943,4 @@ html.intro [data-enter] { animation-play-state: paused; }
 .btn[aria-busy="true"][disabled] { opacity: 1; }
 .nowrap { white-space: nowrap; }
 @media (max-width: 360px) { .hero h1 { font-size: 40px; } }
+.sv[data-style="playful"] .sv-items div:nth-child(2) span { opacity: 1; }
