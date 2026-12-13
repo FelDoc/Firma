@@ -169,23 +169,3 @@ def block():
     </section>'''
 
 
-CSS = '''
-/* ---------- Anrufprotokoll-Vorschau (KI-Telefonie) ---------- */
-/* Gesprächsverlauf als gesetztes Protokoll wie im Hero: Sprecher in Mono am Rand, Sätze in der Serife */
-.call-transcript { display: flex; flex-direction: column; gap: 12px; padding: 18px 0; background: transparent; border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; }
-.call-transcript .msg-row { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 2px 14px; max-width: none; align-self: stretch; align-items: baseline; }
-.call-transcript .msg-row .who { margin: 0; font-size: 11.5px; }
-.call-app .call-transcript .bubble, .call-app .call-transcript .msg-row.ai .bubble { padding: 0; border: 0; border-radius: 0; background: none; color: var(--ink); font-family: var(--serif); font-size: 17px; line-height: 1.45; letter-spacing: -.003em; }
-.call-transcript .sys { align-self: flex-start; margin-left: 98px; }
-.call-transcript .mv-typing { margin: 0 0 0 98px; }
-.call-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (max-width: 1100px) { .call-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 520px) {
-  .call-facts { grid-template-columns: 1fr; }
-  .call-transcript .msg-row { grid-template-columns: 1fr; }
-  .call-transcript .sys, .call-transcript .mv-typing { margin-left: 0; }
-  .call-app .app-bar { flex-wrap: wrap; gap: 4px 14px; padding: 10px 14px; }
-  .call-app .app-status { margin-left: 0; }
-  .call-app .app-status span.long { display: inline; }
-}
-'''

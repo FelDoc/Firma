@@ -72,7 +72,7 @@
     return (mq && mq.matches) ? 'dark' : 'light';
   };
   var themeButtons = document.querySelectorAll('[data-mode-toggle]');
-  var metaTheme = document.querySelector('meta[name="theme-color"]:not([media])');
+  var metaThemes = document.querySelectorAll('meta[name="theme-color"]');
   var syncToggle = function () {
     var dark = currentTheme() === 'dark';
     var text = dark ? 'Helles Design einschalten' : 'Dunkles Design einschalten';
@@ -81,7 +81,8 @@
       b.setAttribute('aria-label', text);
       b.title = text;
     });
-    if (metaTheme) metaTheme.setAttribute('content', dark ? '#0A1C2E' : '#F4F5F1');
+    // Browserleiste folgt der Wahl: beide Metas (hell/dunkel) bekommen die gewählte Farbe
+    metaThemes.forEach(function (m) { m.setAttribute('content', dark ? '#0B1A29' : '#F4F5F1'); });
   };
   themeButtons.forEach(function (b) {
     b.addEventListener('click', function () {
@@ -105,16 +106,14 @@
       if (!t) return;
       var s = 0;
       var fmt = function (n) { return (n < 10 ? '0' : '') + n; };
-      t.textContent = '00:00';
-      var id = window.setInterval(function () {
+      window.setInterval(function () {
         if (document.hidden) return;
         s += 1; t.textContent = fmt(Math.floor(s / 60)) + ':' + fmt(s % 60);
-        if (s >= 180) window.clearInterval(id);
       }, 1000);
     };
     var app = document.querySelector('[data-play]');
     if (!app) return;
-    if (reduceMotion || !('IntersectionObserver' in window)) { app.classList.add('play'); return; }
+    if (reduceMotion || !('IntersectionObserver' in window)) { app.classList.add('play'); var tt = app.querySelector('[data-timer]'); if (tt) tt.textContent = '01:12'; return; }
     var io = new IntersectionObserver(function (en) {
       if (en[0].isIntersecting) { app.classList.add('play'); io.disconnect(); runTimer(app); }
     }, { threshold: 0.35 });
@@ -321,6 +320,7 @@
       s.classList.toggle('set', !!st.selected);
       s.classList.remove('is-error');
       submitBtn.disabled = st.busy;
+      submitBtn.setAttribute('aria-busy', st.busy ? 'true' : 'false');
       updatePickBar();
     };
     // Handy: Nach der Wahl einer Uhrzeit liegt das Formular weit unten; eine Leiste führt dorthin

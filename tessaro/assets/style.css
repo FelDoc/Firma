@@ -854,11 +854,11 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 
 /* ---------- Nach dem Design-Audit ---------- */
 /* Über mich: ohne Foto ein kleines Zeichen statt einer großen Platzhalterfläche */
-.portrait:not(:has(img)) { aspect-ratio: 1; max-width: 200px; }
+.portrait:has(> .grid9:first-child) { aspect-ratio: 1; max-width: 200px; }
 @media (min-width: 1024px) {
-  .founder:has(.portrait:not(:has(img))) { align-items: start; }
-  .founder .portrait:not(:has(img)) { grid-column: 1 / span 2; }
-  .founder:has(.portrait:not(:has(img))) .founder-text { grid-column: 4 / span 8; }
+  .founder:has(.portrait > .grid9:first-child) { align-items: start; }
+  .founder .portrait:has(> .grid9:first-child) { grid-column: 1 / span 2; }
+  .founder:has(.portrait > .grid9:first-child) .founder-text { grid-column: 4 / span 8; }
 }
 /* Werte als Verzeichnis zwischen Haarlinien, ohne Symbolkacheln */
 .values { display: block; padding: 0; border-top: 1px solid var(--line-strong); }
@@ -938,3 +938,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 .header-cta .cta-short { display: none; }
 @media (max-width: 960px) { .header-actions .header-cta { display: inline-flex; padding: 0 14px; } .header-cta .cta-long { display: none; } .header-cta .cta-short { display: inline; } }
 @media (max-width: 360px) { .header-actions .theme-toggle { display: none; } }
+/* Hero-Eintritt wartet, bis das Intro vorbei ist */
+html.intro [data-enter] { animation-play-state: paused; }
+.btn[aria-busy="true"][disabled] { opacity: 1; }

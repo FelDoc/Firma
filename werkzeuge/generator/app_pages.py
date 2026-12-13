@@ -1,4 +1,4 @@
-# Erzeugt je Website: Seite /app/, manifest.webmanifest, sw.js (Offline-Cache) und hängt das App-CSS an.
+# Erzeugt je Website: Seite /app/, manifest.webmanifest, sw.js (Offline-Cache). Das CSS der App-Seite steht in assets/style.css (Abschnitt „App-Seite (pwa-)“).
 import json, os, glob, importlib
 
 SITES = {
@@ -85,47 +85,6 @@ def app_main(site, c, checks):
     </section>'''
 
 
-CSS = '''
-/* ---------- App-Seite (pwa-) ---------- */
-.pwa-hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
-.pwa-install { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-.pwa-install .btn svg { width: 20px; height: 20px; }
-.pwa-status { color: var(--muted); font-size: 15.5px; max-width: 460px; }
-.pwa-status:empty { display: none; }
-.pwa-phone { justify-self: center; width: min(300px, 78vw); aspect-ratio: 9 / 19; border-radius: 46px; padding: 12px; background: #0B1220; box-shadow: 0 30px 60px -24px rgba(11, 18, 32, .55), inset 0 0 0 2px rgba(255, 255, 255, .08); }
-.pwa-screen { position: relative; height: 100%; border-radius: 36px; overflow: hidden; padding: 44px 20px 0; background: linear-gradient(160deg, #24324A, #101827 70%); display: flex; flex-direction: column; }
-.pwa-time { position: absolute; top: 14px; left: 30px; color: #fff; font-size: 13px; font-weight: 600; }
-.pwa-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 14px; }
-.pwa-grid i, .pwa-dock i { display: block; aspect-ratio: 1; border-radius: 22%; background: rgba(255, 255, 255, .14); }
-.pwa-icon { display: grid; justify-items: center; gap: 6px; }
-.pwa-icon img { width: 100%; height: auto; border-radius: 22%; box-shadow: 0 0 0 3px rgba(255, 255, 255, .9), 0 8px 18px rgba(0, 0, 0, .35); }
-.pwa-icon b { color: #fff; font-size: 11px; font-weight: 600; line-height: 1; }
-.pwa-dock { margin: auto -8px 12px; padding: 12px; border-radius: 28px; background: rgba(255, 255, 255, .12); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-.pwa-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
-.pwa-os h3 { font-size: 22px; }
-.pwa-note { margin-top: 4px; color: var(--muted); font-size: 15px; }
-.pwa-os ol { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 16px; }
-.pwa-os ol li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: start; font-size: 16px; }
-.pwa-ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-ink); }
-.pwa-ic svg { width: 20px; height: 20px; }
-.pwa-ic-logo { background: none; }
-.pwa-ic-logo img { width: 32px; height: 32px; border-radius: 8px; }
-.pwa-os .checks { margin-top: 20px; }
-.pwa-os .checks li { font-size: 16px; }
-.pwa-more { margin-top: 40px; }
-@media (max-width: 1023px) {
-  .pwa-hero { grid-template-columns: 1fr; }
-  .pwa-phone { justify-self: start; width: min(260px, 70vw); }
-  .pwa-steps { grid-template-columns: 1fr; }
-}
-@media (max-width: 640px) {
-  .pwa-phone { width: 210px; border-radius: 36px; padding: 9px; }
-  .pwa-screen { border-radius: 28px; padding: 36px 14px 0; }
-  .pwa-grid { gap: 12px 10px; }
-  .pwa-dock { gap: 10px; padding: 9px; border-radius: 22px; }
-  .pwa-install .btn, .pwa-more .btn { width: 100%; justify-content: center; }
-}
-'''
 
 SW = '''/* {brand} – Service Worker: macht die Website offline nutzbar und installierbar.
    Nach Änderungen an der Website VERSION erhöhen, damit alle Geräte die neuen Dateien laden. */
@@ -218,12 +177,6 @@ def build(site):
     files = sorted(set(files), key=lambda r: (r != './', r))
     with open(os.path.join(out, 'sw.js'), 'w') as f:
         f.write(SW.format(brand=c['short'], brand_l=site, precache=json.dumps(files, indent=2)))
-    css = os.path.join(out, 'assets/style.css')
-    s = open(css).read()
-    if '/* ---------- App-Seite (pwa-)' not in s:
-        i = s.index('/* Lange Wörter')
-        s = s[:i] + CSS.lstrip('\n') + '\n' + s[i:]
-        open(css, 'w').write(s)
 
 
 if __name__ == '__main__':

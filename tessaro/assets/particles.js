@@ -337,7 +337,11 @@
   var replay = document.getElementById('intro-replay');
   if (replay) {
     if (reduce || !layer) replay.hidden = true;
-    replay.addEventListener('click', function () { window.scrollTo(0, 0); runIntro(); });
+    replay.addEventListener('click', function () {
+      if (introRunning) return;
+      window.scrollTo(0, 0); runIntro();
+      var sk = document.getElementById('intro-skip'); if (sk && introRunning) sk.focus({ preventScroll: true });
+    });
   }
 
   // ---------- Farben bei Hell/Dunkel, Größe bei Fensteränderung ----------

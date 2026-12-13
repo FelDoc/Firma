@@ -95,7 +95,7 @@ MAIN = f'''    <section class="hero" aria-labelledby="hero-title">
           <div class="pr-head" aria-hidden="true">
             <span class="pr-title">{LOGO_SMALL}Anrufe heute</span>
             <span class="pr-note">Beispiel mit Musterdaten</span>
-            <span class="pr-live"><span class="live-dot"></span>Gespräch läuft <span class="timer" data-timer>01:12</span></span>
+            <span class="pr-live"><span class="live-dot"></span>Gespräch läuft <span class="timer" data-timer>00:00</span></span>
           </div>
           <div class="pr-body" aria-hidden="true">
             <ol class="pr-calls">

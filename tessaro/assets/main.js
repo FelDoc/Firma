@@ -65,7 +65,7 @@
     return (mq && mq.matches) ? 'dark' : 'light';
   };
   var themeButtons = document.querySelectorAll('[data-mode-toggle]');
-  var metaTheme = document.querySelector('meta[name="theme-color"]');
+  var metaThemes = document.querySelectorAll('meta[name="theme-color"]');
   var syncToggle = function () {
     var dark = currentTheme() === 'dark';
     var text = dark ? 'Helles Design einschalten' : 'Dunkles Design einschalten';
@@ -74,7 +74,7 @@
       b.setAttribute('aria-label', text);
       b.title = text;
     });
-    if (metaTheme) metaTheme.setAttribute('content', dark ? '#0B1120' : '#FFFFFF');
+    metaThemes.forEach(function (m) { m.setAttribute('content', dark ? '#0B0F1A' : '#FFFFFF'); });
   };
   themeButtons.forEach(function (b) {
     b.addEventListener('click', function () {
@@ -192,7 +192,7 @@
       if (!consent.checked) { fieldError(consent, 'Bitte setzen Sie das Häkchen bei den Datenschutzhinweisen.'); bad = bad || consent; }
       if (bad) { setMsg('Bitte prüfen Sie die markierten Angaben.', 'error'); bad.focus(); return; }
 
-      btn.disabled = true;
+      btn.disabled = true; btn.setAttribute('aria-busy', 'true');
       setMsg('Anfrage wird gesendet …', '');
       var data = new FormData(form);
       // Spamschutz verlangt mind. 3 s zwischen Laden und Absenden: bei schnellem Ausfüllen still abwarten statt Fehler zu zeigen
@@ -208,7 +208,7 @@
           else setMsg((j && j.message) || 'Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie mir eine E-Mail.', 'error');
         })
         .catch(function () { setMsg('Keine Verbindung zum Server. Bitte versuchen Sie es erneut oder schreiben Sie mir eine E-Mail.', 'error'); })
-        .then(function () { btn.disabled = false; });
+        .then(function () { btn.disabled = false; btn.setAttribute('aria-busy', 'false'); });
     });
   }
   /* ---------- Eigene Besucherstatistik (ohne Cookies, ohne IP, ohne Kennung) ---------- */
