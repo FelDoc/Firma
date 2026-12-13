@@ -139,44 +139,53 @@ def block():
     items = '\n'.join(_item(c, i == 0) for i, c in enumerate(CALLS))
     views = '\n'.join(_view(c, i == 0, c['id'] in female) for i, c in enumerate(CALLS))
     logo = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0F2A44"/><path d="M10 34 L21 24 L32 34 V47 H10 Z" fill="#14B8A6"/><path d="M38.5 26.6 A7 7 0 0 1 38.5 37.4" fill="none" stroke="#FFF" stroke-width="5" stroke-linecap="round"/><path d="M43 21.3 A14 14 0 0 1 43 42.7" fill="none" stroke="#FFF" stroke-width="5" stroke-linecap="round" opacity=".7"/></svg>'
-    return f'''        <div class="demo-block" id="anrufe">
-          <div class="section-head split">
-            <div>
-              <h2>Ein Tag am Telefon mit Nalvo</h2>
-              <p>Jeder Anruf landet mit Gesprächsverlauf und fertiger Notiz in der Übersicht. Termine sind eingetragen, Rückrufe geplant, Dringendes wurde durchgestellt. Klicken Sie sich durch das Beispiel.</p>
-            </div>
-            <a class="text-link" href="../sprechtest/"><span>Typische Sätze im Sprechtest anhören</span>{I['arrow']}</a>
+    return f'''    <section class="section alt calls-band" id="anrufe" aria-labelledby="anrufe-t">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="anrufe-t">Ein Tag am Telefon mit Nalvo</h2>
+          <p>Jeder Anruf landet mit Gesprächsverlauf und fertiger Notiz in der Übersicht. Termine sind eingetragen, Rückrufe geplant, Dringendes wurde durchgestellt. Klicken Sie sich durch das Beispiel.</p>
+          <a class="text-link" href="../sprechtest/"><span>Typische Sätze im Sprechtest anhören</span>{I['arrow']}</a>
+        </div>
+        <div class="app mail-app call-app" id="call-app" data-inbox data-pace="1000">
+          <div class="app-bar" aria-hidden="true">
+            <div class="app-title">{logo}Nalvo · Anrufe heute</div>
+            <div class="app-status"><span class="live-dot"></span><span class="long">Beispiel mit Musterdaten</span></div>
           </div>
-          <div class="app mail-app call-app" id="call-app" data-inbox data-pace="1000">
-            <div class="app-bar" aria-hidden="true">
-                <div class="app-title">{logo}Nalvo · Anrufe heute</div>
-              <div class="app-status"><span class="live-dot"></span><span class="long">Beispiel mit Musterdaten</span></div>
-            </div>
-            <div class="mail-body">
-              <div class="mail-side">
-                <div class="mail-filters" role="group" aria-label="Anrufe filtern">
+          <div class="mail-body">
+            <div class="mail-side">
+              <div class="mail-filters" role="group" aria-label="Anrufe filtern">
 {fl}
-                </div>
-                <ul class="mail-list" aria-label="Anrufe von heute">
+              </div>
+              <ul class="mail-list" aria-label="Anrufe von heute">
 {items}
-                </ul>
-              </div>
-              <div class="mail-main">
+              </ul>
+            </div>
+            <div class="mail-main">
 {views}
-              </div>
             </div>
           </div>
-        </div>'''
+        </div>
+      </div>
+    </section>'''
 
 
 CSS = '''
 /* ---------- Anrufprotokoll-Vorschau (KI-Telefonie) ---------- */
-.demo-block { margin: clamp(80px, 10vw, 136px) 0; }
-.call-transcript { display: flex; flex-direction: column; gap: 10px; background: var(--surface-2); }
-.call-transcript .msg-row { max-width: 86%; }
-.call-transcript .bubble { font-size: 14px; }
-.call-transcript .msg-row.caller .bubble { background: var(--surface); }
+/* Gesprächsverlauf als gesetztes Protokoll wie im Hero: Sprecher in Mono am Rand, Sätze in der Serife */
+.call-transcript { display: flex; flex-direction: column; gap: 12px; padding: 18px 0; background: transparent; border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; }
+.call-transcript .msg-row { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 2px 14px; max-width: none; align-self: stretch; align-items: baseline; }
+.call-transcript .msg-row .who { margin: 0; font-size: 11.5px; }
+.call-app .call-transcript .bubble, .call-app .call-transcript .msg-row.ai .bubble { padding: 0; border: 0; border-radius: 0; background: none; color: var(--ink); font-family: var(--serif); font-size: 17px; line-height: 1.45; letter-spacing: -.003em; }
+.call-transcript .sys { align-self: flex-start; margin-left: 98px; }
+.call-transcript .mv-typing { margin: 0 0 0 98px; }
 .call-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 1100px) { .call-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 520px) { .call-facts { grid-template-columns: 1fr; } .call-transcript .msg-row { max-width: 94%; } }
+@media (max-width: 520px) {
+  .call-facts { grid-template-columns: 1fr; }
+  .call-transcript .msg-row { grid-template-columns: 1fr; }
+  .call-transcript .sys, .call-transcript .mv-typing { margin-left: 0; }
+  .call-app .app-bar { flex-wrap: wrap; gap: 4px 14px; padding: 10px 14px; }
+  .call-app .app-status { margin-left: 0; }
+  .call-app .app-status span.long { display: inline; }
+}
 '''

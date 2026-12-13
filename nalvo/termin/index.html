@@ -78,43 +78,57 @@
 
   <main id="inhalt" tabindex="-1">
     <section class="page-hero" aria-labelledby="t">
-      <div class="wrap">
+      <div class="wrap ph-grid">
         <h1 id="t" data-enter style="--e:1">Beratungstermin buchen</h1>
-        <p class="lead" data-enter style="--e:2">Wählen Sie Tag und Uhrzeit und tragen Sie Ihre Daten ein. Das Gespräch ist kostenlos und unverbindlich.</p>
-        <ul class="meet" data-enter style="--e:3">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>45 Minuten</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>per Telefon oder Video, wie Sie möchten</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>mit Felix Docter</li>
-        </ul>
+        <div class="ph-side" data-enter style="--e:2">
+          <p class="lead">Wählen Sie Tag und Uhrzeit und tragen Sie Ihre Daten ein. Das Gespräch ist kostenlos und unverbindlich.</p>
+          <ul class="meta-list">
+            <li>45 Minuten</li>
+            <li>Per Telefon oder Video, wie Sie möchten</li>
+            <li>Mit Felix Docter</li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <section class="section flush" aria-label="Terminbuchung">
+    <section class="section flush book-section" aria-label="Terminbuchung">
       <div class="wrap">
         <p class="demo-note" id="demo-note" hidden><strong>Vorschau:</strong><span>Die Termine sind Beispiele. Buchungen werden nicht gespeichert und es werden keine E-Mails verschickt.</span></p>
         <script>if (window.NALVO_CONFIG && window.NALVO_CONFIG.demo) document.getElementById('demo-note').hidden = false;</script>
-        <div class="book" id="booking-app">
-          <div>
-            <h2 class="book-step">Tag und Uhrzeit wählen</h2>
-            <div class="legend" aria-hidden="true"><span><i></i>frei</span><span><i class="sel"></i>gewählt</span><span><i class="booked"></i>belegt</span></div>
+        <div class="booker" id="booking-app">
+          <ol class="book-steps" aria-label="Ablauf der Buchung">
+            <li class="bs-day"><span aria-hidden="true">1</span>Tag</li>
+            <li class="bs-time"><span aria-hidden="true">2</span>Uhrzeit</li>
+            <li class="bs-form"><span aria-hidden="true">3</span>Ihre Angaben</li>
+          </ol>
+          <div class="book-pick">
+            <div class="book-pick-head">
+              <h2 class="book-step">Tag und Uhrzeit wählen</h2>
+              <div class="legend" aria-hidden="true"><span><i></i>frei</span><span><i class="sel"></i>gewählt</span><span><i class="booked"></i>belegt</span></div>
+            </div>
             <div class="days" id="slots" aria-live="polite">
               <p class="note">Termine werden geladen …</p>
             </div>
-            <p class="note note-mail">Lieber per E-Mail? Schreiben Sie an <a href="mailto:felixdocter@icloud.com" data-contact-mail>felixdocter@icloud.com</a> oder rufen Sie an: <a href="tel:+491605006190">+49 160 5006190</a>.</p>
+            <div class="book-info">
+              <p>Im Beratungstermin klären wir, welche Anrufe Nalvo übernehmen soll und wie es in die Abläufe Ihres Büros passt. Die Bestätigung mit Kalendereintrag kommt per E-Mail.</p>
+              <p class="note note-mail">Lieber per E-Mail? Schreiben Sie an <a href="mailto:felixdocter@icloud.com" data-contact-mail>felixdocter@icloud.com</a> oder rufen Sie an: <a href="tel:+491605006190">+49 160 5006190</a>.</p>
+            </div>
           </div>
           <div class="book-side">
-          <form class="panel book-form" id="booking-form" novalidate>
-            <h2 class="form-title">Ihre Angaben</h2>
+          <form class="book-form" id="booking-form" novalidate>
+            <h2 class="book-step">Ihre Angaben</h2>
             <p class="summary" id="b-summary">Noch kein Termin gewählt.</p>
-            <div class="field">
-              <label for="b-name">Name</label>
-              <input id="b-name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="b-name-error">
-              <p class="field-error" id="b-name-error" hidden></p>
-            </div>
-            <div class="field">
-              <label for="b-email">E-Mail</label>
-              <input id="b-email" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="b-email-error">
-              <p class="field-error" id="b-email-error" hidden></p>
+            <div class="field-row">
+              <div class="field">
+                <label for="b-name">Name</label>
+                <input id="b-name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="b-name-error">
+                <p class="field-error" id="b-name-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="b-email">E-Mail</label>
+                <input id="b-email" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="b-email-error">
+                <p class="field-error" id="b-email-error" hidden></p>
+              </div>
             </div>
             <div class="field-row">
               <div class="field">
@@ -150,10 +164,10 @@
               <span>Ich habe die <a href="../datenschutz/">Datenschutzhinweise</a> zur Kenntnis genommen. Meine Angaben werden nur zur Vereinbarung und Durchführung des Termins verwendet.</span>
             </label>
             <p class="field-error" id="b-consent-error" hidden></p>
-            <button class="btn" type="submit" id="b-submit">Termin buchen</button>
+            <button class="btn btn-lg" type="submit" id="b-submit">Termin buchen</button>
             <p class="form-msg" id="b-msg" role="status" aria-live="polite"></p>
           </form>
-          <div class="panel book-done" id="b-done" tabindex="-1" hidden>
+          <div class="book-done" id="b-done" tabindex="-1" hidden>
             <span class="done-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" opacity=".25"/><path d="m7.5 12.5 3 3 6-6.5"/></svg></span>
             <h2 id="b-done-title">Ihr Termin ist gebucht</h2>
             <p class="done-when" id="b-done-when"></p>

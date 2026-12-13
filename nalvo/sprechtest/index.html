@@ -77,48 +77,56 @@
 
   <main id="inhalt" tabindex="-1">
     <section class="page-hero" aria-labelledby="t">
-      <div class="wrap">
+      <div class="wrap ph-grid">
         <h1 id="t" data-enter style="--e:1">Sprechtest: typische Sätze anhören</h1>
-        <p class="lead" data-enter style="--e:2">Schreiben Sie einen Satz oder wählen Sie eine Vorlage. Vorgelesen wird mit einer Stimme Ihres Geräts, nicht mit der Stimme von Nalvo.</p>
+        <div class="ph-side" data-enter style="--e:2">
+          <p class="lead">Schreiben Sie einen Satz oder wählen Sie eine Vorlage. Vorgelesen wird mit einer Stimme Ihres Geräts, nicht mit der Stimme von Nalvo.</p>
+        </div>
       </div>
     </section>
 
     <section class="section flush" aria-label="Sprechtest">
       <div class="wrap">
-        <div class="speech">
-          <div class="panel" id="speech-box">
-            <div class="field">
-              <span class="label" id="tpl-label">Vorlagen</span>
-              <div class="chips" role="group" aria-labelledby="tpl-label">
-                <button class="chip" type="button" data-text="Guten Tag, Sie sprechen mit dem KI-Assistenten von Muster Immobilien. Worum geht es bei Ihrem Anruf?">Begrüßung</button>
-                <button class="chip" type="button" data-text="Vielen Dank. Ich habe den Besichtigungstermin für Donnerstag um 17:30 Uhr eingetragen. Sie erhalten gleich eine Bestätigung per E-Mail.">Terminbestätigung</button>
-                <button class="chip" type="button" data-text="Die Wohnung ist noch verfügbar. Ich schicke Ihnen das Exposé per E-Mail. Soll ich Ihnen gleich einen Besichtigungstermin anbieten?">Exposé-Anfrage</button>
-              </div>
+        <div class="console" id="speech-box" data-enter style="--e:3">
+          <div class="console-bar">
+            <span class="console-label" id="tpl-label">Vorlagen</span>
+            <div class="chips" role="group" aria-labelledby="tpl-label">
+              <button class="chip" type="button" data-text="Guten Tag, Sie sprechen mit dem KI-Assistenten von Muster Immobilien. Worum geht es bei Ihrem Anruf?">Begrüßung</button>
+              <button class="chip" type="button" data-text="Vielen Dank. Ich habe den Besichtigungstermin für Donnerstag um 17:30 Uhr eingetragen. Sie erhalten gleich eine Bestätigung per E-Mail.">Terminbestätigung</button>
+              <button class="chip" type="button" data-text="Die Wohnung ist noch verfügbar. Ich schicke Ihnen das Exposé per E-Mail. Soll ich Ihnen gleich einen Besichtigungstermin anbieten?">Exposé-Anfrage</button>
             </div>
-            <div class="field">
-              <label for="speech-text">Text zum Vorlesen</label>
-              <textarea id="speech-text" maxlength="400" rows="4">Guten Tag, hier ist der KI-Assistent von Muster Immobilien. Ich helfe Ihnen gern weiter. Möchten Sie einen Besichtigungstermin vereinbaren?</textarea>
-            </div>
-            <div class="field field-last">
-              <label for="voice-select">Stimme</label>
+          </div>
+          <div class="console-text">
+            <label class="console-label" for="speech-text">Text zum Vorlesen</label>
+            <textarea id="speech-text" maxlength="400" rows="4">Guten Tag, hier ist der KI-Assistent von Muster Immobilien. Ich helfe Ihnen gern weiter. Möchten Sie einen Besichtigungstermin vereinbaren?</textarea>
+          </div>
+          <div class="console-foot">
+            <div class="console-voice">
+              <label class="console-label" for="voice-select">Stimme</label>
               <select id="voice-select"><option value="">Standardstimme des Browsers</option></select>
             </div>
             <div class="speech-controls">
               <button class="btn" id="speak-btn" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Vorlesen</button>
               <button class="btn ghost" id="stop-btn" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Stopp</button>
-              <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             </div>
-            <p class="status-line" id="speech-msg" role="status" aria-live="polite"></p>
           </div>
-          <div class="panel">
+          <p class="status-line" id="speech-msg" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="notes">
+          <div class="note-col">
             <h2>Was Sie hier hören</h2>
             <p>Der Sprechtest zeigt, wie typische Sätze aus einem Telefonat klingen. Die Stimme kommt von Ihrem Gerät. Die Stimme, mit der Nalvo am Telefon spricht, hören Sie im Beratungstermin mit dem Thema „Demo der KI-Telefonie“.</p>
             <p>In der echten Anwendung meldet sich Nalvo mit dem Namen Ihrer Firma, führt ein vollständiges Gespräch und übergibt bei Bedarf an einen Mitarbeiter.</p>
-            <hr class="divider">
+          </div>
+          <div class="note-col">
             <h2>Welche Stimme am besten klingt</h2>
             <p>Das hängt vom Browser ab. Am natürlichsten klingen Stimmen mit „Natural“ oder „Online“ im Namen (Microsoft Edge) und „Google Deutsch“ (Chrome). Auf Apple-Geräten lassen sich in den Systemeinstellungen unter Bedienungshilfen „Premium“-Stimmen laden. Die beste verfügbare deutsche Stimme ist automatisch vorgewählt.</p>
-            <hr class="divider">
-            <p class="small">Ihr Text wird von uns nicht gespeichert. Bei Online-Stimmen kann der Browser-Hersteller den Text zur Sprachausgabe erhalten, siehe <a href="../datenschutz/#sprechtest">Datenschutz</a>.</p>
+          </div>
+          <div class="note-col">
+            <h2>Ihr Text</h2>
+            <p>Ihr Text wird von uns nicht gespeichert. Bei Online-Stimmen kann der Browser-Hersteller den Text zur Sprachausgabe erhalten, siehe <a href="../datenschutz/#sprechtest">Datenschutz</a>.</p>
           </div>
         </div>
       </div>

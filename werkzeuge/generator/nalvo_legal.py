@@ -1,17 +1,65 @@
+import re
 from nalvo_shell import page
 
 
+def _slug(text):
+    t = re.sub(r'<[^>]+>', '', text).lower()
+    for a, b in (('ä', 'ae'), ('ö', 'oe'), ('ü', 'ue'), ('ß', 'ss'), ('§', '')):
+        t = t.replace(a, b)
+    return re.sub(r'[^a-z0-9]+', '-', t).strip('-')
+
+
+def _toc(body):
+    """Vergibt Anker an die Abschnittsüberschriften (vorhandene bleiben) und baut daraus das Inhaltsverzeichnis.
+    Der Text der Rechtsseiten bleibt unverändert."""
+    items, used = [], set(re.findall(r'id="([^"]+)"', body))
+
+    def add(m):
+        attrs, label = m.group(1), m.group(2)
+        hid = re.search(r'id="([^"]+)"', attrs)
+        if hid:
+            hid = hid.group(1)
+        else:
+            hid = _slug(label) or 'abschnitt'
+            while hid in used:
+                hid += '-2'
+            used.add(hid)
+            attrs += f' id="{hid}"'
+        plain = re.sub(r'<[^>]+>', '', label)
+        num = re.match(r'^(§\s*\d+|\d+\.)\s+(.*)$', plain)
+        if num:
+            entry = f'<span class="toc-no">{num.group(1).rstrip(".")}</span>{num.group(2)}'
+        else:
+            entry = plain
+        items.append(f'<li><a href="#{hid}">{entry}</a></li>')
+        return f'<h2{attrs}>{label}</h2>'
+
+    # Überschriften in HTML-Kommentaren (z. B. vorgemerkte USt-IdNr.) bleiben unberührt
+    parts = re.split(r'(<!--.*?-->)', body, flags=re.S)
+    body = ''.join(x if x.startswith('<!--') else re.sub(r'<h2([^>]*)>(.*?)</h2>', add, x) for x in parts)
+    return body, '\n'.join('              ' + i for i in items)
+
+
 def legal(slug, title, desc, h1, body):
-    main = f'''    <section class="page-hero" aria-labelledby="t">
+    body, toc = _toc(body)
+    main = f'''    <section class="page-hero legal-hero" aria-labelledby="t">
       <div class="wrap">
         <h1 id="t">{h1}</h1>
       </div>
     </section>
-    <section class="section flush">
+    <section class="section flush legal-section">
       <div class="wrap">
+      <div class="legal-grid">
+        <nav class="legal-toc" aria-label="Inhalt dieser Seite">
+          <p class="toc-title">Inhalt</p>
+          <ol>
+{toc}
+          </ol>
+        </nav>
         <div class="legal">
 {body}
         </div>
+      </div>
       </div>
     </section>'''
     page(slug, title, desc, main)
@@ -49,7 +97,7 @@ legal('impressum', 'Impressum', 'Impressum von Nalvo, Inhaber Felix Docter, Bess
           <p>Unsere Website enthält gegebenenfalls Links zu Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Für diese Inhalte ist der jeweilige Anbieter verantwortlich. Werden uns Rechtsverletzungen bekannt, entfernen wir solche Links umgehend.</p>
 
           <h2>Schriftarten und Grafiken</h2>
-          <p>Plus Jakarta Sans, lizenziert unter der SIL Open Font License 1.1. Alle Grafiken, Symbole und nachgebauten Programmansichten auf dieser Website sind eigene Gestaltungen von Nalvo; es werden keine fremden Fotos oder Bilder verwendet.</p>
+          <p>Newsreader, Geist und Geist Mono, jeweils lizenziert unter der SIL Open Font License 1.1. Alle Grafiken, Symbole und nachgebauten Programmansichten auf dieser Website sind eigene Gestaltungen von Nalvo; es werden keine fremden Fotos oder Bilder verwendet.</p>
 
           <p class="stand">Stand: Dezember 2026</p>''')
 

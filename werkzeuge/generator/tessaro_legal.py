@@ -1,17 +1,50 @@
+import re
 from tessaro_shell import page
+
+
+def sections(body):
+    """Nur Layout: teilt den Rechtstext an jeder Überschrift h2 in Zeilen (Überschrift links, Text rechts).
+    Der Text selbst bleibt unverändert; HTML-Kommentare werden vorher geschützt, weil sie Beispiel-Überschriften enthalten."""
+    keep = []
+    def protect(m):
+        keep.append(m.group(0))
+        return f'\x00{len(keep) - 1}\x00'
+    body = re.sub(r'<!--.*?-->', protect, body, flags=re.S)
+    stand = ''
+    m = re.search(r'\n\s*(<p class="stand">.*?</p>)\s*$', body, flags=re.S)
+    if m:
+        stand, body = m.group(1), body[:m.start()]
+    out = []
+    for chunk in re.split(r'\n(?=[ \t]*<h2[ >])', body):
+        if not chunk.strip():
+            continue
+        h = re.match(r'\s*(<h2[ >].*?</h2>)(.*)$', chunk, flags=re.S)
+        if h:
+            out.append(f'''          <div class="lsec">
+            <div class="lsec-h">{h.group(1)}</div>
+            <div class="lsec-b">{h.group(2).rstrip()}
+            </div>
+          </div>''')
+        else:
+            out.append(f'''          <div class="lsec lsec-intro">
+            <div class="lsec-b">{chunk.rstrip()}
+            </div>
+          </div>''')
+    html = '\n'.join(out) + (f'\n          <div class="lsec lsec-end"><div class="lsec-b">{stand}</div></div>' if stand else '')
+    return re.sub('\x00(\\d+)\x00', lambda m: keep[int(m.group(1))], html)
 
 
 def legal(slug, title, desc, h1, lead, body):
     main = f'''    <section class="page-hero" aria-labelledby="t">
-      <div class="wrap">
-        <h1 id="t" data-enter style="--e:1">{h1}</h1>
+      <div class="wrap ph-grid">
+        <h1 id="t" data-enter style="--e:1">{h1}<span class="stone" aria-hidden="true"></span></h1>
         <p class="lead" data-enter style="--e:2">{lead}</p>
       </div>
     </section>
     <section class="section flush">
       <div class="wrap">
         <div class="legal">
-{body}
+{sections(body)}
         </div>
       </div>
     </section>'''

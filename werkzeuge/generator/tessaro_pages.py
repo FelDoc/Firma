@@ -1,34 +1,43 @@
 from tessaro_shell import I, page, CTA, closing, stones
-from tessaro_home import STYLES, browser, sample, plans, CARE, SERVICE_STONES
+from tessaro_home import STYLES, PLANS_DATA, browser, sample, SERVICE_STONES
 
 
 def checks(items):
     return '<ul class="checks">' + ''.join(f'<li>{I["check"]}<span>{t}</span></li>' for t in items) + '</ul>'
 
 
-def hero(kicker, h1, lead, extra=''):
+def hero(h1, lead, extra=''):
+    """Seitenkopf aller Unterseiten: Überschrift links, Satz rechts, feine Spaltenlinien wie im Hero der Startseite."""
     return f'''    <section class="page-hero" aria-labelledby="t">
-      <div class="wrap">
+      <div class="wrap ph-grid">
         <h1 id="t" data-enter style="--e:1">{h1}</h1>
         <p class="lead" data-enter style="--e:2">{lead}</p>{extra}
       </div>
     </section>'''
 
 
+def page_index(items):
+    """Sprungmarken unter dem Seitenkopf (Stein-Index statt Nummern)."""
+    links = ''.join(f'<li><a href="#{a}">{stones(on, (), cls="pi-glyph")}<span>{t}</span>{I["arrow"]}</a></li>' for a, t, on in items)
+    return f'''
+        <nav class="ph-index" aria-label="Auf dieser Seite" data-enter style="--e:3"><ul>{links}</ul></nav>'''
+
+
 # ---------------- Leistungen ----------------
 details = [
-    ('webdesign', '01', 'Webdesign', 'Ein Design, das zu Ihrer Marke passt.', 'Ich gestalte keine Vorlage, sondern Ihre Website. Farben, Schriften und Bildsprache werden auf Ihr Unternehmen und Ihre Zielgruppe abgestimmt, damit Besucher sofort verstehen, wofür Sie stehen.',
+    ('webdesign', 'Webdesign', 'Ein Design, das zu Ihrer Marke passt.', 'Ich gestalte keine Vorlage, sondern Ihre Website. Farben, Schriften und Bildsprache werden auf Ihr Unternehmen und Ihre Zielgruppe abgestimmt, damit Besucher sofort verstehen, wofür Sie stehen.',
      ['Individuelles Layout statt Baukasten', 'Auswahl aus sechs Design-Stilen als Ausgangspunkt', 'Entwurf zur Abstimmung vor der Umsetzung', 'Optimiert für Smartphone, Tablet und Desktop'], *SERVICE_STONES['webdesign']),
-    ('entwicklung', '02', 'Entwicklung', 'Technisch sauber umgesetzt.', 'Ich setze Ihr Design technisch sauber um. Kurze Ladezeiten, klare Struktur und moderne Technik sorgen dafür, dass Ihre Website im Alltag einfach funktioniert.',
+    ('entwicklung', 'Entwicklung', 'Technisch sauber umgesetzt.', 'Ich setze Ihr Design technisch sauber um. Kurze Ladezeiten, klare Struktur und moderne Technik sorgen dafür, dass Ihre Website im Alltag einfach funktioniert.',
      ['Responsive Umsetzung für alle Geräte', 'Kurze Ladezeiten und saubere Struktur', 'Kontaktformulare und Terminbuchung', 'Einfache Pflege von Inhalten'], *SERVICE_STONES['entwicklung']),
-    ('seo', '03', 'SEO & Sichtbarkeit', 'Gefunden werden, wo Kunden suchen.', 'Eine Website hilft nur, wenn Kunden sie finden. Ich lege das technische Fundament, damit Google Ihre Seite versteht und Ihre Kunden Sie in der Region finden.',
+    ('seo', 'SEO & Sichtbarkeit', 'Gefunden werden, wo Kunden suchen.', 'Eine Website hilft nur, wenn Kunden sie finden. Ich lege das technische Fundament, damit Google Ihre Seite versteht und Ihre Kunden Sie in der Region finden.',
      ['Technische SEO-Grundoptimierung', 'Seitentitel, Beschreibungen und Struktur', 'Google-Unternehmensprofil einrichten', 'Einbindung von Google Maps und Bewertungen'], *SERVICE_STONES['seo']),
-    ('hosting', '04', 'Hosting & Pflege', 'Updates, Backups und Änderungen in einer Hand.', 'Auch nach dem Livegang bleibe ich Ihr Ansprechpartner. Updates, Sicherheit, Backups und kleine Änderungen übernehme ich für Sie, für 49 € im Monat, monatlich kündbar.',
+    ('hosting', 'Hosting & Pflege', 'Updates, Backups und Änderungen in einer Hand.', 'Auch nach dem Livegang bleibe ich Ihr Ansprechpartner. Updates, Sicherheit, Backups und kleine Änderungen übernehme ich für Sie, für 49 € im Monat, monatlich kündbar.',
      ['Hosting auf Servern in Deutschland', 'Regelmäßige Updates und Backups', 'SSL-Zertifikat inklusive', 'Kleine Textänderungen auf Zuruf'], *SERVICE_STONES['hosting']),
 ]
+# Das T entsteht Stein für Stein; bei Hosting & Pflege ist es vollständig, mit dem einzigen orangenen Stein der Seite.
 det = '\n'.join(f'''        <article class="detail" id="{a}" aria-labelledby="{a}-t">
-          <div class="num">{n}{stones(on, orr)}</div>
-          <div>
+          {stones(on, orr, cls='d-glyph')}
+          <div class="d-main">
             <h2 id="{a}-t">{t}</h2>
             <p class="sub">{sub}</p>
             <p class="body">{body}</p>
@@ -37,27 +46,34 @@ det = '\n'.join(f'''        <article class="detail" id="{a}" aria-labelledby="{a
             <h3>Das ist enthalten</h3>
             {checks(items)}
           </div>
-        </article>''' for a, n, t, sub, body, items, on, orr in details)
+        </article>''' for a, t, sub, body, items, on, orr in details)
 
-LEISTUNGEN = hero('Leistungen', 'Was zu einer guten Website gehört', 'Von der ersten Skizze bis zur laufenden Betreuung: Bei Tessaro bekommen Sie Design, Technik und Sichtbarkeit aus einer Hand, mit einem festen Ansprechpartner.') + f'''
+idx = page_index([(a, t, tuple(on) + tuple(orr)) for a, t, sub, body, items, on, orr in details])
+
+extras = [
+    ((0, 1, 3, 4, 8), 'Logo & Branding', 'Logo, Farben und Schriften als einheitliches Erscheinungsbild, für Website, Visitenkarte und Briefpapier.'),
+    ((0, 1, 2, 3, 6), 'Texte für Ihre Website', 'Verständliche Texte, die Ihre Leistungen klar erklären und auch für Google funktionieren.'),
+    ((2, 3, 4, 5), 'Relaunch', 'Ihre bestehende Website modernisieren: Die Inhalte bleiben, der Auftritt wird neu.'),
+]
+ext = '\n'.join(f'''          <li class="extra">{stones(on, (), cls='glyph')}<h3>{t}</h3><p>{d}</p></li>''' for on, t, d in extras)
+
+LEISTUNGEN = hero('Was zu einer guten Website gehört', 'Von der ersten Skizze bis zur laufenden Betreuung: Bei Tessaro bekommen Sie Design, Technik und Sichtbarkeit aus einer Hand, mit einem festen Ansprechpartner.', idx) + f'''
 
     <section class="section flush" aria-label="Die vier Leistungen">
-      <div class="wrap">
+      <div class="wrap details">
 {det}
       </div>
     </section>
 
     <section class="section alt" aria-labelledby="extra-title">
       <div class="wrap">
-        <div class="section-head">
+        <div class="sec-head">
           <h2 id="extra-title">Auf Wunsch noch mehr</h2>
           <p>Einzeln buchbar oder als Teil Ihres Pakets. Der Preis steht im Angebot, bevor ich anfange.</p>
         </div>
-        <div class="extras">
-          <article class="extra">{stones((0, 1, 3, 4, 8), ())}<h3>Logo & Branding</h3><p>Logo, Farben und Schriften als einheitliches Erscheinungsbild, für Website, Visitenkarte und Briefpapier.</p></article>
-          <article class="extra">{stones((0, 1, 2, 3, 6), ())}<h3>Texte für Ihre Website</h3><p>Verständliche Texte, die Ihre Leistungen klar erklären und auch für Google funktionieren.</p></article>
-          <article class="extra">{stones((2, 3, 4, 5), ())}<h3>Relaunch</h3><p>Ihre bestehende Website modernisieren: Die Inhalte bleiben, der Auftritt wird neu.</p></article>
-        </div>
+        <ul class="extra-list">
+{ext}
+        </ul>
       </div>
     </section>
 
@@ -69,30 +85,59 @@ page('leistungen', 'Leistungen: Webdesign, Entwicklung, SEO, Hosting',
 
 
 # ---------------- Pakete ----------------
-PAKETE = hero('Pakete & Preise', 'Klare Pakete. Keine Überraschungen.', 'Wählen Sie das Paket, das zu Ihrem Vorhaben passt. Jedes Projekt startet mit einem kostenlosen Erstgespräch und einem festen Angebot.') + f'''
+def plan_cards():
+    out = []
+    for pid, name, tag, price, items, dur, feat in PLANS_DATA:
+        lis = ''.join(f'<li>{I["check"]}<span>{t}</span></li>' for t in items)
+        # „ab“ kleiner setzen, der Betrag bleibt die große Zahl
+        amount = f'<span class="from">ab</span> {price[3:]}' if price.startswith('ab ') else price
+        badge = '<p class="badge"><span class="stone" aria-hidden="true"></span>Meine Empfehlung</p>' if feat else ''
+        btn = 'btn' if feat else 'btn btn-quiet'
+        out.append(f'''          <article class="plan{' featured' if feat else ''}" aria-labelledby="plan-{pid}">
+            <div class="plan-top"><h2 id="plan-{pid}">{name}</h2>{badge}</div>
+            <p class="tagline">{tag}</p>
+            <p class="price"><b>{amount}</b><small>einmalig, netto</small></p>
+            <ul class="plan-list">{lis}</ul>
+            <p class="duration">{I['clock']}<span>{dur}</span></p>
+            <a class="{btn}" href="{{P}}kontakt/?paket={pid}">{name} anfragen {I['arrow']}</a>
+          </article>''')
+    return '\n'.join(out)
+
+
+faq = [
+    ('Wie lange dauert es, bis meine Website online ist?', 'Beim Start-Paket rund 2 Wochen, bei Business etwa 3 bis 4 Wochen. Premium hängt vom Umfang ab. Einen verbindlichen Zeitplan erhalten Sie nach dem Erstgespräch.'),
+    ('Was muss ich selbst liefern?', 'Idealerweise Ihr Logo, Bilder und Informationen zu Ihrem Angebot. Fehlt etwas, helfe ich mit Texten, Bildauswahl oder Branding.'),
+    ('Kann ich die Website später selbst bearbeiten?', 'Ja. Auf Wunsch zeige ich Ihnen, wie Sie Texte und Bilder selbst ändern. Oder ich übernehme das im Paket Hosting & Pflege.'),
+    ('Gibt es versteckte Kosten?', 'Nein. Sie erhalten vorab ein festes Angebot. Laufende Kosten entstehen nur für Hosting und Pflege, wenn Sie das möchten.'),
+    ('Wem gehört die fertige Website?', 'Mit der vollständigen Zahlung erhalten Sie das zeitlich und räumlich unbeschränkte Recht, Ihre Website für eigene Zwecke zu nutzen und zu ändern (<a href="../agb/">AGB</a> § 7).'),
+    ('Was passiert, wenn ich ein Projekt abbreche?', 'Sie können bis zur Abnahme jederzeit kündigen. Berechnet werden nur die bis dahin erbrachten Leistungen; ist die Anzahlung höher, erhalten Sie den Rest zurück (<a href="../agb/">AGB</a> § 6).'),
+    ('Kann ich Hosting & Pflege kündigen und die Website behalten?', 'Ja. Hosting & Pflege ist mit einer Frist von einem Monat zum Monatsende kündbar. Auf Wunsch erhalten Sie danach die Website-Dateien, zum Beispiel für einen anderen Hoster (<a href="../agb/">AGB</a> § 8).'),
+]
+faq_html = '\n'.join(f'          <div><dt>{q}</dt><dd>{a}</dd></div>' for q, a in faq)
+
+PAKETE = hero('Klare Pakete. Keine Überraschungen.', 'Wählen Sie das Paket, das zu Ihrem Vorhaben passt. Jedes Projekt startet mit einem kostenlosen Erstgespräch und einem festen Angebot.') + f'''
 
     <section class="section flush" aria-label="Pakete">
       <div class="wrap">
         <div class="plans">
-{plans('h2')}
+{plan_cards()}
         </div>
-{CARE.replace('<h3>Hosting', '<h2 class="care-title">Hosting').replace('Pflege</h3>', 'Pflege</h2>')}
+        <div class="care" id="pflege">
+          <div class="care-head"><h2 class="care-title">Hosting & Pflege</h2><p>Für jede Website, auch nachträglich. Monatlich kündbar.</p></div>
+          <ul class="care-list"><li>Hosting in Deutschland</li><li>Updates</li><li>Backups</li><li>SSL-Zertifikat</li><li>Kleine Änderungen</li></ul>
+          <p class="price"><b>49 €</b><small>pro Monat, netto</small></p>
+        </div>
+        <p class="fine">Alle Preise netto zzgl. gesetzlicher Umsatzsteuer. Das Angebot richtet sich ausschließlich an Unternehmer. Es gelten die <a href="{{P}}agb/">AGB</a>.</p>
       </div>
     </section>
 
     <section class="section alt" aria-labelledby="faq-title">
       <div class="wrap">
-        <div class="section-head">
+        <div class="sec-head">
           <h2 id="faq-title">Gut zu wissen</h2>
         </div>
         <dl class="faq">
-          <div><dt>Wie lange dauert es, bis meine Website online ist?</dt><dd>Beim Start-Paket rund 2 Wochen, bei Business etwa 3 bis 4 Wochen. Premium hängt vom Umfang ab. Einen verbindlichen Zeitplan erhalten Sie nach dem Erstgespräch.</dd></div>
-          <div><dt>Was muss ich selbst liefern?</dt><dd>Idealerweise Ihr Logo, Bilder und Informationen zu Ihrem Angebot. Fehlt etwas, helfe ich mit Texten, Bildauswahl oder Branding.</dd></div>
-          <div><dt>Kann ich die Website später selbst bearbeiten?</dt><dd>Ja. Auf Wunsch zeige ich Ihnen, wie Sie Texte und Bilder selbst ändern. Oder ich übernehme das im Paket Hosting & Pflege.</dd></div>
-          <div><dt>Gibt es versteckte Kosten?</dt><dd>Nein. Sie erhalten vorab ein festes Angebot. Laufende Kosten entstehen nur für Hosting und Pflege, wenn Sie das möchten.</dd></div>
-          <div><dt>Wem gehört die fertige Website?</dt><dd>Mit der vollständigen Zahlung erhalten Sie das zeitlich und räumlich unbeschränkte Recht, Ihre Website für eigene Zwecke zu nutzen und zu ändern (<a href="../agb/">AGB</a> § 7).</dd></div>
-          <div><dt>Was passiert, wenn ich ein Projekt abbreche?</dt><dd>Sie können bis zur Abnahme jederzeit kündigen. Berechnet werden nur die bis dahin erbrachten Leistungen; ist die Anzahlung höher, erhalten Sie den Rest zurück (<a href="../agb/">AGB</a> § 6).</dd></div>
-          <div><dt>Kann ich Hosting & Pflege kündigen und die Website behalten?</dt><dd>Ja. Hosting & Pflege ist mit einer Frist von einem Monat zum Monatsende kündbar. Auf Wunsch erhalten Sie danach die Website-Dateien, zum Beispiel für einen anderen Hoster (<a href="../agb/">AGB</a> § 8).</dd></div>
+{faq_html}
         </dl>
       </div>
     </section>
@@ -105,55 +150,88 @@ page('pakete', 'Pakete & Preise',
 
 
 # ---------------- Portfolio ----------------
-gal = '\n'.join(f'''          <figure>
-            {browser(sample(sid, h, s, full=True))}
-            <figcaption>
-              <div class="meta"><h3>{name}</h3><span class="fit">Ideal für: {fit}</span></div>
-              <p class="desc">{d}</p>
-            </figcaption>
-          </figure>''' for sid, name, fit, dot, h, s, d in STYLES)
+# Die sechs Stile als große typografische Liste zwischen Haarlinien, jeder mit großer Browser-Vorschau
+# und einem Musterblatt. Schrift, Ecken und Farben entsprechen den Stil-Definitionen in style.css (.sv[data-style])
+# und den Farbfeldern des Stil-Wählers in main.js.
+SPEC = {
+    'minimal': ('instrument', 'Instrument Sans', 'leicht gerundet', ['#FFFFFF', '#3355FF', '#F1F5F9', '#0F172A']),
+    'bold': ('bricolage-caps', 'Bricolage Grotesque, Versalien', 'eckig', ['#FF8A3D', '#0F172A', '#0F172A', '#0F172A']),
+    'dark': ('bricolage', 'Bricolage Grotesque', 'gerundet', ['#0B1020', '#22D3EE', '#1E293B', '#E2E8F0']),
+    'editorial': ('fraunces', 'Fraunces', 'eckig', ['#F6F1E9', '#9A3412', '#E7DFD3', '#1C1917']),
+    'playful': ('bricolage', 'Bricolage Grotesque', 'stark gerundet', ['#EEF2FF', '#7C3AED', '#C7D2FE', '#1E1B4B']),
+    'luxury': ('fraunces-i', 'Fraunces kursiv', 'fast eckig', ['#111111', '#C8A96A', '#262320', '#F5F0E6']),
+}
 
-PORTFOLIO = hero('Portfolio', 'Ein Look für jede Marke', 'Jede Website von Tessaro ist ein Unikat. Hier sehen Sie die sechs Design-Richtungen, mit denen ich in den Entwurf starte. Im Projekt kombiniere ich sie mit Ihren Farben, Ihrem Logo und Ihren Inhalten.') + f'''
+
+def spec(sid, fit):
+    fk, font, corners, colors = SPEC[sid]
+    # Farben ohne Wiederholung (Bold & Laut nutzt Ink dreimal)
+    uniq = list(dict.fromkeys(colors))
+    sw = ''.join(f'<span><i style="background:{c}"></i><small>{c}</small></span>' for c in uniq)
+    return f'''<dl class="sr-spec">
+                <div><dt>Ideal für</dt><dd>{fit}</dd></div>
+                <div><dt>Schrift</dt><dd class="sr-font f-{fk}">{font}</dd></div>
+                <div><dt>Ecken</dt><dd>{corners}</dd></div>
+                <div><dt>Farben</dt><dd><span class="palette">{sw}</span></dd></div>
+              </dl>'''
+
+
+rows = '\n'.join(f'''          <li class="style-row" id="stil-{sid}">
+            <h3>{name}</h3>
+            <div class="sr-body">
+              {browser(sample(sid, h, s, full=True))}
+              <div class="sr-side">
+                <p class="sr-desc">{d}</p>
+              {spec(sid, fit)}
+              </div>
+            </div>
+          </li>''' for sid, name, fit, dot, h, s, d in STYLES)
+
+PORTFOLIO = hero('Ein Look für jede Marke', 'Jede Website von Tessaro ist ein Unikat. Hier sehen Sie die sechs Design-Richtungen, mit denen ich in den Entwurf starte. Im Projekt kombiniere ich sie mit Ihren Farben, Ihrem Logo und Ihren Inhalten.') + f'''
 
     <section class="section flush" aria-labelledby="stile-title">
       <div class="wrap">
         <h2 id="stile-title" class="sr-only">Die sechs Design-Stile</h2>
-        <div class="gallery">
-{gal}
-        </div>
+        <ul class="style-list">
+{rows}
+        </ul>
       </div>
     </section>
 
     <section class="section alt" aria-labelledby="ref-title">
       <div class="wrap">
-        <div class="empty-state">
-          {stones((0, 1, 4), (2,))}
-          <div>
-            <h2 id="ref-title">Erste Kundenprojekte folgen</h2>
+        <div class="projects-next">
+          {stones((0, 1, 4), (2,), cls='pn-glyph')}
+          <h2 id="ref-title">Erste Kundenprojekte folgen</h2>
+          <div class="pn-side">
             <p>Tessaro ist neu. Sobald die ersten Websites online sind und die Kunden zustimmen, zeige ich sie hier mit Ausgangslage, Umsetzung und Ergebnis.</p>
+            <a class="btn btn-quiet" href="../kontakt/">{CTA} {I['arrow']}</a>
           </div>
-          <a class="btn" href="../kontakt/">{CTA} {I['arrow']}</a>
         </div>
         <!--
           Vorbereitete Projektkarten. Zum Einblenden diesen Kommentar entfernen,
           Screenshot unter assets/projekte/ ablegen und Texte ersetzen.
           Nur mit Zustimmung des Kunden veröffentlichen (siehe AGB § 11).
+          Die Karten nutzen dieselbe Liste wie die Stile oben.
 
-        <div class="gallery" style="margin-top:48px">
-          <figure>
-            <div class="browser">
-              <div class="browser-bar" aria-hidden="true"><div class="dots"><i></i><i></i><i></i></div><div class="url">kunde-domain.de</div></div>
-              <img src="../assets/projekte/projekt-1.webp" alt="Startseite der Website von KUNDENNAME" width="1200" height="788" loading="lazy">
+        <ul class="style-list projects">
+          <li class="style-row">
+            <h3>KUNDENNAME</h3>
+            <div class="sr-body">
+              <div class="browser">
+                <div class="browser-bar" aria-hidden="true"><div class="dots"><i></i><i></i><i></i></div><div class="url">kunde-domain.de</div></div>
+                <img src="../assets/projekte/projekt-1.webp" alt="Startseite der Website von KUNDENNAME" width="1200" height="788" loading="lazy">
+              </div>
+              <div class="sr-side">
+                <p class="sr-desc">Ausgangslage, was umgesetzt wurde, Ergebnis in zwei Sätzen.</p>
+                <dl class="sr-spec"><div><dt>Branche</dt><dd>BRANCHE</dd></div><div><dt>Paket</dt><dd>Business</dd></div></dl>
+              </div>
             </div>
-            <figcaption>
-              <div class="meta"><h3>KUNDENNAME</h3><span class="fit">BRANCHE · Paket Business</span></div>
-              <p class="desc">Ausgangslage, was umgesetzt wurde, Ergebnis in zwei Sätzen.</p>
-            </figcaption>
-          </figure>
-          <figure>
+          </li>
+          <li class="style-row">
             ... zweite Projektkarte wie oben ...
-          </figure>
-        </div>
+          </li>
+        </ul>
         -->
       </div>
     </section>
@@ -166,7 +244,17 @@ page('portfolio', 'Portfolio: sechs Design-Stile',
 
 
 # ---------------- Über mich (Ordner bleibt ueber-uns/) ----------------
-UEBER = hero('Über mich', 'Ein Ansprechpartner, vom ersten Gespräch bis nach dem Livegang', 'Tessaro ist die Webdesign-Agentur von Felix Docter in Bessenbach: moderne Websites, klare Beratung und feste Preise.') + f'''
+SAME = ' class="same"'
+word = ''.join(f'<span{SAME if i < 4 else ""}>{c}</span>' for i, c in enumerate('tessera'))
+values = [
+    ((4,), 'Persönlich', 'Ein fester Ansprechpartner statt Ticketsystem.'),
+    ((1, 4), 'Ehrlich', 'Feste Preise und klare Empfehlungen, auch wenn die mal „weniger“ lautet.'),
+    ((1, 4, 7), 'Modern', 'Aktuelles Design und Technik nach heutigem Stand, auf kurze Ladezeiten ausgelegt.'),
+    ((0, 1, 2, 4, 7), 'Durchdacht', 'Jedes Element hat einen Zweck: Ihre Besucher zu Kunden zu machen.'),
+]
+vals = '\n'.join(f'          <li>{stones(on, (), cls="glyph")}<h3>{t}</h3><p>{d}</p></li>' for on, t, d in values)
+
+UEBER = hero('Ein Ansprechpartner, vom ersten Gespräch bis nach dem Livegang', 'Tessaro ist die Webdesign-Agentur von Felix Docter in Bessenbach: moderne Websites, klare Beratung und feste Preise.') + f'''
 
     <section class="section flush" aria-labelledby="founder-title">
       <div class="wrap founder">
@@ -177,12 +265,12 @@ UEBER = hero('Über mich', 'Ein Ansprechpartner, vom ersten Gespräch bis nach d
           -->
           <div class="grid9" aria-hidden="true"><i class="b"></i><i class="b"></i><i class="o"></i><i></i><i class="b"></i><i></i><i></i><i class="b"></i><i></i></div>
         </div>
-        <div>
+        <div class="founder-text">
           <h2 id="founder-title">Felix Docter</h2>
-          <p>Tessaro ist die Webdesign-Agentur von Felix Docter in Bessenbach. Bei Tessaro sprechen Sie vom Erstgespräch bis zur Pflege nach dem Livegang mit derselben Person, ohne Ticketsystem und ohne Weiterreichen.</p>
-          <!-- Persönlicher Text von Felix (2–3 Sätze), z. B.: warum Tessaro gegründet wurde,
+          <p>Ich gestalte und entwickle individuelle Websites für Unternehmen. Bei mir sprechen Sie vom Erstgespräch bis zur Pflege nach dem Livegang mit derselben Person, ohne Ticketsystem und ohne Weiterreichen.</p>
+          <!-- [TODO: Persönlicher Text von Felix (2–3 Sätze), z. B.: warum Tessaro gegründet wurde,
                was an typischen Websites stört und was Tessaro besser machen will.
-               Hier als <p>…</p> einfügen. -->
+               Hier als <p>…</p> einfügen.] -->
           <ul class="facts">
             <li>Sitz in Bessenbach</li>
             <li>Fester Ansprechpartner</li>
@@ -194,9 +282,10 @@ UEBER = hero('Über mich', 'Ein Ansprechpartner, vom ersten Gespräch bis nach d
 
     <section class="section alt" aria-labelledby="name-title">
       <div class="wrap name-story">
-        <p class="word" aria-hidden="true"><span>tess</span>era<small>lateinisch: der Mosaikstein</small></p>
-        <div>
-          <h2 id="name-title">Woher der Name kommt</h2>
+        <p class="word" aria-hidden="true">{word}</p>
+        <p class="word-note" aria-hidden="true">lateinisch: der Mosaikstein</p>
+        <h2 id="name-title">Woher der Name kommt</h2>
+        <div class="name-text">
           <p>Der Name Tessaro kommt von „tessera“, dem lateinischen Wort für Mosaikstein.</p>
           <p>Genau so arbeite ich: Jedes Detail ist ein Stein, die Schrift, der Text, das Foto, die Ladezeit. Erst zusammen ergibt sich das Bild, Ihre Website. Deshalb besteht auch das Zeichen von Tessaro aus neun Steinen, fünf davon bilden ein T.</p>
         </div>
@@ -205,15 +294,12 @@ UEBER = hero('Über mich', 'Ein Ansprechpartner, vom ersten Gespräch bis nach d
 
     <section class="section" aria-labelledby="werte-title">
       <div class="wrap">
-        <div class="section-head">
+        <div class="sec-head">
           <h2 id="werte-title">Wofür Tessaro steht</h2>
         </div>
-        <div class="values">
-          <article class="value">{stones((4,), ())}<h3>Persönlich</h3><p>Ein fester Ansprechpartner statt Ticketsystem.</p></article>
-          <article class="value">{stones((0, 1, 2, 4, 7), ())}<h3>Ehrlich</h3><p>Feste Preise und klare Empfehlungen, auch wenn die mal „weniger“ lautet.</p></article>
-          <article class="value">{stones((0, 1, 4, 7), (2,))}<h3>Modern</h3><p>Aktuelles Design und Technik nach heutigem Stand, auf kurze Ladezeiten ausgelegt.</p></article>
-          <article class="value">{stones((0, 1, 2, 3, 4, 5, 6, 7), (8,))}<h3>Durchdacht</h3><p>Jedes Element hat einen Zweck: Ihre Besucher zu Kunden zu machen.</p></article>
-        </div>
+        <ul class="values">
+{vals}
+        </ul>
       </div>
     </section>
 
@@ -225,11 +311,11 @@ page('ueber-uns', 'Über mich',
 
 
 # ---------------- Kontakt ----------------
-KONTAKT = hero('Kontakt', 'Erzählen Sie mir von Ihrem Projekt', 'Kostenloses Erstgespräch, unverbindlich und auf Augenhöhe. Ich melde mich werktags innerhalb von 24 Stunden.') + f'''
+KONTAKT = hero('Erzählen Sie mir von Ihrem Projekt', 'Kostenloses Erstgespräch, unverbindlich und auf Augenhöhe. Ich melde mich werktags innerhalb von 24 Stunden.') + f'''
 
     <section class="section flush" aria-label="Anfrage">
       <div class="wrap contact">
-        <div class="panel">
+        <div class="form-panel">
           <form id="contact-form" action="../kontakt.php" method="post" novalidate>
             <h2 class="form-title">Projektanfrage</h2>
             <div class="field-row">
@@ -274,40 +360,42 @@ KONTAKT = hero('Kontakt', 'Erzählen Sie mir von Ihrem Projekt', 'Kostenloses Er
               <input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off">
             </div>
             <input type="hidden" name="ts" id="c-ts" value="">
-            <label class="check" for="c-business">
-              <input id="c-business" name="business" type="checkbox" value="1" required aria-describedby="c-business-error">
-              <span>Ich frage als Unternehmer im Sinne von § 14 BGB an (gewerblich oder freiberuflich), nicht als Verbraucher.</span>
-            </label>
-            <p class="field-error" id="c-business-error" hidden></p>
-            <label class="check" for="c-consent">
-              <input id="c-consent" name="consent" type="checkbox" value="1" required aria-describedby="c-consent-error">
-              <span>Ich habe die <a href="../datenschutz/">Datenschutzhinweise</a> zur Kenntnis genommen. Meine Angaben werden nur zur Bearbeitung meiner Anfrage verwendet.</span>
-            </label>
-            <p class="field-error" id="c-consent-error" hidden></p>
-            <div class="btn-row form-actions"><button class="btn" id="c-submit" type="submit">Anfrage senden {I['arrow']}</button></div>
+            <div class="form-checks">
+              <label class="check" for="c-business">
+                <input id="c-business" name="business" type="checkbox" value="1" required aria-describedby="c-business-error">
+                <span>Ich frage als Unternehmer im Sinne von § 14 BGB an (gewerblich oder freiberuflich), nicht als Verbraucher.</span>
+              </label>
+              <p class="field-error" id="c-business-error" hidden></p>
+              <label class="check" for="c-consent">
+                <input id="c-consent" name="consent" type="checkbox" value="1" required aria-describedby="c-consent-error">
+                <span>Ich habe die <a href="../datenschutz/">Datenschutzhinweise</a> zur Kenntnis genommen. Meine Angaben werden nur zur Bearbeitung meiner Anfrage verwendet.</span>
+              </label>
+              <p class="field-error" id="c-consent-error" hidden></p>
+            </div>
+            <div class="btn-row form-actions"><button class="btn btn-lg" id="c-submit" type="submit">Anfrage senden {I['arrow']}</button></div>
             <p class="form-msg" id="c-msg" role="status" aria-live="polite"></p>
           </form>
           <div class="form-success" id="contact-success" tabindex="-1" hidden>
-            {stones((0, 1, 4, 7), (2,), cls='', label=None).replace('<svg ', '<svg width="56" height="56" ')}
+            {stones((0, 1, 4, 7), (2,), cls='success-glyph')}
             <h2>Vielen Dank für Ihre Anfrage.</h2>
             <p>Ich melde mich werktags innerhalb von 24 Stunden. Eine Eingangsbestätigung ist unterwegs in Ihr Postfach.</p>
           </div>
         </div>
         <div class="side">
-          <div class="panel">
+          <div class="side-block">
             <h2>Direkter Draht</h2>
             <ul class="contact-list">
               <li><span class="ic">{I['mail']}</span><span><small>E-Mail</small><a href="mailto:felixdocter@icloud.com">felixdocter@icloud.com</a></span></li>
               <li><span class="ic">{I['phone']}</span><span><small>Telefon</small><a href="tel:+491605006190">+49 160 5006190</a></span></li>
-              <li><span class="ic">{I['pin']}</span><span><small>Standort</small>Bessenbach</span></li>
+              <li><span class="ic">{I['pin']}</span><span><small>Standort</small><b>Bessenbach</b></span></li>
             </ul>
           </div>
-          <div class="panel">
+          <div class="side-block">
             <h2>So geht es weiter</h2>
             <ol class="next-steps">
-              <li><span><b>Ich melde mich</b><span>werktags innerhalb von 24 Stunden, und wir vereinbaren einen Termin.</span></span></li>
-              <li><span><b>Erstgespräch</b><span>Wir klären Ziele, Umfang und Stil. Kostenlos und unverbindlich.</span></span></li>
-              <li><span><b>Festes Angebot</b><span>Sie erhalten ein Angebot mit festem Preis und Zeitplan.</span></span></li>
+              <li><span class="steps" aria-hidden="true"><i></i><i></i><i></i></span><span><b>Ich melde mich</b><span>werktags innerhalb von 24 Stunden, und wir vereinbaren einen Termin.</span></span></li>
+              <li><span class="steps" aria-hidden="true"><i></i><i></i><i></i></span><span><b>Erstgespräch</b><span>Wir klären Ziele, Umfang und Stil. Kostenlos und unverbindlich.</span></span></li>
+              <li><span class="steps" aria-hidden="true"><i></i><i></i><i></i></span><span><b>Festes Angebot</b><span>Sie erhalten ein Angebot mit festem Preis und Zeitplan.</span></span></li>
             </ol>
           </div>
         </div>
