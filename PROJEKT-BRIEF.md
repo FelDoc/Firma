@@ -142,7 +142,7 @@ Nalvo selbst spricht in Vorlagen für „Muster Immobilien“, höflich und knap
 - **Wortmarke** „nalvo“, kleingeschrieben, fett (700), enge Laufweite.
 - **Farben**: Navy #0F2A44 · Teal #14B8A6 (nur Akzent) · Off-White #F4F5F1 · Buttons/Links Teal dunkel #0F766E (Hover #115E59).
   Hell: Fläche #FFFFFF, Text gedämpft #4B5D70. Dunkel: Hintergrund #0A1C2E, Fläche #0F2A44, Text #E8EEF3, gedämpft #A5B6C6, Button #2DD4BF.
-- **Schrift**: Plus Jakarta Sans (variabel 200–800), H1 bis 72 px, Gewicht 760, Laufweite −3 %, Fließtext 17 px.
+- **Schrift** (seit der Neugestaltung am 13.12.2026, siehe DESIGN.md): Newsreader für Überschriften, Geist für Text, Geist Mono für Zeiten und Daten. Vorher Plus Jakarta Sans.
 
 ### Belegbare Alleinstellungsmerkmale (nur aus den Quellen)
 - Meldet sich zu Beginn jedes Gesprächs offen als KI-Assistent; Hinweis fest eingebaut, nicht abschaltbar (Art. 50 EU-KI-Verordnung, AGB § 4).
@@ -239,10 +239,10 @@ Ich-Form, persönlich, klar, auf Augenhöhe. Beispiel: „Ich gestalte keine Vor
 ### Markenelemente
 - **Logo-Zeichen**: 3×3 abgerundete Quadrate (je 8×8, Abstand 3, Radius 1,6, viewBox 0 0 30 30). „T“ aus 5 Steinen: obere Reihe (oben rechts Orange, sonst Blau)
   plus mittlere Spalte in Blau; übrige 4 Steine #E2E6EE. Varianten im Logo-Blatt: dunkel (graue Steine #1E293B), App-Icon (weißes T auf Blau, orangener Stein), einfarbig Ink.
-- **Wortmarke** „tessaro“, kleingeschrieben, Space Grotesk 600, Laufweite −4,5 %.
+- **Wortmarke** „tessaro“, kleingeschrieben, Bricolage Grotesque 600 (vorher Space Grotesk), enge Laufweite.
 - **Farben**: Ink #0F172A · Mosaik-Blau #3355FF (Hover #2440E0) · Orange #FF8A3D (sparsam: Logo-Stein, eine Markierung pro Seite) · Nebel #F4F5F8.
   Hell: Hintergrund #FFFFFF, Text gedämpft #475569. Dunkel: Hintergrund #0B1120, Wechselflächen #111A2E, Text #E6EAF2, gedämpft #A3AEC2, Link #8DA0FF.
-- **Schriften**: Space Grotesk 600 (Überschriften, −3 % bis −4,5 %), Inter (Text), Fraunces nur in den Stil-Vorschauen Editorial und Luxus.
+- **Schriften** (seit der Neugestaltung am 13.12.2026, siehe DESIGN.md): Bricolage Grotesque (Überschriften), Instrument Sans (Text), Fraunces nur in den Stil-Vorschauen Editorial und Luxus. Vorher Space Grotesk und Inter.
 - Wiederkehrend: Stein-Icons (T entsteht Stein für Stein), Mosaik-Linie im Abschluss, Browser-Rahmen für Vorschauen.
 
 ### Belegbare Alleinstellungsmerkmale

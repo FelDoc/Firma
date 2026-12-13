@@ -116,7 +116,7 @@ zählt), Postfach-Vorschau (bedienbar). Schallbögen im Abschluss pulsieren ruhi
 ### Typografie
 | Stufe | Schrift | Größe | Zeilenhöhe | Laufweite |
 |---|---|---|---|---|
-| Display (Hero-H1) | Bricolage Grotesque 600 | `clamp(48px, 8vw, 120px)` | .92 | −.045em |
+| Display (Hero-H1, Abschluss) | Bricolage Grotesque 600 | `clamp(48px, 7.4vw, 108px)` | .92 | −.038em |
 | H1 Unterseite | Bricolage Grotesque 600 | `clamp(44px, 6vw, 88px)` | .96 | −.04em |
 | H2 | Bricolage Grotesque 600 | `clamp(36px, 4.6vw, 64px)` | 1 | −.035em |
 | H3 | Bricolage Grotesque 600 | `clamp(22px, 1.9vw, 27px)` | 1.15 | −.02em |
@@ -134,7 +134,7 @@ zählt), Postfach-Vorschau (bedienbar). Schallbögen im Abschluss pulsieren ruhi
 | `--muted` | #475569 | #9AA3B5 | Nebentext (6,9 : 1 auf Nebel / 7,5 : 1) |
 | `--primary` | #3355FF | #3355FF | Buttons, aktive Zustände (weißer Text 5,4 : 1) |
 | `--link` | #2A44E8 | #8DA0FF | Links (6,8 : 1 / 7,8 : 1) |
-| `--accent` | #FF8A3D | #FF8A3D | genau ein Stein pro Seite, nie Text |
+| `--orange` | #FF8A3D | #FF8A3D | Akzent: genau ein Stein pro Seite (Logo ausgenommen), nie Text |
 | `--stone` | #E2E6EE | #242C3E | graue Steine im Logo und Mosaik |
 
 ### Raster und Maß

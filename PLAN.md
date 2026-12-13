@@ -1,3 +1,5 @@
+> **Überholt seit 13.12.2026:** Farben, Schriften und Seitenaufbau gelten jetzt laut `DESIGN.md`. Dieser Plan bleibt nur als Verlauf erhalten.
+
 # Plan: Nalvo und Tessaro
 
 Beide Websites: statisches HTML/CSS/JS, jede Unterseite als Ordner mit `index.html`, relative Links

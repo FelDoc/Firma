@@ -15,7 +15,7 @@ Keine Datenbank, keine externen Skripte, keine Cookies, Schriften liegen in `ass
 | `impressum/`, `datenschutz/`, `agb/` | Rechtstexte |
 | `kontakt.php` | **Versand des Anfrageformulars** (Einstellungen oben in der Datei) |
 | `assets/style.css`, `assets/main.js` | Gestaltung und Funktionen (Menü, Hell/Dunkel, Stil-Wähler, Formular) |
-| `assets/fonts/` | Space Grotesk, Inter, Fraunces (nur in den Stil-Vorschauen Editorial und Luxus) mit Lizenzen |
+| `assets/fonts/` | Bricolage Grotesque (Überschriften), Instrument Sans (Text), Fraunces (nur in den Stil-Vorschauen Editorial und Luxus), jeweils mit Lizenz |
 | `.htaccess` | Zugriffsschutz, Zwischenspeicherung, Umleitung auf https ohne www |
 | `sitemap.xml`, `robots.txt` | Für Suchmaschinen (werden vom Generator erzeugt) |
 

@@ -148,7 +148,7 @@ Zeichen: ✅ umgesetzt · 🟡 umgesetzt, aber etwas ist noch von Ihnen zu tun �
 
 ## 17. Bildrechte
 - Keine fremden Fotos oder Bilder. Alle Grafiken, Logos, Symbole, Vorschauen und Store-Screenshots sind eigene Gestaltungen.
-  Schriften: Plus Jakarta Sans, Space Grotesk, Inter, Fraunces unter SIL Open Font License 1.1, Lizenztexte liegen bei den Schriften.
+  Schriften: Newsreader, Geist, Geist Mono (Nalvo) sowie Bricolage Grotesque, Instrument Sans, Fraunces (Tessaro) unter SIL Open Font License 1.1, Lizenztexte liegen bei den Schriften.
   Im Impressum beider Seiten unter „Schriftarten und Grafiken“ vermerkt.
 - Regel für später: Für Gründerfoto und Kundenprojekte nur eigene oder lizenzierte Bilder; Kundenprojekte nur mit Zustimmung (AGB).
 

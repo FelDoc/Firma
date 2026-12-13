@@ -25,7 +25,7 @@
   /* Schrift */
   --head: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
   --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --fs-display: clamp(48px, 7.6vw, 116px);
+  --fs-display: clamp(48px, 7.4vw, 108px);
   --fs-h1: clamp(44px, 6vw, 88px);
   --fs-h2: clamp(36px, 4.6vw, 64px);
   --fs-h3: clamp(22px, 1.9vw, 27px);
@@ -941,3 +941,5 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 /* Hero-Eintritt wartet, bis das Intro vorbei ist */
 html.intro [data-enter] { animation-play-state: paused; }
 .btn[aria-busy="true"][disabled] { opacity: 1; }
+.nowrap { white-space: nowrap; }
+@media (max-width: 360px) { .hero h1 { font-size: 40px; } }
