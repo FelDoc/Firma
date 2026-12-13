@@ -84,7 +84,8 @@ Eine App für Apple App Store oder Google Play ist das nicht. Wenn Sie das spät
 - Alle internen Links und Anker funktionieren, kein `href="#"`.
 - Kontaktformular mit PHP getestet: Pflichtfelder mit Fehlermeldung am Feld, Paket aus der Adresse, beide E-Mails werden erzeugt, Erfolgsmeldung.
 - Stil-Wähler mit Maus und Pfeiltasten.
-- Lighthouse (lokal): Performance 96–100, Barrierefreiheit 100, Best Practices 100, SEO 100.
+- Lighthouse (lokal, 13.12.2026 nach der Neugestaltung): auf allen 12 Seiten mobil und Desktop je 100 in allen vier Kategorien; einzige Ausnahme Startseite mobil Performance 99 (Partikel-Logo).
+- axe-core (WCAG 2.2 AA): keine Verstöße auf allen Seiten, hell und dunkel, 1440 und 390 px. Designsystem: `DESIGN.md` im Projektordner.
 - App: von Chrome als installierbar erkannt, Service Worker aktiv, Unterseiten offline erreichbar.
 - Hell- und Dunkelmodus (bleibt beim Seitenwechsel erhalten), Tastaturbedienung (Skip-Link, sichtbarer Fokus), `prefers-reduced-motion`.
 
@@ -101,5 +102,5 @@ Eine App für Apple App Store oder Google Play ist das nicht. Wenn Sie das spät
 
 ## Hinweis zur Pflege
 
-Kopfzeile und Fußzeile stehen in jeder HTML-Datei. Ändern Sie z. B. einen Menüpunkt, dann in allen Dateien (am einfachsten mit „Suchen und Ersetzen in Dateien“ im Editor, z. B. VS Code).
+Alle HTML-Seiten werden aus `werkzeuge/generator/` erzeugt (`python3 werkzeuge/generator/erzeugen.py`). Änderungen an Texten, Menü oder Fußzeile bitte dort vornehmen, nicht direkt im HTML, sonst gehen sie beim nächsten Erzeugen verloren.
 Preise stehen auf der Startseite und auf `pakete/` (dort auch in der FAQ) und im Text unter Leistungen → Hosting & Pflege (49 €).

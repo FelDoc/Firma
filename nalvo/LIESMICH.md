@@ -104,7 +104,8 @@ Eine App für Apple App Store oder Google Play ist das nicht. Wenn Sie das spät
 - Alle internen Links und Anker funktionieren, kein `href="#"`.
 - Terminbuchung im Live-Modus mit PHP getestet: Buchung, Bestätigungsmails (Kunde und Felix, mit `.ics`), Slot danach belegt, Doppelbuchung → 409, Pflichtfelder, Honeypot.
 - Sprechtest: Vorlagen, Vorlesen/Stopp, beste deutsche Stimme wird vorgewählt (Natural/Online/Premium/Google bevorzugt).
-- Lighthouse (lokal): Performance 100, Barrierefreiheit 100, Best Practices 100, SEO 100 auf allen geprüften Seiten.
+- Lighthouse (lokal, 13.12.2026 nach der Neugestaltung): auf allen 11 Seiten mobil und Desktop Performance, Barrierefreiheit, Best Practices und SEO je 100.
+- axe-core (WCAG 2.2 AA): keine Verstöße auf allen Seiten, hell und dunkel, 1440 und 390 px. Designsystem: `DESIGN.md` im Projektordner.
 - App: von Chrome als installierbar erkannt, Service Worker aktiv, Unterseiten offline erreichbar.
 - Hell- und Dunkelmodus (bleibt beim Seitenwechsel erhalten), Tastaturbedienung (Skip-Link, sichtbarer Fokus), `prefers-reduced-motion`.
 
@@ -120,4 +121,4 @@ Eine App für Apple App Store oder Google Play ist das nicht. Wenn Sie das spät
 
 ## Hinweis zur Pflege
 
-Kopfzeile und Fußzeile stehen in jeder HTML-Datei. Ändern Sie z. B. einen Menüpunkt, dann in allen Dateien (am einfachsten mit „Suchen und Ersetzen in Dateien“ im Editor, z. B. VS Code).
+Alle HTML-Seiten werden aus `werkzeuge/generator/` erzeugt (`python3 werkzeuge/generator/erzeugen.py`). Änderungen an Texten, Menü oder Fußzeile bitte dort vornehmen, nicht direkt im HTML, sonst gehen sie beim nächsten Erzeugen verloren.

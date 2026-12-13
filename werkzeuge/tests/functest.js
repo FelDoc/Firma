@@ -8,7 +8,7 @@ const { chromium } = require('playwright');
     const btn = p.locator('.slot:not([disabled])').first(); const key = await btn.getAttribute('data-key'); await btn.click();
     out.push('Nalvo: Zusammenfassung: ' + (await p.textContent('#b-summary')).trim());
     await p.click('#b-submit'); out.push('Nalvo: Leer absenden -> ' + (await p.textContent('#b-msg')) + ' | ' + await p.textContent('#b-name-error'));
-    await p.fill('#b-name','Test Käufer'); await p.fill('#b-email','kaeufer@example.com'); await p.check('#b-consent');
+    await p.fill('#b-name','Test Käufer'); await p.fill('#b-email','kaeufer@example.com'); await p.check('#b-business'); await p.check('#b-consent');
     await p.click('#b-submit'); await p.waitForTimeout(1500);
     out.push('Nalvo: Nach Buchung -> ' + (await p.textContent('#b-done-title')).trim() + ' | ' + (await p.textContent('#b-done-when')).trim());
     await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(500); await p.click(`.daybtn[data-day="${key.split('_')[0]}"]`);
@@ -23,7 +23,7 @@ const { chromium } = require('playwright');
     await p.goto('http://127.0.0.1:8804/kontakt/?paket=business', { waitUntil: 'networkidle' });
     out.push('Tessaro: Paket vorausgewählt: ' + await p.inputValue('#c-package'));
     await p.click('#c-submit'); out.push('Tessaro: Leer -> ' + await p.textContent('#c-msg') + ' | ' + await p.textContent('#c-company-error'));
-    await p.fill('#c-name','Erika Test'); await p.fill('#c-company','Test GmbH'); await p.fill('#c-email','erika@example.com'); await p.fill('#c-message','Wir brauchen eine neue Website mit Terminbuchung.'); await p.check('#c-consent');
+    await p.fill('#c-name','Erika Test'); await p.fill('#c-company','Test GmbH'); await p.fill('#c-email','erika@example.com'); await p.fill('#c-message','Wir brauchen eine neue Website mit Terminbuchung.'); await p.check('#c-business'); await p.check('#c-consent');
     await p.waitForTimeout(3100); await p.click('#c-submit'); await p.waitForTimeout(1500);
     out.push('Tessaro: Erfolg sichtbar ' + await p.locator('#contact-success').isVisible() + ', Formular versteckt ' + !(await p.locator('#contact-form').isVisible()));
     out.push('Tessaro JS-Fehler: ' + errs.length); await p.close(); }
