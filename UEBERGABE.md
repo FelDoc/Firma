@@ -1,7 +1,7 @@
 # Übergabe: Nalvo und Tessaro (Websites, Web-Apps, Store-Apps)
 
 Stand: 13.12.2026. Dieses Dokument enthält alles, was ein neuer Chat zum Weiterarbeiten braucht.
-Lies danach `werkzeuge/AUFTRAG-ORIGINAL.md` (verbindliche Regeln) und die LIESMICH-Dateien.
+Lies danach `werkzeuge/AUFTRAG-ORIGINAL.md` (verbindliche Regeln), `DESIGN.md` (Designsystem seit der Neugestaltung), `PROJEKT-BRIEF.md` (Fakten) und die LIESMICH-Dateien.
 
 ## 1. Kurzfassung
 
@@ -25,7 +25,10 @@ Stand der Arbeit (Details in Abschnitt 7):
 ```
 Projekt/
 ├── UEBERGABE.md              dieses Dokument
-├── PLAN.md                   ursprünglicher Plan (Farben, Schriften, Seitenaufbau)
+├── DESIGN.md                 Designsystem beider Websites (Richtungen, Tokens, Typografie, Komponenten), verbindlich
+├── PROJEKT-BRIEF.md          alle Fakten aus dem Projekt, Liste fehlender Inhalte [TODO]
+├── RECHERCHE.md              Analyse von Referenz-Websites
+├── PLAN.md                   ursprünglicher Plan (überholt, nur Verlauf)
 ├── HOSTING-ALL-INKL.md       Domain, SSL, Upload, Postfächer, Live-Schalten
 ├── RECHTLICHE-PRUEFLISTE.md  19 Rechtspunkte: was umgesetzt ist, was Felix noch tun muss
 ├── upload/                   fertige ZIPs zum Hochladen; neu packen: im Website-Ordner `zip -qr -X ../upload/<site>-upload.zip . -x LIESMICH.md`
@@ -66,13 +69,14 @@ Projekt/
   - `domain.py`: `KONTAKT` = sichtbare E-Mail-Adresse (`page()` ersetzt damit `felixdocter@icloud.com` beim Schreiben); `live-schalten.py` stellt auf kontakt@… um.
   - `domain.py`: die Live-Adressen (einzige Stelle). Daraus canonical, `og:url`, `og:image` in `page()` und `seo_dateien.py` (`sitemap.xml`, `robots.txt`)
   - `app_pages.py` erzeugt die Seiten `/app/`, `manifest.webmanifest` und `sw.js` (Liste `PRECACHE` automatisch) und hängt das CSS der App-Seite an
-- **`assets/style.css` und `assets/main.js` werden NICHT erzeugt**, sie werden direkt bearbeitet. `nalvo_mail.py`, `nalvo_calls.py` und `app_pages.py` enthalten CSS-Konstanten, die nur einmal angehängt werden (Prüfung über einen Kommentar-Marker).
+- **`assets/style.css` und `assets/main.js` werden NICHT erzeugt**, sie werden direkt bearbeitet. Alle Stile (auch Postfach, Anrufprotokoll und App-Seite) stehen nur in `style.css`; die Generatoren hängen kein CSS mehr an. Tokens und Regeln: `DESIGN.md`.
 
 ### Technische Eigenheiten
 - **Hell/Dunkel** über das Attribut `data-mode` auf `<html>` (nicht `data-theme`, weil der claude.ai-Viewer `data-theme` selbst setzt und die Wahl überschrieb). Gemerkt in localStorage (`nalvo-theme`, `tessaro-theme`), zusätzlich in `window.name`, falls localStorage gesperrt ist. Das Kopf-Skript in `page()` setzt den Modus vor dem ersten Zeichnen.
 - In beiden `style.css` steht `[hidden] { display: none !important; }`. Nicht entfernen, sonst werden Demo-Hinweise und Erfolgsmeldungen fälschlich angezeigt.
 - Tessaro-Partikel: `Field` in `particles.js` (Canvas 2D). Zwei Formen aus denselben Partikeln: `LOGO` (3×3 Steine) und `WEB` (Website-Skizze, Rechtecke in Einheiten 40×30). Hero: Logo steht, ordnet sich dann zur Website um (`morph`); Maus schiebt Partikel weg, Klick wechselt Logo/Website (`toggle`). Intro ca. 3,5 s: Logo, Zoom in den mittleren Stein, blaue Blende, Überblenden. Farben aus `--blue`, `--orange`, `--stone`, `--text`, `--line-strong`, folgt Hell/Dunkel. Pausiert außerhalb des Sichtfelds und in Hintergrund-Tabs.
-- Nalvo-Klassen `.app-*` gehören dem nachgebauten Anruf-Fenster im Hero. Die App-Installationsseite verwendet deshalb `pwa-*`.
+- Nalvo: Das Gesprächsprotokoll im Hero nutzt `.protocol`/`.pr-*`, Postfach und Anrufprotokoll `.app`/`.mail-*`. Die App-Installationsseite verwendet `pwa-*`. Unterseiten-Muster: `.page-hero`/`.ph-grid`, `.module`, `.tl` (Ablauf), `.console` (Sprechtest), `.booker` (Termin), `.legal-grid` (Rechtsseiten).
+- Tessaro: Raster-Linien `.hero::before`/`.page-hero::before`, Leistungsverzeichnis `.svc-list`, Stil-Wähler `.picker`, Stil-Vorschauen `.sv[data-style]` (jeder Stil mit eigener Komposition, nur per CSS).
 - **Bedienbare Vorschauen** (Postfach auf der Nalvo-Startseite `#postfach`, Anrufprotokoll auf der Leistungsseite `#anrufe`) teilen sich die Funktion `initInbox` in `nalvo/assets/main.js`, angesprochen über Datenattribute:
   - `data-inbox` am Fenster, optional `data-pace` (Millisekunden pro Animationsschritt)
   - `li[data-status][data-id][data-arrive]` in der Liste, `.mail-filter[data-filter]` mit `[data-count]`
@@ -174,6 +178,13 @@ Vollständige Liste mit Begründungen: `RECHTLICHE-PRUEFLISTE.md` (Punkte 18/19)
 19. Rechtliche Absicherung (19 Punkte, siehe `RECHTLICHE-PRUEFLISTE.md`): cookielose Besucherstatistik (`*/stats/`, Generator `stats_dateien.py`, Opt-out auf `/cookies/`, DNT/GPC, nicht in App und Vorschau), neue Seiten `/cookies/` und `/barrierefreiheit/`, Datenschutz ergänzt (Statistik, Intro-Merker, Unternehmer-Häkchen), AGB: kein Widerruf (B2B), Tessaro Kündigung bis Abnahme nach § 648 BGB mit Abrechnung nur erbrachter Leistungen und Erstattung, Nalvo Erstattung vorausbezahlter Entgelte und Einrichtung; Pflicht-Häkchen „als Unternehmer“ in beiden Formularen (Server prüft `business`), „Beliebt“ → „Meine Empfehlung“, „rechtssicher/rechtlich sauber“ entschärft, Impressum Bildnachweis, axe-core auf 23 Seiten ohne Verstöße (u. a. Name des mobilen „Termin“-Buttons behoben). Felix muss: Anwalt, Markenrecherche, AVVs, Gewerbe/USt-IdNr., Versicherung.
 20. Statistik-Passwörter gesetzt (je Website ein eigenes, zufällig, 24 Zeichen) in `*/stats/config.php`; die Passwörter stehen nur dort, nicht in dieser Datei. Login mit richtigem und falschem Passwort getestet.
 
+21. **Neugestaltung beider Websites auf Agentur-Niveau** (13.12.2026). Grundlage: `PROJEKT-BRIEF.md`, `RECHERCHE.md`, `DESIGN.md`.
+    - Nalvo „Gesprächsnotiz“: Newsreader + Geist + Geist Mono, Papierton, Navy als Primärfarbe, Teal nur als Signal. Hero mit gesetztem Gesprächsprotokoll (Zeilen werden aufgedeckt, Gesprächsdauer zählt), Leistungen als Verzeichnis, Ablauf als Linie, Rechtsband, Fragen zweispaltig, Abschluss mit Schallbögen. Unterseiten mit Zeitleiste (Ablauf), Sprechpult, Buchungsmodul mit Schrittleiste, Rechtsseiten mit Inhaltsverzeichnis.
+    - Tessaro „Setzkasten“: Bricolage Grotesque + Instrument Sans, sichtbare 12-Spalten-Linien, Leistungsverzeichnis mit Stein-Index, Stil-Wähler als Musterbuch, jeder der sechs Stile mit eigener Komposition, Preise als Liste, dunkles Abschlussband. Pakete-Seite mit bündigen Spalten (Subgrid), Portfolio als Stil-Liste mit Musterblatt, „Über mich“ mit tessera-Setzkasten.
+    - Strukturierte Daten (`ProfessionalService`) auf beiden Startseiten, neue OG-Bilder, Header-Button leise, solange der Hero-Button sichtbar ist, Partikel-Schleife hält im Ruhezustand an, Hero-Eintritt nur per CSS, kleinere Service-Worker-Vorladeliste, Kompression in `.htaccess`.
+    - Fünf unabhängige Audits (Design, Barrierefreiheit, Performance, Code, UX/Text) umgesetzt; Texte nach unslop überarbeitet und mit dem Brief abgeglichen (z. B. CRM überall „geplant“, Angebot erst nach dem Erstgespräch, Wortlaut nur mit Einwilligung).
+    - App-Pakete, Icons, Startbildschirme, Store- und PWA-Screenshots und App-Vorschau neu erzeugt.
+
 ## 8. Stil- und Textregeln in Kürze
 
 Tessaro spricht in Ich-Form (Felix), Nalvo in Wir-Form; Rechtstexte beider Seiten in Wir-Form. Keine Kicker-Zeilen über Überschriften. Keine Aussagen wie „rechtssicher“ oder „beliebt“ ohne Beleg. Sie-Form, keine Ausrufezeichen, keine Werbefloskeln („nahtlos“, „revolutionär“, „next level“ u. ä.), nichts erfinden (keine Kunden, Bewertungen, Zahlen, Preise außer den genannten). Beispieldaten in Vorschauen tragen den Hinweis „Beispiel mit Musterdaten“; Musterfirma „Muster Immobilien“. Schriften nur lokal, keine externen Skripte. Tap-Ziele mindestens 44 px, Kontrast mindestens 4,5:1, sichtbarer Fokus, Skip-Link. Kein seitliches Scrollen bis 320 px. Bewegung nur dezent und aus bei `prefers-reduced-motion`.
@@ -181,6 +192,9 @@ Tessaro spricht in Ich-Form (Felix), Nalvo in Wir-Form; Rechtstexte beider Seite
 ## 9. Hinweise für den nächsten Chat (Arbeitsumgebung)
 
 - **Node 24** wird für die Apps gebraucht; in der Cloud-Umgebung ist nur Node 22 da. Tarball von nodejs.org in den Arbeitsordner laden und per `PATH` voranstellen, dann in den App-Ordnern `npm ci`. `node_modules` liegt nicht im ZIP.
+- **Grafiken:** OG-Bilder `node werkzeuge/grafik/render-og.js` (Vorlagen `nalvo.html`, `tessaro.html`), App-Icons/Startbildschirme `node werkzeuge/grafik/appres.js` und danach `npm run icons` in den App-Ordnern. `render.js` ist überholt.
+- **Schriften beschneiden:** Newsreader ist auf wght 380–480 und opsz 16–72 reduziert (fonttools `instancer`), deshalb im CSS `font-weight: 380 480`. Schwerere Gewichte für die Serife gibt es nicht.
+- **git:** Der Projektordner ist ein lokales git-Repository mit dem Verlauf der Neugestaltung (`git log`).
 - **Python-Zwischendateien**: Generator mit `PYTHONDONTWRITEBYTECODE=1 python3 werkzeuge/generator/erzeugen.py` aufrufen. Löschbefehle mit Variablen wurden vom Sicherheitscheck blockiert.
 - **Testreste**: `mailtest.js`/`calltest.js`/`apptest.js` legen `shots/` an, Formulartests schreiben `werkzeuge/tests/mails.log`. Beides vor dem Packen aus dem Projekt nehmen. Testbuchungen nie im echten `nalvo/api/data/` machen, sondern in einer Kopie.
 - **Statistik zählt keine Test-Browser**: Playwright meldet sich als „HeadlessChrome“ und wird bewusst ignoriert; für Tests eine normale `userAgent` setzen. `stats/config.php` wird vom Generator nie überschrieben.

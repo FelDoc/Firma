@@ -6,8 +6,8 @@ Aufruf aus dem Projektordner: python3 werkzeuge/vorschau-bauen.py"""
 import glob, os, re, shutil
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 SEARCH = {
-    'nalvo': 'Vorschau der Website von Nalvo, einem KI-Telefonassistenten für Immobilienmakler. Startseite mit nachgebautem App-Fenster und Postfach-Vorschau, Leistungen mit Anrufprotokoll, Ablauf, Sprechtest, Terminbuchung und App-Installation. Navy und Teal, helle und dunkle Ansicht.',
-    'tessaro': 'Vorschau der Website der Webdesign-Agentur Tessaro. Startseite mit Design-Stil-Wähler, Leistungen, Pakete mit Preisen, Portfolio, Über uns, Kontaktformular und App-Installation. Weiß, Mosaik-Blau und ein orangefarbener Akzent.',
+    'nalvo': 'Vorschau der Website von Nalvo, einem KI-Telefonassistenten für Immobilienmakler. Startseite mit gesetztem Gesprächsprotokoll und Postfach-Vorschau, Leistungen mit Anrufprotokoll, Ablauf als Zeitleiste, Sprechtest, Terminbuchung und App-Installation. Papierton, Serifenschrift, Navy und Teal, helle und dunkle Ansicht.',
+    'tessaro': 'Vorschau der Website der Webdesign-Agentur Tessaro. Startseite mit Partikel-Logo, sichtbarem Spaltenraster und Design-Stil-Wähler, Leistungen, Pakete mit Preisen, Portfolio mit sechs Stilen, Über mich, Kontaktformular und App-Installation. Weiß, Mosaik-Blau und ein orangefarbener Stein.',
 }
 
 def fix(m):
