@@ -56,7 +56,7 @@
 :root[data-mode="dark"] {
   --ground: #0B0F1A; --ground-2: #111726; --surface: #151C2C;
   --text: #E8EBF2; --muted: #9AA3B5; --line: #222B3F; --line-strong: #344058; --stone: #263048;
-  --primary: #3355FF; --primary-hover: #4D6BFF; --link: #8DA0FF; --link-hover: #B4C0FF;
+  --primary: #3355FF; --primary-hover: #2440E0; --link: #8DA0FF; --link-hover: #B4C0FF;
   --accent: #3355FF; --accent-hover: #4D6BFF; --accent-ink: #8DA0FF; --accent-soft: rgba(110, 135, 255, .14);
   --danger: #FDA29B; --ok: #6CE9A6; --focus: #8DA0FF; --grid-line: rgba(232, 235, 242, .045);
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 32px -16px rgba(0, 0, 0, .6);
@@ -67,7 +67,7 @@
   :root:not([data-mode="light"]) {
     --ground: #0B0F1A; --ground-2: #111726; --surface: #151C2C;
     --text: #E8EBF2; --muted: #9AA3B5; --line: #222B3F; --line-strong: #344058; --stone: #263048;
-    --primary: #3355FF; --primary-hover: #4D6BFF; --link: #8DA0FF; --link-hover: #B4C0FF;
+    --primary: #3355FF; --primary-hover: #2440E0; --link: #8DA0FF; --link-hover: #B4C0FF;
     --accent: #3355FF; --accent-hover: #4D6BFF; --accent-ink: #8DA0FF; --accent-soft: rgba(110, 135, 255, .14);
     --danger: #FDA29B; --ok: #6CE9A6; --focus: #8DA0FF; --grid-line: rgba(232, 235, 242, .045);
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 32px -16px rgba(0, 0, 0, .6);
@@ -944,3 +944,5 @@ html.intro [data-enter] { animation-play-state: paused; }
 .nowrap { white-space: nowrap; }
 @media (max-width: 360px) { .hero h1 { font-size: 40px; } }
 .sv[data-style="playful"] .sv-items div:nth-child(2) span { opacity: 1; }
+/* Hinweis „Klicken wechselt …“ nur, wenn die Partikel reagieren */
+@media (prefers-reduced-motion: reduce) { .particle-hint .hint-mouse, .particle-hint .hint-touch { display: none; } }

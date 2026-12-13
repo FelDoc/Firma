@@ -571,6 +571,8 @@
     var filters = Array.prototype.slice.call(root.querySelectorAll('.mail-filter'));
     var main = root.querySelector('.mail-main');
     var view = function (id) { return root.querySelector('[data-view="' + id + '"]'); };
+    // Ansage für Screenreader, wenn eine Antwort freigegeben wurde
+    var live = document.createElement('p'); live.className = 'sr-only'; live.setAttribute('role', 'status'); root.appendChild(live);
     var current = items[0] ? items[0].getAttribute('data-id') : null;
     var list = root.querySelector('.mail-list');
     if (main && list) { // Handy: nach dem Öffnen einer Nachricht zurück zur Liste
@@ -627,6 +629,7 @@
         edit.addEventListener('click', function () {
           var on = draft.getAttribute('contenteditable') !== 'true';
           draft.setAttribute('contenteditable', on ? 'true' : 'false');
+          if (on) { draft.setAttribute('role', 'textbox'); draft.setAttribute('aria-multiline', 'true'); draft.setAttribute('aria-label', 'Entwurf'); } else { draft.removeAttribute('role'); draft.removeAttribute('aria-multiline'); draft.removeAttribute('aria-label'); }
           edit.setAttribute('aria-pressed', String(on));
           if (!edit.hasAttribute('data-label')) edit.setAttribute('data-label', edit.textContent);
           edit.textContent = on ? 'Bearbeitung beenden' : edit.getAttribute('data-label');
@@ -640,6 +643,8 @@
           if (tag) { tag.textContent = approve.getAttribute('data-done') + ' ' + two(now.getHours()) + ':' + two(now.getMinutes()); tag.className = 'tag teal'; }
           if (draft) draft.setAttribute('contenteditable', 'false');
           var actions = v.querySelector('.mv-actions');
+          // Fokus vor dem Entfernen des Knopfs auf den neuen Status setzen, damit er nicht verloren geht
+          if (tag) { tag.setAttribute('tabindex', '-1'); tag.focus({ preventScroll: true }); live.textContent = tag.textContent; }
           if (approve.hasAttribute('data-keep-actions')) approve.remove(); else if (actions) actions.remove();
           var why = v.querySelector('[data-why]'); if (why) why.remove();
           var li = items.filter(function (x) { return x.getAttribute('data-id') === id; })[0];
@@ -649,7 +654,12 @@
           }
           counts();
           var pressed = filters.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0];
-          if (pressed && pressed.getAttribute('data-filter') !== 'alle') applyFilter(pressed.getAttribute('data-filter'));
+          if (pressed && pressed.getAttribute('data-filter') !== 'alle') {
+            applyFilter(pressed.getAttribute('data-filter'));
+            // Eintrag ist jetzt ausgefiltert: Fokus auf den nächsten sichtbaren Eintrag
+            var next = items.filter(function (x) { return !x.hidden; })[0];
+            var nb = next && next.querySelector('.mail-item'); if (nb) nb.focus();
+          }
         });
       }
     });
@@ -717,7 +727,6 @@
     var statsMsg = $('stats-status');
     var showStats = function () {
       var off = statsOff();
-      statsBtn.setAttribute('aria-pressed', String(!off));
       statsBtn.textContent = off ? 'Statistik wieder einschalten' : 'Statistik für diesen Browser abschalten';
       statsMsg.textContent = privacySignal
         ? 'Ihr Browser sendet ein Datenschutz-Signal („Do Not Track“ oder „Global Privacy Control“). Ihre Aufrufe werden deshalb nicht gezählt.'

@@ -240,7 +240,6 @@
     var statsMsg = $('stats-status');
     var showStats = function () {
       var off = statsOff();
-      statsBtn.setAttribute('aria-pressed', String(!off));
       statsBtn.textContent = off ? 'Statistik wieder einschalten' : 'Statistik für diesen Browser abschalten';
       statsMsg.textContent = privacySignal
         ? 'Ihr Browser sendet ein Datenschutz-Signal („Do Not Track“ oder „Global Privacy Control“). Ihre Aufrufe werden deshalb nicht gezählt.'

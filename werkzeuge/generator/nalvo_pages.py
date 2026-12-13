@@ -310,7 +310,7 @@ TERMIN = f'''    <section class="page-hero" aria-labelledby="t">
               <h2 class="book-step">Tag und Uhrzeit wählen</h2>
               <div class="legend" aria-hidden="true"><span><i></i>frei</span><span><i class="sel"></i>gewählt</span><span><i class="booked"></i>belegt</span></div>
             </div>
-            <div class="days" id="slots" aria-live="polite">
+            <div class="days" id="slots">
               <p class="note">Termine werden geladen …</p>
             </div>
             <div class="book-info">
@@ -321,7 +321,7 @@ TERMIN = f'''    <section class="page-hero" aria-labelledby="t">
           <div class="book-side">
           <form class="book-form" id="booking-form" novalidate>
             <h2 class="book-step">Ihre Angaben</h2>
-            <p class="summary" id="b-summary">Noch kein Termin gewählt.</p>
+            <p class="summary" id="b-summary" role="status">Noch kein Termin gewählt.</p>
             <div class="field-row">
               <div class="field">
                 <label for="b-name">Name</label>

@@ -937,3 +937,6 @@ a[href^="tel:"] { white-space: nowrap; }
 .svc-note { margin-top: 16px; font-family: var(--mono); font-size: var(--fs-micro); color: var(--muted); }
 .done-next { margin-top: 16px; }
 .btn[aria-busy="true"][disabled] { opacity: 1; }
+/* Barrierefreiheit: heller Fokusring auf dunklen Flächen, Fokus nie unter der Handy-Leiste */
+.band, .pick-bar { --focus: #5EEAD4; }
+html:has(body.has-pick-bar) { scroll-padding-bottom: 104px; }

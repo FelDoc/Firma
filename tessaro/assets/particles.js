@@ -284,6 +284,9 @@
     introRunning = true;
     try { sessionStorage.setItem('tessaro-intro', '1'); } catch (e) {}
     root.classList.add('intro');
+    // Während des Intros ist die Seite darunter nicht erreichbar (Tab bleibt auf „Intro überspringen“)
+    var under = document.querySelectorAll('body > header, body > main, body > footer, body > .skip');
+    under.forEach(function (el) { el.inert = true; });
     layer.style.animation = 'none'; layer.style.opacity = '1'; layer.style.visibility = 'visible';
     var oldOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -296,6 +299,7 @@
     var t0 = performance.now(), HOLD = 2300, ZOOM = 1000, FADE = 400, fadeAt = 0, skip = false;
     var finish = function () {
       root.classList.remove('intro');
+      under.forEach(function (el) { el.inert = false; });
       layer.style.opacity = ''; layer.style.visibility = '';
       document.body.style.overflow = oldOverflow;
       introRunning = false;
