@@ -84,7 +84,7 @@ legal('impressum', 'Impressum', 'Impressum von Tessaro, Inhaber Felix Docter, Be
           <p>Unsere Website enthält gegebenenfalls Links zu Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Für diese Inhalte ist der jeweilige Anbieter verantwortlich. Werden uns Rechtsverletzungen bekannt, entfernen wir solche Links umgehend.</p>
 
           <h2>Schriftarten und Grafiken</h2>
-          <p>Space Grotesk, Inter und Fraunces, jeweils lizenziert unter der SIL Open Font License 1.1. Alle Grafiken und Website-Vorschauen auf dieser Website sind eigene Gestaltungen von Tessaro; es werden keine fremden Fotos oder Bilder verwendet.</p>
+          <p>Bricolage Grotesque, Instrument Sans und Fraunces, jeweils lizenziert unter der SIL Open Font License 1.1. Alle Grafiken und Website-Vorschauen auf dieser Website sind eigene Gestaltungen von Tessaro; es werden keine fremden Fotos oder Bilder verwendet.</p>
           <!-- Bildnachweise: Werden später fremde Fotos verwendet (z. B. Unsplash), hier Quelle und Urheber nennen. -->
 
           <p class="stand">Stand: Dezember 2026</p>''')

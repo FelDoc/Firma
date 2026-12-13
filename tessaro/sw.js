@@ -11,8 +11,6 @@ const PRECACHE = [
   "assets/fonts/fraunces-latin-wght-italic.woff2",
   "assets/fonts/fraunces-latin-wght-normal.woff2",
   "assets/fonts/instrument-sans-latin-wght-normal.woff2",
-  "assets/fonts/inter-latin-wght-normal.woff2",
-  "assets/fonts/space-grotesk-latin-wght-normal.woff2",
   "assets/icon-192.png",
   "assets/icon-512.png",
   "assets/icon-maskable-512.png",

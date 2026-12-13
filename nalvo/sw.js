@@ -12,7 +12,6 @@ const PRECACHE = [
   "assets/fonts/geist-latin-wght-normal.woff2",
   "assets/fonts/geist-mono-latin-wght-normal.woff2",
   "assets/fonts/newsreader-latin-opsz-normal.woff2",
-  "assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2",
   "assets/icon-192.png",
   "assets/icon-512.png",
   "assets/icon-maskable-512.png",

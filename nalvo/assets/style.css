@@ -250,11 +250,6 @@ input:disabled, select:disabled, textarea:disabled { opacity: .55; cursor: not-a
   .sec-head .text-link { grid-column: 8 / -1; margin: 0; }
   .sec-head > :only-child, .sec-head h2:last-child { grid-column: 1 / span 9; }
 }
-/* älteres Muster, noch auf Unterseiten */
-.section-head { max-width: 760px; margin-bottom: clamp(40px, 5vw, 64px); }
-.section-head p { margin-top: 18px; font-size: var(--fs-lead); color: var(--muted); }
-.section-head.split { max-width: none; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
-.section-head.split > div { max-width: 700px; }
 
 /* ---------- Hero ---------- */
 .hero { padding: clamp(40px, 6vw, 88px) 0 0; }
@@ -375,7 +370,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: .55; cursor: not-a
 /* ---------- Rechtsband ---------- */
 .band { background: var(--band); color: var(--band-ink); }
 .band a { color: #5EEAD4; }
-.band .section-head p, .band .sec-head p { color: var(--band-muted); }
+.band .sec-head p { color: var(--band-muted); }
 .band-note { margin-top: 32px; color: var(--band-muted); font-size: 16px; max-width: 720px; }
 .law { display: grid; gap: 48px; }
 .law-head p { margin-top: 20px; color: var(--band-muted); font-size: var(--fs-lead); max-width: 30em; }

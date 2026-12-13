@@ -177,11 +177,13 @@ def spec(sid, fit):
 
 
 rows = '\n'.join(f'''          <li class="style-row" id="stil-{sid}">
-            <h3>{name}</h3>
+            <div class="sr-head">
+              <h3>{name}</h3>
+              <p class="sr-desc">{d}</p>
+            </div>
             <div class="sr-body">
               {browser(sample(sid, h, s, full=True))}
               <div class="sr-side">
-                <p class="sr-desc">{d}</p>
               {spec(sid, fit)}
               </div>
             </div>
@@ -216,14 +218,16 @@ PORTFOLIO = hero('Ein Look für jede Marke', 'Jede Website von Tessaro ist ein U
 
         <ul class="style-list projects">
           <li class="style-row">
-            <h3>KUNDENNAME</h3>
+            <div class="sr-head">
+              <h3>KUNDENNAME</h3>
+              <p class="sr-desc">Ausgangslage, was umgesetzt wurde, Ergebnis in zwei Sätzen.</p>
+            </div>
             <div class="sr-body">
               <div class="browser">
                 <div class="browser-bar" aria-hidden="true"><div class="dots"><i></i><i></i><i></i></div><div class="url">kunde-domain.de</div></div>
                 <img src="../assets/projekte/projekt-1.webp" alt="Startseite der Website von KUNDENNAME" width="1200" height="788" loading="lazy">
               </div>
               <div class="sr-side">
-                <p class="sr-desc">Ausgangslage, was umgesetzt wurde, Ergebnis in zwei Sätzen.</p>
                 <dl class="sr-spec"><div><dt>Branche</dt><dd>BRANCHE</dd></div><div><dt>Paket</dt><dd>Business</dd></div></dl>
               </div>
             </div>
@@ -376,7 +380,7 @@ KONTAKT = hero('Erzählen Sie mir von Ihrem Projekt', 'Kostenloses Erstgespräch
             <p class="form-msg" id="c-msg" role="status" aria-live="polite"></p>
           </form>
           <div class="form-success" id="contact-success" tabindex="-1" hidden>
-            {stones((0, 1, 4, 7), (2,), cls='success-glyph')}
+            {stones((0, 1, 2, 4, 7), (), cls='success-glyph')}
             <h2>Vielen Dank für Ihre Anfrage.</h2>
             <p>Ich melde mich werktags innerhalb von 24 Stunden. Eine Eingangsbestätigung ist unterwegs in Ihr Postfach.</p>
           </div>

@@ -9,8 +9,8 @@
 :root{color-scheme:light dark;--bg:light-dark(#EDEFF3,#0D1117);--card:light-dark(#FFFFFF,#161B22);--ink:light-dark(#111827,#E6EAF0);--muted:light-dark(#5B6474,#9AA4B2);--line:light-dark(#DCE0E7,#2A313C);--accent:light-dark(#0F766E,#2DD4BF);--accent-ink:light-dark(#FFFFFF,#04231F)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root.tessaro{--accent:light-dark(#3355FF,#8DA0FF);--accent-ink:light-dark(#FFFFFF,#0B1120)}
-@font-face{font-family:'Plus Jakarta Sans';src:url(nalvo/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2');font-weight:200 800}
-@font-face{font-family:'Space Grotesk';src:url(tessaro/assets/fonts/space-grotesk-latin-wght-normal.woff2) format('woff2');font-weight:300 700}
+@font-face{font-family:'Geist';src:url(nalvo/assets/fonts/geist-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:'Bricolage Grotesque';src:url(tessaro/assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');font-weight:200 800}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
@@ -162,7 +162,7 @@ let app='nalvo',os='ios',obs=null,splashTimer=0;
 const showSplash=()=>{
   const a=APPS[app];
   splash.style.background=a.splash;
-  splash.innerHTML=a.sym+'<b style="font-family:'+(app==='nalvo'?'\'Plus Jakarta Sans\',system-ui':'\'Space Grotesk\',system-ui')+';font-weight:'+(app==='nalvo'?800:600)+'">'+a.word+'</b>';
+  splash.innerHTML=a.sym+'<b style="font-family:'+(app==='nalvo'?'\'Geist\',system-ui':'\'Bricolage Grotesque\',system-ui')+';font-weight:'+(app==='nalvo'?750:600)+'">'+a.word+'</b>';
   splash.classList.add('on');status.classList.add('dark');home.classList.add('dark');status.style.background=a.splash;
   clearTimeout(splashTimer);splashTimer=setTimeout(()=>{splash.classList.remove('on');syncBars();},1300);
 };

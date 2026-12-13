@@ -73,7 +73,7 @@
 
   <main id="inhalt" tabindex="-1">
     <section class="page-hero" aria-labelledby="t">
-      <div class="wrap">
+      <div class="wrap ph-grid">
         <h1 id="t" data-enter style="--e:1">Ein Look für jede Marke</h1>
         <p class="lead" data-enter style="--e:2">Jede Website von Tessaro ist ein Unikat. Hier sehen Sie die sechs Design-Richtungen, mit denen ich in den Entwurf starte. Im Projekt kombiniere ich sie mit Ihren Farben, Ihrem Logo und Ihren Inhalten.</p>
       </div>
@@ -82,9 +82,14 @@
     <section class="section flush" aria-labelledby="stile-title">
       <div class="wrap">
         <h2 id="stile-title" class="sr-only">Die sechs Design-Stile</h2>
-        <div class="gallery">
-          <figure>
-            <div class="browser">
+        <ul class="style-list">
+          <li class="style-row" id="stil-minimal">
+            <div class="sr-head">
+              <h3>Minimal & Clean</h3>
+              <p class="sr-desc">Reduziert, seriös und zeitlos. Lässt Inhalte und Leistungen für sich sprechen.</p>
+            </div>
+            <div class="sr-body">
+              <div class="browser">
             <div class="browser-bar" aria-hidden="true"><div class="dots"><i></i><i></i><i></i></div><div class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ihre-marke.de</div></div>
             <div class="sv" data-style="minimal">
               <div class="sv-inner">
@@ -98,13 +103,23 @@
               </div>
             </div>
           </div>
-            <figcaption>
-              <div class="meta"><h3>Minimal & Clean</h3><span class="fit">Ideal für: Beratung, Kanzleien, Praxen</span></div>
-              <p class="desc">Reduziert, seriös und zeitlos. Lässt Inhalte und Leistungen für sich sprechen.</p>
-            </figcaption>
-          </figure>
-          <figure>
-            <div class="browser">
+              <div class="sr-side">
+              <dl class="sr-spec">
+                <div><dt>Ideal für</dt><dd>Beratung, Kanzleien, Praxen</dd></div>
+                <div><dt>Schrift</dt><dd class="sr-font f-instrument">Instrument Sans</dd></div>
+                <div><dt>Ecken</dt><dd>leicht gerundet</dd></div>
+                <div><dt>Farben</dt><dd><span class="palette"><span><i style="background:#FFFFFF"></i><small>#FFFFFF</small></span><span><i style="background:#3355FF"></i><small>#3355FF</small></span><span><i style="background:#F1F5F9"></i><small>#F1F5F9</small></span><span><i style="background:#0F172A"></i><small>#0F172A</small></span></span></dd></div>
+              </dl>
+              </div>
+            </div>
+          </li>
+          <li class="style-row" id="stil-bold">
+            <div class="sr-head">
+              <h3>Bold & Laut</h3>
+              <p class="sr-desc">Starke Kontraste und plakative Typografie für maximale Aufmerksamkeit.</p>
+            </div>
+            <div class="sr-body">
+              <div class="browser">
             <div class="browser-bar" aria-hidden="true"><div class="dots"><i></i><i></i><i></i></div><div class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ihre-marke.de</div></div>
             <div class="sv" data-style="bold">
               <div class="sv-inner">
@@ -118,13 +133,23 @@
               </div>
             </div>
           </div>
-            <figcaption>
-              <div class="meta"><h3>Bold & Laut</h3><span class="fit">Ideal für: Events, Fitness, Gastro</span></div>
-              <p class="desc">Starke Kontraste und plakative Typografie für maximale Aufmerksamkeit.</p>
-            </figcaption>
-          </figure>
-          <figure>
-            <div class="browser">
+              <div class="sr-side">
+              <dl class="sr-spec">
+                <div><dt>Ideal für</dt><dd>Events, Fitness, Gastro</dd></div>
+                <div><dt>Schrift</dt><dd class="sr-font f-bricolage-caps">Bricolage Grotesque, Versalien</dd></div>
+                <div><dt>Ecken</dt><dd>eckig</dd></div>
+                <div><dt>Farben</dt><dd><span class="palette"><span><i style="background:#FF8A3D"></i><small>#FF8A3D</small></span><span><i style="background:#0F172A"></i><small>#0F172A</small></span></span></dd></div>
+              </dl>
+              </div>
+            </div>
+          </li>
+          <li class="style-row" id="stil-dark">
+            <div class="sr-head">
+              <h3>Dark Tech</h3>
+              <p class="sr-desc">Dunkles Design mit leuchtenden Akzenten. Wirkt technisch und digital.</p>
+            </div>
+            <div class="sr-body">
+              <div class="browser">
             <div class="browser-bar" aria-hidden="true"><div class="dots"><i></i><i></i><i></i></div><div class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ihre-marke.de</div></div>
             <div class="sv" data-style="dark">
               <div class="sv-inner">
@@ -138,13 +163,23 @@
               </div>
             </div>
           </div>
-            <figcaption>
-              <div class="meta"><h3>Dark Tech</h3><span class="fit">Ideal für: Software, KI, IT</span></div>
-              <p class="desc">Dunkles Design mit leuchtenden Akzenten. Wirkt technisch und digital.</p>
-            </figcaption>
-          </figure>
-          <figure>
-            <div class="browser">
+              <div class="sr-side">
+              <dl class="sr-spec">
+                <div><dt>Ideal für</dt><dd>Software, KI, IT</dd></div>
+                <div><dt>Schrift</dt><dd class="sr-font f-bricolage">Bricolage Grotesque</dd></div>
+                <div><dt>Ecken</dt><dd>gerundet</dd></div>
+                <div><dt>Farben</dt><dd><span class="palette"><span><i style="background:#0B1020"></i><small>#0B1020</small></span><span><i style="background:#22D3EE"></i><small>#22D3EE</small></span><span><i style="background:#1E293B"></i><small>#1E293B</small></span><span><i style="background:#E2E8F0"></i><small>#E2E8F0</small></span></span></dd></div>
+              </dl>
+              </div>
+            </div>
+          </li>
+          <li class="style-row" id="stil-editorial">
+            <div class="sr-head">
+              <h3>Editorial</h3>
+              <p class="sr-desc">Klassisch, warm und vertrauenswürdig, mit Magazin-Charakter.</p>
+            </div>
+            <div class="sr-body">
+              <div class="browser">
             <div class="browser-bar" aria-hidden="true"><div class="dots"><i></i><i></i><i></i></div><div class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ihre-marke.de</div></div>
             <div class="sv" data-style="editorial">
               <div class="sv-inner">
@@ -158,13 +193,23 @@
               </div>
             </div>
           </div>
-            <figcaption>
-              <div class="meta"><h3>Editorial</h3><span class="fit">Ideal für: Handwerk, Manufakturen</span></div>
-              <p class="desc">Klassisch, warm und vertrauenswürdig, mit Magazin-Charakter.</p>
-            </figcaption>
-          </figure>
-          <figure>
-            <div class="browser">
+              <div class="sr-side">
+              <dl class="sr-spec">
+                <div><dt>Ideal für</dt><dd>Handwerk, Manufakturen</dd></div>
+                <div><dt>Schrift</dt><dd class="sr-font f-fraunces">Fraunces</dd></div>
+                <div><dt>Ecken</dt><dd>eckig</dd></div>
+                <div><dt>Farben</dt><dd><span class="palette"><span><i style="background:#F6F1E9"></i><small>#F6F1E9</small></span><span><i style="background:#9A3412"></i><small>#9A3412</small></span><span><i style="background:#E7DFD3"></i><small>#E7DFD3</small></span><span><i style="background:#1C1917"></i><small>#1C1917</small></span></span></dd></div>
+              </dl>
+              </div>
+            </div>
+          </li>
+          <li class="style-row" id="stil-playful">
+            <div class="sr-head">
+              <h3>Verspielt</h3>
+              <p class="sr-desc">Freundlich, nahbar und lebendig. Schafft sofort Sympathie.</p>
+            </div>
+            <div class="sr-body">
+              <div class="browser">
             <div class="browser-bar" aria-hidden="true"><div class="dots"><i></i><i></i><i></i></div><div class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ihre-marke.de</div></div>
             <div class="sv" data-style="playful">
               <div class="sv-inner">
@@ -178,13 +223,23 @@
               </div>
             </div>
           </div>
-            <figcaption>
-              <div class="meta"><h3>Verspielt</h3><span class="fit">Ideal für: Coaches, Apps, Kitas</span></div>
-              <p class="desc">Freundlich, nahbar und lebendig. Schafft sofort Sympathie.</p>
-            </figcaption>
-          </figure>
-          <figure>
-            <div class="browser">
+              <div class="sr-side">
+              <dl class="sr-spec">
+                <div><dt>Ideal für</dt><dd>Coaches, Apps, Kitas</dd></div>
+                <div><dt>Schrift</dt><dd class="sr-font f-bricolage">Bricolage Grotesque</dd></div>
+                <div><dt>Ecken</dt><dd>stark gerundet</dd></div>
+                <div><dt>Farben</dt><dd><span class="palette"><span><i style="background:#EEF2FF"></i><small>#EEF2FF</small></span><span><i style="background:#7C3AED"></i><small>#7C3AED</small></span><span><i style="background:#C7D2FE"></i><small>#C7D2FE</small></span><span><i style="background:#1E1B4B"></i><small>#1E1B4B</small></span></span></dd></div>
+              </dl>
+              </div>
+            </div>
+          </li>
+          <li class="style-row" id="stil-luxury">
+            <div class="sr-head">
+              <h3>Luxus</h3>
+              <p class="sr-desc">Edel und zurückhaltend. Vermittelt Wertigkeit auf den ersten Blick.</p>
+            </div>
+            <div class="sr-body">
+              <div class="browser">
             <div class="browser-bar" aria-hidden="true"><div class="dots"><i></i><i></i><i></i></div><div class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ihre-marke.de</div></div>
             <div class="sv" data-style="luxury">
               <div class="sv-inner">
@@ -198,45 +253,56 @@
               </div>
             </div>
           </div>
-            <figcaption>
-              <div class="meta"><h3>Luxus</h3><span class="fit">Ideal für: Immobilien, Hotels, Schmuck</span></div>
-              <p class="desc">Edel und zurückhaltend. Vermittelt Wertigkeit auf den ersten Blick.</p>
-            </figcaption>
-          </figure>
-        </div>
+              <div class="sr-side">
+              <dl class="sr-spec">
+                <div><dt>Ideal für</dt><dd>Immobilien, Hotels, Schmuck</dd></div>
+                <div><dt>Schrift</dt><dd class="sr-font f-fraunces-i">Fraunces kursiv</dd></div>
+                <div><dt>Ecken</dt><dd>fast eckig</dd></div>
+                <div><dt>Farben</dt><dd><span class="palette"><span><i style="background:#111111"></i><small>#111111</small></span><span><i style="background:#C8A96A"></i><small>#C8A96A</small></span><span><i style="background:#262320"></i><small>#262320</small></span><span><i style="background:#F5F0E6"></i><small>#F5F0E6</small></span></span></dd></div>
+              </dl>
+              </div>
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
 
     <section class="section alt" aria-labelledby="ref-title">
       <div class="wrap">
-        <div class="empty-state">
-          <svg class="" viewBox="0 0 30 30" aria-hidden="true"><rect class="on" x="0" y="0" width="8" height="8" rx="1.6"/><rect class="on" x="11" y="0" width="8" height="8" rx="1.6"/><rect class="or" x="22" y="0" width="8" height="8" rx="1.6"/><rect class="st" x="0" y="11" width="8" height="8" rx="1.6"/><rect class="on" x="11" y="11" width="8" height="8" rx="1.6"/><rect class="st" x="22" y="11" width="8" height="8" rx="1.6"/><rect class="st" x="0" y="22" width="8" height="8" rx="1.6"/><rect class="st" x="11" y="22" width="8" height="8" rx="1.6"/><rect class="st" x="22" y="22" width="8" height="8" rx="1.6"/></svg>
-          <div>
-            <h2 id="ref-title">Erste Kundenprojekte folgen</h2>
+        <div class="projects-next">
+          <svg class="pn-glyph" viewBox="0 0 30 30" aria-hidden="true"><rect class="on" x="0" y="0" width="8" height="8" rx="1.6"/><rect class="on" x="11" y="0" width="8" height="8" rx="1.6"/><rect class="or" x="22" y="0" width="8" height="8" rx="1.6"/><rect class="st" x="0" y="11" width="8" height="8" rx="1.6"/><rect class="on" x="11" y="11" width="8" height="8" rx="1.6"/><rect class="st" x="22" y="11" width="8" height="8" rx="1.6"/><rect class="st" x="0" y="22" width="8" height="8" rx="1.6"/><rect class="st" x="11" y="22" width="8" height="8" rx="1.6"/><rect class="st" x="22" y="22" width="8" height="8" rx="1.6"/></svg>
+          <h2 id="ref-title">Erste Kundenprojekte folgen</h2>
+          <div class="pn-side">
             <p>Tessaro ist neu. Sobald die ersten Websites online sind und die Kunden zustimmen, zeige ich sie hier mit Ausgangslage, Umsetzung und Ergebnis.</p>
+            <a class="btn btn-quiet" href="../kontakt/">Erstgespräch anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
-          <a class="btn" href="../kontakt/">Erstgespräch anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
         <!--
           Vorbereitete Projektkarten. Zum Einblenden diesen Kommentar entfernen,
           Screenshot unter assets/projekte/ ablegen und Texte ersetzen.
           Nur mit Zustimmung des Kunden veröffentlichen (siehe AGB § 11).
+          Die Karten nutzen dieselbe Liste wie die Stile oben.
 
-        <div class="gallery" style="margin-top:48px">
-          <figure>
-            <div class="browser">
-              <div class="browser-bar" aria-hidden="true"><div class="dots"><i></i><i></i><i></i></div><div class="url">kunde-domain.de</div></div>
-              <img src="../assets/projekte/projekt-1.webp" alt="Startseite der Website von KUNDENNAME" width="1200" height="788" loading="lazy">
+        <ul class="style-list projects">
+          <li class="style-row">
+            <div class="sr-head">
+              <h3>KUNDENNAME</h3>
+              <p class="sr-desc">Ausgangslage, was umgesetzt wurde, Ergebnis in zwei Sätzen.</p>
             </div>
-            <figcaption>
-              <div class="meta"><h3>KUNDENNAME</h3><span class="fit">BRANCHE · Paket Business</span></div>
-              <p class="desc">Ausgangslage, was umgesetzt wurde, Ergebnis in zwei Sätzen.</p>
-            </figcaption>
-          </figure>
-          <figure>
+            <div class="sr-body">
+              <div class="browser">
+                <div class="browser-bar" aria-hidden="true"><div class="dots"><i></i><i></i><i></i></div><div class="url">kunde-domain.de</div></div>
+                <img src="../assets/projekte/projekt-1.webp" alt="Startseite der Website von KUNDENNAME" width="1200" height="788" loading="lazy">
+              </div>
+              <div class="sr-side">
+                <dl class="sr-spec"><div><dt>Branche</dt><dd>BRANCHE</dd></div><div><dt>Paket</dt><dd>Business</dd></div></dl>
+              </div>
+            </div>
+          </li>
+          <li class="style-row">
             ... zweite Projektkarte wie oben ...
-          </figure>
-        </div>
+          </li>
+        </ul>
         -->
       </div>
     </section>
