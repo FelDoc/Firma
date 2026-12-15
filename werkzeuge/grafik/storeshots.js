@@ -22,7 +22,7 @@ const SETS = {
   tessaro: { base: 'http://127.0.0.1:8812/', pages: [
     ['1-start', 'index.html', 0],
     ['2-stile', 'index.html', '#stile'],
-    ['3-pakete', 'pakete/index.html', '.plan.featured'],
+    ['3-pakete', 'pakete/index.html', '.pcard.featured'],
     ['4-kontakt', 'kontakt/index.html', '#contact-form'],
   ] },
 };
