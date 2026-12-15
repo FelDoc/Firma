@@ -46,7 +46,7 @@
   .hn-media img { object-position: 50% 72%; }
   /* Unten wird das Bild zur Nacht, bevor die H1 beginnt: Reflexe im Pflaster liegen nie unter der Schrift (Kontrast ≥ 4,5 : 1) */
   .hn-media::after { background: linear-gradient(0deg, var(--night) 0%, var(--night) 9%, rgba(10, 26, 43, .82) 20%, rgba(10, 26, 43, 0) 46%), linear-gradient(180deg, rgba(10, 26, 43, .55) 0%, rgba(10, 26, 43, 0) 22%); }
-  .hn-content { padding-top: 8px; padding-bottom: 64px; gap: 18px; margin-top: -40px; }
+  .hn-content { padding-top: 8px; padding-bottom: 40px; gap: 18px; margin-top: -40px; }
   .hn-scroll { display: none; }
   .hero-night .btn-row .btn { width: 100%; }
 }
@@ -96,7 +96,6 @@
 /* Dunkles Design: das Datenblatt bleibt Papier, aber gedämpft, damit es im Navy-Rahmen nicht blendet */
 :root[data-mode="dark"] .st-note { background-color: #E6E4DC; }
 :root[data-mode="dark"] .sn-hl dd { color: #0A5B54; }
-@media (prefers-color-scheme: dark) { :root:not([data-mode="light"]) .st-note { background-color: #E6E4DC; } :root:not([data-mode="light"]) .sn-hl dd { color: #0A5B54; } }
 
 @media (min-width: 1024px) {
   .story-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
@@ -146,15 +145,19 @@
 .xp-go svg { width: 18px; height: 18px; }
 .xp-row:hover { color: var(--ink); }
 .xp-row:hover .xp-go { background: var(--primary); border-color: var(--primary); color: var(--on-primary); transform: translateX(4px); }
+.xp-row:active .xp-go { transform: translateX(4px) scale(.94); }
+/* Zeilen ohne Innenabstand: Fokusring mit Luft zum Text */
+.xp-row:focus-visible { outline-offset: 8px; border-radius: var(--r2); }
 @media (min-width: 1024px) {
   .xp-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
   .xp-photo { grid-column: 1 / span 5; position: sticky; top: calc(var(--header-h) + 32px); }
   .xp-body { grid-column: 7 / -1; }
 }
-@media (max-width: 560px) { .xp-row { grid-template-columns: minmax(0, 1fr) 44px; grid-template-areas: "key key" "title go" "text text"; } .xp-key { grid-area: key; padding: 0; } .xp-row h3 { grid-area: title; } .xp-row p { grid-area: text; max-width: none; } .xp-go { grid-area: go; } }
+@media (max-width: 560px) { .xp-row { grid-template-columns: minmax(0, 1fr) 44px; grid-template-areas: "key key" "title go" "text text"; } .xp-key { grid-area: key; padding: 0; } .xp-row h3 { grid-area: title; align-self: center; } .xp-row p { grid-area: text; max-width: none; } .xp-go { grid-area: go; } }
 
 /* ---------- Grundriss: Ablauf in vier Räumen ---------- */
 .plan-section { padding: var(--section) 0; background: var(--paper); }
+.section-demo + .plan-section { padding-top: clamp(32px, 4vw, 64px); }
 .plan-head { display: grid; gap: 16px; margin-bottom: 48px; }
 .plan-head h2 { font-size: var(--fs-h2); }
 .plan-head p { color: var(--muted); font-size: var(--fs-lead); }
@@ -201,45 +204,52 @@
   .story-stage > * { transition: none; }
 }
 
-/* Heller Modus (Standard): Tagesfoto, dunkle Schrift, helle Verläufe. Das Abendfoto erscheint nur im Dunkelmodus
+/* Heller Modus (Standard, auch ohne Skript): Tagesfoto, dunkle Schrift, helle Verläufe. Das Abendfoto erscheint nur im Dunkelmodus
    und wird erst dann geladen (loading="lazy" in einem ausgeblendeten <picture>). */
 .hn-media .hn-nightimg { display: none; }
 :root[data-mode="dark"] .hn-media .hn-day { display: none; }
 :root[data-mode="dark"] .hn-media .hn-nightimg { display: block; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-mode]) .hn-media .hn-day { display: none; }
-  :root:not([data-mode]) .hn-media .hn-nightimg { display: block; }
-}
-:root[data-mode="light"] .hero-night { color: var(--ink); background: var(--paper); }
-:root[data-mode="light"] .hn-media::after { background:
+:root:not([data-mode="dark"]) .hero-night { color: var(--ink); background: var(--paper); }
+:root:not([data-mode="dark"]) .hn-media::after { background:
   linear-gradient(180deg, rgba(243, 244, 241, .9) 0%, rgba(243, 244, 241, .55) 9%, rgba(243, 244, 241, 0) 18%),
   linear-gradient(90deg, rgba(243, 244, 241, .96) 0%, rgba(243, 244, 241, .9) 38%, rgba(243, 244, 241, .6) 52%, rgba(243, 244, 241, .15) 66%, rgba(243, 244, 241, 0) 80%),
   linear-gradient(0deg, rgba(243, 244, 241, .9) 0%, rgba(243, 244, 241, 0) 36%); }
 /* Mittlere Breiten: der Text nimmt mehr Fläche ein, das Foto tritt stärker zurück */
 @media (min-width: 721px) and (max-width: 1180px) {
-  :root[data-mode="light"] .hn-media::after { background:
+  :root:not([data-mode="dark"]) .hn-media::after { background:
     linear-gradient(180deg, rgba(243, 244, 241, .9) 0%, rgba(243, 244, 241, .55) 9%, rgba(243, 244, 241, 0) 18%),
     linear-gradient(90deg, rgba(243, 244, 241, .96) 0%, rgba(243, 244, 241, .92) 55%, rgba(243, 244, 241, .55) 72%, rgba(243, 244, 241, .1) 90%),
     linear-gradient(0deg, rgba(243, 244, 241, .92) 0%, rgba(243, 244, 241, 0) 45%); }
 }
-:root[data-mode="light"] .hero-night h1 { color: var(--ink); }
-:root[data-mode="light"] .hero-night .lead { color: var(--ink); opacity: .88; }
-:root[data-mode="light"] .hero-night .text-link { color: var(--ink); }
-:root[data-mode="light"] .hero-night .text-link:hover { color: var(--link); }
-:root[data-mode="light"] .hero-night :focus-visible { outline-color: var(--focus); }
-:root[data-mode="light"] .hero-night .hero-facts { border-top-color: var(--line-strong); color: var(--muted); }
-:root[data-mode="light"] .hn-scroll { color: var(--muted); }
-:root[data-mode="light"] .hn-scroll:hover { color: var(--ink); }
-:root[data-mode="light"] .home .site-header:not(.scrolled) .brand,
-:root[data-mode="light"] .home .site-header:not(.scrolled) .nav a,
-:root[data-mode="light"] .home .site-header:not(.scrolled) .icon-btn,
-:root[data-mode="light"] .home .site-header:not(.scrolled) .header-cta.is-quiet { color: var(--ink); }
-:root[data-mode="light"] .home .site-header:not(.scrolled) .icon-btn,
-:root[data-mode="light"] .home .site-header:not(.scrolled) .header-cta.is-quiet { border-color: var(--line-strong); }
-:root[data-mode="light"] .home .site-header:not(.scrolled) .icon-btn:hover,
-:root[data-mode="light"] .home .site-header:not(.scrolled) .header-cta.is-quiet:hover { background: rgba(15, 42, 68, .06); color: var(--ink); }
-:root[data-mode="light"] .home .site-header:not(.scrolled) .brand svg { box-shadow: none; }
-:root[data-mode="light"] .home .site-header:not(.scrolled) :focus-visible { outline-color: var(--focus); }
+:root:not([data-mode="dark"]) .hero-night h1 { color: var(--ink); }
+:root:not([data-mode="dark"]) .hero-night .lead { color: var(--ink); opacity: .88; }
+:root:not([data-mode="dark"]) .hero-night .text-link { color: var(--ink); }
+:root:not([data-mode="dark"]) .hero-night .text-link:hover { color: var(--link); }
+:root:not([data-mode="dark"]) .hero-night :focus-visible { outline-color: var(--focus); }
+:root:not([data-mode="dark"]) .hero-night .hero-facts { border-top-color: var(--line-strong); color: var(--muted); }
+:root:not([data-mode="dark"]) .hn-scroll { color: var(--muted); }
+:root:not([data-mode="dark"]) .hn-scroll:hover { color: var(--ink); }
+:root:not([data-mode="dark"]) .home .site-header:not(.scrolled) .brand,
+:root:not([data-mode="dark"]) .home .site-header:not(.scrolled) .nav a,
+:root:not([data-mode="dark"]) .home .site-header:not(.scrolled) .icon-btn,
+:root:not([data-mode="dark"]) .home .site-header:not(.scrolled) .header-cta.is-quiet { color: var(--ink); }
+:root:not([data-mode="dark"]) .home .site-header:not(.scrolled) .icon-btn,
+:root:not([data-mode="dark"]) .home .site-header:not(.scrolled) .header-cta.is-quiet { border-color: var(--line-strong); }
+:root:not([data-mode="dark"]) .home .site-header:not(.scrolled) .icon-btn:hover,
+:root:not([data-mode="dark"]) .home .site-header:not(.scrolled) .header-cta.is-quiet:hover { background: rgba(15, 42, 68, .06); color: var(--ink); }
+:root:not([data-mode="dark"]) .home .site-header:not(.scrolled) .brand svg { box-shadow: none; }
+:root:not([data-mode="dark"]) .home .site-header:not(.scrolled) :focus-visible { outline-color: var(--focus); }
 @media (max-width: 720px) {
-  :root[data-mode="light"] .hn-media::after { background: linear-gradient(0deg, var(--paper) 0%, var(--paper) 9%, rgba(243, 244, 241, .82) 20%, rgba(243, 244, 241, 0) 46%), linear-gradient(180deg, rgba(243, 244, 241, .6) 0%, rgba(243, 244, 241, 0) 22%); }
+  :root:not([data-mode="dark"]) .hn-media::after { background: linear-gradient(0deg, var(--paper) 0%, var(--paper) 9%, rgba(243, 244, 241, .82) 20%, rgba(243, 244, 241, 0) 46%), linear-gradient(180deg, rgba(243, 244, 241, .6) 0%, rgba(243, 244, 241, 0) 22%); }
 }
+
+/* Dunkelmodus: der Hero geht unten in den Seitengrund über (wie hell ins Papier), statt mit einer Kante zu enden */
+:root[data-mode="dark"] .hn-media::after { background:
+  linear-gradient(90deg, rgba(10, 26, 43, .92) 0%, rgba(10, 26, 43, .78) 36%, rgba(10, 26, 43, .4) 52%, rgba(10, 26, 43, .1) 64%, rgba(10, 26, 43, 0) 80%),
+  linear-gradient(0deg, var(--paper) 0%, rgba(14, 34, 53, .85) 12%, rgba(14, 34, 53, 0) 40%); }
+@media (max-width: 720px) {
+  :root[data-mode="dark"] .hero-night { background: var(--paper); }
+  :root[data-mode="dark"] .hn-media::after { background: linear-gradient(0deg, var(--paper) 0%, var(--paper) 9%, rgba(14, 34, 53, .82) 20%, rgba(14, 34, 53, 0) 46%), linear-gradient(180deg, rgba(10, 26, 43, .55) 0%, rgba(10, 26, 43, 0) 22%); }
+}
+/* Dunkelmodus: Wände des Grundrisses in gedämpftem Papierton statt reinem Weiß */
+:root[data-mode="dark"] .plan-walls path, :root[data-mode="dark"] .plan-windows path:not(.pw-gap) { stroke: #B9C4CF; }

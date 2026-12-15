@@ -76,7 +76,7 @@ def svc_text(a, body=True):
 
 
 # 01 Webdesign: über die volle Breite, drei Stil-Modelle nebeneinander auf dem Tisch
-triptych = ''.join(f'<figure class="tri-item">{pic(img, ALT.get(img, ""), "(min-width: 1024px) 31vw, (min-width: 640px) 33vw, 80vw", "tri-img")}<figcaption>{cap}</figcaption></figure>'
+triptych = ''.join(f'<figure class="tri-item">{pic(img, ALT.get(img, ""), "(min-width: 1024px) 31vw, 31vw", "tri-img")}<figcaption>{cap}</figcaption></figure>'
                    for img, cap in [('stil-editorial', 'Editorial'), ('stil-verspielt', 'Verspielt'), ('stil-luxus', 'Luxus')])
 # 02 Entwicklung: dieselbe Beispiel-Website auf Desktop und Smartphone
 dev_sample = sample('minimal', 'Weniger ist mehr.', 'Viel Weißraum und klare Typografie, dazu ein einziger ruhiger Akzent.')
@@ -184,7 +184,7 @@ def plan_cards():
         badge = '<p class="badge"><span class="stone" aria-hidden="true"></span>Meine Empfehlung</p>' if feat else ''
         btn = 'btn" data-primary="' if feat else 'btn btn-quiet'
         out.append(f'''          <article class="pcard{' featured' if feat else ''}" aria-labelledby="plan-{pid}">
-            <div class="pcard-media">{pic(img, ALT.get(img, ''), '(min-width: 1024px) 30vw, 100vw', 'pcard-img')}</div>
+            <div class="pcard-media">{pic(img, ALT.get(img, ''), '(min-width: 1024px) 30vw, (min-width: 640px) 40vw, 100vw', 'pcard-img')}</div>
             <div class="pcard-body">
               <div class="plan-top"><h2 id="plan-{pid}">{name}</h2>{badge}</div>
               <p class="tagline">{tag}</p>
@@ -334,7 +334,7 @@ PORTFOLIO = phead('Stile', 'Sechs Design-Richtungen als Ausgangspunkt', 'Ich ges
     <section class="section next-section" aria-labelledby="ref-title">
       <div class="wrap">
         <div class="projects-next">
-          <div class="pn-plinth" aria-hidden="true">{pic('buehne-kante', '', '(min-width: 1024px) 40vw, 100vw', 'pn-img')}</div>
+          <div class="pn-plinth" aria-hidden="true">{pic('buehne-kante', '', '(min-width: 1024px) 36vw, 100vw', 'pn-img')}</div>
           <div class="pn-text">
             <h2 id="ref-title">Erste Kundenprojekte folgen</h2>
             <p>Tessaro ist neu. Sobald die ersten Websites online sind und die Kunden zustimmen, zeige ich sie hier mit Ausgangslage, Umsetzung und Ergebnis.</p>

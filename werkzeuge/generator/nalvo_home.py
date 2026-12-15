@@ -33,7 +33,7 @@ CLOSING_TEXT = 'Im Beratungstermin klären wir, welche Anrufe Ruftakt übernehme
 def closing(title, img, text=CLOSING_TEXT, mobile=None):
     """Abschluss am Abend: je Seite eigene Überschrift, eigener Satz und eigenes Abendfoto (Gestaltung in style.css)."""
     return f'''    <section class="closing-night" aria-labelledby="closing-title">
-      <div class="cn-media">{pic(img, '', '100vw', 'cn-img', mobile=mobile)}</div>
+      <div class="cn-media">{pic(img, '', '(max-width: 720px) 280vw, (max-width: 1023px) 160vw, 100vw', 'cn-img', mobile=mobile)}</div>
       <div class="wrap cn-grid">
         <h2 id="closing-title">{title}</h2>
         <div class="cn-side">

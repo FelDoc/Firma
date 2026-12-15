@@ -27,6 +27,7 @@
 .ds-index a { grid-template-columns: 3.5em minmax(0, 1fr) 20px; align-items: center; min-height: 52px; text-decoration: none; transition: padding var(--t-ui) var(--ease-out), background-color var(--t-ui); }
 .ds-index a svg { width: 16px; height: 16px; color: var(--muted); transition: transform var(--t-ui) var(--ease-out), color var(--t-ui); }
 .ds-index a:hover { padding-left: 8px; }
+.ds-index a:focus-visible { outline-offset: 6px; border-radius: var(--r1); }
 .ds-index a:hover .ds-val { color: var(--link); }
 .ds-index a:hover svg { transform: translateY(3px); color: var(--link); }
 .ds-index .ds-key { padding-top: 0; }
@@ -113,7 +114,8 @@
 .lv-media { position: relative; margin: 0; }
 .lv-media > picture, .lv-media > picture img, .lv-media > .img-missing { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; }
 .lv-mail .lv-media > picture, .lv-mail .lv-media > picture img { aspect-ratio: 5 / 4; }
-@media (max-width: 1023px) { .lv-media > picture, .lv-media > picture img { aspect-ratio: 4 / 3; } .lv-media > picture img { height: auto; } }
+.lv-media > picture img { height: auto; }
+@media (max-width: 1023px) { .lv-media > picture, .lv-media > picture img { aspect-ratio: 4 / 3; } }
 .lv-card { margin: -72px 0 0 clamp(12px, 4vw, 32px); position: relative; width: min(420px, calc(100% - clamp(12px, 4vw, 32px))); display: grid; gap: 10px; justify-items: start; }
 .lv-card > div { width: 100%; display: grid; }
 .lv-card .mini { max-width: none; box-shadow: 0 1px 2px rgba(15, 42, 68, .08), 0 32px 64px -28px rgba(10, 26, 43, .55); }
@@ -230,14 +232,17 @@
 .law-day .law-head .band-note { margin-top: 24px; font-size: 15.5px; max-width: 34em; }
 .law-day .law-list { margin: 0; border-top: 2px solid var(--ink); }
 .law-day .law-list div { display: grid; gap: 8px; padding: 22px 0; border-bottom: 1px solid var(--line); }
-.law-day .law-list dt { font-family: var(--sans); font-size: clamp(21px, 1.8vw, 26px); font-weight: 620; font-stretch: 86%; line-height: 1.15; display: grid; gap: 8px; }
-.law-day .law-ref { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12.5px; font-weight: 400; letter-spacing: .02em; color: var(--muted); }
-.law-day .law-ref::before { content: ""; width: 14px; height: 3px; border-radius: 2px; background: var(--lamp); flex: none; }
+.law-day .law-list dt { font-family: var(--sans); font-size: clamp(21px, 1.8vw, 26px); font-weight: 620; font-stretch: 86%; line-height: 1.15; text-wrap: balance; }
+.law-day .law-ref { display: block; margin-bottom: 8px; font-family: var(--mono); font-size: 12.5px; line-height: 1.5; font-weight: 400; letter-spacing: .02em; color: var(--muted); }
+.law-day .law-ref::before { content: ""; display: inline-block; vertical-align: middle; width: 14px; height: 3px; margin: -2px 10px 0 0; border-radius: 2px; background: var(--lamp); }
 .law-day .law-list dd { margin: 0; color: var(--muted); max-width: 36em; }
 @media (min-width: 1024px) { .law-day .ln-grid { align-items: start; } .law-day .law-head { grid-column: 1 / span 5; } .law-day .law-list { grid-column: 7 / -1; } }
 
 /* ---------- Sprechtest: Abend-Pult ---------- */
 .pult-section { padding: 0 0 clamp(80px, 9vw, 128px); }
+/* Der weiche Schatten des Pults bleibt im Abendband und legt sich nicht als grauer Fleck auf den hellen Abschnitt darunter */
+.pult-band { overflow: hidden; }
+@supports (overflow: clip) { .pult-band { overflow: clip; } }
 .console { position: relative; isolation: isolate; background: linear-gradient(180deg, #12283F 0%, #0D2034 100%); border: 1px solid rgba(238, 241, 244, .14); border-radius: var(--r3); box-shadow: 0 60px 120px -50px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .05); overflow: hidden; }
 .console::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(70% 60% at 88% 0%, rgba(242, 195, 139, .14), transparent 70%); pointer-events: none; }
 .console-label { display: block; margin: 0; font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
@@ -324,6 +329,7 @@
 .daybtn[aria-pressed="true"] { background: var(--signal-soft); box-shadow: inset 0 -3px 0 var(--link); }
 .daybtn[aria-pressed="true"] small, .daybtn[aria-pressed="true"] b { color: var(--ink); }
 .daybtn:disabled { cursor: not-allowed; opacity: .6; }
+.daybtn:active:not(:disabled) { background: var(--signal-soft); }
 .daybtn:focus-visible { outline-offset: -3px; }
 @media (hover: hover) { .daybtn:hover:not(:disabled):not([aria-pressed="true"]) { background: var(--surface-2); box-shadow: inset 0 -3px 0 var(--line-strong); } }
 .day { margin-top: 28px; padding-top: 0; }

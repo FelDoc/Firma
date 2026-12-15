@@ -109,7 +109,7 @@
       b.setAttribute('aria-label', text);
       b.title = text;
     });
-    metaThemes.forEach(function (m) { m.setAttribute('content', dark ? '#0B0F1A' : '#FFFFFF'); });
+    metaThemes.forEach(function (m) { m.setAttribute('content', dark ? '#121419' : '#F3F2EF'); });
   };
   themeButtons.forEach(function (b) {
     b.addEventListener('click', function () {
@@ -231,7 +231,10 @@
       var box = $('contact-success');
       form.hidden = true;
       box.hidden = false;
-      box.focus();
+      // Fokus ohne Sprung, dann ruhig so scrollen, dass die Meldung unter der Kopfzeile steht (scroll-padding-top)
+      box.focus({ preventScroll: true });
+      var panel = box.closest ? (box.closest('.form-panel') || box) : box;
+      if (panel.scrollIntoView) panel.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' });
     }
 
     form.addEventListener('submit', function (ev) {

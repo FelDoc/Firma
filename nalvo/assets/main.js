@@ -191,7 +191,8 @@
     }
 
     var sentences = function (text) {
-      var parts = text.match(/[^.!?;:]+[.!?;:]*/g) || [text];
+      // Nur an Satzzeichen mit folgendem Leerraum teilen: „17:30 Uhr“ bleibt ein Stück (keine Pause mitten in der Uhrzeit)
+      var parts = text.replace(/([.!?;:])\s+/g, '$1\n').split('\n');
       return parts.map(function (p) { return p.trim(); }).filter(Boolean);
     };
 
