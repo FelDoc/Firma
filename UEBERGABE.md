@@ -185,6 +185,8 @@ Vollständige Liste mit Begründungen: `RECHTLICHE-PRUEFLISTE.md` (Punkte 18/19)
     - Fünf unabhängige Audits (Design, Barrierefreiheit, Performance, Code, UX/Text) umgesetzt; Texte nach unslop überarbeitet und mit dem Brief abgeglichen (z. B. CRM überall „geplant“, Angebot erst nach dem Erstgespräch, Wortlaut nur mit Einwilligung).
     - App-Pakete, Icons, Startbildschirme, Store- und PWA-Screenshots und App-Vorschau neu erzeugt.
 
+22. **Nächster Schritt vorbereitet** (15.12.2026): Auftrag für eine zweite, deutlich mutigere Neugestaltung mit Bildwelt, WebGL und Motion in `werkzeuge/PROMPT-NEUGESTALTUNG-2.md`, Startnachricht in `STARTNACHRICHT.txt`. Der Inhaber hat die gestalterischen Vorgaben dafür aufgehoben; rechtliche und inhaltliche Regeln gelten weiter.
+
 ## 8. Stil- und Textregeln in Kürze
 
 Tessaro spricht in Ich-Form (Felix), Nalvo in Wir-Form; Rechtstexte beider Seiten in Wir-Form. Keine Kicker-Zeilen über Überschriften. Keine Aussagen wie „rechtssicher“ oder „beliebt“ ohne Beleg. Sie-Form, keine Ausrufezeichen, keine Werbefloskeln („nahtlos“, „revolutionär“, „next level“ u. ä.), nichts erfinden (keine Kunden, Bewertungen, Zahlen, Preise außer den genannten). Beispieldaten in Vorschauen tragen den Hinweis „Beispiel mit Musterdaten“; Musterfirma „Muster Immobilien“. Schriften nur lokal, keine externen Skripte. Tap-Ziele mindestens 44 px, Kontrast mindestens 4,5:1, sichtbarer Fokus, Skip-Link. Kein seitliches Scrollen bis 320 px. Bewegung nur dezent und aus bei `prefers-reduced-motion`.
