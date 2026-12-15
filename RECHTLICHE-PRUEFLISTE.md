@@ -254,3 +254,17 @@ gleich, mit diesen Ausnahmen:
     Werkzeugname steht weiter in `BILDNACHWEIS.md`.
   - **Pakete, Frage „Gibt es versteckte Kosten?“**: Der Satz „Wünsche außerhalb des Angebots rechne ich nur nach Absprache ab.“ ist entfallen,
     weil der Stundensatz noch offen ist (AGB § 3, TODO). Die Kündigung der Pflege steht überall gleich wie in AGB § 8: „mit einem Monat Frist zum Monatsende“.
+- **Nachtrag Audit Nalvo (15.12.2026)**:
+  - **Barrierefreiheit, „Was umgesetzt ist“**: Die Zusage „Knöpfe und Links sind mindestens 44 × 44 Pixel groß“ stimmte nicht ganz.
+    Korrigiert wurden die Seiten: Die Fußzeilen-Links „Ablauf“ und „AGB“ waren schmaler als 44 px (jetzt mindestens 44 × 44 px), die
+    Kontrollkästchen der Terminbuchung sind jetzt 24 px groß und über ihre ganze, mindestens 44 px hohe Beschriftung anklickbar.
+    Links im Fließtext (Rechtstexte, Hinweise) bleiben so hoch wie die Textzeile; das erlaubt WCAG 2.2, Erfolgskriterium 2.5.8 („Inline“).
+    Die Zusage lautet deshalb jetzt präziser: „Knöpfe, Formularfelder und die Links in Menü und Fußzeile sind mindestens 44 × 44 Pixel groß
+    und klar beschriftet; Kontrollkästchen lassen sich über ihre ganze Beschriftung anklicken. Links im Fließtext sind unterstrichen und so
+    hoch wie die Textzeile.“ (Alle Links im Fließtext sind unterstrichen, gemessen auf allen 11 Seiten bei 1440 und 390 px.)
+  - **Kontrast-Zusage** („mindestens 4,5 : 1, in hellem und dunklem Design“) bleibt unverändert. Dafür wurden die Seiten korrigiert: Am Handy
+    wird das Startbild unter der Überschrift vollständig zur Nachtfläche (vorher lagen Lichtreflexe unter der weißen Schrift), auf dem Desktop
+    ist der Verlauf hinter der Überschrift dichter. Gemessen an den hellsten Bildpunkten unter jeder Textzeile (Startseite, Seitenabschlüsse,
+    Sprechtest-Kopf; 320, 390 und 1440 px, hell und dunkel): siehe Wert im Commit; axe-core meldet auf allen Nalvo-Seiten keine Verstöße.
+  - **Impressum, Bildnachweis**: „(Figma, Werkzeug „generate_image“)“ heißt jetzt „mit dem KI-Bildwerkzeug von Figma erzeugt“; der genaue
+    Werkzeugname steht weiter in `BILDNACHWEIS.md`.
