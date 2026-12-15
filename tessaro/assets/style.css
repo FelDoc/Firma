@@ -19,7 +19,7 @@
 
   /* Flächen und Text (hell) */
   --ground: #F3F2EF; --ground-2: #E9E8E4; --surface: #FFFFFF;
-  --text: #0F172A; --muted: #475569; --line: #E2E6EE; --line-strong: #CBD3E1; --stone: #E2E6EE;
+  --text: #0F172A; --muted: #3B475A; --line: #E2E6EE; --line-strong: #CBD3E1; --stone: #E2E6EE;
   --primary: #3355FF; --primary-hover: #2440E0; --on-primary: #FFFFFF;
   --link: #2A44E8; --link-hover: #1A33C8;
   --accent: #3355FF; --accent-hover: #2440E0; --accent-ink: #2A44E8; --accent-soft: rgba(51, 85, 255, .09);

@@ -58,7 +58,7 @@ def closing(title='Erzählen Sie mir von Ihrem Projekt.', img='buehne-hero', tex
     Das Foto steht ab 1024 px rechts neben dem Text und läuft nach links in die Bühne aus; Text liegt nie auf dem Foto.
     img=None: statt Foto liegen die neun Steine als Zeichnung im Licht. pos: Bildausschnitt (object-position)."""
     if img:
-        media = '<div class="closing-media" aria-hidden="true" style="--pos:' + pos + '">' + pic(img, '', '(min-width: 1024px) 50vw, 100vw', 'closing-img') + '</div>'
+        media = '<div class="closing-media" aria-hidden="true" style="--pos:' + pos + '">' + pic(img, '', '(min-width: 1024px) 80vw, 160vw', 'closing-img') + '</div>'
         cls = 'closing'
     else:
         media = '<div class="closing-media closing-stones" aria-hidden="true">' + stones((0, 1, 4, 7), (2,), cls='cs-glyph') + '</div>'

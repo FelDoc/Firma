@@ -16,6 +16,8 @@
 .stage-fallback { position: absolute; inset: 0; transition: opacity 1s var(--ease-out); }
 .stage-fallback picture, .stage-fallback img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
 .hs-scene.is-live .stage-fallback { opacity: 0; }
+/* Hell ohne 3D-Szene: Tischfoto links aufhellen, damit Fakten und Text lesbar bleiben */
+@media (min-width: 1024px) { :root:not([data-mode="dark"]) .stage-fallback::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(243, 242, 239, .9) 0%, rgba(243, 242, 239, .75) 38%, rgba(243, 242, 239, 0) 62%); } }
 /* Dunkel ohne 3D-Szene: Foto abdunkeln, damit die helle Schrift lesbar bleibt */
 :root[data-mode="dark"] .stage-fallback::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(7, 8, 9, .92) 0%, rgba(7, 8, 9, .78) 45%, rgba(7, 8, 9, .35) 100%); }
 @media (max-width: 1023px) { :root[data-mode="dark"] .stage-fallback::before { background: linear-gradient(0deg, rgba(7, 8, 9, .95) 0%, rgba(7, 8, 9, .45) 60%, rgba(7, 8, 9, .3) 100%); } }
