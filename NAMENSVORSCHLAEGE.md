@@ -1,5 +1,7 @@
 # Neuer Name für Nalvo, neue Domain für Tessaro
 
+**Entscheidung des Inhabers (15.12.2026): Ruftakt (ruftakt.de) und tessaro-studio.de. Umgestellt am selben Tag.**
+
 Stand: 15.12.2026. Domain-Abfragen über die offiziellen Register (DENIC für .de, Verisign für .com).
 „Frei“ heißt: am 15.12.2026 nicht registriert. Das kann sich jederzeit ändern, deshalb die gewählte Domain bald sichern.
 

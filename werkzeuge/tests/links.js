@@ -18,7 +18,7 @@ for (const base of ['http://127.0.0.1:8803/', 'http://127.0.0.1:8804/']) {
     }
     // assets in head
     const assets = await p.evaluate(() => [...document.querySelectorAll('link[href],script[src],meta[property="og:image"]')].map(e => new URL(e.getAttribute('href') || e.getAttribute('src') || e.getAttribute('content'), location.href).href));
-    const live = { 'http://127.0.0.1:8803/': 'https://nalvo.de/', 'http://127.0.0.1:8804/': 'https://tessaro.de/' }[base];
+    const live = { 'http://127.0.0.1:8803/': 'https://ruftakt.de/', 'http://127.0.0.1:8804/': 'https://tessaro-studio.de/' }[base];
     const canon = await p.evaluate(() => document.querySelector('link[rel=canonical]')?.getAttribute('href'));
     if (canon !== u.split(/[#?]/)[0].replace(base, live)) bad.push(u + ' canonical falsch: ' + canon);
     for (let a of assets) { a = a.replace(live, base); const rr = await p.request.get(a); if (rr.status() !== 200) bad.push(u + ' Asset ' + a + ' ' + rr.status()); }

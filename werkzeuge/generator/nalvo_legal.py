@@ -67,10 +67,10 @@ def legal(slug, title, desc, h1, body):
     page(slug, title, desc, main, extra_head=HEAD_CSS)
 
 
-legal('impressum', 'Impressum', 'Impressum von Nalvo, Inhaber Felix Docter, Bessenbach: Angaben nach § 5 DDG.', 'Impressum', '''
+legal('impressum', 'Impressum', 'Impressum von Ruftakt, Inhaber Felix Docter, Bessenbach: Angaben nach § 5 DDG.', 'Impressum', '''
           <h2>Angaben gemäß § 5 DDG</h2>
           <address>
-            <p>Nalvo<br>
+            <p>Ruftakt<br>
             Inhaber: Felix Docter, Einzelunternehmen (in Anmeldung)<br>
             Haidstraße 5<br>
             63856 Bessenbach<br>
@@ -100,17 +100,17 @@ legal('impressum', 'Impressum', 'Impressum von Nalvo, Inhaber Felix Docter, Bess
 
           <h2>Schriftarten, Bilder und Bibliotheken</h2>
           <p>Schriftarten: Archivo und Geist Mono, jeweils lizenziert unter der SIL Open Font License 1.1.</p>
-          <p>Bilder: Die Fotos auf dieser Website sind mit dem KI-Bildwerkzeug von Figma erzeugt und zeigen keine Personen. Herkunft und Werkzeug jedes Bildes halten wir in einem Bildnachweis fest. Alle Grafiken, Symbole und nachgebauten Programmansichten sind eigene Gestaltungen von Nalvo.</p>
+          <p>Bilder: Die Fotos auf dieser Website sind mit dem KI-Bildwerkzeug von Figma erzeugt und zeigen keine Personen. Herkunft und Werkzeug jedes Bildes halten wir in einem Bildnachweis fest. Alle Grafiken, Symbole und nachgebauten Programmansichten sind eigene Gestaltungen von Ruftakt.</p>
           <p>Bibliotheken: Für Bewegungen und weiches Scrollen nutzen wir GSAP (Standard „No Charge“ License) und Lenis (MIT-Lizenz). Beide liegen auf unserem eigenen Server.</p>
 
           <p class="stand">Stand: Dezember 2026</p>''')
 
 
-legal('datenschutz', 'Datenschutzerklärung', 'Datenschutzerklärung von Nalvo: welche Daten bei Website, Terminbuchung, Sprechtest und KI-Telefonie verarbeitet werden.', 'Datenschutzerklärung', '''
+legal('datenschutz', 'Datenschutzerklärung', 'Datenschutzerklärung von Ruftakt: welche Daten bei Website, Terminbuchung, Sprechtest und KI-Telefonie verarbeitet werden.', 'Datenschutzerklärung', '''
           <p>Mit dieser Datenschutzerklärung informieren wir Sie nach Art. 13 und 14 DSGVO darüber, welche personenbezogenen Daten wir beim Besuch dieser Website und bei der Zusammenarbeit mit uns verarbeiten, zu welchem Zweck und auf welcher Rechtsgrundlage.</p>
 
           <h2>1. Verantwortlicher</h2>
-          <p>Nalvo, Inhaber Felix Docter<br>
+          <p>Ruftakt, Inhaber Felix Docter<br>
           Haidstraße 5, 63856 Bessenbach, Deutschland<br>
           Telefon: <a href="tel:+491605006190">+49 160 5006190</a><br>
           E-Mail: <a href="mailto:felixdocter@icloud.com">felixdocter@icloud.com</a></p>
@@ -157,7 +157,7 @@ legal('datenschutz', 'Datenschutzerklärung', 'Datenschutzerklärung von Nalvo: 
           <p>Wenn Sie Kunde werden, verarbeiten wir die zur Vertragsdurchführung erforderlichen Daten (z. B. Firma, Ansprechpartner, Anschrift, Kontaktdaten, Rechnungs- und Zahlungsdaten). Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Rechnungs- und Buchungsbelege bewahren wir nach den handels- und steuerrechtlichen Vorgaben (§ 257 HGB, § 147 AO) bis zu acht bzw. zehn Jahre auf; Rechtsgrundlage dafür ist Art. 6 Abs. 1 lit. c DSGVO.</p>
 
           <h2>9. Daten von Anrufern und E-Mail-Absendern unserer Kunden</h2>
-          <p>Wenn Sie einen Betrieb anrufen oder ihm schreiben, der Nalvo einsetzt, verarbeiten wir Ihre Angaben (z. B. Telefonnummer, Name, Anliegen, Gesprächsinhalt, Terminwunsch) ausschließlich im Auftrag und nach Weisung dieses Betriebs. Verantwortlicher im Sinne der DSGVO ist dann dieser Betrieb, nicht Nalvo. Wir handeln als Auftragsverarbeiter auf Grundlage eines Vertrags nach Art. 28 DSGVO. Informationen zur Verarbeitung und zu Ihren Rechten erhalten Sie beim jeweiligen Betrieb; an uns gerichtete Anfragen leiten wir dorthin weiter.</p>
+          <p>Wenn Sie einen Betrieb anrufen oder ihm schreiben, der Ruftakt einsetzt, verarbeiten wir Ihre Angaben (z. B. Telefonnummer, Name, Anliegen, Gesprächsinhalt, Terminwunsch) ausschließlich im Auftrag und nach Weisung dieses Betriebs. Verantwortlicher im Sinne der DSGVO ist dann dieser Betrieb, nicht Ruftakt. Wir handeln als Auftragsverarbeiter auf Grundlage eines Vertrags nach Art. 28 DSGVO. Informationen zur Verarbeitung und zu Ihren Rechten erhalten Sie beim jeweiligen Betrieb; an uns gerichtete Anfragen leiten wir dorthin weiter.</p>
           <p>Der KI-Assistent gibt sich zu Beginn jedes Gesprächs als KI zu erkennen (Art. 50 Abs. 1 KI-Verordnung). Gespräche werden nur aufgezeichnet, wenn der Anrufer zuvor ausdrücklich eingewilligt hat.</p>
 
           <h2>10. Schriftarten</h2>
@@ -189,26 +189,26 @@ legal('datenschutz', 'Datenschutzerklärung', 'Datenschutzerklärung von Nalvo: 
           <p class="stand">Stand: Dezember 2026</p>''')
 
 
-legal('agb', 'Allgemeine Geschäftsbedingungen', 'Allgemeine Geschäftsbedingungen von Nalvo für Verträge mit Unternehmern über KI-Telefonie, E-Mail-Automatisierung und CRM-Anbindung.', 'Allgemeine Geschäftsbedingungen', '''
-          <p>Nalvo, Inhaber Felix Docter, Haidstraße 5, 63856 Bessenbach (nachfolgend „Nalvo“)</p>
+legal('agb', 'Allgemeine Geschäftsbedingungen', 'Allgemeine Geschäftsbedingungen von Ruftakt für Verträge mit Unternehmern über KI-Telefonie, E-Mail-Automatisierung und CRM-Anbindung.', 'Allgemeine Geschäftsbedingungen', '''
+          <p>Ruftakt, Inhaber Felix Docter, Haidstraße 5, 63856 Bessenbach (nachfolgend „Ruftakt“)</p>
 
           <h2>§ 1 Geltungsbereich</h2>
-          <p>(1) Diese AGB gelten für alle Verträge über Leistungen von Nalvo, insbesondere KI-Telefonie, E-Mail-Automatisierung und deren Anbindung an Systeme des Kunden (z. B. CRM).</p>
-          <p>(2) Nalvo schließt Verträge ausschließlich mit Unternehmern im Sinne von § 14 BGB, juristischen Personen des öffentlichen Rechts und öffentlich-rechtlichen Sondervermögen. Verträge mit Verbrauchern werden nicht geschlossen.</p>
-          <p>(3) Abweichende oder ergänzende Bedingungen des Kunden werden nicht Vertragsbestandteil, auch wenn Nalvo ihnen nicht ausdrücklich widerspricht. Individuelle Vereinbarungen im Angebot haben Vorrang vor diesen AGB.</p>
+          <p>(1) Diese AGB gelten für alle Verträge über Leistungen von Ruftakt, insbesondere KI-Telefonie, E-Mail-Automatisierung und deren Anbindung an Systeme des Kunden (z. B. CRM).</p>
+          <p>(2) Ruftakt schließt Verträge ausschließlich mit Unternehmern im Sinne von § 14 BGB, juristischen Personen des öffentlichen Rechts und öffentlich-rechtlichen Sondervermögen. Verträge mit Verbrauchern werden nicht geschlossen.</p>
+          <p>(3) Abweichende oder ergänzende Bedingungen des Kunden werden nicht Vertragsbestandteil, auch wenn Ruftakt ihnen nicht ausdrücklich widerspricht. Individuelle Vereinbarungen im Angebot haben Vorrang vor diesen AGB.</p>
 
           <h2>§ 2 Vertragsschluss</h2>
           <p>(1) Die Darstellung der Leistungen auf der Website ist kein bindendes Angebot. Ein über die Website gebuchter Beratungstermin ist unverbindlich und kostenlos.</p>
-          <p>(2) Der Vertrag kommt zustande, wenn der Kunde ein Angebot von Nalvo in Textform (z. B. per E-Mail) annimmt oder Nalvo einen Auftrag des Kunden in Textform bestätigt.</p>
+          <p>(2) Der Vertrag kommt zustande, wenn der Kunde ein Angebot von Ruftakt in Textform (z. B. per E-Mail) annimmt oder Ruftakt einen Auftrag des Kunden in Textform bestätigt.</p>
           <p>(3) Ein gesetzliches Widerrufsrecht besteht nicht, da sich das Angebot ausschließlich an Unternehmer richtet. Bei Online-Buchung eines Beratungstermins bestätigt der Kunde, als Unternehmer zu handeln.</p>
 
           <h2>§ 3 Leistungen</h2>
           <p>(1) Art und Umfang der Leistungen ergeben sich aus dem jeweiligen Angebot. Dazu gehören in der Regel die Einrichtung des KI-Assistenten (Begrüßung, Wissensbasis, Gesprächsabläufe, Weiterleitungsregeln), der laufende Betrieb sowie die vereinbarten Anbindungen.</p>
-          <p>(2) Nalvo setzt für die Leistungserbringung Dienste Dritter ein, etwa für Telefonie, Spracherkennung, Sprachausgabe und Sprachmodelle. Nalvo bemüht sich um eine hohe Verfügbarkeit. Eine bestimmte Verfügbarkeit ist nur geschuldet, wenn sie im Angebot ausdrücklich vereinbart ist. Ausfälle bei Telekommunikationsnetzen oder Drittanbietern, die Nalvo nicht zu vertreten hat, sowie angekündigte Wartungsarbeiten gelten nicht als Leistungsmangel.</p>
-          <p>(3) Nalvo darf die eingesetzte Technik und Drittanbieter wechseln, soweit der vereinbarte Leistungsumfang dadurch nicht wesentlich beeinträchtigt wird und datenschutzrechtliche Vorgaben eingehalten werden.</p>
+          <p>(2) Ruftakt setzt für die Leistungserbringung Dienste Dritter ein, etwa für Telefonie, Spracherkennung, Sprachausgabe und Sprachmodelle. Ruftakt bemüht sich um eine hohe Verfügbarkeit. Eine bestimmte Verfügbarkeit ist nur geschuldet, wenn sie im Angebot ausdrücklich vereinbart ist. Ausfälle bei Telekommunikationsnetzen oder Drittanbietern, die Ruftakt nicht zu vertreten hat, sowie angekündigte Wartungsarbeiten gelten nicht als Leistungsmangel.</p>
+          <p>(3) Ruftakt darf die eingesetzte Technik und Drittanbieter wechseln, soweit der vereinbarte Leistungsumfang dadurch nicht wesentlich beeinträchtigt wird und datenschutzrechtliche Vorgaben eingehalten werden.</p>
 
           <h2>§ 4 Besonderheiten beim Einsatz künstlicher Intelligenz</h2>
-          <p>(1) Der KI-Assistent arbeitet auf Basis statistischer Sprachmodelle. Trotz sorgfältiger Einrichtung kann er Anliegen falsch verstehen oder unzutreffende Antworten geben. Nalvo schuldet keine fehlerfreie Gesprächsführung. Der Kunde prüft die übermittelten Gesprächszusammenfassungen und Termine in angemessener Weise.</p>
+          <p>(1) Der KI-Assistent arbeitet auf Basis statistischer Sprachmodelle. Trotz sorgfältiger Einrichtung kann er Anliegen falsch verstehen oder unzutreffende Antworten geben. Ruftakt schuldet keine fehlerfreie Gesprächsführung. Der Kunde prüft die übermittelten Gesprächszusammenfassungen und Termine in angemessener Weise.</p>
           <p>(2) Der KI-Assistent erteilt keine verbindlichen Zusagen, Preisangebote oder Rechts-, Steuer- oder Finanzauskünfte im Namen des Kunden, sofern dies nicht ausdrücklich vereinbart und vom Kunden freigegeben ist.</p>
           <p>(3) Der KI-Assistent gibt sich gegenüber Anrufern zu Beginn jedes Gesprächs als KI zu erkennen (Art. 50 Abs. 1 KI-Verordnung). Der Kunde wird nicht verlangen, diesen Hinweis zu entfernen.</p>
           <p>(4) Gespräche werden nur aufgezeichnet oder wörtlich gespeichert, wenn der Kunde dies beauftragt und der Anrufer vorher ausdrücklich eingewilligt hat (§ 201 StGB, Art. 6 DSGVO).</p>
@@ -216,7 +216,7 @@ legal('agb', 'Allgemeine Geschäftsbedingungen', 'Allgemeine Geschäftsbedingung
           <h2>§ 5 Mitwirkungspflichten des Kunden</h2>
           <p>(1) Der Kunde stellt alle für die Einrichtung erforderlichen Informationen, Zugänge und Freigaben rechtzeitig bereit, insbesondere Inhalte für die Wissensbasis, Öffnungszeiten, Ansprechpartner sowie die Rufumleitung bei seinem Telefonanbieter.</p>
           <p>(2) Der Kunde ist für die Richtigkeit der von ihm gelieferten Inhalte verantwortlich und stellt sicher, dass er zu deren Nutzung berechtigt ist.</p>
-          <p>(3) Der Kunde informiert seine Anrufer und Kontakte in seiner eigenen Datenschutzerklärung über den Einsatz von Nalvo (Art. 13 DSGVO).</p>
+          <p>(3) Der Kunde informiert seine Anrufer und Kontakte in seiner eigenen Datenschutzerklärung über den Einsatz von Ruftakt (Art. 13 DSGVO).</p>
           <p>(4) Verzögerungen, die auf fehlender oder verspäteter Mitwirkung beruhen, verlängern vereinbarte Fristen angemessen.</p>
 
           <h2>§ 6 Vergütung und Zahlung</h2>
@@ -224,48 +224,48 @@ legal('agb', 'Allgemeine Geschäftsbedingungen', 'Allgemeine Geschäftsbedingung
           <!-- Bei Kleinunternehmerregelung den folgenden Satz ersetzen durch: „Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.“ -->
           <p>(2) Alle Preise verstehen sich netto zuzüglich der gesetzlichen Umsatzsteuer.</p>
           <p>(3) Die Einrichtungspauschale ist mit Vertragsschluss fällig, monatliche Entgelte jeweils im Voraus. Rechnungen sind innerhalb von 14 Tagen ohne Abzug zu zahlen.</p>
-          <p>(4) Gerät der Kunde mit einer Zahlung mehr als 30 Tage in Verzug, darf Nalvo die Leistungen nach vorheriger Ankündigung in Textform mit einer Frist von 7 Tagen vorübergehend einstellen. Die Pflicht zur Zahlung der Grundgebühr bleibt bestehen.</p>
-          <p>(5) Im Voraus gezahlte Entgelte für Zeiträume nach Vertragsende erstattet Nalvo anteilig innerhalb von 14 Tagen nach Vertragsende.</p>
+          <p>(4) Gerät der Kunde mit einer Zahlung mehr als 30 Tage in Verzug, darf Ruftakt die Leistungen nach vorheriger Ankündigung in Textform mit einer Frist von 7 Tagen vorübergehend einstellen. Die Pflicht zur Zahlung der Grundgebühr bleibt bestehen.</p>
+          <p>(5) Im Voraus gezahlte Entgelte für Zeiträume nach Vertragsende erstattet Ruftakt anteilig innerhalb von 14 Tagen nach Vertragsende.</p>
 
           <h2>§ 7 Laufzeit und Kündigung</h2>
           <p>(1) Laufzeit und Kündigungsfristen ergeben sich aus dem Angebot. Ist nichts vereinbart, läuft der Vertrag auf unbestimmte Zeit und kann von beiden Seiten mit einer Frist von einem Monat zum Monatsende gekündigt werden.</p>
           <p>(2) Das Recht zur außerordentlichen Kündigung aus wichtigem Grund bleibt unberührt.</p>
           <p>(3) Kündigungen bedürfen der Textform.</p>
-          <p>(4) Nach Vertragsende stellt Nalvo dem Kunden auf Wunsch die bei Nalvo gespeicherten Daten des Kunden in einem gängigen Format zur Verfügung und löscht sie anschließend gemäß dem Auftragsverarbeitungsvertrag.</p>
-          <p>(5) Kündigt der Kunde, bevor die Einrichtung abgeschlossen ist, berechnet Nalvo die bis dahin erbrachten Einrichtungsleistungen anteilig nach der vereinbarten Einrichtungspauschale. Einen darüber hinaus bereits gezahlten Betrag erstattet Nalvo innerhalb von 14 Tagen.</p>
+          <p>(4) Nach Vertragsende stellt Ruftakt dem Kunden auf Wunsch die bei Ruftakt gespeicherten Daten des Kunden in einem gängigen Format zur Verfügung und löscht sie anschließend gemäß dem Auftragsverarbeitungsvertrag.</p>
+          <p>(5) Kündigt der Kunde, bevor die Einrichtung abgeschlossen ist, berechnet Ruftakt die bis dahin erbrachten Einrichtungsleistungen anteilig nach der vereinbarten Einrichtungspauschale. Einen darüber hinaus bereits gezahlten Betrag erstattet Ruftakt innerhalb von 14 Tagen.</p>
 
           <h2>§ 8 Datenschutz und Auftragsverarbeitung</h2>
-          <p>(1) Soweit Nalvo personenbezogene Daten im Auftrag des Kunden verarbeitet (z. B. Daten von Anrufern), ist der Kunde Verantwortlicher und Nalvo Auftragsverarbeiter. Die Parteien schließen hierzu vor Beginn der Verarbeitung einen Vertrag nach Art. 28 DSGVO, der auch die eingesetzten Unterauftragsverarbeiter benennt.</p>
-          <p>(2) Nalvo trifft angemessene technische und organisatorische Maßnahmen zum Schutz der Daten (Art. 32 DSGVO).</p>
+          <p>(1) Soweit Ruftakt personenbezogene Daten im Auftrag des Kunden verarbeitet (z. B. Daten von Anrufern), ist der Kunde Verantwortlicher und Ruftakt Auftragsverarbeiter. Die Parteien schließen hierzu vor Beginn der Verarbeitung einen Vertrag nach Art. 28 DSGVO, der auch die eingesetzten Unterauftragsverarbeiter benennt.</p>
+          <p>(2) Ruftakt trifft angemessene technische und organisatorische Maßnahmen zum Schutz der Daten (Art. 32 DSGVO).</p>
 
           <h2>§ 9 Vertraulichkeit</h2>
           <p>Beide Parteien behandeln alle nicht öffentlich bekannten Informationen der anderen Partei, die sie im Rahmen der Zusammenarbeit erhalten, vertraulich. Diese Pflicht gilt über das Vertragsende hinaus.</p>
 
           <h2>§ 10 Nutzungsrechte</h2>
           <p>(1) Der Kunde erhält für die Vertragsdauer ein einfaches, nicht übertragbares Recht, die vereinbarten Leistungen für eigene geschäftliche Zwecke zu nutzen.</p>
-          <p>(2) Von Nalvo entwickelte Konfigurationen, Gesprächsabläufe, Vorlagen und Software bleiben im Eigentum von Nalvo. Inhalte und Daten des Kunden verbleiben beim Kunden.</p>
+          <p>(2) Von Ruftakt entwickelte Konfigurationen, Gesprächsabläufe, Vorlagen und Software bleiben im Eigentum von Ruftakt. Inhalte und Daten des Kunden verbleiben beim Kunden.</p>
 
           <h2>§ 11 Haftung</h2>
-          <p>(1) Nalvo haftet unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung des Lebens, des Körpers oder der Gesundheit, nach dem Produkthaftungsgesetz sowie im Umfang einer übernommenen Garantie.</p>
+          <p>(1) Ruftakt haftet unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung des Lebens, des Körpers oder der Gesundheit, nach dem Produkthaftungsgesetz sowie im Umfang einer übernommenen Garantie.</p>
           <p>(2) Bei leicht fahrlässiger Verletzung einer wesentlichen Vertragspflicht, deren Erfüllung die ordnungsgemäße Durchführung des Vertrags überhaupt erst ermöglicht und auf deren Einhaltung der Kunde regelmäßig vertrauen darf, ist die Haftung auf den vertragstypischen, vorhersehbaren Schaden begrenzt. Im Übrigen ist die Haftung für leichte Fahrlässigkeit ausgeschlossen.</p>
-          <p>(3) Für den Verlust von Daten haftet Nalvo nur in dem Umfang, der bei ordnungsgemäßer Datensicherung durch den Kunden entstanden wäre.</p>
-          <p>(4) Die Haftungsbeschränkungen gelten auch zugunsten von Erfüllungsgehilfen von Nalvo.</p>
+          <p>(3) Für den Verlust von Daten haftet Ruftakt nur in dem Umfang, der bei ordnungsgemäßer Datensicherung durch den Kunden entstanden wäre.</p>
+          <p>(4) Die Haftungsbeschränkungen gelten auch zugunsten von Erfüllungsgehilfen von Ruftakt.</p>
 
           <h2>§ 12 Referenznennung</h2>
-          <p>Nalvo darf den Kunden nur mit dessen vorheriger Zustimmung als Referenz nennen. Die Zustimmung kann jederzeit mit Wirkung für die Zukunft widerrufen werden.</p>
+          <p>Ruftakt darf den Kunden nur mit dessen vorheriger Zustimmung als Referenz nennen. Die Zustimmung kann jederzeit mit Wirkung für die Zukunft widerrufen werden.</p>
 
           <h2>§ 13 Änderungen dieser AGB</h2>
-          <p>Nalvo kann diese AGB für laufende Verträge mit Wirkung für die Zukunft ändern, soweit dies aus sachlichem Grund (z. B. Gesetzesänderungen) erforderlich ist und der Kunde nicht unangemessen benachteiligt wird. Änderungen werden mindestens sechs Wochen vor Inkrafttreten in Textform mitgeteilt. Widerspricht der Kunde nicht innerhalb dieser Frist, gelten sie als angenommen; auf diese Folge weist Nalvo in der Mitteilung gesondert hin. Im Fall des Widerspruchs kann jede Partei den Vertrag zum Inkrafttreten der Änderung kündigen.</p>
+          <p>Ruftakt kann diese AGB für laufende Verträge mit Wirkung für die Zukunft ändern, soweit dies aus sachlichem Grund (z. B. Gesetzesänderungen) erforderlich ist und der Kunde nicht unangemessen benachteiligt wird. Änderungen werden mindestens sechs Wochen vor Inkrafttreten in Textform mitgeteilt. Widerspricht der Kunde nicht innerhalb dieser Frist, gelten sie als angenommen; auf diese Folge weist Ruftakt in der Mitteilung gesondert hin. Im Fall des Widerspruchs kann jede Partei den Vertrag zum Inkrafttreten der Änderung kündigen.</p>
 
           <h2>§ 14 Schlussbestimmungen</h2>
           <p>(1) Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts.</p>
-          <p>(2) Ist der Kunde Kaufmann, juristische Person des öffentlichen Rechts oder öffentlich-rechtliches Sondervermögen, ist ausschließlicher Gerichtsstand für alle Streitigkeiten aus diesem Vertrag der Sitz von Nalvo.</p>
+          <p>(2) Ist der Kunde Kaufmann, juristische Person des öffentlichen Rechts oder öffentlich-rechtliches Sondervermögen, ist ausschließlicher Gerichtsstand für alle Streitigkeiten aus diesem Vertrag der Sitz von Ruftakt.</p>
           <p>(3) Sollte eine Bestimmung dieser AGB unwirksam sein, bleibt die Wirksamkeit der übrigen Bestimmungen unberührt. An die Stelle der unwirksamen Bestimmung tritt die gesetzliche Regelung.</p>
 
           <p class="stand">Stand: Dezember 2026</p>''')
 
 
-legal('cookies', 'Cookies und Speicher', 'Welche Einträge die Website von Nalvo auf Ihrem Gerät ablegt: keine Cookies, keine Drittanbieter, eine eigene anonyme Besucherstatistik zum Abschalten.', 'Cookies und Speicher', '''
+legal('cookies', 'Cookies und Speicher', 'Welche Einträge die Website von Ruftakt auf Ihrem Gerät ablegt: keine Cookies, keine Drittanbieter, eine eigene anonyme Besucherstatistik zum Abschalten.', 'Cookies und Speicher', '''
           <p>Diese Website setzt keine Cookies. Hier steht vollständig, was sie trotzdem auf Ihrem Gerät ablegt, warum, und wie Sie es löschen.</p>
           <h2>Auf einen Blick</h2>
           <ul>
@@ -312,7 +312,7 @@ legal('cookies', 'Cookies und Speicher', 'Welche Einträge die Website von Nalvo
 
           <p class="stand">Stand: Dezember 2026</p>''')
 
-legal('barrierefreiheit', 'Barrierefreiheit', 'Erklärung zur Barrierefreiheit der Website von Nalvo: was umgesetzt ist, bekannte Einschränkungen und wie Sie eine Barriere melden.', 'Barrierefreiheit', '''
+legal('barrierefreiheit', 'Barrierefreiheit', 'Erklärung zur Barrierefreiheit der Website von Ruftakt: was umgesetzt ist, bekannte Einschränkungen und wie Sie eine Barriere melden.', 'Barrierefreiheit', '''
           <p>Wir möchten, dass alle Menschen diese Website nutzen können. Sie wurde nach den Web Content Accessibility Guidelines (WCAG) 2.2, Stufe AA, gestaltet und auf dieser Grundlage geprüft.</p>
 
           <h2>Was umgesetzt ist</h2>

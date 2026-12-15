@@ -1,4 +1,4 @@
-/* Nalvo – Service Worker: macht die Website offline nutzbar und installierbar.
+/* Ruftakt – Service Worker: macht die Website offline nutzbar und installierbar.
    Nach Änderungen an der Website VERSION erhöhen, damit alle Geräte die neuen Dateien laden. */
 const VERSION = 'nalvo-1';
 const PRECACHE = [

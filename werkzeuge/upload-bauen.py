@@ -5,7 +5,7 @@ Inhalt: der jeweilige Website-Ordner, inklusive der versteckten .htaccess-Dateie
 Nicht im Paket: lesbare CSS/JS-Quellen, zu denen es eine .min-Fassung gibt (eingebunden sind nur die .min-Dateien),
 Testdaten (stats/data/*.php, api/data/bookings.php), .DS_Store, __pycache__.
 Das Skript ändert nichts an den Website-Ordnern; es bricht ab, wenn die .min-Dateien veraltet sind,
-und warnt, wenn Nalvo noch im Demo-Modus ist oder die Kontaktadresse noch nicht umgestellt wurde."""
+und warnt, wenn Ruftakt noch im Demo-Modus ist oder die Kontaktadresse noch nicht umgestellt wurde."""
 import os, re, subprocess, sys, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -31,7 +31,7 @@ def main():
     hinweise = []
     cfg = open(os.path.join(ROOT, 'nalvo', 'assets', 'config.js'), encoding='utf-8').read()
     if re.search(r'^\s*demo:\s*true', cfg, re.M):
-        hinweise.append('Nalvo ist im Demo-Modus (Beispieltermine). Live erst nach den Postfächern: werkzeuge/live-schalten.py')
+        hinweise.append('Ruftakt ist im Demo-Modus (Beispieltermine). Live erst nach den Postfächern: werkzeuge/live-schalten.py')
     if 'icloud.com' in open(os.path.join(ROOT, 'werkzeuge', 'generator', 'domain.py'), encoding='utf-8').read():
         hinweise.append('Sichtbare Kontaktadresse ist noch die private Adresse (ändert werkzeuge/live-schalten.py).')
     for site in ('nalvo', 'tessaro'):

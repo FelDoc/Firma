@@ -280,3 +280,4 @@ gleich, mit diesen Ausnahmen:
   AGB, Cookie-Hinweis und Barrierefreiheitserklärung (nur Name und Adressen, kein anderer Inhalt). Nach der Umstellung bitte
   diese Seiten einmal gegenlesen. Die technischen Speicher-Einträge heißen weiter `nalvo-theme` und `nalvo-stats-off`;
   die Datenschutzerklärung nennt sie unter diesen Namen und bleibt damit korrekt.
+- **Stand 15.12.2026 abends:** Umgestellt auf **Ruftakt** (ruftakt.de) und **tessaro-studio.de**. Bitte Markenrecherche für „Ruftakt“ und die geänderten Rechtsseiten gegenlesen (nur Name und Adressen wurden ersetzt).

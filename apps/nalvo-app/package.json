@@ -2,7 +2,7 @@
   "name": "nalvo-app",
   "version": "1.0.0",
   "private": true,
-  "description": "Nalvo als App für iOS und Android (Capacitor). Inhalt kommt aus dem Website-Ordner ../../nalvo.",
+  "description": "Ruftakt als App für iOS und Android (Capacitor). Inhalt kommt aus dem Website-Ordner ../../nalvo.",
   "type": "module",
   "engines": {
     "node": ">=24"

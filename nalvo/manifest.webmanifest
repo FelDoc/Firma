@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Nalvo – KI-Telefonie für Immobilienmakler",
-  "short_name": "Nalvo",
+  "name": "Ruftakt – KI-Telefonie für Immobilienmakler",
+  "short_name": "Ruftakt",
   "description": "KI-Telefonie und E-Mail-Automatisierung für Immobilienmakler: Leistungen, Ablauf, Sprechtest und Beratungstermin.",
   "lang": "de",
   "dir": "ltr",
@@ -37,14 +37,14 @@
       "sizes": "780x1688",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "Nalvo auf dem Smartphone"
+      "label": "Ruftakt auf dem Smartphone"
     },
     {
       "src": "assets/screenshot-wide.png",
       "sizes": "1440x900",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "Nalvo auf dem Desktop"
+      "label": "Ruftakt auf dem Desktop"
     }
   ],
   "shortcuts": [

@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /stats/
 
-Sitemap: https://tessaro.de/sitemap.xml
+Sitemap: https://tessaro-studio.de/sitemap.xml

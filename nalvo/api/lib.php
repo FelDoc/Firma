@@ -1,5 +1,5 @@
 <?php
-/* Nalvo – gemeinsame Funktionen der Terminbuchung. Nicht direkt aufrufen. */
+/* Ruftakt – gemeinsame Funktionen der Terminbuchung. Nicht direkt aufrufen. */
 
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'lib.php') { http_response_code(404); exit; }
 
@@ -151,7 +151,7 @@ function nalvo_ics(string $key, array $b, bool $forOwner): string {
         ? "Name: {$b['name']}\nE-Mail: {$b['email']}\nTelefon: " . ($b['phone'] ?: '-') . "\nThema: {$b['topic']}\nNachricht: " . ($b['message'] ?: '-')
         : "Thema: {$b['topic']}\nBei Fragen oder zum Verschieben antworten Sie einfach auf die Bestätigungsmail.";
     $lines = [
-        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Nalvo//Terminbuchung//DE', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Ruftakt//Terminbuchung//DE', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
         'BEGIN:VEVENT',
         'UID:' . md5($key . $b['email']) . '@nalvo',
         'DTSTAMP:' . $f(new DateTimeImmutable('now')),

@@ -1,4 +1,4 @@
-# Nalvo-Unterseiten (Leistungen, Ablauf, Sprechtest, Termin), Welt „Abendbüro mit Exposé“ (DESIGN.md, Abschnitt 2).
+# Ruftakt-Unterseiten (Leistungen, Ablauf, Sprechtest, Termin), Welt „Abendbüro mit Exposé“ (DESIGN.md, Abschnitt 2).
 # Gestaltung in assets/pages.css; Abschluss am Abend (closing-night) und Rechtsband (law-night) stehen in assets/style.css.
 from nalvo_shell import I, page, CTA, pic
 from nalvo_home import closing
@@ -45,7 +45,7 @@ def spec(items):
 
 
 MINI_TEL = f'''<div class="mini">
-              <div class="mini-row"><span class="mini-icon ring">{I['phone']}</span><span><b>Eingehender Anruf</b><small>Nalvo nimmt an · 00:38</small></span><span class="tag teal">Live</span></div>
+              <div class="mini-row"><span class="mini-icon ring">{I['phone']}</span><span><b>Eingehender Anruf</b><small>Ruftakt nimmt an · 00:38</small></span><span class="tag teal">Live</span></div>
               <div class="field-line"><span>Name</span>Jonas Weber</div>
               <div class="field-line"><span>Anliegen</span>Gewerbefläche, Bürohaus am Markt</div>
               <div class="field-line"><span>Rückruf</span>Morgen zwischen 9 und 11 Uhr</div>
@@ -66,7 +66,7 @@ MINI_CRM = f'''<div class="mini">
               <div class="field-line"><span>Objekt</span>3-Zimmer-Wohnung, Gartenstraße</div>
               <div class="field-line"><span>Notiz</span>Möchte die Wohnung diese Woche ansehen.</div>
               <div class="field-line"><span>Termin</span>Donnerstag, 17:30 Uhr</div>
-              <div class="field-line"><span>Quelle</span>Anruf, angenommen von Nalvo</div>
+              <div class="field-line"><span>Quelle</span>Anruf, angenommen von Ruftakt</div>
             </div>'''
 
 
@@ -78,7 +78,7 @@ def card(mini):
           </figure>'''
 
 
-TEL_TEXT = 'Nalvo beantwortet eingehende Anrufe rund um die Uhr. Es erfasst Name, Anliegen und Rückrufnummer, beantwortet Standardfragen und trägt Termine ein. Dringende Anliegen gehen direkt an einen Mitarbeiter.'
+TEL_TEXT = 'Ruftakt beantwortet eingehende Anrufe rund um die Uhr. Es erfasst Name, Anliegen und Rückrufnummer, beantwortet Standardfragen und trägt Termine ein. Dringende Anliegen gehen direkt an einen Mitarbeiter.'
 TEL_ITEMS = ["Begrüßung mit Ihrem Firmennamen und offenem KI-Hinweis", "Name, Objekt oder Thema und Rückrufnummer als strukturierte Notiz", "Antworten auf Standardfragen aus Ihrer Wissensbasis", "Besichtigungen und Rückrufe direkt im Kalender", "Durchstellen nach Ihren Regeln, wenn es dringend ist"]
 MAIL_TEXT = 'Eingehende E-Mails werden erkannt, nach Thema sortiert und mit einem Antwortentwurf versehen. Routinefälle lassen sich automatisch beantworten, alles Wichtige bleibt bei Ihnen zur Freigabe.'
 MAIL_ITEMS = ["Sortierung nach Thema, zum Beispiel Exposé, Besichtigung, Mieteranliegen", "Antwortentwurf zu jeder Mail, in Ihrem Ton", "Automatische Antwort nur für Fälle, die Sie freigeben", "Wichtiges bleibt markiert, bis Sie es abschicken"]
@@ -90,7 +90,7 @@ DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=
 index_rows = ''.join(f'<li><a href="#{a}"><span class="ds-key">{n}</span><span class="ds-val">{t}</span>{DOWN}</a></li>' for a, n, t in INDEX)
 LV_INDEX = f'''<nav class="ds ds-index" aria-label="Auf dieser Seite"><ol>{index_rows}</ol></nav>'''
 
-LEISTUNGEN = f'''{sub_hero('Telefon, Postfach und CRM: was Nalvo übernimmt',
+LEISTUNGEN = f'''{sub_hero('Telefon, Postfach und CRM: was Ruftakt übernimmt',
     'Wir richten Telefon, Postfach und CRM-Anbindung gemeinsam mit Ihnen ein: Begrüßung, Wissen über Ihre Objekte, Gesprächsabläufe und Weiterleitungsregeln.',
     'raum-neubau-wohnraum', 'Leerer Neubau-Wohnraum mit bodentiefer Fensterfront zu Baumkronen, hellem Eichendielenboden und Sichtbetondecke.',
     LV_INDEX)}
@@ -142,21 +142,21 @@ LEISTUNGEN = f'''{sub_hero('Telefon, Postfach und CRM: was Nalvo übernimmt',
       </div>
     </section>
 
-{closing('Welche Anrufe soll Nalvo übernehmen?', 'abend-fenster-innen', 'Das klären wir im Beratungstermin, zusammen mit der Frage, wie Nalvo in die Abläufe Ihres Büros passt. Kostenlos und unverbindlich.')}'''
+{closing('Welche Anrufe soll Ruftakt übernehmen?', 'abend-fenster-innen', 'Das klären wir im Beratungstermin, zusammen mit der Frage, wie Ruftakt in die Abläufe Ihres Büros passt. Kostenlos und unverbindlich.')}'''
 
 from nalvo_calls import block as calls_block
 LEISTUNGEN = LEISTUNGEN.replace('{CALLS}', calls_block(), 1)
 assert 'id="call-app"' in LEISTUNGEN
 
 page('leistungen', 'Leistungen: KI-Telefonie, E-Mail und CRM',
-     'KI-Telefonie, E-Mail-Automatisierung und CRM-Anbindung im Detail: was Nalvo bei Anrufen und E-Mails übernimmt und was bei Ihnen zur Freigabe bleibt.',
+     'KI-Telefonie, E-Mail-Automatisierung und CRM-Anbindung im Detail: was Ruftakt bei Anrufen und E-Mails übernimmt und was bei Ihnen zur Freigabe bleibt.',
      LEISTUNGEN, active='leistungen', extra_head=HEAD_CSS)
 
 
 # ---------------- Ablauf ----------------
 def ex_line(t, kind, text):
     """Zeile im Gesprächsausschnitt: Zeit, Sprecher in Mono, gesprochener Satz."""
-    who = {'ai': 'Nalvo', 'caller': 'Anruferin'}[kind]
+    who = {'ai': 'Ruftakt', 'caller': 'Anruferin'}[kind]
     return f'<div class="ex-row {kind}"><time>{t}</time><span class="who">{who}</span><p>{text}</p></div>'
 
 
@@ -170,11 +170,11 @@ def ex_card(t, html):
 
 STEPS = [
     ('Der Anruf kommt an',
-     'Nalvo meldet sich mit Ihrem Firmennamen, sagt offen, dass ein KI-Assistent spricht, und fragt nach dem Anliegen.',
-     ex_sys('00:00', 'phone', 'Eingehender Anruf, Nalvo nimmt an')
+     'Ruftakt meldet sich mit Ihrem Firmennamen, sagt offen, dass ein KI-Assistent spricht, und fragt nach dem Anliegen.',
+     ex_sys('00:00', 'phone', 'Eingehender Anruf, Ruftakt nimmt an')
      + ex_line('00:01', 'ai', 'Guten Tag, hier spricht der KI-Assistent von Muster Immobilien. Wie kann ich Ihnen helfen?')),
     ('Das Anliegen wird erfasst',
-     'Name, Objekt oder Thema und Rückrufnummer werden strukturiert festgehalten. Standardfragen beantwortet Nalvo aus der Wissensbasis, die wir bei der Einrichtung mit Ihnen anlegen.',
+     'Name, Objekt oder Thema und Rückrufnummer werden strukturiert festgehalten. Standardfragen beantwortet Ruftakt aus der Wissensbasis, die wir bei der Einrichtung mit Ihnen anlegen.',
      ex_line('00:09', 'caller', 'Ich interessiere mich für die 3-Zimmer-Wohnung in der Gartenstraße. Kann ich sie diese Woche noch ansehen?')
      + ex_card('00:21', '''<div class="mini">
                   <div class="field-line"><span>Name</span>Anna Berger</div>
@@ -184,7 +184,7 @@ STEPS = [
                 </div>''')),
     ('Termin, Nachricht oder Durchstellen',
      'Ein Termin wird eingetragen, eine Nachricht hinterlegt oder ein Mitarbeiter angerufen. Was dringend ist und wer erreichbar sein soll, legen Sie fest.',
-     ex_sys('00:58', 'search', 'Nalvo prüft freie Besichtigungstermine')
+     ex_sys('00:58', 'search', 'Ruftakt prüft freie Besichtigungstermine')
      + ex_line('01:04', 'ai', 'Gern. Am Donnerstag um 17:30 Uhr ist noch ein Termin frei. Passt Ihnen das?')
      + ex_line('01:12', 'caller', 'Ja, Donnerstag um halb sechs passt gut.')
      + ex_card('01:15', f'''<div class="proposal">
@@ -244,20 +244,20 @@ ABLAUF = f'''{sub_hero('Was bei einem Anruf passiert',
         <div class="law-head">
           <h2 id="recht-title">Gesetzliche Vorgaben im Gespräch</h2>
           <p>Diese Regeln sind fest eingebaut und gelten bei jedem Gespräch.</p>
-          <p class="band-note">Informieren Sie Ihre Anrufer in Ihrer eigenen Datenschutzerklärung über den Einsatz von Nalvo. Mehr dazu in unseren <a href="../agb/">AGB</a> und der <a href="../datenschutz/">Datenschutzerklärung</a>.</p>
+          <p class="band-note">Informieren Sie Ihre Anrufer in Ihrer eigenen Datenschutzerklärung über den Einsatz von Ruftakt. Mehr dazu in unseren <a href="../agb/">AGB</a> und der <a href="../datenschutz/">Datenschutzerklärung</a>.</p>
         </div>
         <dl class="law-list">
-          <div><dt><span class="law-ref">Art. 50 EU-KI-Verordnung</span>Offener KI-Hinweis</dt><dd>Der Hinweis auf die KI ist Pflicht und fest eingebaut. Nalvo nennt ihn zu Beginn jedes Gesprächs, bevor es um das Anliegen geht.</dd></div>
+          <div><dt><span class="law-ref">Art. 50 EU-KI-Verordnung</span>Offener KI-Hinweis</dt><dd>Der Hinweis auf die KI ist Pflicht und fest eingebaut. Ruftakt nennt ihn zu Beginn jedes Gesprächs, bevor es um das Anliegen geht.</dd></div>
           <div><dt><span class="law-ref">Art. 28 DSGVO</span>Vertrag zur Auftragsverarbeitung</dt><dd>Die Daten Ihrer Anrufer verarbeiten wir als Auftragsverarbeiter auf Grundlage eines Vertrags nach Art. 28 DSGVO. Verantwortlich bleiben Sie.</dd></div>
           <div><dt><span class="law-ref">Einwilligung</span>Aufzeichnung nur mit Zustimmung</dt><dd>Gespräche werden nur aufgezeichnet, wenn Sie es beauftragen und der Anrufer vorher ausdrücklich eingewilligt hat.</dd></div>
         </dl>
       </div>
     </section>
 
-{closing('Wie klingt das mit Ihren Objekten?', 'abend-treppenhaus', 'Im Beratungstermin sprechen wir über die Anrufe in Ihrem Büro und darüber, wie Nalvo in Ihre Abläufe passt. Kostenlos und unverbindlich.')}'''
+{closing('Wie klingt das mit Ihren Objekten?', 'abend-treppenhaus', 'Im Beratungstermin sprechen wir über die Anrufe in Ihrem Büro und darüber, wie Ruftakt in Ihre Abläufe passt. Kostenlos und unverbindlich.')}'''
 
 page('ablauf', 'Ablauf: was bei einem Anruf passiert',
-     'Schritt für Schritt: wie Nalvo einen Anruf annimmt, das Anliegen erfasst, Termine einträgt oder durchstellt, und welche Rechtsregeln dabei gelten.',
+     'Schritt für Schritt: wie Ruftakt einen Anruf annimmt, das Anliegen erfasst, Termine einträgt oder durchstellt, und welche Rechtsregeln dabei gelten.',
      ABLAUF, active='ablauf', extra_head=HEAD_CSS)
 
 
@@ -265,7 +265,7 @@ page('ablauf', 'Ablauf: was bei einem Anruf passiert',
 # Pegel als Schallbögen des Logos: Haus und drei Bögen, die Bögen leuchten beim Vorlesen nacheinander auf
 WAVES = '''<svg class="meter" viewBox="7 12 46 40" aria-hidden="true" focusable="false"><path class="mt-house" d="M10 34 L21 24 L32 34 V47 H10 Z"/><path class="mt-arc mt-1" d="M38.5 26.6 A7 7 0 0 1 38.5 37.4"/><path class="mt-arc mt-2" d="M43 21.3 A14 14 0 0 1 43 42.7"/><path class="mt-arc mt-3" d="M47.5 15.9 A21 21 0 0 1 47.5 48.1"/></svg>'''
 
-ST_SHEET = datasheet([('Vorlagen', 'Begrüßung, Terminbestätigung, Exposé-Anfrage'), ('Stimme', 'vom Gerät, nicht die Nalvo-Stimme'), ('Länge', 'bis 400 Zeichen'), ('Ihr Text', 'wird von uns nicht gespeichert')], 'ds-night')
+ST_SHEET = datasheet([('Vorlagen', 'Begrüßung, Terminbestätigung, Exposé-Anfrage'), ('Stimme', 'vom Gerät, nicht die Ruftakt-Stimme'), ('Länge', 'bis 400 Zeichen'), ('Ihr Text', 'wird von uns nicht gespeichert')], 'ds-night')
 
 SPRECHTEST = f'''    <div class="pult-band">
     <section class="sh sh-night" aria-labelledby="t">
@@ -275,7 +275,7 @@ SPRECHTEST = f'''    <div class="pult-band">
       <div class="wrap sh-grid">
         <div class="sh-text">
           <h1 id="t" data-enter style="--e:1">Sprechtest: typische Sätze anhören</h1>
-          <p class="lead" data-enter style="--e:2">Schreiben Sie einen Satz oder wählen Sie eine Vorlage. Vorgelesen wird mit einer Stimme Ihres Geräts, nicht mit der Stimme von Nalvo.</p>
+          <p class="lead" data-enter style="--e:2">Schreiben Sie einen Satz oder wählen Sie eine Vorlage. Vorgelesen wird mit einer Stimme Ihres Geräts, nicht mit der Stimme von Ruftakt.</p>
         </div>
         <div class="sh-sheet" data-enter style="--e:3">{ST_SHEET}</div>
       </div>
@@ -317,8 +317,8 @@ SPRECHTEST = f'''    <div class="pult-band">
       <div class="wrap notes">
         <div class="note-col">
           <h2>Was Sie hier hören</h2>
-          <p>Der Sprechtest zeigt, wie typische Sätze aus einem Telefonat klingen. Wie Nalvo selbst am Telefon klingt, hören Sie im Beratungstermin mit dem Thema „Demo der KI-Telefonie“.</p>
-          <p>In der echten Anwendung meldet sich Nalvo mit dem Namen Ihrer Firma, führt ein vollständiges Gespräch und übergibt bei Bedarf an einen Mitarbeiter.</p>
+          <p>Der Sprechtest zeigt, wie typische Sätze aus einem Telefonat klingen. Wie Ruftakt selbst am Telefon klingt, hören Sie im Beratungstermin mit dem Thema „Demo der KI-Telefonie“.</p>
+          <p>In der echten Anwendung meldet sich Ruftakt mit dem Namen Ihrer Firma, führt ein vollständiges Gespräch und übergibt bei Bedarf an einen Mitarbeiter.</p>
         </div>
         <div class="note-col">
           <h2>Welche Stimme am besten klingt</h2>
@@ -331,10 +331,10 @@ SPRECHTEST = f'''    <div class="pult-band">
       </div>
     </section>
 
-{closing('Hören Sie Nalvo im Beratungstermin.', 'buero-schreibtisch-abend', 'Wählen Sie bei der Buchung das Thema „Demo der KI-Telefonie“. Dann hören Sie, wie Nalvo selbst am Telefon klingt. Kostenlos und unverbindlich.')}'''
+{closing('Hören Sie Ruftakt im Beratungstermin.', 'buero-schreibtisch-abend', 'Wählen Sie bei der Buchung das Thema „Demo der KI-Telefonie“. Dann hören Sie, wie Ruftakt selbst am Telefon klingt. Kostenlos und unverbindlich.')}'''
 
 page('sprechtest', 'Sprechtest: typische Sätze anhören',
-     'Typische Sätze aus einem Telefonat mit Nalvo anhören: Text eingeben oder Vorlage wählen, Stimme Ihres Geräts aussuchen und vorlesen lassen.',
+     'Typische Sätze aus einem Telefonat mit Ruftakt anhören: Text eingeben oder Vorlage wählen, Stimme Ihres Geräts aussuchen und vorlesen lassen.',
      SPRECHTEST, active='sprechtest', extra_head=HEAD_CSS, body_class='sub-night')
 
 
@@ -365,7 +365,7 @@ TERMIN = f'''{sub_hero('Beratungstermin buchen',
               <p class="note">Termine werden geladen …</p>
             </div>
             <div class="book-info">
-              <p>Im Beratungstermin klären wir, welche Anrufe Nalvo übernehmen soll und wie es in die Abläufe Ihres Büros passt. Die Bestätigung mit Kalendereintrag kommt per E-Mail.</p>
+              <p>Im Beratungstermin klären wir, welche Anrufe Ruftakt übernehmen soll und wie es in die Abläufe Ihres Büros passt. Die Bestätigung mit Kalendereintrag kommt per E-Mail.</p>
               <p class="note note-mail">Lieber per E-Mail? Schreiben Sie an <a href="mailto:felixdocter@icloud.com" data-contact-mail>felixdocter@icloud.com</a> oder rufen Sie an: <a href="tel:+491605006190">+49 160 5006190</a>.</p>
             </div>
           </div>
@@ -437,5 +437,5 @@ TERMIN = f'''{sub_hero('Beratungstermin buchen',
     </section>'''
 
 page('termin', 'Beratungstermin buchen',
-     'Buchen Sie einen kostenlosen Beratungstermin zu Nalvo: freien Termin wählen, Daten eintragen, Bestätigung mit Kalendereintrag per E-Mail erhalten.',
+     'Buchen Sie einen kostenlosen Beratungstermin zu Ruftakt: freien Termin wählen, Daten eintragen, Bestätigung mit Kalendereintrag per E-Mail erhalten.',
      TERMIN, extra_head='\n  <script src="../assets/config.js"></script>' + HEAD_CSS)

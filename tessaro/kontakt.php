@@ -18,7 +18,7 @@ $CFG = [
     'brand'       => 'Tessaro',
 
     // Absenderadresse der E-Mails. Sie sollte zur Domain der Website gehören,
-    // sonst landen die Mails oft im Spam (z. B. 'anfrage@tessaro.de').
+    // sonst landen die Mails oft im Spam (z. B. 'anfrage@tessaro-studio.de').
     // Leer lassen = automatisch "noreply@<Domain der Website>".
     'from_email' => '',
 

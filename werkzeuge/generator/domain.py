@@ -1,8 +1,8 @@
 # Live-Adressen beider Websites. Nur hier ändern, dann erzeugen.py ausführen.
 # Daraus entstehen canonical-Links, og:url/og:image, sitemap.xml und robots.txt.
 DOMAIN = {
-    'nalvo': 'https://nalvo.de/',
-    'tessaro': 'https://tessaro.de/',
+    'nalvo': 'https://ruftakt.de/',
+    'tessaro': 'https://tessaro-studio.de/',
 }
 
 

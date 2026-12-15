@@ -6,6 +6,8 @@ Dieses Dokument ist der Einstieg. Danach in dieser Reihenfolge lesen: `UEBERGABE
 
 ## 1. Stand in fünf Sätzen
 
+> **Namenswechsel am 15.12.2026:** Nalvo heißt jetzt **Ruftakt** (Domain `ruftakt.de`), Tessaro läuft unter `tessaro-studio.de`, weil nalvo.de und tessaro.de vergeben sind (`NAMENSVORSCHLAEGE.md`). Ordner, Dateinamen und technische Kennungen heißen weiter `nalvo`. Ältere Abschnitte und Dokumente sagen noch „Nalvo“; gemeint ist Ruftakt.
+
 Zwei statische Firmen-Websites von Felix Docter, Nalvo (KI-Telefonie für Makler) und Tessaro (Webdesign-Studio), sind am 15.12.2026
 vollständig neu gestaltet: Nalvo in der Welt „Abendbüro mit Exposé“, Tessaro in der Welt „Modellbau auf der Studio-Bühne“ (Wahl des Inhabers aus je drei Entwürfen).
 Alle Phasen des Auftrags `werkzeuge/PROMPT-NEUGESTALTUNG-2.md` sind abgearbeitet: Recherche, Entwürfe, Bildwelt (41 KI-Fotos), Designsystem, Bau, Audits, Tests, Apps, Vorschauen.
@@ -62,7 +64,7 @@ dann `list_files` + `publish_files` mit aktueller Version; Versionen vorher mit 
 ## 6. Offene Punkte
 
 **Vom Inhaber zu liefern oder zu entscheiden** (vollständig: `PROJEKT-BRIEF.md` „Fehlende Inhalte“, `RECHTLICHE-PRUEFLISTE.md`):
-- **nalvo.de und tessaro.de sind vergeben** (Prüfung 15.12.2026). Neuen Namen für Nalvo und eine Domain für Tessaro wählen (`NAMENSVORSCHLAEGE.md`, Empfehlung Ruftakt bzw. tessaro-studio.de), Markenrecherche, dann `werkzeuge/marke-umbenennen.py` (Ablauf in `HOSTING-ALL-INKL.md`, Schritt 0).
+- Umgestellt auf **Ruftakt** (`ruftakt.de`) und `tessaro-studio.de`. Offen: beide Domains bestellen (am 15.12.2026 frei) und Markenrecherche „Ruftakt“/„Tessaro“ (DPMA/EUIPO).
 - Danach Domains bestellen, ALL-INKL einrichten, vier Postfächer anlegen, dann erst `live-schalten.py`. Pakete: `werkzeuge/upload-bauen.py`, Prüfung nach dem Upload: `werkzeuge/live-pruefen.py https://<domain>/`.
 - Anwaltliche Prüfung (neu: Punkte 20–22 ff. der Prüfliste: GitHub Pages/DPF, Impressum „Schriftarten, Bilder und Bibliotheken“, entfallener Intro-Eintrag, Präzisierung Barrierefreiheit, ob der Bildnachweis verlinkt sein muss).
 - Echte Fotos statt KI-Platzhalter (Fotos aus dem Internet nur CC0/gemeinfrei aus geprüften Quellen, Wunsch des Inhabers vom 15.12.2026): vor allem ein Porträt von Felix (Tessaro „Über mich“), das eigene Büro (Nalvo-Hero), echte Kundenprojekte.

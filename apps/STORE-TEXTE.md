@@ -2,18 +2,18 @@
 
 Alle Längen sind gegen die Grenzen von App Store Connect und Google Play Console geprüft.
 Die Texte beschreiben ehrlich, was die App ist: Information, Sprechtest bzw. Stil-Wähler und Kontakt.
-Bei Nalvo ist die App **nicht** der KI-Telefonassistent selbst. Das ist wichtig, sonst lehnt Apple wegen irreführender Beschreibung ab.
+Bei Ruftakt ist die App **nicht** der KI-Telefonassistent selbst. Das ist wichtig, sonst lehnt Apple wegen irreführender Beschreibung ab.
 
 Screenshots liegen fertig in `store/<app>/ios-6.9/` (1320 × 2868, für iPhone 6,9 Zoll) und `store/<app>/android/` (1080 × 2160).
 Die Play-Store-Grafik (1024 × 500) liegt in `store/<app>/play-feature-graphic.png`.
 
 ---
 
-## Nalvo
+## Ruftakt
 
 | Feld | Inhalt |
 |---|---|
-| App-Name (Apple, max. 30) / Titel (Google, max. 30) | Nalvo – KI-Telefonie |
+| App-Name (Apple, max. 30) / Titel (Google, max. 30) | Ruftakt – KI-Telefonie |
 | Untertitel (Apple, max. 30) | Telefonassistent für Makler |
 | Kurzbeschreibung (Google, max. 80) | KI-Telefonie für Immobilienmakler kennenlernen und Beratungstermin buchen. |
 | Werbetext (Apple, max. 170) | Hören Sie im Sprechtest typische Sätze aus einem Telefonat und buchen Sie Ihren kostenlosen Beratungstermin direkt in der App. |
@@ -21,23 +21,23 @@ Die Play-Store-Grafik (1024 × 500) liegt in `store/<app>/play-feature-graphic.p
 | Kategorie | Wirtschaft (Business) |
 | Altersfreigabe | 4+ (Apple) bzw. IARC-Fragebogen: keine kritischen Inhalte → USK 0 / PEGI 3 |
 | Preis | Kostenlos, keine In-App-Käufe |
-| Support-URL | `https://<Ihre Nalvo-Domain>/termin/` *(offen: Domain)* |
-| Datenschutz-URL | `https://<Ihre Nalvo-Domain>/datenschutz/` *(offen: Domain)* |
+| Support-URL | `https://<Ihre Ruftakt-Domain>/termin/` *(offen: Domain)* |
+| Datenschutz-URL | `https://<Ihre Ruftakt-Domain>/datenschutz/` *(offen: Domain)* |
 
 **Beschreibung (Apple und Google, max. 4000):**
 
 ```
-Nalvo ist ein KI-Telefonassistent für Immobilienmakler und Dienstleister mit viel Anrufaufkommen. Er nimmt Anrufe an, erfasst Name, Objekt und Rückrufnummer, beantwortet Standardfragen, trägt Besichtigungstermine ein und stellt dringende Anliegen an einen Mitarbeiter durch. Dazu kommt eine E-Mail-Automatisierung: Eingehende Mails werden sortiert und bekommen einen Antwortentwurf, Routinefälle werden automatisch beantwortet, Wichtiges bleibt zur Freigabe bei Ihnen.
+Ruftakt ist ein KI-Telefonassistent für Immobilienmakler und Dienstleister mit viel Anrufaufkommen. Er nimmt Anrufe an, erfasst Name, Objekt und Rückrufnummer, beantwortet Standardfragen, trägt Besichtigungstermine ein und stellt dringende Anliegen an einen Mitarbeiter durch. Dazu kommt eine E-Mail-Automatisierung: Eingehende Mails werden sortiert und bekommen einen Antwortentwurf, Routinefälle werden automatisch beantwortet, Wichtiges bleibt zur Freigabe bei Ihnen.
 
-In dieser App lernen Sie Nalvo kennen:
+In dieser App lernen Sie Ruftakt kennen:
 
 • Leistungen: KI-Telefonie, E-Mail-Automatisierung und die geplante Anbindung an onOffice enterprise im Detail
 • Anrufprotokoll: ein Tag am Telefon mit Gesprächsverlauf, erfassten Angaben und fertiger Gesprächsnotiz
-• Postfach-Vorschau: wie Nalvo eingehende E-Mails sortiert, Routinefälle beantwortet und Wichtiges zur Freigabe vorlegt
+• Postfach-Vorschau: wie Ruftakt eingehende E-Mails sortiert, Routinefälle beantwortet und Wichtiges zur Freigabe vorlegt
 • Ablauf: was bei einem Anruf Schritt für Schritt passiert
 • Sprechtest: Text eingeben oder Vorlage wählen und hören, wie ein Satz am Telefon klingt
 • Beratungstermin: freien Termin wählen und direkt buchen, mit Bestätigung per E-Mail und Kalendereintrag
-• Rechtliches: Nalvo sagt zu Beginn jedes Gesprächs, dass ein KI-Assistent spricht (Art. 50 EU-KI-Verordnung). Die Daten Ihrer Anrufer verarbeiten wir als Auftragsverarbeiter nach Art. 28 DSGVO. Gespräche werden nur mit Einwilligung des Anrufers aufgezeichnet.
+• Rechtliches: Ruftakt sagt zu Beginn jedes Gesprächs, dass ein KI-Assistent spricht (Art. 50 EU-KI-Verordnung). Die Daten Ihrer Anrufer verarbeiten wir als Auftragsverarbeiter nach Art. 28 DSGVO. Gespräche werden nur mit Einwilligung des Anrufers aufgezeichnet.
 
 Die Inhalte sind auch ohne Internet verfügbar. Für die Terminbuchung braucht die App eine Verbindung.
 Keine Anmeldung, keine Werbung, kein Tracking.
@@ -48,7 +48,7 @@ Das Angebot richtet sich an Unternehmer (§ 14 BGB).
 **Hinweise für die App-Prüfung (Apple: „Notes for App Review“):**
 
 ```
-Die App stellt den KI-Telefonassistenten Nalvo für Immobilienmakler vor. Sie enthält alle Inhalte lokal (offline nutzbar), einen Sprechtest mit der Sprachausgabe des Geräts und eine Terminbuchung, die über unseren Server freie Termine lädt und Buchungen speichert. Eine Anmeldung ist nicht nötig.
+Die App stellt den KI-Telefonassistenten Ruftakt für Immobilienmakler vor. Sie enthält alle Inhalte lokal (offline nutzbar), einen Sprechtest mit der Sprachausgabe des Geräts und eine Terminbuchung, die über unseren Server freie Termine lädt und Buchungen speichert. Eine Anmeldung ist nicht nötig.
 Hinweis: Eine Buchung erzeugt einen echten Termin und eine E-Mail. Bitte buchen Sie zum Testen mit dem Namen „App Review“; wir löschen diesen Termin.
 Kontakt: Felix Docter, +49 160 5006190, felixdocter@icloud.com
 ```

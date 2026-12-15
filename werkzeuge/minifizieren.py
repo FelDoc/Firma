@@ -1,6 +1,6 @@
 """Minifiziert CSS und JavaScript beider Websites.
 
-Quellen (lesbar, werden direkt bearbeitet):   */assets/style.css, home.css, pages.css, main.js, motion.js (+ Nalvo hero-gl.js)
+Quellen (lesbar, werden direkt bearbeitet):   */assets/style.css, home.css, pages.css, main.js, motion.js (+ Ruftakt hero-gl.js)
 Ausgabe (wird ausgeliefert und eingebunden):   dieselben Namen mit .min davor, z. B. style.min.css, main.min.js
 
 Aufruf aus dem Projektordner:  python3 werkzeuge/minifizieren.py

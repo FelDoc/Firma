@@ -1,6 +1,6 @@
-/* Nalvo – Hero: Licht und Schall über der Bildplatte (WebGL, ohne Bibliothek).
+/* Ruftakt – Hero: Licht und Schall über der Bildplatte (WebGL, ohne Bibliothek).
    Das Telefon im Schaufenster klingelt im deutschen Rhythmus (1 s Ton, 4 s Pause), nach drei Rufen
-   nimmt Nalvo ab: aus dem Klingeln werden die drei Schallbögen des Logos, die ruhig atmen.
+   nimmt Ruftakt ab: aus dem Klingeln werden die drei Schallbögen des Logos, die ruhig atmen.
    Position des Telefons im Bild: data-phone="x,y" (0–1) an .hero-night, sonst Standardwert.
    Aus bei reduzierter Bewegung, ohne WebGL, im Hintergrund-Tab und außerhalb des Sichtfelds. */
 (function () {
@@ -82,7 +82,7 @@
     if (!/[?&]gl=1/.test(location.search) && last && frames < 40) { frames++; if (now - last > 50) slow++; if (slow > 10) { dead = true; running = false; canvas.classList.remove('is-on'); if (io) io.disconnect(); return; } }
     last = now;
     var t = (now - t0) / 1000;
-    // Nach drei Rufen (15 s) nimmt Nalvo ab
+    // Nach drei Rufen (15 s) nimmt Ruftakt ab
     var target = t > 14.6 ? 1 : 0; pick += (target - pick) * 0.04;
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform2f(U.uRes, canvas.width, canvas.height);

@@ -2,7 +2,7 @@
 
 Websites von zwei Unternehmen von Felix Docter, als statische Seiten mit kleinen PHP-Skripten für den späteren Betrieb bei ALL-INKL:
 
-- **Nalvo** (`nalvo/`): KI-Telefonie und E-Mail-Automatisierung für Immobilienmakler
+- **Ruftakt** (`nalvo/`): KI-Telefonie und E-Mail-Automatisierung für Immobilienmakler
 - **Tessaro** (`tessaro/`): Websites für Unternehmen
 
 Die HTML-Seiten werden mit `PYTHONDONTWRITEBYTECODE=1 python3 werkzeuge/generator/erzeugen.py` erzeugt. Details zur Arbeitsweise stehen in `UEBERGABE.md`.

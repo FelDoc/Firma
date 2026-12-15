@@ -1,5 +1,5 @@
 /*
-  Nalvo – Einstellungen der Website
+  Ruftakt – Einstellungen der Website
   ---------------------------------
   contactEmail: wird auf der Terminseite als Alternative zur Online-Buchung angezeigt.
   apiBase:      Pfad zum Buchungs-Skript, von der Terminseite aus gesehen. Normalerweise nicht ändern.

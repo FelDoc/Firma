@@ -1,11 +1,11 @@
-# Nalvo – Website: Upload und offene Punkte
+# Ruftakt – Website: Upload und offene Punkte
 
 Neu seit 15.12.2026 (Neugestaltung 2): `assets/hero-gl.js` (Licht und Schallringe über dem Hero-Foto, WebGL), `assets/motion.js` + `assets/vendor/` (Lenis, GSAP), `assets/img/` (Fotos als AVIF/WebP), `assets/home.css` und `assets/pages.css`, Schriften Archivo und Geist Mono.
 
 Statische Website (HTML, CSS, JavaScript) plus eine kleine PHP-Terminbuchung in `api/`.
 Läuft auf jedem normalen Webhosting mit Apache und PHP 8 (z. B. IONOS, All-Inkl).
 
-**Eingestellt für https://nalvo.de/ bei ALL-INKL.** Die Schritt-für-Schritt-Anleitung (Domain, SSL, Upload, Postfächer, Live-Schalten) steht in `HOSTING-ALL-INKL.md` im Projektordner.
+**Eingestellt für https://ruftakt.de/ bei ALL-INKL.** Die Schritt-für-Schritt-Anleitung (Domain, SSL, Upload, Postfächer, Live-Schalten) steht in `HOSTING-ALL-INKL.md` im Projektordner.
 Keine Datenbank, keine externen Skripte, keine Cookies, Schriften liegen in `assets/fonts/`.
 
 ## Inhalt
@@ -31,7 +31,7 @@ Keine Datenbank, keine externen Skripte, keine Cookies, Schriften liegen in `ass
    Versteckte Dateien (`.htaccess`) mit hochladen; in FileZilla unter „Server → Versteckte Dateien anzeigen“.
    Diese `LIESMICH.md` muss nicht hoch (sie wäre ohnehin gesperrt).
 4. Schreibrechte: Der Ordner `api/data/` muss für PHP beschreibbar sein (meist automatisch; sonst per FTP-Programm Rechte 755 oder 775 setzen).
-5. **Vor dem Upload** das SSL-Zertifikat (Let's Encrypt) für `nalvo.de` und `www.nalvo.de` aktivieren. Die `.htaccess` leitet bereits auf `https://nalvo.de/` um (auch von www); ohne Zertifikat zeigt der Browser sonst einen Fehler.
+5. **Vor dem Upload** das SSL-Zertifikat (Let's Encrypt) für `ruftakt.de` und `www.ruftakt.de` aktivieren. Die `.htaccess` leitet bereits auf `https://ruftakt.de/` um (auch von www); ohne Zertifikat zeigt der Browser sonst einen Fehler.
 6. Die Seiten funktionieren im Hauptverzeichnis und in einem Unterordner, alle Links sind relativ.
 
 ## Demo-Modus ausschalten (wichtig vor dem Livegang)
@@ -66,12 +66,12 @@ Den Termin wieder freigeben: in `api/data/bookings.php` (per FTP herunterladen) 
 
 ## Postfach-Vorschau (Startseite)
 
-Der Abschnitt „So sortiert Nalvo Ihr Postfach“ zeigt die E-Mail-Automatisierung an sechs Beispiel-Mails mit Musterdaten. Besucher können filtern, Mails öffnen, Entwürfe bearbeiten und freigeben; es wird dabei nichts gesendet oder gespeichert. Die Beispiel-Mails stehen direkt in `index.html` im Abschnitt `id="postfach"` und lassen sich dort anpassen.
+Der Abschnitt „So sortiert Ruftakt Ihr Postfach“ zeigt die E-Mail-Automatisierung an sechs Beispiel-Mails mit Musterdaten. Besucher können filtern, Mails öffnen, Entwürfe bearbeiten und freigeben; es wird dabei nichts gesendet oder gespeichert. Die Beispiel-Mails stehen direkt in `index.html` im Abschnitt `id="postfach"` und lassen sich dort anpassen.
 
 ## Besucherstatistik (ohne Cookies)
 
 `stats/` zählt Seitenaufrufe pro Tag, Herkunfts-Domain und Gerätetyp, ohne Cookies, ohne IP-Adressen und ohne Kennung.
-Auswertung: `https://nalvo.de/stats/` mit dem Passwort aus `stats/config.php` (gesetzt; zum Ändern dort eintragen, mindestens 12 Zeichen).
+Auswertung: `https://ruftakt.de/stats/` mit dem Passwort aus `stats/config.php` (gesetzt; zum Ändern dort eintragen, mindestens 12 Zeichen).
 `stats/config.php` und `stats/data/` sind über den Browser gesperrt; `config.php` wird beim Neuerzeugen nie überschrieben.
 Die Dateien `hit.php` und `index.php` kommen aus `werkzeuge/statistik/`. Besucher können die Zählung auf der Seite `cookies/` abschalten;
 bei „Do Not Track“ oder „Global Privacy Control“ wird nicht gezählt. Einzelheiten und Restrisiko: `RECHTLICHE-PRUEFLISTE.md`, Punkt 7.
@@ -116,9 +116,9 @@ Eine App für Apple App Store oder Google Play ist das nicht. Wenn Sie das spät
 1. **USt-IdNr.:** Im Impressum als HTML-Kommentar vorbereitet (`impressum/index.html`, Abschnitt „Umsatzsteuer“). Nach Erteilung einkommentieren.
 2. **Hoster:** ALL-INKL steht in der Datenschutzerklärung. Offen: Speicherdauer der Logfiles bei ALL-INKL erfragen und eintragen (Kommentar im Generator `nalvo_legal.py`), Vertrag zur Auftragsverarbeitung mit ALL-INKL abschließen.
 3. **Anwaltliche Prüfung:** Impressum, Datenschutzerklärung und AGB von einem Anwalt prüfen lassen, insbesondere die Teile zur KI-Telefonie (Art. 50 EU-KI-Verordnung, Auftragsverarbeitung nach Art. 28 DSGVO, Aufzeichnung nur mit Einwilligung) und zum Sprechtest.
-4. **Domain:** erledigt (`https://nalvo.de/`: canonical, `og:url`, `og:image`, `sitemap.xml`, `robots.txt`). Live schalten, sobald die Postfächer angelegt sind: `python3 werkzeuge/live-schalten.py` (siehe `HOSTING-ALL-INKL.md`).
+4. **Domain:** erledigt (`https://ruftakt.de/`: canonical, `og:url`, `og:image`, `sitemap.xml`, `robots.txt`). Live schalten, sobald die Postfächer angelegt sind: `python3 werkzeuge/live-schalten.py` (siehe `HOSTING-ALL-INKL.md`).
 5. **onOffice:** Auf der Website als „geplant“ formuliert. Wenn die Anbindung fertig ist, Texte auf Start- und Leistungsseite anpassen.
-6. **Preise:** Auf der Website stehen bewusst keine Preise (es gab keine). FAQ „Was kostet Nalvo?“ verweist auf das Angebot nach dem Beratungstermin.
+6. **Preise:** Auf der Website stehen bewusst keine Preise (es gab keine). FAQ „Was kostet Ruftakt?“ verweist auf das Angebot nach dem Beratungstermin.
 7. **Kundenstimmen, Referenzen, Zahlen:** Gibt es noch nicht und wurden nicht erfunden. Wenn echte vorhanden sind, kann ein Abschnitt ergänzt werden.
 
 ## Hinweis zur Pflege

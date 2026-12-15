@@ -1,5 +1,5 @@
 <?php
-/* Nalvo – freie Termine als JSON.
+/* Ruftakt – freie Termine als JSON.
    Antwort: {ok, days:[{date, slots:[{time, key, status:"free"|"booked"|"past"}]}], topics} */
 require __DIR__ . '/lib.php';
 

@@ -5,7 +5,7 @@ Neu seit 15.12.2026 (Neugestaltung 2): `assets/stage.js` (3D-Bühne der Startsei
 Statische Website (HTML, CSS, JavaScript) plus `kontakt.php` für das Anfrageformular.
 Läuft auf jedem normalen Webhosting mit Apache und PHP 8 (z. B. IONOS, All-Inkl).
 
-**Eingestellt für https://tessaro.de/ bei ALL-INKL.** Die Schritt-für-Schritt-Anleitung (Domain, SSL, Upload, Postfächer, Live-Schalten) steht in `HOSTING-ALL-INKL.md` im Projektordner.
+**Eingestellt für https://tessaro-studio.de/ bei ALL-INKL.** Die Schritt-für-Schritt-Anleitung (Domain, SSL, Upload, Postfächer, Live-Schalten) steht in `HOSTING-ALL-INKL.md` im Projektordner.
 Keine Datenbank, keine externen Skripte, keine Cookies, Schriften liegen in `assets/fonts/`.
 
 ## Inhalt
@@ -28,7 +28,7 @@ Keine Datenbank, keine externen Skripte, keine Cookies, Schriften liegen in `ass
 3. Den **Inhalt** dieses Ordners `tessaro/` in den Zielordner hochladen, also `index.html`, `kontakt.php`, `assets/` usw.
    Versteckte Dateien (`.htaccess`) mit hochladen; in FileZilla unter „Server → Versteckte Dateien anzeigen“.
    Diese `LIESMICH.md` muss nicht hoch (sie wäre ohnehin gesperrt).
-4. **Vor dem Upload** das SSL-Zertifikat (Let's Encrypt) für `tessaro.de` und `www.tessaro.de` aktivieren. Die `.htaccess` leitet bereits auf `https://tessaro.de/` um (auch von www); ohne Zertifikat zeigt der Browser sonst einen Fehler.
+4. **Vor dem Upload** das SSL-Zertifikat (Let's Encrypt) für `tessaro-studio.de` und `www.tessaro-studio.de` aktivieren. Die `.htaccess` leitet bereits auf `https://tessaro-studio.de/` um (auch von www); ohne Zertifikat zeigt der Browser sonst einen Fehler.
 5. Die Seiten funktionieren im Hauptverzeichnis und in einem Unterordner, alle Links sind relativ.
 
 ## E-Mail-Adresse einstellen
@@ -51,7 +51,7 @@ Einen „Demo-Modus“ gibt es bei Tessaro nicht: Das Formular sendet immer echt
 ## Besucherstatistik (ohne Cookies)
 
 `stats/` zählt Seitenaufrufe pro Tag, Herkunfts-Domain und Gerätetyp, ohne Cookies, ohne IP-Adressen und ohne Kennung.
-Auswertung: `https://tessaro.de/stats/` mit dem Passwort aus `stats/config.php` (gesetzt; zum Ändern dort eintragen, mindestens 12 Zeichen).
+Auswertung: `https://tessaro-studio.de/stats/` mit dem Passwort aus `stats/config.php` (gesetzt; zum Ändern dort eintragen, mindestens 12 Zeichen).
 `stats/config.php` und `stats/data/` sind über den Browser gesperrt; `config.php` wird beim Neuerzeugen nie überschrieben.
 Die Dateien `hit.php` und `index.php` kommen aus `werkzeuge/statistik/`. Besucher können die Zählung auf der Seite `cookies/` abschalten;
 bei „Do Not Track“ oder „Global Privacy Control“ wird nicht gezählt. Einzelheiten und Restrisiko: `RECHTLICHE-PRUEFLISTE.md`, Punkt 7.
@@ -100,7 +100,7 @@ Eine App für Apple App Store oder Google Play ist das nicht. Wenn Sie das spät
 5. **Hoster:** ALL-INKL steht in der Datenschutzerklärung. Offen: Speicherdauer der Logfiles bei ALL-INKL erfragen und eintragen (Kommentar im Generator `tessaro_legal.py`), Vertrag zur Auftragsverarbeitung mit ALL-INKL abschließen.
 6. **AGB:** Anzahl der Korrekturschleifen und Stundensatz stehen jetzt „laut Angebot“. Wenn Sie feste Werte möchten, ist ein Vorschlag als Kommentar in `agb/index.html` (§ 3).
 7. **Anwaltliche Prüfung:** Impressum, Datenschutzerklärung und AGB von einem Anwalt prüfen lassen.
-8. **Domain:** erledigt (`https://tessaro.de/`: canonical, `og:url`, `og:image`, `sitemap.xml`, `robots.txt`). Absender `anfrage@tessaro.de` wird mit `python3 werkzeuge/live-schalten.py` eingetragen, sobald das Postfach existiert (siehe `HOSTING-ALL-INKL.md`).
+8. **Domain:** erledigt (`https://tessaro-studio.de/`: canonical, `og:url`, `og:image`, `sitemap.xml`, `robots.txt`). Absender `anfrage@tessaro-studio.de` wird mit `python3 werkzeuge/live-schalten.py` eingetragen, sobald das Postfach existiert (siehe `HOSTING-ALL-INKL.md`).
 
 ## Hinweis zur Pflege
 

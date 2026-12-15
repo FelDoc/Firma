@@ -1,4 +1,4 @@
-# Gemeinsamer Rahmen aller Nalvo-Seiten (nur zum Erzeugen der statischen HTML-Dateien).
+# Gemeinsamer Rahmen aller Ruftakt-Seiten (nur zum Erzeugen der statischen HTML-Dateien).
 import os
 from domain import url as site_url, KONTAKT
 
@@ -32,7 +32,7 @@ CTA = 'Beratungstermin buchen'
 
 # Strukturierte Daten (nur Startseite). Angaben wie im Impressum.
 JSONLD = '''
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Nalvo","description":"KI-Telefonie und E-Mail-Automatisierung für Immobilienmakler und Dienstleister.","url":"https://nalvo.de/","logo":"https://nalvo.de/assets/icon-512.png","image":"https://nalvo.de/assets/og-image.png","email":"felixdocter@icloud.com","telephone":"+49 160 5006190","founder":{"@type":"Person","name":"Felix Docter"},"address":{"@type":"PostalAddress","streetAddress":"Haidstraße 5","postalCode":"63856","addressLocality":"Bessenbach","addressCountry":"DE"},"areaServed":"DE","knowsLanguage":"de"}</script>'''
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Ruftakt","description":"KI-Telefonie und E-Mail-Automatisierung für Immobilienmakler und Dienstleister.","url":"https://ruftakt.de/","logo":"https://ruftakt.de/assets/icon-512.png","image":"https://ruftakt.de/assets/og-image.png","email":"felixdocter@icloud.com","telephone":"+49 160 5006190","founder":{"@type":"Person","name":"Felix Docter"},"address":{"@type":"PostalAddress","streetAddress":"Haidstraße 5","postalCode":"63856","addressLocality":"Bessenbach","addressCountry":"DE"},"areaServed":"DE","knowsLanguage":"de"}</script>'''
 
 NAV = [('leistungen/', 'Leistungen', 'leistungen'), ('ablauf/', 'Ablauf', 'ablauf'), ('sprechtest/', 'Sprechtest', 'sprechtest'), ('#fragen', 'Fragen', 'fragen')]
 
@@ -51,7 +51,7 @@ def page(slug, title, desc, main, active=None, extra_head='', extra_scripts='', 
     nav = '\n'.join(
         f'        <a href="{href(h)}"{" aria-current=\"page\"" if active == k else ""}>{t}</a>' for h, t, k in NAV)
     mnav = '\n'.join(f'        <a href="{href(h)}">{t}</a>' for h, t, k in NAV)
-    full_title = title if slug == '' else f'{title} · Nalvo'
+    full_title = title if slug == '' else f'{title} · Ruftakt'
     cur_cta = ' aria-current="page"' if slug == 'termin' else ''
     body_attr = f' class="{body_class}"' if body_class else ''
     canonical = site_url('nalvo', slug)
@@ -67,7 +67,7 @@ def page(slug, title, desc, main, active=None, extra_head='', extra_scripts='', 
   <meta name="theme-color" content="#0A1A2B" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
-  <meta property="og:site_name" content="Nalvo">
+  <meta property="og:site_name" content="Ruftakt">
   <meta property="og:title" content="{full_title}">
   <meta property="og:description" content="{desc}">
   <link rel="canonical" href="{canonical}">
@@ -81,7 +81,7 @@ def page(slug, title, desc, main, active=None, extra_head='', extra_scripts='', 
   <link rel="manifest" href="{p}manifest.webmanifest">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Nalvo">
+  <meta name="apple-mobile-web-app-title" content="Ruftakt">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="preload" href="{p}assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{p}assets/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -95,7 +95,7 @@ def page(slug, title, desc, main, active=None, extra_head='', extra_scripts='', 
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="{home}" aria-label="Nalvo, zur Startseite">{LOGO}<span>nalvo</span></a>
+      <a class="brand" href="{home}" aria-label="Ruftakt, zur Startseite">{LOGO}<span>ruftakt</span></a>
       <nav class="nav" aria-label="Hauptnavigation">
 {nav}
       </nav>
@@ -110,7 +110,7 @@ def page(slug, title, desc, main, active=None, extra_head='', extra_scripts='', 
   </header>
   <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menü" hidden>
     <div class="mm-top">
-      <a class="brand" href="{home}" aria-label="Nalvo, zur Startseite">{LOGO}<span>nalvo</span></a>
+      <a class="brand" href="{home}" aria-label="Ruftakt, zur Startseite">{LOGO}<span>ruftakt</span></a>
       <span class="mm-theme">{THEME_BTN}</span>
       <button class="icon-btn" id="menu-close" type="button" aria-label="Menü schließen">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
@@ -131,11 +131,11 @@ def page(slug, title, desc, main, active=None, extra_head='', extra_scripts='', 
     <div class="wrap">
       <div class="footer-grid">
         <div class="footer-about">
-          <a class="brand" href="{home}" aria-label="Nalvo, zur Startseite">{LOGO}<span>nalvo</span></a>
+          <a class="brand" href="{home}" aria-label="Ruftakt, zur Startseite">{LOGO}<span>ruftakt</span></a>
           <p>KI-Telefonie und E-Mail-Automatisierung für Immobilienmakler und Dienstleister.</p>
         </div>
-        <nav class="footer-col" aria-label="Nalvo">
-          <h2>Nalvo</h2>
+        <nav class="footer-col" aria-label="Ruftakt">
+          <h2>Ruftakt</h2>
           <ul>
             <li><a href="{p}leistungen/">Leistungen</a></li>
             <li><a href="{p}ablauf/">Ablauf</a></li>
@@ -163,7 +163,7 @@ def page(slug, title, desc, main, active=None, extra_head='', extra_scripts='', 
         </nav>
       </div>
       <div class="footer-bottom">
-        <p>© <span id="year">2026</span> Nalvo · Felix Docter, Bessenbach</p>
+        <p>© <span id="year">2026</span> Ruftakt · Felix Docter, Bessenbach</p>
         <p>Angebot ausschließlich für Unternehmer (§ 14 BGB)</p>
         <p><a href="{p}app/">Als App installieren</a></p>
       </div>
