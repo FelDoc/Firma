@@ -4,7 +4,7 @@ from nalvo_shell import I, page, CTA, pic
 from nalvo_home import closing
 
 # Seiten-CSS der Unterseiten (home.css lädt nur die Startseite)
-HEAD_CSS = '\n  <link rel="stylesheet" href="../assets/pages.css">'
+HEAD_CSS = '\n  <link rel="stylesheet" href="../assets/pages.min.css">'
 
 # Grundriss-Ecke als Ornament über Fotos (Wand, Tür mit Schwenkbogen, Fenster), ohne Maße
 PLAN_CORNER = '''<svg class="plan-corner" viewBox="0 0 220 140" aria-hidden="true" focusable="false"><path class="pc-wall" d="M4 4 V136 H216"/><path class="pc-door" d="M4 52 A44 44 0 0 1 48 96 M4 96 H48"/><path class="pc-win" d="M120 136 H184 M120 130 H184"/></svg>'''

@@ -129,6 +129,8 @@ Zwei Befunde der Stufe Hoch hat kein automatischer Test gefunden:
 
 ### M5 · Nalvo-Unterseiten laden `home.css` render-blockierend, CSS/JS nicht minifiziert
 
+**Erledigt (15.12.2026)**: `home.css` nur auf der Startseite; CSS und JS werden mit esbuild minifiziert (`werkzeuge/minifizieren.py`), gzip zusammen 78 KB → 61 KB.
+
 - **Wo**: alle Nalvo-Unterseiten `<link rel="stylesheet" href="../assets/home.css">` (Generator `nalvo_shell.py`).
 - **Was**: Laut Lighthouse ist `home.css` (17,6 KB) auf den Unterseiten zu 94–100 % ungenutzt. Pro Nalvo-Unterseite blockieren drei CSS-Dateien (~97 KB roh) das Rendern, geschätzt 450 ms mobil.
   Alle CSS-Dateien sowie `main.js` und `motion.js` werden unminifiziert ausgeliefert. Lighthouse meldet das auf allen 46 Läufen.

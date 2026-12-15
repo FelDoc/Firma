@@ -5,7 +5,7 @@ import json, os
 from tessaro_shell import I, page, CTA, closing, stones, pic, ROOT
 from tessaro_home import STYLES, PLANS_DATA, browser, sample, SERVICE_STONES
 
-PAGES_CSS = '\n  <link rel="stylesheet" href="../assets/pages.css">'
+PAGES_CSS = '\n  <link rel="stylesheet" href="../assets/pages.min.css">'
 
 # Alt-Texte der Fotos (eine Quelle für alle Seiten)
 with open(os.path.join(ROOT, 'werkzeuge', 'bilder-quelle', 'tessaro', 'BILDER.json')) as _f:

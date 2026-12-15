@@ -70,6 +70,7 @@ Projekt/
   - `domain.py`: die Live-Adressen (einzige Stelle). Daraus canonical, `og:url`, `og:image` in `page()` und `seo_dateien.py` (`sitemap.xml`, `robots.txt`)
   - `app_pages.py` erzeugt die Seiten `/app/`, `manifest.webmanifest` und `sw.js` (Liste `PRECACHE` automatisch) und hängt das CSS der App-Seite an
 - **`assets/style.css` und `assets/main.js` werden NICHT erzeugt**, sie werden direkt bearbeitet. Alle Stile (auch Postfach, Anrufprotokoll und App-Seite) stehen nur in `style.css`; die Generatoren hängen kein CSS mehr an. Tokens und Regeln: `DESIGN.md`.
+- **Minifizierung**: Die Seiten binden `*.min.css` und `*.min.js` ein (style, home, pages, main, motion, Nalvo hero-gl). Erzeugt von `werkzeuge/minifizieren.py` mit esbuild, Stand der Quellen in `werkzeuge/min-stand.json`. `erzeugen.py` ruft es zuerst auf: mit esbuild (`NODE_MODULES=<pfad zu node_modules>` oder `ESBUILD=<pfad>`) wird neu minifiziert, ohne esbuild nur geprüft (Abbruch, wenn eine Quelle geändert wurde). `config.js` bleibt unminifiziert, weil `live-schalten.py` und `pages-bauen.py` sie per Muster ändern.
 
 ### Technische Eigenheiten
 - **Hell/Dunkel** über das Attribut `data-mode` auf `<html>` (nicht `data-theme`, weil der claude.ai-Viewer `data-theme` selbst setzt und die Wahl überschrieb). Gemerkt in localStorage (`nalvo-theme`, `tessaro-theme`), zusätzlich in `window.name`, falls localStorage gesperrt ist. Das Kopf-Skript in `page()` setzt den Modus vor dem ersten Zeichnen.

@@ -198,6 +198,10 @@ def build(site):
         # Tessaro: die 3D-Bühne (three.js) lädt die Startseite nur auf geeigneten Geräten; die Muster-Schriften braucht nur der Stil-Wähler
         if site == 'tessaro' and any(k in rel for k in ('stage.js', 'bricolage', 'instrument')):
             continue
+        # Lesbare CSS/JS-Quellen nicht vorab speichern, ausgeliefert werden die .min-Fassungen (werkzeuge/minifizieren.py)
+        stamm, endung = os.path.splitext(p)
+        if endung in ('.css', '.js') and not stamm.endswith('.min') and os.path.isfile(stamm + '.min' + endung):
+            continue
         if rel.endswith('index.html'):
             rel = rel[:-len('index.html')] or './'
         files.append(rel)

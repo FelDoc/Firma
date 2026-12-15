@@ -86,10 +86,10 @@ def page(slug, title, desc, main, active=None, extra_head='', extra_scripts='', 
   <link rel="preload" href="{p}assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{p}assets/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <style>@view-transition{{navigation:auto}}</style>
-  <link rel="stylesheet" href="{p}assets/style.css">{extra_head}{JSONLD if slug == '' else ''}
+  <link rel="stylesheet" href="{p}assets/style.min.css">{extra_head}{JSONLD if slug == '' else ''}
   <script>document.documentElement.classList.add('js');(function(){{var t=null;try{{t=localStorage.getItem('nalvo-theme');}}catch(e){{}}if(!t){{var m=/(?:^|;)nalvo-theme=(dark|light)/.exec(window.name||'');if(m)t=m[1];}}document.documentElement.setAttribute('data-mode',t==='dark'?'dark':'light');}})();</script>
-  <script src="{p}assets/main.js" defer></script>
-  <script src="{p}assets/motion.js" defer></script>
+  <script src="{p}assets/main.min.js" defer></script>
+  <script src="{p}assets/motion.min.js" defer></script>
 </head>
 <body{body_attr}>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>

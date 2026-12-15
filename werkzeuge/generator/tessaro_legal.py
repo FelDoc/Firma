@@ -1,7 +1,7 @@
 import re
 from tessaro_shell import page, pic, I
 
-PAGES_CSS = '\n  <link rel="stylesheet" href="../assets/pages.css">'
+PAGES_CSS = '\n  <link rel="stylesheet" href="../assets/pages.min.css">'
 
 
 def _slug(text, used):

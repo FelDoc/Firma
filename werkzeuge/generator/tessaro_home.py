@@ -221,6 +221,6 @@ if __name__ == '__main__':
 
     page('', 'Tessaro · Webdesign-Agentur: Websites, die wirken',
          'Tessaro gestaltet und entwickelt individuelle Websites für Unternehmen: Design, Entwicklung, SEO, Hosting und Pflege aus einer Hand. Websites ab 890 € netto, Erstgespräch kostenlos.',
-         MAIN, body_class='home', extra_head='\n  <link rel="stylesheet" href="assets/home.css">',
+         MAIN, body_class='home', extra_head='\n  <link rel="stylesheet" href="assets/home.min.css">',
          extra_scripts="""
   <script>(function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||window.Capacitor)return;var c=document.createElement('canvas'),g=c.getContext('webgl');if(!g)return;var d=g.getExtension('WEBGL_debug_renderer_info');if(!/[?&]gl=1/.test(location.search)&&d&&/swiftshader|llvmpipe|software|basic render/i.test(g.getParameter(d.UNMASKED_RENDERER_WEBGL)))return;if(navigator.connection&&navigator.connection.saveData)return;var go=function(){import('./assets/stage.js');};if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:1500});else setTimeout(go,600);}catch(e){}})();</script>""")

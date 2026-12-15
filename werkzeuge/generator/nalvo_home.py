@@ -248,5 +248,5 @@ assert 'id="postfach"' in MAIN
 page('', 'Nalvo · KI-Telefonie für Immobilienmakler',
      'Nalvo nimmt Anrufe an, erfasst Name, Objekt und Rückrufnummer, trägt Besichtigungen ein und sortiert E-Mails. Für Immobilienmakler und Dienstleister mit viel Anrufaufkommen.',
      MAIN, body_class='home',
-     extra_head='\n  <link rel="stylesheet" href="assets/home.css">',
-     extra_scripts='\n  <script src="assets/hero-gl.js" defer></script>')
+     extra_head='\n  <link rel="stylesheet" href="assets/home.min.css">',
+     extra_scripts='\n  <script src="assets/hero-gl.min.js" defer></script>')

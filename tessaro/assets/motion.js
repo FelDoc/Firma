@@ -8,7 +8,7 @@
   var TARGETS = '.svc-cards, .pk-list, .process, .pcards, .tri, .svc-half, .style-ex, .style-row, .word, .care-price, .mega-2, .closing h2, .extras, .values-line';
   if (reduce || !document.querySelector(TARGETS)) return;
   var me = document.currentScript && document.currentScript.src;
-  var base = me ? me.replace(/motion\.js(\?.*)?$/, 'vendor/') : 'assets/vendor/';
+  var base = me ? me.replace(/motion(\.min)?\.js(\?.*)?$/, 'vendor/') : 'assets/vendor/';
   var files = ['lenis.min.js', 'gsap.min.js', 'ScrollTrigger.min.js'], left = files.length;
   files.forEach(function (f) {
     var s = document.createElement('script');

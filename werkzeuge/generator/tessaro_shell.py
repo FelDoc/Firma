@@ -122,10 +122,10 @@ def page(slug, title, desc, main, active=None, extra_head='', body_start='', bod
   <link rel="preload" href="{p}assets/fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{p}assets/fonts/funnel-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <style>@view-transition{{navigation:auto}}</style>
-  <link rel="stylesheet" href="{p}assets/style.css">{extra_head}{JSONLD if slug == '' else ''}
+  <link rel="stylesheet" href="{p}assets/style.min.css">{extra_head}{JSONLD if slug == '' else ''}
   <script>document.documentElement.classList.add('js');(function(){{var t=null;try{{t=localStorage.getItem('tessaro-theme');}}catch(e){{}}if(!t){{var m=/(?:^|;)tessaro-theme=(dark|light)/.exec(window.name||'');if(m)t=m[1];}}document.documentElement.setAttribute('data-mode',t==='dark'?'dark':'light');}})();</script>
-  <script src="{p}assets/main.js" defer></script>
-  <script src="{p}assets/motion.js" defer></script>
+  <script src="{p}assets/main.min.js" defer></script>
+  <script src="{p}assets/motion.min.js" defer></script>
 </head>
 <body{body_attr}>{body_start}
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>

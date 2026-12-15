@@ -30,7 +30,7 @@ dann `list_files` + `publish_files` mit aktueller Version; Versionen vorher mit 
 
 ## 3. Arbeitsweise (Kurzfassung, Details in UEBERGABE.md Abschnitt 3)
 
-- HTML nur über `werkzeuge/generator/*.py`, danach `cd werkzeuge/generator && PYTHONDONTWRITEBYTECODE=1 python3 erzeugen.py`. CSS/JS in `*/assets/` direkt.
+- HTML nur über `werkzeuge/generator/*.py`, danach `cd werkzeuge/generator && PYTHONDONTWRITEBYTECODE=1 python3 erzeugen.py`. CSS/JS in `*/assets/` direkt (lesbare Quellen); eingebunden werden die `*.min.css`/`*.min.js`, die `werkzeuge/minifizieren.py` mit esbuild erzeugt. `erzeugen.py` ruft das Skript selbst auf; ohne esbuild (`NODE_MODULES=<pfad>`) bricht es ab, sobald eine Quelle geändert wurde.
 - CSS je Website: `style.css` (System, Kopf, Fuß, Bausteine), `home.css` (nur Startseite), `pages.css` (Unterseiten). JS: `main.js` (Funktionen), `motion.js` (lädt Lenis/GSAP aus `assets/vendor/` nur bei Bedarf).
 - Bilder: `pic(name, alt, sizes, cls, eager, mobile)` aus `werkzeuge/generator/bilder.py`; Dateien `*/assets/img/<name>-<breite>.avif/.webp`; Quellen, Alt-Texte, Prompts in `werkzeuge/bilder-quelle/<marke>/BILDER.json`. Neue Bilder in `BILDNACHWEIS.md` eintragen.
 - Tessaro-3D: Quelle `werkzeuge/stage/stage-src.js`, bauen mit `NODE_MODULES=<pfad zu node_modules mit three und esbuild> sh werkzeuge/stage/build.sh` → `tessaro/assets/stage.js`.
@@ -68,7 +68,7 @@ dann `list_files` + `publish_files` mit aktueller Version; Versionen vorher mit 
 - Markenrecherche, AVVs, Gewerbe/USt-IdNr., Versicherung, Nalvo-Preise, onOffice-Status, Bundle-IDs und Store-Konten.
 
 **Technisch möglich, noch nicht gemacht:**
-- CSS/JS nicht minifiziert (Technik-Audit M5); `stage.js` ist 532 KB (134 KB gzip) und wird nur auf Geräten mit Grafikbeschleunigung im Leerlauf geladen.
+- `stage.js` ist 532 KB (134 KB gzip) und wird nur auf Geräten mit Grafikbeschleunigung im Leerlauf geladen.
 - Kaufschriften als Option (Vorschläge mit Preisen in `DESIGN.md` Abschnitt 4).
 - Figma: Dunkelmodus nur als Variablengruppe, weil der Tarif einen Modus erlaubt.
 - Higgsfield ist nur lesend verbunden (für Videos den vollen Konnektor einrichten: https://higgsfield.ai/mcp?tab=claude).

@@ -5,7 +5,7 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var story = document.querySelector('[data-story]');
   var me = document.currentScript;
-  var base = me && me.src ? me.src.replace(/motion\.js(\?.*)?$/, '') : 'assets/';
+  var base = me && me.src ? me.src.replace(/motion(\.min)?\.js(\?.*)?$/, '') : 'assets/';
   var gsap, ST;
 
   /* Erzählung: welcher Schritt ist aktiv */
