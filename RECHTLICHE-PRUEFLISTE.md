@@ -31,6 +31,7 @@ Zeichen: ✅ umgesetzt · 🟡 umgesetzt, aber etwas ist noch von Ihnen zu tun �
 | 17 | Bildrechte | ✅ |
 | 18 | Geltendes Recht | 🟡 ⚠️ |
 | 19 | Weitere Risiken | 🟡 ⚠️ |
+| 20 | GitHub Pages (Vorab-Version) | 🟡 ⚠️ |
 
 ---
 
@@ -183,3 +184,24 @@ Zeichen: ✅ umgesetzt · 🟡 umgesetzt, aber etwas ist noch von Ihnen zu tun �
 9. **Rechtstexte aktuell halten:** Bei Gesetzesänderungen oder neuen Leistungen anpassen und das „Stand“-Datum ändern.
 10. **App-Stores:** Datenschutzangaben (Apple „App Privacy“, Google „Datensicherheit“) müssen zur App passen: keine Analyse, keine Werbung;
     die Statistik ist in den Apps nicht enthalten. Support- und Datenschutz-URL eintragen.
+
+## 20. GitHub Pages (Vorab-Version)
+
+Seit dem 15.12.2026 sind beide Websites vor dem Umzug zu ALL-INKL als Vorab-Version öffentlich erreichbar:
+https://feldoc.github.io/Firma/nalvo/ und https://feldoc.github.io/Firma/tessaro/ (aus dem öffentlichen Repository
+github.com/FelDoc/Firma, gebaut mit `werkzeuge/pages-bauen.py`).
+
+- **Hoster in den USA:** GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA (Tochter von Microsoft).
+  GitHub speichert beim Aufruf IP-Adresse, Zeitpunkt und aufgerufene Seite in Server-Logs. Ein eigener Vertrag zur
+  Auftragsverarbeitung mit GitHub besteht nicht. ⚠️ Zu klären, ob für Pages einer nötig bzw. möglich ist.
+- **Datenschutzerklärung:** In der Pages-Kopie erscheint unter „2. Hosting und Server-Logfiles“ ein zusätzlicher Absatz
+  (Rechtsgrundlage Art. 6 Abs. 1 lit. f DSGVO, Drittlandübermittlung auf Grundlage des EU-US Data Privacy Framework,
+  Link auf die Datenschutzerklärung von GitHub). Auf nalvo.de/tessaro.de ist er ausgeblendet. ⚠️ Bitte prüfen lassen:
+  ob GitHub Inc. von der DPF-Zertifizierung (über Microsoft) umfasst ist, ob die Rolle (Verantwortlicher oder
+  Auftragsverarbeiter) richtig beschrieben ist und ob der Absatz so genügt.
+- **Nicht indexiert:** jede Seite hat `noindex, nofollow`, `robots.txt` mit `Disallow: /`; canonical zeigt auf nalvo.de bzw. tessaro.de.
+- **Abgeschaltet:** Besucherstatistik, Terminbuchung (nur Beispieltermine, keine Speicherung), Versand des Tessaro-Formulars
+  (sichtbarer Hinweis auf E-Mail und Telefon), Service Worker. Es werden keine Daten der Besucher von uns gespeichert.
+- **Impressum, Datenschutz, AGB, Cookies, Barrierefreiheit** sind in der Vorab-Version vollständig erreichbar.
+- Offen: Das Impressum nennt noch keine Steuernummer/USt-IdNr. (Punkt 16); die Vorab-Version ist trotzdem ein öffentliches
+  geschäftliches Angebot. Bei Zweifeln die Vorab-Version bis zur Prüfung abschalten (Repository → Settings → Pages).

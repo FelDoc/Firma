@@ -138,6 +138,23 @@ Aktualisieren:
 
 In der Vorschau funktionieren PHP, Mailversand und Service Worker nicht; das ist bekannt und erwartet.
 
+## 5a. Vorab-Version auf GitHub Pages
+
+- **Adressen:** https://feldoc.github.io/Firma/ (Einstieg), https://feldoc.github.io/Firma/nalvo/, https://feldoc.github.io/Firma/tessaro/.
+  Repository: https://github.com/FelDoc/Firma (öffentlich, Zweig `main`; zusätzlich `claude/determined-goodall-3obmkz`).
+- **Ablauf:** Jeder Push auf `main` startet `.github/workflows/pages.yml`: `python3 werkzeuge/pages-bauen.py` baut `pages-build/`
+  (gitignored), danach Upload und Veröffentlichung über GitHub Actions. Manuell: Actions → Pages → „Run workflow“.
+- **`werkzeuge/pages-bauen.py`** (nur Standardbibliothek, leert `pages-build/` jedes Mal, arbeitet generisch über alle Dateien):
+  lässt PHP, `api/`, `stats/`, `.htaccess`, `LIESMICH.md`, `sitemap.xml`, `robots.txt` und `sw.js` weg; setzt in jede Seite
+  `noindex, nofollow` und `<meta name="stats" content="off">`; bindet `assets/pages-hinweis.js` ein (verhindert den Service Worker,
+  fängt Formulare mit PHP-Ziel ab); Formulare mit PHP-Ziel bekommen `action="#"`, einen gesperrten Knopf ohne JavaScript und einen
+  sichtbaren Hinweis auf E-Mail und Telefon; erzwingt `demo: true` in `nalvo/assets/config.js`; macht Blöcke zwischen
+  `<!-- pages-only:start -->` und `<!-- pages-only:end -->` sichtbar (Absatz zu GitHub Pages in beiden Datenschutzerklärungen,
+  Quelle `nalvo_legal.py`/`tessaro_legal.py`, auf der echten Website `hidden`). canonical und `og:url` bleiben auf den Domains.
+- **Testen:** `python3 werkzeuge/pages-bauen.py`, dann einen Ordner mit Unterordner `Firma` als Symlink auf `pages-build`
+  per `python3 -m http.server` ausliefern und alle Seiten unter `/Firma/` aufrufen (keine 404, keine Konsolenfehler).
+- Abschalten: Repository → Settings → Pages → Quelle entfernen, oder den Workflow löschen.
+
 ## 6. Offene Punkte (vom Nutzer zu liefern oder zu entscheiden)
 
 Vollständige Liste mit Begründungen: `RECHTLICHE-PRUEFLISTE.md` (Punkte 18/19) und `HOSTING-ALL-INKL.md`.
