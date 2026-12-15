@@ -265,6 +265,6 @@ gleich, mit diesen Ausnahmen:
   - **Kontrast-Zusage** („mindestens 4,5 : 1, in hellem und dunklem Design“) bleibt unverändert. Dafür wurden die Seiten korrigiert: Am Handy
     wird das Startbild unter der Überschrift vollständig zur Nachtfläche (vorher lagen Lichtreflexe unter der weißen Schrift), auf dem Desktop
     ist der Verlauf hinter der Überschrift dichter. Gemessen an den hellsten Bildpunkten unter jeder Textzeile (Startseite, Seitenabschlüsse,
-    Sprechtest-Kopf; 320, 390 und 1440 px, hell und dunkel): siehe Wert im Commit; axe-core meldet auf allen Nalvo-Seiten keine Verstöße.
+    Sprechtest-Kopf; 320, 390 und 1440 px, hell und dunkel) ist der schlechteste Wert 5,3 : 1; axe-core meldet auf allen Nalvo-Seiten keine Verstöße.
   - **Impressum, Bildnachweis**: „(Figma, Werkzeug „generate_image“)“ heißt jetzt „mit dem KI-Bildwerkzeug von Figma erzeugt“; der genaue
     Werkzeugname steht weiter in `BILDNACHWEIS.md`.
