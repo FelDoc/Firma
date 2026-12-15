@@ -266,7 +266,7 @@ PORTFOLIO = phead('Portfolio', 'Sechs Stile als Ausgangspunkt', 'Ich gestalte je
       </div>
     </section>
 
-{closing('Welcher Stil passt zu Ihrem Unternehmen?', img='buehne-kante')}'''
+{closing('Welcher Stil passt zu Ihrem Unternehmen?', img='buehne-hero')}'''
 
 page('portfolio', 'Portfolio: sechs Design-Stile',
      'Die sechs Design-Stile von Tessaro als Website-Vorschau: Minimal & Clean, Bold & Laut, Dark Tech, Editorial, Verspielt und Luxus. Erste Kundenprojekte folgen.',
@@ -333,7 +333,7 @@ UEBER = phead('Über mich', 'Ein Ansprechpartner, vom ersten Gespräch bis nach 
       </div>
     </section>
 
-{closing('Lernen wir uns kennen.', img='buehne-hero')}'''
+{closing('Lernen wir uns kennen.', img='buehne-stein')}'''
 
 page('ueber-uns', 'Über mich',
      'Tessaro ist die Webdesign-Agentur von Felix Docter in Bessenbach. Der Name kommt von tessera, dem lateinischen Wort für Mosaikstein.',

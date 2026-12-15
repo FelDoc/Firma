@@ -18,12 +18,21 @@
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
-  /* ---------- Kopfzeile: Button leise, solange der Hauptbutton im Hero sichtbar ist (ein starker Button pro Bildschirm) ---------- */
+  /* ---------- Kopfzeile: Button leise, solange ein anderer Hauptbutton sichtbar ist (ein starker Button pro Bildschirm) ---------- */
+  // Hauptbuttons: Hero der Startseite, Abschluss jeder Seite, empfohlenes Paket ([data-primary])
   var headCta = document.querySelector('.header-cta');
-  var heroCta = document.querySelector('.hero .btn');
-  if (headCta && heroCta && 'IntersectionObserver' in window) {
-    headCta.classList.add('is-quiet');
-    new IntersectionObserver(function (en) { headCta.classList.toggle('is-quiet', en[0].isIntersecting); }).observe(heroCta);
+  var mainCtas = document.querySelectorAll('.hero-stage .btn-row .btn, .closing .btn, [data-primary]');
+  if (headCta && mainCtas.length && 'IntersectionObserver' in window) {
+    var visibleCtas = [];
+    var ctaObserver = new IntersectionObserver(function (en) {
+      en.forEach(function (e) {
+        var k = visibleCtas.indexOf(e.target);
+        if (e.isIntersecting && k < 0) visibleCtas.push(e.target);
+        if (!e.isIntersecting && k > -1) visibleCtas.splice(k, 1);
+      });
+      headCta.classList.toggle('is-quiet', visibleCtas.length > 0);
+    });
+    mainCtas.forEach(function (b) { ctaObserver.observe(b); });
   }
 
   /* ---------- Menü auf dem Handy ---------- */
@@ -92,6 +101,25 @@
   var start = function () { document.querySelectorAll('[data-enter]').forEach(function (el) { el.classList.add('entered'); }); };
   if (reduceMotion) start();
   else window.requestAnimationFrame(function () { window.requestAnimationFrame(start); });
+
+  /* ---------- Inhaltsverzeichnis (Rechtstexte) und Stil-Leiste (Portfolio): aktueller Abschnitt ---------- */
+  // Auf schmalen Bildschirmen startet das Inhaltsverzeichnis zugeklappt; ohne JavaScript bleibt es offen.
+  var toc = document.querySelector('[data-toc]');
+  if (toc && window.matchMedia && window.matchMedia('(max-width: 1023px)').matches) toc.open = false;
+  var spy = function (nav) {
+    if (!nav || !('IntersectionObserver' in window)) return;
+    var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+    var targets = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    var mark = function (id) { links.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('href') === '#' + id); }); };
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (e.isIntersecting) mark(e.target.id); });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    targets.forEach(function (t) { if (t) io.observe(t); });
+    // Auf dem Handy klappt ein Klick im Inhaltsverzeichnis es wieder zu
+    links.forEach(function (a) { a.addEventListener('click', function () { if (toc && nav.closest('[data-toc]') && window.innerWidth < 1024) toc.open = false; }); });
+  };
+  spy(toc);
+  spy(document.querySelector('.style-nav'));
 
   /* ---------- Stil-Wähler ---------- */
   var picker = $('style-picker');

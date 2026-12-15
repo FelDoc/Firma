@@ -14,7 +14,7 @@ const PRECACHE = [
   "assets/logo.svg",
   "assets/main.js",
   "assets/motion.js",
-  "assets/particles.js",
+  "assets/pages.css",
   "assets/stage.js",
   "assets/style.css",
   "assets/vendor/ScrollTrigger.min.js",
