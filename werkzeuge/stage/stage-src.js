@@ -43,6 +43,11 @@ function init() {
   let renderer;
   try { renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
   catch (e) { return; }
+  const glc = renderer.getContext();
+  const dbg = glc.getExtension('WEBGL_debug_renderer_info');
+  const rname = dbg ? String(glc.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : '';
+  // ?gl=1 erzwingt die Szene (nur für Screenshots in Testumgebungen)
+  if (!/[?&]gl=1/.test(location.search) && /swiftshader|llvmpipe|software|basic render/i.test(rname) || (navigator.connection && navigator.connection.saveData)) { renderer.dispose(); return; }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFShadowMap;
   renderer.outputColorSpace = SRGBColorSpace; renderer.toneMapping = ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
@@ -126,8 +131,11 @@ function init() {
   const scrollW = () => { const r = hero.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / (r.height * 0.55))); };
 
   let running = false, visible = true, raf = 0;
+  let slow = 0, last = 0, frames = 0;
   const frame = now => {
     raf = 0; if (!running) return;
+    if (!/[?&]gl=1/.test(location.search) && last && frames < 40) { frames++; if (now - last > 50) slow++; if (slow > 10) { running = false; root.classList.remove('is-live'); return; } }
+    last = now;
     const t = (now - t0) / 1000;
     a = Math.min(1.35, t / 2.2);
     const sw = scrollW();

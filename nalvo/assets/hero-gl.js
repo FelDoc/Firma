@@ -10,6 +10,11 @@
   if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var gl = canvas.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false, powerPreference: 'low-power' });
   if (!gl) return;
+  // Schwache Geräte: Software-Rendering (SwiftShader, llvmpipe) oder Datensparmodus → Foto bleibt allein
+  var dbg = gl.getExtension('WEBGL_debug_renderer_info');
+  var rname = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : '';
+  // ?gl=1 erzwingt die Szene (nur für Screenshots in Testumgebungen)
+  if (!/[?&]gl=1/.test(location.search) && /swiftshader|llvmpipe|software|basic render/i.test(rname) || (navigator.connection && navigator.connection.saveData)) return;
 
   var VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   var FS = [
@@ -69,9 +74,13 @@
   };
 
   var t0 = performance.now(), running = false, visible = true, raf = 0, pick = 0;
+  var slow = 0, last = 0, frames = 0;
   var frame = function (now) {
     raf = 0;
     if (!running) return;
+    // Bricht ab, wenn das Gerät zu langsam zeichnet (mehr als 10 von 40 Bildern über 50 ms)
+    if (!/[?&]gl=1/.test(location.search) && last && frames < 40) { frames++; if (now - last > 50) slow++; if (slow > 10) { running = false; canvas.classList.remove('is-on'); return; } }
+    last = now;
     var t = (now - t0) / 1000;
     // Nach drei Rufen (15 s) nimmt Nalvo ab
     var target = t > 14.6 ? 1 : 0; pick += (target - pick) * 0.04;
