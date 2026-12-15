@@ -2,6 +2,10 @@
    Aufbau: Hero (3D-Bühne mit neun Steinen) · Leistungen als Modell-Sockel · Stil-Wähler auf dunkler Bühne ·
    Ablauf mit Riesenziffern · Pakete mit Modellfotos · Abschluss (style.css) */
 
+/* Bilder: Höhe folgt dem Seitenverhältnis */
+.home picture { display: block; }
+.home picture img { height: auto; }
+
 /* ---------- Hero: Modellbautisch, darüber die große Schrift ---------- */
 .hero-stage { position: relative; isolation: isolate; min-height: max(680px, 100svh); display: grid; align-items: end; background: radial-gradient(90% 70% at 72% 38%, var(--surface) 0%, var(--table) 55%, var(--table-2) 100%); overflow: hidden; }
 :root[data-mode="dark"] .hero-stage { background: radial-gradient(60% 60% at 70% 40%, #1C1F27 0%, var(--studio) 70%); }

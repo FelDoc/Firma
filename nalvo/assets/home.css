@@ -2,6 +2,10 @@
    Aufbau: Kopf über dem Hero · Hero (Bildplatte + WebGL) · Erzählung (angeheftet) · Exposé (Leistungen) ·
    Postfach · Grundriss (Ablauf) · Rechtsband am Abend · Fragen · Abschluss am Abend */
 
+/* Bilder: Höhe folgt dem Seitenverhältnis, nicht dem height-Attribut */
+.home picture { display: block; }
+.home picture img { height: auto; }
+
 /* ---------- Kopfzeile über dem dunklen Hero ---------- */
 .home .site-header { position: fixed; inset: 0 0 auto; background: transparent; color: var(--night-ink); transition: background-color var(--t-ui), border-color var(--t-ui), color var(--t-ui), backdrop-filter var(--t-ui); }
 .home .site-header:not(.scrolled) .brand, .home .site-header:not(.scrolled) .nav a, .home .site-header:not(.scrolled) .icon-btn { color: var(--night-ink); }
@@ -72,7 +76,8 @@
 .st-ring b { font-size: clamp(30px, 3vw, 44px); font-weight: 640; font-stretch: 78%; letter-spacing: -.02em; color: #FFFFFF; }
 .st-take { margin-top: 16px; padding: 8px 14px; border: 1px solid var(--night-line); border-radius: var(--pill); color: var(--signal); }
 /* Schritt 2: das Gespräch (Protokoll aus style.css, hier ohne Rahmenabstand) */
-.story-stage .protocol { margin: 0; overflow: auto; }
+.story-stage .protocol { margin: 0; overflow: auto; color: var(--ink); }
+@media (min-width: 1024px) { .story-stage .pr-calls { display: none; } .story-stage .pr-body { grid-template-columns: minmax(0, 1fr) !important; } }
 /* Schritt 3: die Notiz als Exposé-Datenblatt */
 .st-note { background: #FBFBF8; color: #0F2A44; border-radius: var(--r2); padding: clamp(22px, 3vw, 36px); display: grid; align-content: start; gap: 20px; background-image: linear-gradient(rgba(15, 42, 68, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(15, 42, 68, .05) 1px, transparent 1px); background-size: 24px 24px; }
 .sn-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: baseline; border-bottom: 2px solid #0F2A44; padding-bottom: 12px; }
