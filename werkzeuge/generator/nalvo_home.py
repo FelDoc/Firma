@@ -86,9 +86,10 @@ STEPS = [
 ]
 step_items = '\n'.join(f'''          <li class="room room-{i}"><span class="room-no">{i}</span><h3>{t}</h3><p>{d}</p></li>''' for i, (t, d) in enumerate(STEPS, 1))
 
-MAIN = f'''    <section class="hero-night" aria-labelledby="hero-title" data-hero data-phone="0.902,0.62" data-phone-mobile="0.493,0.635">
+MAIN = f'''    <section class="hero-night" aria-labelledby="hero-title" data-hero data-phone="0.902,0.62" data-phone-mobile="0.493,0.635" data-phone-day="0.898,0.675" data-phone-day-mobile="0.513,0.612">
       <div class="hn-media">
-        {pic('hero-abend', 'Blick durch das beleuchtete Schaufenster eines Maklerbüros zur blauen Stunde, auf dem leeren Schreibtisch leuchtet ein Telefon.', '100vw', 'hn-img', eager=True, mobile='hero-abend-hoch')}
+        {pic('hero-tag', 'Blick von der Straße durch das Schaufenster eines Maklerbüros am Tag, auf dem leeren Schreibtisch steht ein Telefon.', '100vw', 'hn-img hn-day', eager=True, mobile='hero-tag-hoch')}
+        {pic('hero-abend', 'Blick durch das beleuchtete Schaufenster eines Maklerbüros zur blauen Stunde, auf dem leeren Schreibtisch leuchtet ein Telefon.', '100vw', 'hn-img hn-nightimg', mobile='hero-abend-hoch')}
         <canvas class="hn-gl" aria-hidden="true" data-gl></canvas>
       </div>
       <div class="wrap hn-content">

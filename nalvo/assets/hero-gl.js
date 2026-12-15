@@ -52,16 +52,21 @@
   var U = {}; ['uRes', 'uPhone', 'uT', 'uPick', 'uScale'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
-  var img = hero.querySelector('.hn-media img');
+  // Heller Modus zeigt das Tagesfoto (.hn-day), Dunkelmodus das Abendfoto (.hn-nightimg); Position je Foto
+  var isDay = function () { var d = hero.querySelector('.hn-day'); return !!(d && getComputedStyle(d).display !== 'none'); };
+  var img = null;
   var phone = function () {
     var narrow = window.matchMedia('(max-width: 720px)').matches;
-    var raw = hero.getAttribute(narrow ? 'data-phone-mobile' : 'data-phone') || (narrow ? '0.5,0.5' : '0.7,0.6');
+    var key = 'data-phone' + (isDay() ? '-day' : '') + (narrow ? '-mobile' : '');
+    var raw = hero.getAttribute(key) || (narrow ? '0.5,0.5' : '0.7,0.6');
     return raw.split(',').map(Number);
   };
   var dpr = 1, W = 0, H = 0, P = [0, 0];
   var resize = function () {
     dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    var r = hero.getBoundingClientRect(); W = r.width; H = r.height;
+    img = hero.querySelector(isDay() ? '.hn-day img' : '.hn-nightimg img') || hero.querySelector('.hn-media img');
+    // Fläche des Bildes messen (mobil ist sie niedriger als der ganze Hero), sonst werden die Ringe gestaucht
+    var r = canvas.getBoundingClientRect(); W = r.width; H = r.height;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     gl.viewport(0, 0, canvas.width, canvas.height);
     // Bildkoordinate des Telefons auf die Fläche abbilden (object-fit: cover, object-position aus CSS)
@@ -103,7 +108,12 @@
     io = new IntersectionObserver(function (en) { visible = en[0].isIntersecting; sync(); }); io.observe(hero);
     document.addEventListener('visibilitychange', sync);
     var to; window.addEventListener('resize', function () { clearTimeout(to); to = setTimeout(resize, 120); });
+    // Hell/Dunkel gewechselt: anderes Foto, andere Telefonposition (nach dem Laden des Fotos neu messen)
+    new MutationObserver(function () {
+      resize(); if (img && !img.complete) img.addEventListener('load', resize, { once: true });
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-mode'] });
     sync();
   };
+  img = hero.querySelector(isDay() ? '.hn-day img' : '.hn-nightimg img');
   if (img && !img.complete) img.addEventListener('load', go, { once: true }); else go();
 })();

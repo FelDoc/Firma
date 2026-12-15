@@ -44,6 +44,50 @@
     "ersetzen_durch": "eigenes Foto des Büros zur blauen Stunde (Hochformat)"
   },
   {
+    "name": "hero-tag-hoch",
+    "motiv": "Hero Hochformat (heller Modus): Schaufenster am Tag, oben helle Fassade",
+    "alt": "Schaufenster eines Maklerbüros in einer hellen Altstadtfassade am Tag, innen ein Schreibtisch mit Telefon und Lampe.",
+    "breite": 1024,
+    "hoehe": 1536,
+    "seitenverhaeltnis": "2:3",
+    "farbe": "#a39688",
+    "dateien": [
+      "assets/img/hero-tag-hoch-480.webp",
+      "assets/img/hero-tag-hoch-480.avif",
+      "assets/img/hero-tag-hoch-800.webp",
+      "assets/img/hero-tag-hoch-800.avif",
+      "assets/img/hero-tag-hoch-1080.webp",
+      "assets/img/hero-tag-hoch-1080.avif"
+    ],
+    "original": "werkzeuge/bilder-quelle/nalvo/hero-tag-hoch.png",
+    "quelle": "KI-generiert mit Figma generate_image (Modell gpt-image-2.5-sunburst), Datum 2026-12-15",
+    "prompt": "Vertical view from a quiet European old-town sidewalk on a bright, slightly overcast late morning into the shop window of a small, high-end real estate agency office. The upper half of the frame is calm, very light pale limestone facade and soft bright sky with almost nothing in it. In the lower half, behind the glass, centered: an empty oak desk with a classic dark desk telephone with a tiny teal indicator light, a brass desk lamp (switched off), very light pale lime plaster wall; two property listing sheets (exposés) hang on thin steel wires, showing only blurred photo blocks and no legible text. Light stone sidewalk at the bottom edge. Soft diffuse daylight, airy and light overall, off-white and light warm-grey tones dominate, gentle soft shadows, faint reflections of the street in the glass. Photographic, analog medium-format film feel, 40mm lens, eye level, calm straight vertical lines, natural materials (oak, lime plaster, linen, brass, paper), subtle film grain. No people, no hands, no readable text, letters, numbers, signage or logos anywhere, no screens with content, no kitsch, not perfectly symmetrical.",
+    "ersetzen_durch": "eigenes Foto des Büros bei Tag (Hochformat)"
+  },
+  {
+    "name": "hero-tag",
+    "motiv": "Hero (heller Modus): Schaufenster des Maklerbüros am Tag, von der Straße",
+    "alt": "Blick von der Straße durch das Schaufenster eines Maklerbüros am Tag, auf dem leeren Schreibtisch steht ein Telefon.",
+    "breite": 1536,
+    "hoehe": 1024,
+    "seitenverhaeltnis": "3:2",
+    "farbe": "#b4ab9f",
+    "dateien": [
+      "assets/img/hero-tag-640.webp",
+      "assets/img/hero-tag-640.avif",
+      "assets/img/hero-tag-1024.webp",
+      "assets/img/hero-tag-1024.avif",
+      "assets/img/hero-tag-1600.webp",
+      "assets/img/hero-tag-1600.avif",
+      "assets/img/hero-tag-2048.webp",
+      "assets/img/hero-tag-2048.avif"
+    ],
+    "original": "werkzeuge/bilder-quelle/nalvo/hero-tag.png",
+    "quelle": "KI-generiert mit Figma generate_image (Modell gpt-image-2.5-flare), Datum 2026-12-15",
+    "prompt": "View from a quiet European old-town street on a bright, slightly overcast late morning into the shop window of a small, high-end real estate agency office. Inside: an empty oak desk with a classic desk telephone with a tiny teal indicator light, a brass desk lamp (switched off), very light linen-colored walls in pale lime plaster; a few property listing sheets (exposés) hang on thin steel wires behind the glass, showing only blurred photo blocks and no legible text. The telephone sits in the right third of the frame; the left 45 percent of the frame is calm, very light, softly lit pale stone facade with almost nothing in it, bright empty space for dark headline text. Soft diffuse daylight, airy and light overall, light warm-grey and off-white tones dominate, gentle soft shadows, faint reflections of the street in the glass. Photographic, analog medium-format film feel, 40mm lens, eye level, calm straight vertical lines, natural materials (oak, lime plaster, linen, brass, paper), subtle film grain. No people, no hands, no readable text, letters, numbers, signage or logos anywhere, no screens with content, no kitsch, not perfectly symmetrical.",
+    "ersetzen_durch": "eigenes Foto des Büros bei Tag (Schaufenster von außen)"
+  },
+  {
     "name": "buero-telefon-nah",
     "motiv": "Nahaufnahme Tischtelefon auf Eichentisch, abends, Teal-Licht",
     "alt": "Dunkles Tischtelefon mit kleinem türkisfarbenem Licht auf einem Eichenschreibtisch im Schein einer Messinglampe, im Hintergrund ein Fenster zur Abenddämmerung.",

@@ -105,8 +105,8 @@ main:focus { outline: none; }
 a[href^="tel:"] { white-space: nowrap; }
 
 /* ---------- Typografie ---------- */
-h1, h2, h3 { margin: 0; font-family: var(--head); font-weight: 560; line-height: .98; letter-spacing: -.04em; text-wrap: balance; }
-h1 { font-size: var(--fs-h1); letter-spacing: -.04em; line-height: .96; }
+h1, h2, h3 { margin: 0; font-family: var(--head); font-weight: 560; line-height: .98; letter-spacing: -.022em; text-wrap: balance; }
+h1 { font-size: var(--fs-h1); letter-spacing: -.028em; line-height: .96; }
 h2 { font-size: var(--fs-h2); }
 h3 { font-size: var(--fs-h3); line-height: 1.15; letter-spacing: -.02em; }
 .lead { font-size: var(--fs-lead); line-height: 1.55; color: var(--muted); max-width: 34em; }
@@ -186,7 +186,7 @@ svg .or { fill: var(--orange); }
 .mobile-menu { position: fixed; inset: 0; z-index: 60; background: var(--ground); display: flex; flex-direction: column; padding: 0 var(--gutter) 32px; overflow-y: auto; }
 .mm-top { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); flex: none; }
 .mobile-menu nav { display: flex; flex-direction: column; margin-top: 16px; }
-.mobile-menu nav a { display: flex; align-items: center; justify-content: space-between; min-height: 72px; border-bottom: 1px solid var(--line); font-family: var(--head); font-size: 36px; font-weight: 600; letter-spacing: -.04em; color: var(--text); text-decoration: none; }
+.mobile-menu nav a { display: flex; align-items: center; justify-content: space-between; min-height: 72px; border-bottom: 1px solid var(--line); font-family: var(--head); font-size: 36px; font-weight: 600; letter-spacing: -.022em; color: var(--text); text-decoration: none; }
 .mobile-menu .btn { margin-top: 32px; }
 .mm-legal { margin-top: auto; padding-top: 32px; display: flex; gap: 4px 20px; flex-wrap: wrap; font-size: 15px; }
 .mm-legal a { color: var(--muted); min-height: 44px; display: inline-flex; align-items: center; }
@@ -316,7 +316,7 @@ svg .or { fill: var(--orange); }
 .process .steps i { width: 14px; height: 14px; border-radius: 3px; background: var(--stone); }
 .process li:nth-child(1) .steps i:nth-child(-n+1), .process li:nth-child(2) .steps i:nth-child(-n+2),
 .process li:nth-child(3) .steps i:nth-child(-n+3), .process li:nth-child(4) .steps i { background: var(--blue); }
-.process .num { font-family: var(--head); font-size: clamp(56px, 5.6vw, 80px); font-weight: 600; letter-spacing: -.06em; line-height: .9; color: var(--text); font-variant-numeric: tabular-nums; }
+.process .num { font-family: var(--head); font-size: clamp(56px, 5.6vw, 80px); font-weight: 600; letter-spacing: -.04em; line-height: .9; color: var(--text); font-variant-numeric: tabular-nums; }
 .process h3 { margin-top: 12px; }
 .process p { color: var(--muted); font-size: 16.5px; }
 @media (min-width: 640px) { .process { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; } }
@@ -343,7 +343,7 @@ svg .or { fill: var(--orange); }
 :root[data-mode="dark"] .closing { border-top: 1px solid var(--line); }
 .closing { --grid-line: rgba(232, 235, 242, .06); }
 .closing-grid { position: relative; z-index: 1; display: grid; gap: 32px; }
-.closing h2 { font-size: clamp(46px, 7vw, 120px); line-height: .9; letter-spacing: -.05em; color: #FFFFFF; max-width: 8em; text-wrap: balance; }
+.closing h2 { font-size: clamp(46px, 7vw, 120px); line-height: .9; letter-spacing: -.032em; color: #FFFFFF; max-width: 8em; text-wrap: balance; }
 .closing-side { display: grid; gap: 24px; justify-items: start; }
 .closing-side p { color: #C9D0DD; font-size: var(--fs-lead); max-width: 26em; }
 .closing .btn:focus-visible, .closing a:focus-visible { outline-color: #8DA0FF; }

@@ -59,8 +59,10 @@ Markenfarben Navy #0F2A44 und Teal #14B8A6 bleiben im Logo unverändert.
 - Kaufschriften zum späteren Tausch: siehe Abschnitt 4.
 
 ### Komponenten und Muster
-- **Hero** `.hero-night`: Bildplatte `hero-abend` (Hochformat `hero-abend-hoch` bis 720 px), WebGL-Ebene `hero-gl.js` (Klingeln im deutschen
-  Rhythmus, nach drei Rufen werden daraus die drei Schallbögen des Logos). Kopfzeile liegt transparent darüber (`body.home`).
+- **Hero** `.hero-night`: im hellen Modus (Standard) Tagesfoto `hero-tag`/`hero-tag-hoch` mit dunkler Schrift und hellen Verläufen,
+  im Dunkelmodus Abendfoto `hero-abend`/`hero-abend-hoch` (lädt erst dann). Telefonposition je Foto: `data-phone(-day)(-mobile)`.
+  WebGL-Ebene `hero-gl.js` (Klingeln im deutschen Rhythmus, nach drei Rufen werden daraus die drei Schallbögen des Logos).
+  Kopfzeile liegt transparent darüber (`body.home`). Kontrast hell gemessen: Fließtext ≥ 5,5 : 1, H1 ≥ 3,7 : 1 (320–1440 px).
 - **Erzählung** `.story`: „Ein Anruf, vom Klingeln bis zur Notiz“. Ab 1024 px angeheftete Bühne mit drei Zuständen (`data-stage` 1 Klingeln,
   2 Gespräch = Gesprächsdemo, 3 Gesprächsnotiz als Exposé-Datenblatt). Darunter nacheinander.
 - **Exposé** `.expose`: Raumfoto links (angeheftet), Leistungen als Objektdaten (`.xp-row`: Schlüssel in Mono, Titel, Satz, Pfeil-Knopf).
@@ -98,8 +100,8 @@ Orange nur am Logo-Stein (3D-Szene, Logo), höchstens ein Akzent pro Seite.
 
 ### Komponenten und Muster
 - **Hero** `.hero-stage`: 3D-Bühne `stage.js` (Quelle `werkzeuge/stage/stage-src.js`, gebaut mit esbuild, three.js 0.187 MIT). Steine kommen
-  verstreut an, fügen sich zum Logo, ordnen sich beim Scrollen zur Website-Skizze um; Klick oder Knopf „Zwischen Logo und Website wechseln“
-  wechselt. Ersatz: Foto `tisch-hero`. Ersetzt Partikel-Logo und Intro.
+  verstreut an und fügen sich zum Logo; Scrollen verändert die Szene nicht (Wunsch des Inhabers, 15.12.2026); Klick oder Knopf
+  „Zwischen Logo und Website wechseln“ wechselt zur Website-Skizze. Ersatz: Foto `tisch-hero`. Ersetzt Partikel-Logo und Intro.
 - **Leistungen** `.svc-cards`: vier Modellfotos mit Sockel (Stein-Icon, Titel, Satz).
 - **Stil-Wähler** `#stile` auf `.stage-dark` mit Riesenwort-Überschrift (`.mega-2`).
 - **Ablauf**: Riesenziffern 01–04, Steine legen sich.

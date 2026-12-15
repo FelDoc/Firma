@@ -220,6 +220,13 @@ Vollständige Liste mit Begründungen: `RECHTLICHE-PRUEFLISTE.md` (Punkte 18/19)
     - Figma: Datei „Nalvo & Tessaro – Neugestaltung“ mit Entwürfen, Variablen (Hell; Dunkelwerte als Gruppe, weil der Tarif nur einen Modus erlaubt), Textstilen und Komponenten.
 
 
+24. **Folgearbeiten** (15.12.2026, neuer Chat): CSS/JS minifiziert (`werkzeuge/minifizieren.py`); Livegang vorbereitet
+    (`upload-bauen.py`, `live-pruefen.py`, `.htaccess` mit AVIF und Schutz-Headern); nalvo.de und tessaro.de vergeben, daher
+    **Nalvo heißt jetzt Ruftakt** (ruftakt.de) und Tessaro läuft unter tessaro-studio.de (`marke-umbenennen.py`, `NAMENSVORSCHLAEGE.md`).
+    Ruftakt startet hell auch im Hero (Tagesfoto `hero-tag`, Abendfoto nur im Dunkelmodus). Tessaro: Bühne ändert sich beim Scrollen
+    nicht mehr, Karten/Bilder fahren ohne Drehung ein (Schrift blieb sonst schief gerastert), Überschriften etwas weiter gesperrt
+    (vorher bis −0,065 em, Buchstaben berührten sich).
+
 ## 8. Stil- und Textregeln in Kürze
 
 Tessaro spricht in Ich-Form (Felix), Nalvo in Wir-Form; Rechtstexte beider Seiten in Wir-Form. Keine Kicker-Zeilen über Überschriften. Keine Aussagen wie „rechtssicher“ oder „beliebt“ ohne Beleg. Sie-Form, keine Ausrufezeichen, keine Werbefloskeln („nahtlos“, „revolutionär“, „next level“ u. ä.), nichts erfinden (keine Kunden, Bewertungen, Zahlen, Preise außer den genannten). Beispieldaten in Vorschauen tragen den Hinweis „Beispiel mit Musterdaten“; Musterfirma „Muster Immobilien“. Schriften nur lokal, keine externen Skripte. Tap-Ziele mindestens 44 px, Kontrast mindestens 4,5:1, sichtbarer Fokus, Skip-Link. Kein seitliches Scrollen bis 320 px. Bewegung nur dezent und aus bei `prefers-reduced-motion`.

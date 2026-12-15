@@ -127,9 +127,6 @@ function init() {
   root.addEventListener('click', toggle);
   root.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
 
-  // Scrollen: Website-Anteil aus der Position des Heros
-  const hero = root.closest('section') || root;
-  const scrollW = () => { const r = hero.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / (r.height * 0.55))); };
 
   let running = false, visible = true, raf = 0, dead = false, io = null;
   const stop = () => { dead = true; running = false; if (raf) cancelAnimationFrame(raf); raf = 0; if (io) io.disconnect(); root.classList.remove('is-live'); if (btn) btn.hidden = true; };
@@ -141,8 +138,8 @@ function init() {
     last = now;
     const t = (now - t0) / 1000;
     a = Math.min(1.35, t / 2.2);
-    const sw = scrollW();
-    wTarget = toggled ? 1 - sw : sw;
+    // Scrollen verändert die Szene nicht (Wunsch des Inhabers 15.12.2026); Wechsel nur über den Knopf
+    wTarget = toggled ? 1 : 0;
     w += (wTarget - w) * 0.08;
     cx += (px - cx) * 0.05; cy += (py - cy) * 0.05;
     camera.position.x += (cx * 1.4 + baseX - camera.position.x) * 0.08;
