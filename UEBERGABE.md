@@ -229,6 +229,10 @@ Vollständige Liste mit Begründungen: `RECHTLICHE-PRUEFLISTE.md` (Punkte 18/19)
     Nachbesserung: Funnel Display hat sehr schmale Vorbreiten (runde Buchstaben ~0,03 em je Seite); Überschriften jetzt höchstens
     −0,02 em, große Schriftstufe 7,9 vw (max. 144 px); die 3D-Steine richten sich am Ende der Überschrift aus und zoomen bei Bedarf heraus.
     CSS/JS tragen einen Inhalts-Stempel (`?v=…`, `werkzeuge/generator/versionen.py`), der Service Worker leert seinen Speicher bei jeder neuen Fassung.
+    Design-Review (25 Befunde, `/tmp`-Screenshots nicht im Repo) umgesetzt: Tessaro u. a. weicher Pakete-Kopf, Abschlusslinien nur neben
+    dem Text, Stein-Zeichen einheitlich, Portfolio-Platzhalter durch Modellfoto ersetzt, Kennzahlen mobil einspaltig, Karten-Titel gleich hoch;
+    Ruftakt u. a. Erzählung bei reduzierter Bewegung ohne Leerraum, Notiz im Dunkelmodus gedämpft, Grundriss auf gemeinsamem Raster,
+    Termin-Tagesleiste 4 Spalten, FAQ-Fragen im H3-Stil, Abschluss mit gemeinsamer Kante. Bindestrich-Vorsilben (KI-, E-) brechen nicht mehr um.
 
 ## 8. Stil- und Textregeln in Kürze
 
