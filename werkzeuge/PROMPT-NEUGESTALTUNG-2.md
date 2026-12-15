@@ -40,7 +40,7 @@ Antworte und schreibe auf Deutsch.
   AUFTRAG-ORIGINAL.md, Demo-Modus bleibt an), Stil-Wähler, Kontaktformular, Hell/Dunkel, PWA, Apps, Statistik.
 - Arbeitsweise: HTML nur über `werkzeuge/generator/` und `PYTHONDONTWRITEBYTECODE=1 python3 werkzeuge/generator/erzeugen.py`;
   CSS/JS direkt. Nach jedem Arbeitsschritt `git commit`.
-- Nicht live schalten (`live-schalten.py` nur auf ausdrücklichen Wunsch). `*/stats/config.php` nicht öffnen, ausgeben oder ändern.
+- `live-schalten.py` nicht ausführen (nur auf ausdrücklichen Wunsch). Öffentliche Vorab-Version nur über GitHub Pages, siehe Abschnitt 3a. `*/stats/config.php` nicht öffnen, ausgeben, ändern oder committen.
 
 ## 2. Werkzeuge: erst erfassen, dann nutzen
 Liste alle Skills, Plugins, Subagent-Typen und MCP-Konnektoren auf (ToolSearch für zurückgestellte Tools) und schreibe in
@@ -128,6 +128,34 @@ Liste alle Skills, Plugins, Subagent-Typen und MCP-Konnektoren auf (ToolSearch f
   `list_files` + `publish_files` mit aktueller `base_version`, nur geänderte Dateien, veraltete mit `remove` entfernen.
 - Neues Übergabe-ZIP (ohne vorschau*, node_modules, __pycache__, upload/*).
 
+## 3a. GitHub-Repository „firma“ und Vorab-Veröffentlichung (vom Inhaber ausdrücklich erlaubt)
+- Du darfst das GitHub-Repository **„firma“** anlegen. Nutze dafür das Werkzeug `offer_new_repository` (Name `firma`);
+  der Inhaber bestätigt es im Formular. Empfehlung im Formular: **privat**. Sobald es existiert, das lokale git-Repository
+  aus dem ZIP (mit seinem Verlauf) als `origin` anbinden und pushen; regelmäßig nach jeder Phase pushen.
+- Vor dem ersten Push prüfen, dass **nie** im Repository landen: `*/stats/config.php` (Passwörter), `*/stats/data/`,
+  `nalvo/api/data/bookings.php`, `upload/`, `vorschau*/`, `node_modules/`, `__pycache__/`, Testreste. Die `.gitignore` deckt das ab;
+  mit `git ls-files` kontrollieren. Keine Schlüssel oder Tokens committen.
+- **Vorzeitig live schalten heißt hier:** beide Websites schon vor dem Umzug zu ALL-INKL öffentlich über **GitHub Pages**
+  aus dem Repository „firma“ erreichbar machen, z. B. `https://<konto>.github.io/firma/nalvo/` und `.../firma/tessaro/`.
+  Umsetzung: Skript `werkzeuge/pages-bauen.py` baut aus `nalvo/` und `tessaro/` eine statische Kopie (ohne PHP, `api/`, `stats/`,
+  `.htaccess`, LIESMICH), ein GitHub-Actions-Workflow `.github/workflows/pages.yml` veröffentlicht sie bei jedem Push auf `main`.
+  In der Pages-Kopie:
+  - Demo-Modus bleibt an (Terminbuchung zeigt Beispieltermine), das Tessaro-Formular sendet nicht und sagt das sichtbar,
+    mit Hinweis auf E-Mail und Telefon.
+  - Statistik aus (`<meta name="stats" content="off">` wie in `werkzeuge/vorschau-bauen.py`), keine Aufrufe auf PHP-Dateien,
+    keine 404-Fehler in der Konsole.
+  - `<meta name="robots" content="noindex, nofollow">` und eine `robots.txt` mit `Disallow: /`, damit die Vorab-Version nicht
+    vor den echten Domains in Suchmaschinen landet. canonical-Links zeigen weiter auf nalvo.de und tessaro.de.
+  - Impressum, Datenschutz und AGB sind auch dort vollständig erreichbar (öffentliche Seite braucht Impressum).
+  - Service Worker nur, wenn er unter `/firma/nalvo/` bzw. `/firma/tessaro/` korrekt funktioniert, sonst in der Pages-Kopie weglassen.
+- GitHub Pages aus einem **privaten** Repository braucht ein kostenpflichtiges GitHub-Konto (Pro/Team). Ist das nicht vorhanden,
+  dem Inhaber das kurz sagen und fragen, ob das Repository öffentlich sein darf. Dann gilt umso mehr: nichts Geheimes im Repository.
+- **Nicht** ausführen: `werkzeuge/live-schalten.py` (stellt den Demo-Modus ab und braucht die Postfächer bei ALL-INKL).
+  „Live“ bedeutet nur die öffentliche Vorab-Version auf GitHub Pages. Die Datenschutzerklärung nennt ALL-INKL als Hoster;
+  für die Pages-Version einen kurzen Absatz zu GitHub Pages (Hoster GitHub, USA, Logfiles) ergänzen und in die Liste für den Anwalt aufnehmen.
+- Nach jeder Phase: pushen, Workflow-Lauf prüfen (`gh run list`, `gh run view`), die Pages-Adressen mit Playwright aufrufen
+  (Screenshots, Konsole, Links) und die Adressen im Bericht nennen.
+
 ## 4. Abschlussbericht an den Inhaber
 - Gewählte Welten und 6–8 Designentscheidungen
 - Vorher/Nachher-Screenshots (Startseiten, Desktop und Handy)
@@ -135,6 +163,7 @@ Liste alle Skills, Plugins, Subagent-Typen und MCP-Konnektoren auf (ToolSearch f
 - Liste aller generierten und lizenzierten Bilder mit Quelle (BILDNACHWEIS.md) und was durch echte Fotos ersetzt werden sollte
   (vor allem ein professionelles Porträt von Felix)
 - Alle offenen `[TODO]` und alles, was der Anwalt prüfen soll
+- Adressen der Vorab-Version auf GitHub Pages und des Repositorys „firma“
 - Befehl zum lokalen Starten, Empfehlung fürs Deployment (ALL-INKL laut HOSTING-ALL-INKL.md)
 
 Frage nur in Phase B nach (Wahl der Welten) oder wenn eine Entscheidung rechtlich oder inhaltlich wirklich beim Inhaber liegt.

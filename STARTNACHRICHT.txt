@@ -8,4 +8,7 @@ Ich setze ein Projekt aus einem früheren Chat fort. Im Anhang ist projekt-ueber
    (besonders Figma, impeccable, design-taste-frontend, web-animation-design, unslop, audit-suite).
 5. Halte nur in Phase B an: Zeig mir je Marke drei Entwürfe als Bilder und lass mich wählen.
 6. Die claude.ai-Vorschauen gehören mir (Slugs in UEBERGABE.md, Abschnitt 5); nach Änderungen nur geänderte Dateien hochladen.
-7. Nicht live schalten (werkzeuge/live-schalten.py) und */stats/config.php nicht öffnen, ausgeben oder ändern, außer ich bitte darum.
+7. Du darfst das GitHub-Repository "firma" anlegen (offer_new_repository), das Projekt dorthin pushen und beide Websites
+   vorzeitig über GitHub Pages aus diesem Repository öffentlich live schalten, genau wie in Abschnitt 3a des Auftrags beschrieben.
+8. werkzeuge/live-schalten.py nicht ausführen (Demo-Modus bleibt an) und */stats/config.php nicht öffnen, ausgeben, ändern
+   oder committen, außer ich bitte darum.
