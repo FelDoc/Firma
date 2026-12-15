@@ -202,9 +202,9 @@ faq = [
     ('Was muss ich selbst liefern?', 'Idealerweise Ihr Logo, Bilder und Informationen zu Ihrem Angebot. Fehlt etwas, helfe ich mit Texten oder Branding.'),
     ('Kann ich die Website später selbst bearbeiten?', 'Ja. Auf Wunsch zeige ich Ihnen, wie Sie Texte und Bilder selbst ändern. Oder ich übernehme das im Paket Hosting & Pflege.'),
     ('Gibt es versteckte Kosten?', 'Nein. Sie erhalten vorab ein festes Angebot. Laufende Kosten entstehen nur für Hosting und Pflege, wenn Sie das möchten.'),
-    ('Wem gehört die fertige Website?', 'Mit der vollständigen Zahlung erhalten Sie das zeitlich und räumlich unbeschränkte Recht, Ihre Website für eigene Zwecke zu nutzen und zu ändern (<a href="../agb/">AGB</a> § 7).'),
-    ('Was passiert, wenn ich ein Projekt abbreche?', 'Sie können bis zur Abnahme jederzeit kündigen. Berechnet werden nur die bis dahin erbrachten Leistungen; ist die Anzahlung höher, erhalten Sie den Rest zurück (<a href="../agb/">AGB</a> § 6).'),
-    ('Kann ich Hosting & Pflege kündigen und die Website behalten?', 'Ja. Hosting & Pflege ist mit einem Monat Frist zum Monatsende kündbar. Auf Wunsch erhalten Sie danach die Website-Dateien, zum Beispiel für einen anderen Hoster (<a href="../agb/">AGB</a> § 8).'),
+    ('Wem gehört die fertige Website?', 'Mit der vollständigen Zahlung erhalten Sie das zeitlich und räumlich unbeschränkte Recht, Ihre Website für eigene Zwecke zu nutzen und zu ändern (<a href="../agb/">AGB</a> §&nbsp;7).'),
+    ('Was passiert, wenn ich ein Projekt abbreche?', 'Sie können bis zur Abnahme jederzeit kündigen. Berechnet werden nur die bis dahin erbrachten Leistungen; ist die Anzahlung höher, erhalten Sie den Rest zurück (<a href="../agb/">AGB</a> §&nbsp;6).'),
+    ('Kann ich Hosting & Pflege kündigen und die Website behalten?', 'Ja. Hosting & Pflege ist mit einem Monat Frist zum Monatsende kündbar. Auf Wunsch erhalten Sie danach die Website-Dateien, zum Beispiel für einen anderen Hoster (<a href="../agb/">AGB</a> §&nbsp;8).'),
 ]
 faq_html = '\n'.join(f'          <div><dt>{q}</dt><dd>{a}</dd></div>' for q, a in faq)
 care_items = ['Hosting in Deutschland', 'Updates', 'Backups', 'SSL-Zertifikat', 'Kleine Änderungen']
@@ -239,7 +239,7 @@ PAKETE = phead('Pakete', 'Pakete mit festen Preisen', 'Wählen Sie das Paket, da
       </div>
     </section>
 
-{closing('Unsicher, welches Paket passt?', img='buehne-kante', pos='30% 50%', text='Im kostenlosen Erstgespräch finde ich mit Ihnen das passende Paket, auch wenn es das kleinere ist. Danach erhalten Sie ein festes Angebot mit Preis und Zeitplan.')}'''
+{closing('Unsicher, welches Paket passt?', img='buehne-kante', pos='100% 24%', text='Im kostenlosen Erstgespräch finde ich mit Ihnen das passende Paket, auch wenn es das kleinere ist. Danach erhalten Sie ein festes Angebot mit Preis und Zeitplan.')}'''
 
 page('pakete', 'Pakete & Preise',
      'Website-Pakete mit festen Preisen: Start 890 €, Business 1.990 €, Premium ab 3.490 €, Hosting & Pflege 49 € im Monat. Alle Preise netto, nur für Unternehmer.',
@@ -334,7 +334,7 @@ PORTFOLIO = phead('Stile', 'Sechs Design-Richtungen als Ausgangspunkt', 'Ich ges
     <section class="section next-section" aria-labelledby="ref-title">
       <div class="wrap">
         <div class="projects-next">
-          <div class="pn-plinth" aria-hidden="true">{stones((0, 1, 4), (), cls='pn-glyph')}</div>
+          <div class="pn-plinth" aria-hidden="true">{pic('buehne-kante', '', '(min-width: 1024px) 40vw, 100vw', 'pn-img')}</div>
           <div class="pn-text">
             <h2 id="ref-title">Erste Kundenprojekte folgen</h2>
             <p>Tessaro ist neu. Sobald die ersten Websites online sind und die Kunden zustimmen, zeige ich sie hier mit Ausgangslage, Umsetzung und Ergebnis.</p>
@@ -435,7 +435,7 @@ UEBER = phead('Über mich', 'Ein Ansprechpartner, vom ersten Gespräch bis nach 
       </div>
     </section>
 
-{closing('Lernen wir uns kennen.', img='buehne-hero', pos='58% 55%', text='Im Erstgespräch lernen Sie mich kennen, kostenlos und unverbindlich. Ich antworte werktags innerhalb von 24 Stunden.')}'''
+{closing('Lernen wir uns kennen.', img='buehne-stein', pos='40% 62%', text='Im Erstgespräch lernen Sie mich kennen, kostenlos und unverbindlich. Ich antworte werktags innerhalb von 24 Stunden.')}'''
 
 page('ueber-uns', 'Über mich',
      'Tessaro ist die Webdesign-Agentur von Felix Docter in Bessenbach. Der Name kommt von tessera, dem lateinischen Wort für Mosaikstein.',
@@ -496,7 +496,7 @@ KONTAKT = phead('Kontakt', 'Worum geht es bei Ihnen?', 'Das Erstgespräch ist ko
             <div class="form-checks">
               <label class="check" for="c-business">
                 <input id="c-business" name="business" type="checkbox" value="1" required aria-describedby="c-business-error">
-                <span>Ich frage als Unternehmer im Sinne von § 14 BGB an (gewerblich oder freiberuflich), nicht als Verbraucher.</span>
+                <span>Ich frage als Unternehmer im Sinne von §&nbsp;14&nbsp;BGB an (gewerblich oder freiberuflich), nicht als Verbraucher.</span>
               </label>
               <p class="field-error" id="c-business-error" hidden></p>
               <label class="check" for="c-consent">

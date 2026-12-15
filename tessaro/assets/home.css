@@ -50,6 +50,11 @@
   .hero-stage .hero-facts dd { font-size: 18px; }
   .hero-stage .btn-row .btn { width: 100%; }
 }
+@media (max-width: 639px) {
+  .hero-stage .hero-facts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+  .hero-stage .hero-facts div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line-strong); }
+  .hero-stage .hero-facts dd { text-align: right; }
+}
 @media (max-width: 380px) { .mega { font-size: 48px; } }
 
 /* ---------- Leistungen als Modell-Sockel ---------- */
@@ -61,6 +66,8 @@
 .svc-plinth { display: grid; gap: 10px; align-content: start; padding: 22px 22px 26px; border-top: 1px solid var(--line); }
 .svc-plinth .glyph { width: 30px; height: 30px; }
 .svc-plinth h3 { font-size: clamp(24px, 2.1vw, 30px); }
+/* Mehrspaltig: Titel immer zwei Zeilen hoch, damit die Sätze darunter auf einer Linie beginnen */
+@media (min-width: 640px) { .svc-plinth h3 { min-height: 2.2em; min-height: 2lh; } }
 .svc-plinth p { color: var(--muted); font-size: 16px; }
 .svc-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); color: var(--text); }
 .svc-card img { transition: transform 1.2s var(--ease-out); }
@@ -95,5 +102,9 @@
 .pk-care:focus-visible { outline-color: var(--primary); }
 @media (min-width: 900px) { .pk-care { grid-template-columns: 14em 1fr auto; } }
 .pk-section .fine { margin-top: 20px; }
+
+/* Dunkles Design: helle Studiofotos gedämpft, damit sie nicht aus der dunklen Seite herausstrahlen */
+:root[data-mode="dark"] :is(.svc-card, .pk) img { filter: brightness(.85); }
+@media (prefers-color-scheme: dark) { :root:not([data-mode="light"]) :is(.svc-card, .pk) img { filter: brightness(.85); } }
 
 @media (prefers-reduced-motion: reduce) { .svc-card, .pk a, .svc-card img { transition: none; } .svc-card:hover, .pk a:hover { transform: none; } }

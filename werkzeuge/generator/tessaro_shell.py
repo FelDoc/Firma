@@ -200,7 +200,7 @@ def page(slug, title, desc, main, active=None, extra_head='', body_start='', bod
       </div>
       <div class="footer-bottom">
         <p>© <span id="year">2026</span> Tessaro · Felix Docter, Bessenbach</p>
-        <p>Alle Preise netto zzgl. USt. · Angebot nur für Unternehmer (§ 14 BGB)</p>
+        <p>Alle Preise netto zzgl. USt. · Angebot nur für Unternehmer (§&nbsp;14&nbsp;BGB)</p>
         <p><a href="{p}app/">Als App installieren</a></p>
       </div>
     </div>

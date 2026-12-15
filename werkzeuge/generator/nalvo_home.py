@@ -4,26 +4,26 @@ from nalvo_shell import I, page, CTA, pic
 LOGO_SMALL = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0F2A44"/><path d="M10 34 L21 24 L32 34 V47 H10 Z" fill="#14B8A6"/><path d="M38.5 26.6 A7 7 0 0 1 38.5 37.4" fill="none" stroke="#FFF" stroke-width="5" stroke-linecap="round"/><path d="M43 21.3 A14 14 0 0 1 43 42.7" fill="none" stroke="#FFF" stroke-width="5" stroke-linecap="round" opacity=".7"/></svg>'
 
 # Grundriss als Linienzeichnung (viewBox 600 × 400). Räume: 1 links oben, 2 rechts oben, 3 links unten, 4 rechts unten.
+# Raster (home.css, .plan-rooms): Trennwand oben bei x 260, unten bei x 340, Zwischenwand bei y 230.
 PLAN = '''<svg class="plan-svg" viewBox="0 0 600 400" aria-hidden="true" focusable="false">
   <g class="plan-walls">
     <path d="M10 10 H590 V390 H10 Z"/>
-    <path d="M250 10 V120 M250 168 V230"/>
-    <path d="M10 230 H300 M348 230 H590"/>
-    <path d="M420 230 V300 M420 348 V390"/>
+    <path d="M260 10 V140 M260 188 V230"/>
+    <path d="M10 230 H280 M328 230 H590"/>
+    <path d="M340 230 V300 M340 348 V390"/>
+  </g>
+  <g class="plan-windows">
+    <path class="pw-gap" d="M70 10 H190 M400 10 H520 M590 70 V170"/>
+    <path d="M70 10 H190 M400 10 H520 M590 70 V170"/>
   </g>
   <g class="plan-doors">
-    <path d="M250 120 A48 48 0 0 1 298 168"/>
-    <path d="M300 230 A48 48 0 0 0 348 278"/>
-    <path d="M420 300 A48 48 0 0 0 372 348"/>
+    <path d="M260 140 A48 48 0 0 1 308 188"/>
+    <path d="M280 230 A48 48 0 0 0 328 278"/>
+    <path d="M340 300 A48 48 0 0 0 292 348"/>
   </g>
-  <g class="plan-fixtures">
-    <rect x="470" y="150" width="90" height="50" rx="3"/>
-    <circle cx="150" cy="345" r="24"/>
-    <rect x="450" y="350" width="110" height="30" rx="3"/>
-  </g>
-  <path class="plan-route" d="M60 196 C 150 196, 220 170, 262 148 S 320 178, 326 200 S 322 300, 340 340 S 400 330, 430 330 S 490 360, 505 365"/>
+  <path class="plan-route" d="M64 190 C 150 190, 205 164, 260 164 S 318 176, 318 200 C 318 250, 300 300, 250 324 C 290 324, 310 324, 340 324 S 430 352, 505 352"/>
   <g class="plan-pins">
-    <circle cx="60" cy="196" r="7"/><circle cx="326" cy="200" r="7"/><circle cx="340" cy="340" r="7"/><circle cx="505" cy="365" r="7"/>
+    <circle cx="64" cy="190" r="7"/><circle cx="318" cy="200" r="7"/><circle cx="250" cy="324" r="7"/><circle cx="505" cy="352" r="7"/>
   </g>
 </svg>'''
 

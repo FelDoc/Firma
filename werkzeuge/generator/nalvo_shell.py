@@ -40,6 +40,30 @@ NAV = [('leistungen/', 'Leistungen', 'leistungen'), ('ablauf/', 'Ablauf', 'ablau
 from bilder import make_pic
 pic = make_pic(OUT)
 
+import re
+# Kurze Vorsilben mit Bindestrich („KI-Assistent“, „E-Mail“, „3-Zimmer“) dürfen nicht am Zeilenende stehen bleiben:
+# im Fließtext (nicht in Attributen, Skripten, Titeln, Auswahllisten oder SVG) als nicht umbrechender Block setzen.
+# Rechtsseiten bleiben unberührt.
+_LEGAL = {'impressum', 'datenschutz', 'agb', 'cookies', 'barrierefreiheit'}
+_HY = re.compile(r'(?<![\w\-])((?:[A-ZÄÖÜ0-9]{1,3}-)+[A-Za-zÄÖÜäöüß]+)')
+_SKIP = ('script', 'style', 'title', 'textarea', 'option', 'svg', 'head')
+
+def keep_hyphens(html):
+    out, skip = [], []
+    for part in re.split(r'(<[^>]*>)', html):
+        if part.startswith('<'):
+            m = re.match(r'<(/?)([a-zA-Z][\w-]*)', part)
+            if m and m.group(2).lower() in _SKIP:
+                if m.group(1): 
+                    if skip: skip.pop()
+                elif not part.endswith('/>'): skip.append(m.group(2).lower())
+            out.append(part)
+        elif skip or '-' not in part:
+            out.append(part)
+        else:
+            out.append(_HY.sub(r'<span class="nowrap">\1</span>', part))
+    return ''.join(out)
+
 def page(slug, title, desc, main, active=None, extra_head='', extra_scripts='', body_class=''):
     """slug: '' für Startseite, sonst Ordnername."""
     p = '' if slug == '' else '../'
@@ -174,5 +198,7 @@ def page(slug, title, desc, main, active=None, extra_head='', extra_scripts='', 
 '''
     d = OUT if slug == '' else os.path.join(OUT, slug)
     os.makedirs(d, exist_ok=True)
+    if slug not in _LEGAL:
+        html = keep_hyphens(html)
     with open(os.path.join(d, 'index.html'), 'w') as f:
         f.write(html.replace('felixdocter@icloud.com', KONTAKT['nalvo']))

@@ -77,7 +77,7 @@
 @keyframes ring { from { transform: scale(1); opacity: .8; } to { transform: scale(2.6); opacity: 0; } }
 .st-label, .st-sub, .st-take { font-family: var(--mono); font-size: var(--fs-micro); color: var(--night-muted); }
 .st-ring b { font-size: clamp(30px, 3vw, 44px); font-weight: 640; font-stretch: 78%; letter-spacing: -.02em; color: #FFFFFF; }
-.st-sample { position: absolute; left: 24px; bottom: 20px; font-family: var(--mono); font-size: 12px; color: var(--night-muted); }
+.st-sample { position: absolute; left: 24px; bottom: 20px; font-family: var(--mono); font-size: var(--fs-micro); color: var(--night-muted); }
 .st-take { margin-top: 16px; padding: 8px 14px; border: 1px solid var(--night-line); border-radius: var(--pill); color: var(--signal); }
 /* Schritt 2: das Gespräch (Protokoll aus style.css, hier ohne Rahmenabstand) */
 .story-stage .protocol { margin: 0; overflow: auto; color: var(--ink); }
@@ -86,13 +86,17 @@
 .st-note { background: #FBFBF8; color: #0F2A44; border-radius: var(--r2); padding: clamp(22px, 3vw, 36px); display: grid; align-content: start; gap: 20px; background-image: linear-gradient(rgba(15, 42, 68, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(15, 42, 68, .05) 1px, transparent 1px); background-size: 24px 24px; }
 .sn-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: baseline; border-bottom: 2px solid #0F2A44; padding-bottom: 12px; }
 .sn-head span:first-child { font-size: clamp(26px, 2.6vw, 36px); font-weight: 660; font-stretch: 78%; letter-spacing: -.02em; }
-.sn-tag { font-family: var(--mono); font-size: 12px; color: #4A5B6C; }
+.sn-tag { font-family: var(--mono); font-size: var(--fs-micro); color: #4A5B6C; }
 .sn-data { margin: 0; display: grid; }
 .sn-data div { display: grid; grid-template-columns: 9em 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(15, 42, 68, .14); }
-.sn-data dt { font-family: var(--mono); font-size: 12.5px; color: #4A5B6C; padding-top: 3px; }
+.sn-data dt { font-family: var(--mono); font-size: var(--fs-micro); color: #4A5B6C; padding-top: 3px; }
 .sn-data dd { margin: 0; font-weight: 520; }
 .sn-hl dd { color: #0F766E; font-weight: 640; }
 @media (max-width: 520px) { .sn-data div { grid-template-columns: 1fr; gap: 2px; } }
+/* Dunkles Design: das Datenblatt bleibt Papier, aber gedämpft, damit es im Navy-Rahmen nicht blendet */
+:root[data-mode="dark"] .st-note { background-color: #E6E4DC; }
+:root[data-mode="dark"] .sn-hl dd { color: #0A5B54; }
+@media (prefers-color-scheme: dark) { :root:not([data-mode="light"]) .st-note { background-color: #E6E4DC; } :root:not([data-mode="light"]) .sn-hl dd { color: #0A5B54; } }
 
 @media (min-width: 1024px) {
   .story-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
@@ -101,6 +105,21 @@
   .story-steps li { min-height: 62vh; padding-top: 28px; }
   .story-steps li:last-child { min-height: 48vh; }
   .story-stage { grid-column: 7 / -1; position: sticky; top: calc(var(--header-h) + 32px); height: min(640px, calc(100vh - var(--header-h) - 64px)); min-height: 0; }
+}
+/* Reduzierte Bewegung ab 1024 px: nichts angeheftet, jeder Schritt steht neben seiner Ansicht (Raster über Subgrid) */
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .story-grid { grid-template-rows: auto repeat(3, auto); row-gap: 0; }
+  .story-text { grid-row: 1 / span 4; display: grid; grid-template-rows: subgrid; }
+  .story-steps { grid-row: 2 / span 3; display: grid; grid-template-rows: subgrid; margin-top: 48px; }
+  .story-steps li { min-height: 0; padding-bottom: 56px; }
+  .story-steps li:last-child { min-height: 0; padding-bottom: 0; }
+  .story-steps li::before { background: var(--signal); box-shadow: 0 0 0 6px var(--signal-soft); }
+  .story-stage { grid-row: 2 / span 3; position: static; height: auto; margin-top: 48px; display: grid; grid-template-rows: subgrid; background: none; box-shadow: none; overflow: visible; border-radius: 0; }
+  .story-stage::before { display: none; }
+  .st-ring, .story-stage .protocol, .st-note { position: relative; inset: auto; visibility: visible; opacity: 1; transform: none; align-self: start; margin-bottom: 56px; }
+  .st-note { margin-bottom: 0; box-shadow: var(--shadow-2); }
+  .st-ring { background: var(--night); border-radius: var(--r3); padding: 56px 24px 64px; }
+  .story-stage .protocol { overflow: hidden; }
 }
 @media (max-width: 1023px) {
   /* Ohne Anheften: jeder Schritt zeigt seine Ansicht direkt darunter */
@@ -120,7 +139,7 @@
 .xp-intro { margin-top: 18px; font-size: var(--fs-lead); color: var(--muted); }
 .xp-list { list-style: none; margin: 40px 0 28px; padding: 0; border-top: 2px solid var(--ink); }
 .xp-row { display: grid; grid-template-columns: 7.5em minmax(0, 1fr) 44px; gap: 6px 20px; padding: 22px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
-.xp-key { grid-row: 1 / span 2; font-family: var(--mono); font-size: 12.5px; color: var(--muted); padding-top: 7px; }
+.xp-key { grid-row: 1 / span 2; font-family: var(--mono); font-size: var(--fs-micro); color: var(--muted); padding-top: 7px; }
 .xp-row h3 { font-size: clamp(22px, 2vw, 28px); }
 .xp-row p { grid-column: 2; color: var(--muted); max-width: 34em; }
 .xp-go { grid-column: 3; grid-row: 1; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-strong); transition: background-color var(--t-ui), color var(--t-ui), transform var(--t-ui) var(--ease-out); }
@@ -132,7 +151,7 @@
   .xp-photo { grid-column: 1 / span 5; position: sticky; top: calc(var(--header-h) + 32px); }
   .xp-body { grid-column: 7 / -1; }
 }
-@media (max-width: 560px) { .xp-row { grid-template-columns: minmax(0, 1fr) 44px; grid-template-areas: "key key" "title go" "text text"; } .xp-key { grid-area: key; grid-row: auto; padding: 0; } .xp-row h3 { grid-area: title; } .xp-row p { grid-area: text; grid-column: auto; } .xp-go { grid-area: go; grid-row: auto; grid-column: auto; } }
+@media (max-width: 560px) { .xp-row { grid-template-columns: minmax(0, 1fr) 44px; grid-template-areas: "key key" "title go" "text text"; } .xp-key { grid-area: key; padding: 0; } .xp-row h3 { grid-area: title; } .xp-row p { grid-area: text; max-width: none; } .xp-go { grid-area: go; } }
 
 /* ---------- Grundriss: Ablauf in vier Räumen ---------- */
 .plan-section { padding: var(--section) 0; background: var(--paper); }
@@ -142,7 +161,9 @@
 .plan { position: relative; }
 .plan-svg { width: 100%; height: auto; overflow: visible; }
 .plan-walls path { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: square; }
-.plan-doors path, .plan-fixtures * { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+.plan-doors path { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+.plan-windows path { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.plan-windows .pw-gap { stroke: var(--paper); stroke-width: 4; }
 .plan-route { fill: none; stroke: var(--signal); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 10; }
 .plan-pins circle { fill: var(--paper); stroke: var(--signal); stroke-width: 3; }
 .plan-rooms { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 28px; counter-reset: room; }
@@ -157,13 +178,16 @@
   .plan-head p { grid-row: 1; align-self: end; margin-bottom: 52px; }
   .plan-head .text-link { grid-row: 1; align-self: end; }
   /* Die Schritte liegen in den Räumen des Grundrisses */
-  .plan-rooms { position: absolute; inset: 1.7% 1.7% 2.5%; margin: 0; grid-template-columns: 240fr 170fr 170fr; grid-template-rows: 220fr 160fr; gap: 0; }
-  .room { padding: clamp(20px, 2.6vw, 40px); align-content: start; }
-  .room-1 { grid-column: 1; grid-row: 1; padding-top: 22%; }
-  .room-2 { grid-column: 2 / span 2; grid-row: 1; padding-left: 14%; padding-top: 18%; }
-  .room-3 { grid-column: 1 / span 2; grid-row: 2; padding-top: 7%; padding-right: 34%; }
-  .room-4 { grid-column: 3; grid-row: 2; padding-top: 7%; }
-  .room p { max-width: 22em; }
+  /* Gemeinsames Raster mit den Wänden der Zeichnung (viewBox 600 × 400, Innenmaß 10–590 × 10–390):
+     Spalten 10–260 · 260–340 · 340–590, Zeilen 10–230 · 230–390. Gleicher Innenabstand, gleiche Oberkante je Zeile. */
+  .plan-rooms { position: absolute; inset: 2.5% 1.667%; margin: 0; grid-template-columns: 250fr 80fr 250fr; grid-template-rows: 220fr 160fr; gap: 0; }
+  .room { padding: clamp(24px, 2.8vw, 40px) clamp(24px, 2.8vw, 44px); align-content: start; }
+  .room-1 { grid-column: 1; grid-row: 1; }
+  .room-2 { grid-column: 2 / span 2; grid-row: 1; }
+  .room-3 { grid-column: 1 / span 2; grid-row: 2; }
+  .room-4 { grid-column: 3; grid-row: 2; }
+  .room p { max-width: 24em; }
+  .room-3 p { max-width: 21em; }
 }
 
 /* ---------- Fragen ---------- */

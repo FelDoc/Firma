@@ -12,7 +12,7 @@ const PRECACHE = [
   "assets/fonts/archivo-latin-standard-normal.woff2",
   "assets/fonts/geist-mono-latin-wght-normal.woff2",
   "assets/hero-gl.min.js?v=f1145801",
-  "assets/home.min.css?v=4b0bcfab",
+  "assets/home.min.css?v=e8b596d2",
   "assets/icon-192.png",
   "assets/logo.svg",
   "assets/main.min.js?v=de4c796e",
