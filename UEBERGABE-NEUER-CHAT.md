@@ -20,8 +20,8 @@ Der Demo-Modus bei Nalvo ist an; `werkzeuge/live-schalten.py` wurde nicht ausgef
 | Repository (öffentlich) | https://github.com/FelDoc/Firma, Zweig `main` (Pages) und `claude/determined-goodall-3obmkz` |
 | Vorab-Version Nalvo | https://feldoc.github.io/Firma/nalvo/ |
 | Vorab-Version Tessaro | https://feldoc.github.io/Firma/tessaro/ |
-| claude.ai-Vorschau Nalvo | https://claude.ai/artifact/45jZ8FDUp8v8wCkoiTbAwR (Slug 18f49da6-4ff7-416f-8dfa-ccfe721e6428, Version 1797366683-6cec) |
-| claude.ai-Vorschau Tessaro | https://claude.ai/artifact/GRNV3HogNP7onj6iSLyMrm (Slug 7ce02b86-6949-42fd-a124-2a1b9b92d866, Version 1797366730-0d15) |
+| claude.ai-Vorschau Nalvo | https://claude.ai/artifact/45jZ8FDUp8v8wCkoiTbAwR (Slug 18f49da6-4ff7-416f-8dfa-ccfe721e6428, Version 1797371706-949e) |
+| claude.ai-Vorschau Tessaro | https://claude.ai/artifact/GRNV3HogNP7onj6iSLyMrm (Slug 7ce02b86-6949-42fd-a124-2a1b9b92d866, Version 1797371709-2064) |
 | claude.ai App-Vorschau | https://claude.ai/artifact/QRnDXsam2X4Rbp4xtWhK1q (Slug bdb7e7b1-b3d1-4a9c-916b-9558bacd1ee8, Version 1797366826-7614) |
 | Figma | https://www.figma.com/design/uZRZZAjIWWbFd1bRjuKnSI („Nalvo & Tessaro – Neugestaltung“: Entwürfe, Bilder, Variablen, Textstile, Komponenten) |
 
@@ -62,9 +62,10 @@ dann `list_files` + `publish_files` mit aktueller Version; Versionen vorher mit 
 ## 6. Offene Punkte
 
 **Vom Inhaber zu liefern oder zu entscheiden** (vollständig: `PROJEKT-BRIEF.md` „Fehlende Inhalte“, `RECHTLICHE-PRUEFLISTE.md`):
-- Domains nalvo.de/tessaro.de bestellen, ALL-INKL einrichten, vier Postfächer anlegen, dann erst `live-schalten.py`.
+- **nalvo.de und tessaro.de sind vergeben** (Prüfung 15.12.2026). Neuen Namen für Nalvo und eine Domain für Tessaro wählen (`NAMENSVORSCHLAEGE.md`, Empfehlung Ruftakt bzw. tessaro-studio.de), Markenrecherche, dann `werkzeuge/marke-umbenennen.py` (Ablauf in `HOSTING-ALL-INKL.md`, Schritt 0).
+- Danach Domains bestellen, ALL-INKL einrichten, vier Postfächer anlegen, dann erst `live-schalten.py`. Pakete: `werkzeuge/upload-bauen.py`, Prüfung nach dem Upload: `werkzeuge/live-pruefen.py https://<domain>/`.
 - Anwaltliche Prüfung (neu: Punkte 20–22 ff. der Prüfliste: GitHub Pages/DPF, Impressum „Schriftarten, Bilder und Bibliotheken“, entfallener Intro-Eintrag, Präzisierung Barrierefreiheit, ob der Bildnachweis verlinkt sein muss).
-- Echte Fotos statt KI-Platzhalter: vor allem ein Porträt von Felix (Tessaro „Über mich“), das eigene Büro (Nalvo-Hero), echte Kundenprojekte.
+- Echte Fotos statt KI-Platzhalter (Fotos aus dem Internet nur CC0/gemeinfrei aus geprüften Quellen, Wunsch des Inhabers vom 15.12.2026): vor allem ein Porträt von Felix (Tessaro „Über mich“), das eigene Büro (Nalvo-Hero), echte Kundenprojekte.
 - Markenrecherche, AVVs, Gewerbe/USt-IdNr., Versicherung, Nalvo-Preise, onOffice-Status, Bundle-IDs und Store-Konten.
 
 **Technisch möglich, noch nicht gemacht:**
