@@ -564,8 +564,9 @@ a[href^="tel:"] { white-space: nowrap; }
 .cn-side p { color: var(--night-ink); opacity: .9; }
 .closing-night .meta-list { color: var(--night-muted); }
 .closing-night :focus-visible { outline-color: var(--lamp); }
-/* Ab 1024 px steht der Text neben dem erleuchteten Schaufenster: abgedunkelte Fläche dahinter (wie das Datenblatt im Abend-Kopf) */
-@media (min-width: 1024px) { .cn-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; } .closing-night h2 { grid-column: 1 / span 7; } .cn-side { grid-column: 8 / -1; max-width: none; padding: 28px; background: rgba(10, 26, 43, .76); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 4px; } }
+/* Ab 1024 px steht der Text neben dem erleuchteten Schaufenster: abgedunkelte Fläche dahinter (wie das Datenblatt im Abend-Kopf).
+   Gemeinsame Kante: Grundlinie der Überschrift = Unterkante der Fläche (die Unterlänge ragt mit -.14em darüber hinaus). */
+@media (min-width: 1024px) { .cn-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; } .closing-night h2 { grid-column: 1 / span 7; margin-bottom: -.14em; } .cn-side { grid-column: 8 / -1; max-width: none; padding: 28px; background: rgba(10, 26, 43, .76); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 4px; } }
 
 /* Fehlendes Bild: ruhige Fläche statt Lücke */
 .img-missing { background: linear-gradient(135deg, var(--paper-2), var(--surface)); min-height: 200px; }

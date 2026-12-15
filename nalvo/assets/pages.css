@@ -193,7 +193,7 @@
 .ex-row time { grid-row: 1 / span 2; font-family: var(--mono); font-size: 12.5px; color: var(--muted); padding-top: 1px; }
 .ex-row .who { font-family: var(--mono); font-size: 11.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .ex-row.ai .who { color: var(--ai-ink); }
-.ex-row p { grid-column: 2; font-size: clamp(18px, 1.55vw, 21px); line-height: 1.42; letter-spacing: -.005em; max-width: 30em; padding-right: 40px; }
+.ex-row p { grid-column: 2; font-size: clamp(18px, 1.55vw, 21px); line-height: 1.42; letter-spacing: -.005em; max-width: 30em; }
 .ex-sys { justify-self: start; display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); padding: 7px 12px; border: 1px dashed var(--line-strong); border-radius: var(--r1); }
 .ex-sys svg { width: 14px; height: 14px; color: var(--link); flex: none; }
 .ex-card { display: grid; gap: 12px; min-width: 0; }
@@ -221,7 +221,6 @@
   .tl-pin { width: 33px; height: 33px; font-size: 13px; }
   .tl-step { padding-left: 48px; }
   .tl-ex { margin-left: -48px; }
-  .ex-row p { padding-right: 0; }
 }
 /* Rechtsband der Ablaufseite im Exposé-Tag: Papier und Datenblatt, damit danach nur der Abschluss am Abend folgt.
    Die Lampenfarbe bleibt als Marke an den Etiketten, der Text steht in Tinte. */
@@ -336,7 +335,7 @@
 .slot[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 .slot[disabled] { border-color: var(--line); background: var(--paper-2); color: var(--muted); text-decoration: line-through; cursor: not-allowed; opacity: .8; }
 .note { color: var(--muted); font-size: 15px; }
-.book-info { margin-top: auto; padding-top: 40px; }
+.book-info { padding-top: 40px; }
 .book-info > p:first-child { padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; max-width: 36em; }
 .note-mail { margin-top: 12px; }
 .note-mail a { display: inline-block; padding: 12px 0; margin: -12px 0; }
@@ -344,6 +343,7 @@
 .book-side { padding: clamp(20px, 3vw, 40px); min-width: 0; }
 .book-form .book-step { margin-bottom: 16px; }
 .book-form .btn { width: 100%; }
+.book-form textarea { min-height: 104px; }
 .summary { margin: 0 0 24px; padding: 12px 14px; border-radius: 4px; background: var(--paper-2); font-family: var(--mono); font-size: 14px; font-weight: 500; border-left: 2px solid var(--line-strong); }
 .summary.set { background: var(--signal-soft); color: var(--ink); border-left-color: var(--link); }
 .summary.is-error { background: var(--danger-soft); color: var(--danger); border-left-color: var(--danger); }
@@ -371,7 +371,7 @@ html:has(body.has-pick-bar) { scroll-padding-bottom: 104px; }
 @media (min-width: 1024px) { .pick-bar { display: none !important; } }
 @media (min-width: 640px) {
   .times { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); }
-  .days:has(> p.note) { min-height: 260px; }
+  .days:has(> p.note) { min-height: 200px; }
 }
 @media (min-width: 1024px) {
   .booker { grid-template-columns: repeat(12, minmax(0, 1fr)); }
