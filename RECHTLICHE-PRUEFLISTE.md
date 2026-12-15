@@ -221,3 +221,24 @@ Abschnitte). Der Wortlaut blieb gleich, mit diesen Ausnahmen:
   Abschnitt 7 („keine Inhalte oder Skripte von Servern Dritter“); die Ergänzung nennt die neuen Bibliotheken ausdrücklich.
 - Punkt 17 (Bildrechte) ist damit für Nalvo überholt: Es gibt jetzt KI-generierte Fotos (Liste in `BILDNACHWEIS.md`).
 - Der versteckte Absatz zur Vorab-Version auf GitHub Pages (`pages-only`, Punkt 20) ist unverändert erhalten.
+
+## 22. Tessaro: Inhaltsänderungen bei der Neugestaltung der Unterseiten (15.12.2026)
+Die Rechtsseiten von Tessaro wurden neu gestaltet (Seitenkopf auf Karton, Inhaltsverzeichnis, Lesespalte). Der Wortlaut blieb
+gleich, mit diesen Ausnahmen:
+- **Impressum, Abschnitt „Schriftarten und Grafiken“** heißt jetzt „Schriftarten, Bilder und Bibliotheken“ und nennt:
+  Schriften Funnel Display und Funnel Sans (SIL OFL 1.1), in den Vorschauen der Design-Stile zusätzlich Bricolage Grotesque,
+  Instrument Sans und Fraunces (SIL OFL 1.1); die Fotos von Modellen, Steinen und Materialien sind KI-generiert (Figma, Funktion
+  „generate_image“) und zeigen keine Personen; Grafiken und Website-Vorschauen sind eigene Gestaltungen; Bibliotheken three.js (MIT),
+  GSAP (Standard „No Charge“ License) und Lenis (MIT); Schriften, Bibliotheken und Bilder kommen vom eigenen Server.
+  Der frühere Satz „es werden keine fremden Fotos oder Bilder verwendet“ lautet jetzt „es werden keine fremden Fotos verwendet“,
+  weil es KI-Bilder gibt. Die vollständige Bildliste steht nur im Projekt (`BILDNACHWEIS.md`, Hinweis als HTML-Kommentar).
+  ⚠️ Bitte prüfen lassen: ob die Angabe zu KI-Bildern so genügt (Kennzeichnung, Nutzungsbedingungen von Figma).
+- **Datenschutz, Abschnitt 5** und **Cookies und Speicher**: Der Eintrag „tessaro-intro“ (Sitzungsspeicher) ist entfallen, weil es
+  das Intro und das Partikel-Logo nicht mehr gibt; der Absatz bzw. die Zeile wurde entfernt. Damit entfällt auch das Restrisiko
+  „Intro-Merker“ aus Punkt 4. Der Satz zu Schriften, Skripten und Bildern vom eigenen Server wurde in der Datenschutzerklärung
+  nicht ergänzt, weil Abschnitt 5 („Es werden keine Inhalte oder Skripte von Servern Dritter geladen“) und Abschnitt 6
+  („Schriftarten … von unserem eigenen Server“) das sinngemäß schon sagen.
+- **Barrierefreiheit, „Bekannte Einschränkungen“**: statt Partikel-Logo und Intro jetzt „Die 3D-Szene mit den neun Steinen auf der
+  Startseite und die Website-Vorschauen sind Grafiken …“ und „Die 3D-Szene entfällt bei ‚Bewegung reduzieren‘; dann zeigt die
+  Startseite stattdessen ein Foto.“ (Der Knopf „Intro überspringen“ existiert nicht mehr.)
+- Der versteckte Absatz zur Vorab-Version auf GitHub Pages (`pages-only`, Punkt 20) ist unverändert erhalten.

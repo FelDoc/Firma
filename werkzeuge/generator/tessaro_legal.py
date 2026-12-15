@@ -106,10 +106,10 @@ legal('impressum', 'Impressum', 'Impressum von Tessaro, Inhaber Felix Docter, Be
           <h2>Haftung für Links</h2>
           <p>Unsere Website enthält gegebenenfalls Links zu Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Für diese Inhalte ist der jeweilige Anbieter verantwortlich. Werden uns Rechtsverletzungen bekannt, entfernen wir solche Links umgehend.</p>
 
-          <h2>Schriftarten, Bilder und Programmbibliotheken</h2>
+          <h2>Schriftarten, Bilder und Bibliotheken</h2>
           <p>Schriftarten: Funnel Display und Funnel Sans, jeweils lizenziert unter der SIL Open Font License 1.1. In den Vorschauen der Design-Stile zusätzlich Bricolage Grotesque, Instrument Sans und Fraunces, ebenfalls unter der SIL Open Font License 1.1.</p>
           <p>Bilder: Die Fotos von Modellen, Steinen und Materialien auf dieser Website sind mit künstlicher Intelligenz erzeugt (Figma, Funktion „generate_image“). Sie zeigen keine Personen. Grafiken und Website-Vorschauen sind eigene Gestaltungen von Tessaro; es werden keine fremden Fotos verwendet.</p>
-          <p>Programmbibliotheken: three.js (MIT-Lizenz), GSAP (Standard „No Charge“ License) und Lenis (MIT-Lizenz). Schriften, Bibliotheken und Bilder werden von unserem eigenen Server geladen.</p>
+          <p>Bibliotheken: three.js (MIT-Lizenz), GSAP (Standard „No Charge“ License) und Lenis (MIT-Lizenz). Schriften, Bibliotheken und Bilder werden von unserem eigenen Server geladen.</p>
           <!-- Bildnachweis: vollständige Liste aller Bilder mit Werkzeug, Modell und Lizenzhinweis in BILDNACHWEIS.md (Projektordner).
                Werden später fremde Fotos verwendet (z. B. Unsplash), hier Quelle und Urheber nennen. -->
 
