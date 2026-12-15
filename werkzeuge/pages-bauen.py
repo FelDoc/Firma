@@ -53,8 +53,9 @@ HINWEIS_JS = r'''/* Nur in der Vorab-Version auf GitHub Pages (erzeugt von werkz
       box.hidden = false;
       if (box.classList) box.classList.add('error');
     }
-    var static_ = form.querySelector('.pages-hinweis');
-    if (static_ && static_ !== box) static_.hidden = false;
+    // Der feste Hinweis über dem Knopf weicht der Meldung, damit der Text nicht doppelt dasteht
+    var fest = form.querySelector('.pages-hinweis');
+    if (fest && fest !== box) fest.hidden = true;
   }, true);
   document.addEventListener('DOMContentLoaded', function () {
     var forms = document.querySelectorAll('form[data-pages-vorschau]');
@@ -142,7 +143,7 @@ def process_html(path, site, site_root):
     s = re.sub(r'(<!-- pages-only:start.*?-->)(.*?)(<!-- pages-only:end -->)',
                lambda m: m.group(1) + re.sub(r'(<[a-z][^>]*?)\s+hidden(?=[\s>])', r'\1', m.group(2)) + m.group(3), s, flags=re.S)
     # Formulare mit PHP-Ziel
-    hinweis = ('<p class="form-msg error pages-hinweis" style="margin:0 0 1rem">' + html.escape(hinweis_text(site)) + '</p>')
+    hinweis = ('<p class="form-msg pages-hinweis" style="margin:0 0 1rem">' + html.escape(hinweis_text(site)) + '</p>')
     s = re.sub(r'<form\b.*?</form>', lambda m: patch_form(m, hinweis), s, flags=re.S)
     open(path, 'w', encoding='utf-8').write(s)
 
