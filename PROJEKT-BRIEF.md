@@ -54,7 +54,7 @@ Wortlaute in „…“ sind aus den Generatoren übernommen, also aus dem, was a
 - **Schriften lokal** (woff2 in `assets/fonts/`, OFL-Lizenzen liegen bei). Kein Google-Fonts-CDN, keine externen Skripte, kein Tracking.
 - **Keine Drittanbieter**: keine Karten, Videos, Social-Media-Knöpfe, Chat-Widgets, Buchungstools, Werbung. Jeder neue Dienst braucht vorher Prüfung (AVV, Datenschutz, ggf. Einwilligung).
 - **Kein Cookie-Banner nötig**, weil: keine Cookies, keine Drittinhalte; die Browser-Einträge (Hell/Dunkel-Wahl, Fenstername, Statistik-Abschaltung,
-  Tessaro-Intro-Merker, Offline-Speicher) dienen nur der gewünschten Darstellung, § 25 Abs. 2 Nr. 2 TDDDG. Restrisiko laut Prüfliste: Intro-Merker und
+  Offline-Speicher) dienen nur der gewünschten Darstellung, § 25 Abs. 2 Nr. 2 TDDDG. Den Tessaro-Intro-Merker gibt es seit der Neugestaltung 2 (15.12.2026) nicht mehr. Restrisiko laut Prüfliste: Service Worker
   Service Worker anwaltlich bestätigen lassen. Kommt ein Dienst mit Cookies dazu (z. B. Analytics, Maps, YouTube), ist **vorher** ein Banner nötig.
 - Eigene cookielose Besucherstatistik `*/stats/` (keine Cookies, keine IP, keine Kennung; DNT/GPC respektiert; Abschalten auf `/cookies/`; Löschung nach 14 Monaten; nicht in Apps und Vorschau).
 - Hell/Dunkel nach System, Schalter in der Kopfzeile, Attribut `data-mode`, gemerkt in localStorage und `window.name`.
@@ -142,7 +142,7 @@ Nalvo selbst spricht in Vorlagen für „Muster Immobilien“, höflich und knap
 - **Wortmarke** „nalvo“, kleingeschrieben, fett (700), enge Laufweite.
 - **Farben**: Navy #0F2A44 · Teal #14B8A6 (nur Akzent) · Off-White #F4F5F1 · Buttons/Links Teal dunkel #0F766E (Hover #115E59).
   Hell: Fläche #FFFFFF, Text gedämpft #4B5D70. Dunkel: Hintergrund #0A1C2E, Fläche #0F2A44, Text #E8EEF3, gedämpft #A5B6C6, Button #2DD4BF.
-- **Schrift** (seit der Neugestaltung am 13.12.2026, siehe DESIGN.md): Newsreader für Überschriften, Geist für Text, Geist Mono für Zeiten und Daten. Vorher Plus Jakarta Sans.
+- **Schrift** (seit der Neugestaltung 2 am 15.12.2026, siehe DESIGN.md): Archivo (variabel, schmal für Überschriften), Geist Mono für Zeiten und Daten. Davor Newsreader/Geist, davor Plus Jakarta Sans.
 
 ### Belegbare Alleinstellungsmerkmale (nur aus den Quellen)
 - Meldet sich zu Beginn jedes Gesprächs offen als KI-Assistent; Hinweis fest eingebaut, nicht abschaltbar (Art. 50 EU-KI-Verordnung, AGB § 4).
@@ -198,7 +198,7 @@ Unternehmen (ausschließlich Unternehmer, § 14 BGB), die eine individuelle Webs
 ### Seiten
 | Pfad | Zweck |
 |---|---|
-| `/` | Hero mit Partikel-Logo und Intro; Leistungen (4); Stil-Wähler `#stile`; „In vier Schritten online“ (Erstgespräch, Design-Entwurf, Umsetzung, Livegang); Preis-Kurzübersicht; Abschluss |
+| `/` | Hero mit 3D-Bühne (neun Modellbau-Steine fügen sich zum Logo und zur Website-Skizze); Leistungen (4); Stil-Wähler `#stile`; „In vier Schritten online“; Pakete mit Preisen; Abschluss |
 | `/leistungen/` | Vier Leistungen mit „Das ist enthalten“, Zusatzleistungen; Abschluss „Was soll Ihre Website können?“ |
 | `/pakete/` | Pakete, Hosting & Pflege `#pflege`, FAQ „Gut zu wissen“; Abschluss „Unsicher, welches Paket passt?“ |
 | `/portfolio/` | Sechs Stile als große Browser-Vorschauen; „Erste Kundenprojekte folgen“; Projektkarten als HTML-Kommentar |
@@ -210,13 +210,10 @@ Unternehmen (ausschließlich Unternehmer, § 14 BGB), die eine individuelle Webs
 | `/stats/` | passwortgeschützte Statistik (intern) |
 | `kontakt.php` | Versand des Formulars |
 
-Navigation: Leistungen · Pakete · Portfolio · Über mich + „Erstgespräch anfragen“. Footer: „Alle Preise netto zzgl. USt. · Angebot nur für Unternehmer (§ 14 BGB)“, App-Link unten.
+Navigation: Leistungen · Pakete · Stile (Pfad `/portfolio/`) · Über mich + „Erstgespräch anfragen“. Footer: „Alle Preise netto zzgl. USt. · Angebot nur für Unternehmer (§ 14 BGB)“, App-Link unten.
 
 ### Interaktive Bausteine (müssen erhalten bleiben)
-- **Partikel-Logo** (`assets/particles.js`, nur Startseite, Canvas 2D, rund 1.800 Partikel): Logo (3×3 Steine) ordnet sich zur Website-Skizze um; Maus schiebt Partikel weg,
-  Klick/Antippen wechselt Logo ↔ Website. Pausiert außerhalb des Sichtfelds. Farben aus CSS-Variablen, folgt Hell/Dunkel. SVG-Ersatz ohne JavaScript.
-- **Intro** beim ersten Besuch je Sitzung (`sessionStorage` `tessaro-intro`), ca. 3,5 s: Logo, Zoom in den mittleren Stein, blaue Blende, Überblenden.
-  Überspringbar (Knopf „Intro überspringen“, Klick, Escape), Knopf „Intro erneut abspielen“; aus bei reduzierter Bewegung, in der App und bei Anker in der Adresse; CSS-Sicherheitsnetz nach 12 s.
+- **3D-Bühne** (`assets/stage.js`, Quelle `werkzeuge/stage/stage-src.js`, three.js, nur Startseite): neun Steine fügen sich zum Logo und ordnen sich beim Scrollen zur Website-Skizze; Klick oder Knopf „Zwischen Logo und Website wechseln“. Nur mit Grafikbeschleunigung, sonst Foto. Ersetzt seit 15.12.2026 Partikel-Logo und Intro.
 - **Stil-Wähler mit 6 Stilen** (dieselbe Beispiel-Website „ihre marke“, per Klick und Pfeiltasten; „Stil 1 von 6“):
   | Stil | Ideal für | Überschrift der Vorschau |
   |---|---|---|
@@ -239,10 +236,10 @@ Ich-Form, persönlich, klar, auf Augenhöhe. Beispiel: „Ich gestalte keine Vor
 ### Markenelemente
 - **Logo-Zeichen**: 3×3 abgerundete Quadrate (je 8×8, Abstand 3, Radius 1,6, viewBox 0 0 30 30). „T“ aus 5 Steinen: obere Reihe (oben rechts Orange, sonst Blau)
   plus mittlere Spalte in Blau; übrige 4 Steine #E2E6EE. Varianten im Logo-Blatt: dunkel (graue Steine #1E293B), App-Icon (weißes T auf Blau, orangener Stein), einfarbig Ink.
-- **Wortmarke** „tessaro“, kleingeschrieben, Bricolage Grotesque 600 (vorher Space Grotesk), enge Laufweite.
+- **Wortmarke** „tessaro“, kleingeschrieben, Funnel Display (seit 15.12.2026; davor Bricolage Grotesque, Space Grotesk), enge Laufweite.
 - **Farben**: Ink #0F172A · Mosaik-Blau #3355FF (Hover #2440E0) · Orange #FF8A3D (sparsam: Logo-Stein, eine Markierung pro Seite) · Nebel #F4F5F8.
   Hell: Hintergrund #FFFFFF, Text gedämpft #475569. Dunkel: Hintergrund #0B1120, Wechselflächen #111A2E, Text #E6EAF2, gedämpft #A3AEC2, Link #8DA0FF.
-- **Schriften** (seit der Neugestaltung am 13.12.2026, siehe DESIGN.md): Bricolage Grotesque (Überschriften), Instrument Sans (Text), Fraunces nur in den Stil-Vorschauen Editorial und Luxus. Vorher Space Grotesk und Inter.
+- **Schriften** (seit der Neugestaltung 2 am 15.12.2026, siehe DESIGN.md): Funnel Display (Überschriften), Funnel Sans (Text); Bricolage Grotesque, Instrument Sans und Fraunces nur in den Stil-Vorschauen.
 - Wiederkehrend: Stein-Icons (T entsteht Stein für Stein), Mosaik-Linie im Abschluss, Browser-Rahmen für Vorschauen.
 
 ### Belegbare Alleinstellungsmerkmale

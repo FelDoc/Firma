@@ -1,5 +1,7 @@
 # Nalvo – Website: Upload und offene Punkte
 
+Neu seit 15.12.2026 (Neugestaltung 2): `assets/hero-gl.js` (Licht und Schallringe über dem Hero-Foto, WebGL), `assets/motion.js` + `assets/vendor/` (Lenis, GSAP), `assets/img/` (Fotos als AVIF/WebP), `assets/home.css` und `assets/pages.css`, Schriften Archivo und Geist Mono.
+
 Statische Website (HTML, CSS, JavaScript) plus eine kleine PHP-Terminbuchung in `api/`.
 Läuft auf jedem normalen Webhosting mit Apache und PHP 8 (z. B. IONOS, All-Inkl).
 

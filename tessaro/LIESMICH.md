@@ -1,5 +1,7 @@
 # Tessaro – Website: Upload und offene Punkte
 
+
+Neu seit 15.12.2026 (Neugestaltung 2): `assets/stage.js` (3D-Bühne der Startseite, gebaut aus `werkzeuge/stage/stage-src.js`), `assets/motion.js` + `assets/vendor/` (Lenis, GSAP), `assets/img/` (Fotos als AVIF/WebP), `assets/home.css` und `assets/pages.css`. Partikel-Logo und Intro sind entfallen.
 Statische Website (HTML, CSS, JavaScript) plus `kontakt.php` für das Anfrageformular.
 Läuft auf jedem normalen Webhosting mit Apache und PHP 8 (z. B. IONOS, All-Inkl).
 
@@ -15,7 +17,7 @@ Keine Datenbank, keine externen Skripte, keine Cookies, Schriften liegen in `ass
 | `impressum/`, `datenschutz/`, `agb/` | Rechtstexte |
 | `kontakt.php` | **Versand des Anfrageformulars** (Einstellungen oben in der Datei) |
 | `assets/style.css`, `assets/main.js` | Gestaltung und Funktionen (Menü, Hell/Dunkel, Stil-Wähler, Formular) |
-| `assets/fonts/` | Bricolage Grotesque (Überschriften), Instrument Sans (Text), Fraunces (nur in den Stil-Vorschauen Editorial und Luxus), jeweils mit Lizenz |
+| `assets/fonts/` | Funnel Display (Überschriften), Funnel Sans (Text); Bricolage Grotesque, Instrument Sans und Fraunces nur in den Stil-Vorschauen; OFL-Lizenztexte liegen bei |
 | `.htaccess` | Zugriffsschutz, Zwischenspeicherung, Umleitung auf https ohne www |
 | `sitemap.xml`, `robots.txt` | Für Suchmaschinen (werden vom Generator erzeugt) |
 
@@ -84,7 +86,7 @@ Eine App für Apple App Store oder Google Play ist das nicht. Wenn Sie das spät
 - Alle internen Links und Anker funktionieren, kein `href="#"`.
 - Kontaktformular mit PHP getestet: Pflichtfelder mit Fehlermeldung am Feld, Paket aus der Adresse, beide E-Mails werden erzeugt, Erfolgsmeldung.
 - Stil-Wähler mit Maus und Pfeiltasten.
-- Lighthouse (lokal, 13.12.2026 nach der Neugestaltung): auf allen 12 Seiten mobil und Desktop je 100 in allen vier Kategorien; einzige Ausnahme Startseite mobil Performance 99 (Partikel-Logo).
+- Lighthouse (lokal, 15.12.2026 nach der Neugestaltung 2): Barrierefreiheit, Best Practices, SEO auf allen Seiten 100, Leistung mobil 95–100, Desktop 100 (Details `audits/lighthouse.md`).
 - axe-core (WCAG 2.2 AA): keine Verstöße auf allen Seiten, hell und dunkel, 1440 und 390 px. Designsystem: `DESIGN.md` im Projektordner.
 - App: von Chrome als installierbar erkannt, Service Worker aktiv, Unterseiten offline erreichbar.
 - Hell- und Dunkelmodus (bleibt beim Seitenwechsel erhalten), Tastaturbedienung (Skip-Link, sichtbarer Fokus), `prefers-reduced-motion`.
