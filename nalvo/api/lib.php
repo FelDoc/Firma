@@ -131,6 +131,9 @@ function nalvo_from_email(): string {
     if (!empty($CFG['from_email'])) return $CFG['from_email'];
     $host = preg_replace('/^www\./i', '', strtolower($_SERVER['HTTP_HOST'] ?? 'localhost'));
     $host = preg_replace('/:\d+$/', '', $host);
+    // Nur zulässige Host-Zeichen behalten: verhindert, dass über einen manipulierten
+    // Host-Header Leerzeichen und damit zusätzliche Argumente an das Mailprogramm (-f ...) gelangen.
+    $host = preg_replace('/[^a-z0-9.\-]/', '', $host);
     return 'noreply@' . ($host ?: 'localhost');
 }
 
