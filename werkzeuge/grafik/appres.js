@@ -10,7 +10,7 @@ const splash = (sym, word, bg, font) => `<div style="width:2732px;height:2732px;
   // Wortmarken in den Markenschriften (aus dem Projekt gelesen): Nalvo Geist, Tessaro Bricolage Grotesque
   const fs = require('fs'), path = require('path'), ROOT = path.resolve(__dirname, '..', '..');
   const b64 = (p) => fs.readFileSync(path.join(ROOT, p)).toString('base64');
-  const fonts = `<style>@font-face{font-family:J;src:url(data:font/woff2;base64,${b64('nalvo/assets/fonts/geist-latin-wght-normal.woff2')}) format('woff2');font-weight:100 900}@font-face{font-family:G;src:url(data:font/woff2;base64,${b64('tessaro/assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2')}) format('woff2');font-weight:200 800}</style>`;
+  const fonts = `<style>@font-face{font-family:J;src:url(data:font/woff2;base64,${b64('nalvo/assets/fonts/archivo-latin-standard-normal.woff2')}) format('woff2');font-weight:100 900}@font-face{font-family:G;src:url(data:font/woff2;base64,${b64('tessaro/assets/fonts/funnel-display-latin-wght-normal.woff2')}) format('woff2');font-weight:300 800}</style>`;
   const shot = async (html, size, out, transparent) => { await p.setViewportSize({ width: size, height: size }); await p.setContent(fonts + html); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(150); await p.screenshot({ path: out, omitBackground: !!transparent }); };
   for (const [s, mk, bg, word, font] of [['nalvo', nalvo, '#0F2A44', 'nalvo', 'J'], ['tessaro', tessaro, '#0F172A', 'tessaro', 'G']]) {
     const R = path.join(ROOT, 'apps', s + '-app', 'resources') + '/';
