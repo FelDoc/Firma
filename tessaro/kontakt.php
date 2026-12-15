@@ -26,8 +26,9 @@ $CFG = [
     // höchstens so viele Anfragen pro Stunde von derselben Verbindung
     'min_elapsed_ms' => 3000,
     'max_per_hour'   => 5,
-    // und höchstens so viele Anfragen pro Stunde insgesamt (Schutz vor Massen-Missbrauch über viele Verbindungen)
-    'max_total_per_hour' => 20,
+    // und höchstens so viele Anfragen in 24 Stunden aus demselben Netz (IPv4 /24, IPv6 /48).
+    // Bewusst keine Grenze für alle zusammen: Die könnte ein Angreifer ausschöpfen und so alle anderen aussperren.
+    'max_per_net_per_day' => 10,
 
     'packages' => ['Noch unsicher', 'Start', 'Business', 'Premium'],
 
@@ -110,8 +111,9 @@ if (($_POST['business'] ?? '') !== '1') respond(false, 'Mein Angebot richtet sic
 if (($_POST['consent'] ?? '') !== '1') respond(false, 'Bitte setzen Sie das Häkchen bei den Datenschutzhinweisen.', 400);
 if (!in_array($in['package'], $CFG['packages'], true)) $in['package'] = 'Noch unsicher';
 
-// Spam-Limit: höchstens max_per_hour Anfragen pro Verbindung und max_total_per_hour insgesamt.
-// Gespeichert wird nur ein Hash (HMAC mit zufälligem Geheimwert) der IP-Adresse bzw. bei IPv6 ihres /64-Netzes, für eine Stunde,
+// Spam-Limit: höchstens max_per_hour Anfragen pro Verbindung und max_per_net_per_day pro Netz; Eingangsbestätigungen
+// höchstens eine pro Empfängeradresse und Tag (damit niemand fremde Postfächer damit zuschüttet).
+// Gespeichert werden nur Hashes (HMAC mit zufälligem Geheimwert) von IP-Adresse/Netz bzw. Empfängeradresse, höchstens 24 Stunden,
 // in kontakt-daten/limit.php (über den Browser nicht abrufbar). Lässt sich die Datei nicht sperren, wird nichts gesendet.
 function ip_key(string $ip): string {
     $bin = @inet_pton($ip);
@@ -119,6 +121,21 @@ function ip_key(string $ip): string {
     if (strlen($bin) === 16 && substr($bin, 0, 12) === str_repeat("\0", 10) . "\xff\xff") return 'v4:' . inet_ntop(substr($bin, 12));
     if (strlen($bin) === 16) return 'v6:' . bin2hex(substr($bin, 0, 8));
     return 'v4:' . $ip;
+}
+function net_key(string $ip): string {
+    $bin = @inet_pton($ip);
+    if ($bin === false) return 'x:' . $ip;
+    if (strlen($bin) === 16 && substr($bin, 0, 12) === str_repeat("\0", 10) . "\xff\xff") $bin = substr($bin, 12);
+    return strlen($bin) === 16 ? 'n6:' . bin2hex(substr($bin, 0, 6)) : 'n4:' . bin2hex(substr($bin, 0, 3));
+}
+function email_key(string $e): string {
+    $e = strtolower(trim($e));
+    $at = strrpos($e, '@');
+    if ($at === false) return $e;
+    $local = trim(substr($e, 0, $at), '"');
+    $plus = strpos($local, '+');
+    if ($plus !== false) $local = substr($local, 0, $plus);
+    return $local . '@' . rtrim(substr($e, $at + 1), '.');
 }
 $rateDir = __DIR__ . '/kontakt-daten';
 if (!is_dir($rateDir)) @mkdir($rateDir, 0750, true);
@@ -133,16 +150,30 @@ if (strpos($raw, $rateHead) === 0) $raw = substr($raw, strlen($rateHead));
 $rate = json_decode($raw, true);
 if (!is_array($rate)) $rate = [];
 if (!is_string($rate['salt'] ?? null) || strlen($rate['salt']) < 32) $rate['salt'] = bin2hex(random_bytes(32));
-$hourAgo = time() - 3600;
-$list = array_values(array_filter(is_array($rate['list'] ?? null) ? $rate['list'] : [], function ($r) use ($hourAgo) { return is_array($r) && ($r['t'] ?? 0) > $hourAgo; }));
+$recent = function ($key, $seconds) use ($rate) {
+    $since = time() - $seconds;
+    return array_values(array_filter(is_array($rate[$key] ?? null) ? $rate[$key] : [], function ($r) use ($since) { return is_array($r) && ($r['t'] ?? 0) > $since; }));
+};
+$list = $recent('list', 3600);
+$nets = $recent('net', 86400);
+$rcpts = $recent('rcpt', 86400);
 $ipHash = hash_hmac('sha256', ip_key($_SERVER['REMOTE_ADDR'] ?? ''), $rate['salt']);
-$count = 0;
-foreach ($list as $r) if (($r['ip'] ?? '') === $ipHash) $count++;
+$netHash = hash_hmac('sha256', net_key($_SERVER['REMOTE_ADDR'] ?? ''), $rate['salt']);
+$rcptHash = hash_hmac('sha256', email_key($in['email']), $rate['salt']);
+$count = function (array $rows, string $field, string $hash) { $n = 0; foreach ($rows as $r) if (($r[$field] ?? '') === $hash) $n++; return $n; };
 $limitMsg = '';
-if ($count >= $CFG['max_per_hour']) $limitMsg = 'Zu viele Anfragen in kurzer Zeit. Bitte schreiben Sie mir direkt eine E-Mail.';
-elseif (count($list) >= $CFG['max_total_per_hour']) $limitMsg = 'Gerade kommen sehr viele Anfragen an. Bitte schreiben Sie mir direkt an ' . $CFG['owner_email'] . '.';
-else $list[] = ['ip' => $ipHash, 't' => time()];
+if ($count($list, 'ip', $ipHash) >= $CFG['max_per_hour'] || $count($nets, 'n', $netHash) >= $CFG['max_per_net_per_day']) {
+    $limitMsg = 'Zu viele Anfragen in kurzer Zeit. Bitte schreiben Sie mir direkt an ' . $CFG['owner_email'] . '.';
+} else {
+    $list[] = ['ip' => $ipHash, 't' => time()];
+    $nets[] = ['n' => $netHash, 't' => time()];
+}
+// Eingangsbestätigung nur, wenn an diese Adresse in den letzten 24 Stunden noch keine ging
+$sendConfirmation = $limitMsg === '' && $count($rcpts, 'r', $rcptHash) === 0;
+if ($sendConfirmation) $rcpts[] = ['r' => $rcptHash, 't' => time()];
 $rate['list'] = $list;
+$rate['net'] = $nets;
+$rate['rcpt'] = $rcpts;
 ftruncate($fh, 0); rewind($fh); fwrite($fh, $rateHead . json_encode($rate)); fflush($fh);
 flock($fh, LOCK_UN); fclose($fh);
 if ($limitMsg !== '') respond(false, $limitMsg, 429);
@@ -189,6 +220,6 @@ $textCustomer = "Guten Tag,\n\n"
     . "Ich melde mich werktags innerhalb von 24 Stunden, um ein kostenloses Erstgespräch zu vereinbaren.\n\n"
     . "Sie haben keine Anfrage gestellt? Dann hat jemand Ihre Adresse eingetragen; bitte ignorieren Sie diese E-Mail einfach.\n\n"
     . "Viele Grüße\n{$CFG['owner_name']}\n{$CFG['brand']} · Haidstraße 5 · 63856 Bessenbach\n";
-send_mail($CFG, $in['email'], 'Ihre Anfrage bei ' . $CFG['brand'], $textCustomer, $CFG['owner_email']);
+if ($sendConfirmation) send_mail($CFG, $in['email'], 'Ihre Anfrage bei ' . $CFG['brand'], $textCustomer, $CFG['owner_email']);
 
 respond(true);

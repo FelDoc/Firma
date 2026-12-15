@@ -11,7 +11,7 @@ ROOT = os.environ.get('PROJEKT_ROOT') or os.path.abspath(os.path.join(os.path.di
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from domain import DOMAIN
 
-SKRIPT = re.compile(r'<script(?![^>]*\bsrc=)([^>]*)>(.*?)</script>', re.S | re.I)
+SKRIPT = re.compile(r'<script(?![^>]*(?<![\w-])src=)([^>]*)>(.*?)</script>', re.S | re.I)
 
 
 def inline_hashes(site):

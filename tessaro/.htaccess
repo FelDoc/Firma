@@ -3,7 +3,7 @@ Options -Indexes
 
 # Interne Hinweise und Dateien, die nie öffentlich sein sollen, nicht ausliefern:
 # versteckte Dateien (.htaccess, .user.ini, .DS_Store, .git…), Notizen, Sicherungen, Logs, Skripte, Archive
-<FilesMatch "(^\.|\.(md|bak|orig|old|swp|log|py|sh|sql|ini|map|dist|zip)$|~$)">
+<FilesMatch "(^\.|\.(md|bak|orig|old|swp|swo|save|log|py|sh|sql|sqlite|db|ini|map|dist|zip|tar|gz|tgz|yml|yaml)$|~$)">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>
@@ -12,6 +12,10 @@ Options -Indexes
     Deny from all
   </IfModule>
 </FilesMatch>
+# Auch Dateien in versteckten Ordnern (z. B. .git/) nicht ausliefern; .well-known/ (SSL-Zertifikat) bleibt erreichbar
+<IfModule mod_alias.c>
+  RedirectMatch 404 "(^|/)\.(?!well-known(/|$))"
+</IfModule>
 
 # Richtige Typen für Schriften und Icons
 <IfModule mod_mime.c>

@@ -44,29 +44,32 @@ if (($in['consent'] ?? false) !== true) nalvo_json(['ok' => false, 'message' => 
 if (!in_array($b['topic'], $CFG['topics'], true)) $b['topic'] = $CFG['topics'][0] ?? 'Erstgespräch';
 
 $ipKey = nalvo_ip_key($_SERVER['REMOTE_ADDR'] ?? '');
+$netKey = nalvo_net_key($_SERVER['REMOTE_ADDR'] ?? '');
 
 try {
-    $result = nalvo_with_store(function (array &$store) use ($slot, $b, $ipKey, $CFG) {
+    $result = nalvo_with_store(function (array &$store) use ($slot, $b, $ipKey, $netKey, $CFG) {
         $ipHash = hash_hmac('sha256', $ipKey, $store['salt']);
+        $netHash = hash_hmac('sha256', $netKey, $store['salt']);
         $count = 0;
         foreach ($store['recent'] as $r) if (($r['ip'] ?? '') === $ipHash) $count++;
         if ($count >= (int)$CFG['max_per_hour']) return ['status' => 429];
         $status = nalvo_slot_status($store, $slot);
         if ($status === null) return ['status' => 400];
         if ($status !== 'free') return ['status' => 409];
-        // Gegen das Zubuchen des ganzen Kalenders: höchstens ein offener Termin pro E-Mail-Adresse
-        // und eine Obergrenze für neue Buchungen pro Tag (alle Besucher zusammen)
-        $today = date('Y-m-d');
+        // Gegen das Zubuchen des ganzen Kalenders: höchstens ein offener Termin pro E-Mail-Adresse und
+        // höchstens max_per_net_per_day Buchungen pro Netz (IPv4 /24, IPv6 /48) in 24 Stunden.
+        // Bewusst keine Grenze für alle zusammen: Die könnte ein Angreifer ausschöpfen und so alle anderen aussperren.
         $now = date('Y-m-d_H:i');
-        $email = strtolower($b['email']);
-        $todayCount = 0;
+        $email = nalvo_email_key($b['email']);
         foreach ($store['bookings'] as $key => $bk) {
-            if (substr((string)($bk['created'] ?? ''), 0, 10) === $today) $todayCount++;
-            if ($key >= $now && strtolower((string)($bk['email'] ?? '')) === $email) return ['status' => 'dup'];
+            if ($key >= $now && nalvo_email_key((string)($bk['email'] ?? '')) === $email) return ['status' => 'dup'];
         }
-        if ($todayCount >= (int)($CFG['max_per_day'] ?? 10)) return ['status' => 'full'];
+        $netCount = 0;
+        foreach ($store['daily'] as $r) if (($r['n'] ?? '') === $netHash) $netCount++;
+        if ($netCount >= (int)($CFG['max_per_net_per_day'] ?? 5)) return ['status' => 'net'];
         $store['bookings'][$slot] = $b + ['created' => date('c')];
         $store['recent'][] = ['ip' => $ipHash, 't' => time()];
+        $store['daily'][] = ['n' => $netHash, 't' => time()];
         return ['status' => 200];
     });
 } catch (Throwable $e) {
@@ -76,7 +79,7 @@ try {
 if ($result['status'] === 409) nalvo_json(['ok' => false, 'message' => 'Dieser Termin ist leider gerade vergeben worden. Bitte wählen Sie einen anderen.'], 409);
 if ($result['status'] === 429) nalvo_json(['ok' => false, 'message' => 'Zu viele Buchungen in kurzer Zeit. Bitte schreiben Sie uns eine E-Mail.'], 429);
 if ($result['status'] === 'dup') nalvo_json(['ok' => false, 'message' => 'Für diese E-Mail-Adresse ist schon ein Termin gebucht. Zum Verschieben antworten Sie bitte einfach auf die Bestätigungsmail.'], 409);
-if ($result['status'] === 'full') nalvo_json(['ok' => false, 'message' => 'Heute wurden schon sehr viele Termine gebucht. Bitte schreiben Sie uns eine E-Mail.'], 429);
+if ($result['status'] === 'net') nalvo_json(['ok' => false, 'message' => 'Aus Ihrem Netzwerk wurden heute schon mehrere Termine gebucht. Bitte schreiben Sie uns eine E-Mail.'], 429);
 if ($result['status'] === 400) nalvo_json(['ok' => false, 'message' => 'Dieser Termin ist nicht buchbar. Bitte wählen Sie einen anderen.'], 400);
 
 $label = nalvo_label($slot);

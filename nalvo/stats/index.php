@@ -11,8 +11,17 @@ header('X-Content-Type-Options: nosniff');
 header('X-Robots-Tag: noindex, nofollow');
 header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'");
 
-/** Zeitpunkte der Fehlversuche der letzten 15 Minuten (Datei über den Browser nicht lesbar); mit $add einen hinzufügen. */
-function login_fails(string $file, bool $add): array {
+/** IPv4-Adresse bzw. IPv6-/64-Netz des Besuchers. */
+function login_net(string $ip): string {
+    $bin = @inet_pton($ip);
+    if ($bin === false) return 'x:' . $ip;
+    if (strlen($bin) === 16 && substr($bin, 0, 12) === str_repeat("\0", 10) . "\xff\xff") $bin = substr($bin, 12);
+    return strlen($bin) === 16 ? bin2hex(substr($bin, 0, 8)) : bin2hex($bin);
+}
+
+/** Fehlversuche der letzten 15 Minuten für $who (Hash des Netzes); Datei über den Browser nicht lesbar.
+    Mit $add einen Fehlversuch hinzufügen. */
+function login_fails(string $file, string $who, bool $add): array {
     $head = "<?php http_response_code(404); exit; ?>\n";
     if (!is_dir(dirname($file))) @mkdir(dirname($file), 0750, true);
     $fh = @fopen($file, 'c+');
@@ -21,14 +30,14 @@ function login_fails(string $file, bool $add): array {
     $raw = (string) stream_get_contents($fh);
     $list = json_decode(substr($raw, strlen($head)), true);
     $since = time() - 900;
-    $list = array_values(array_filter(is_array($list) ? $list : [], function ($t) use ($since) { return is_int($t) && $t > $since; }));
+    $list = array_values(array_filter(is_array($list) ? $list : [], function ($r) use ($since) { return is_array($r) && is_int($r['t'] ?? null) && $r['t'] > $since; }));
     if ($add) {
-        $list[] = time();
+        $list[] = ['w' => $who, 't' => time()];
         ftruncate($fh, 0); rewind($fh); fwrite($fh, $head . json_encode($list)); fflush($fh);
     }
     flock($fh, LOCK_UN);
     fclose($fh);
-    return $list;
+    return array_values(array_filter($list, function ($r) use ($who) { return ($r['w'] ?? '') === $who; }));
 }
 
 $e = function ($s) { return htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8'); };
@@ -39,12 +48,14 @@ $msg = '';
 if ($pass === '') {
     $msg = 'Die Auswertung ist noch gesperrt. Tragen Sie in stats/config.php ein Passwort ein (mindestens 12 Zeichen).';
 } elseif (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
-    // Gegen Durchprobieren: nach 10 falschen Passwörtern in 15 Minuten wird 15 Minuten lang gar nicht mehr geprüft.
-    // (Statt einer Wartezeit pro Versuch, die bei vielen gleichzeitigen Versuchen den Server blockieren würde.)
+    // Gegen Durchprobieren: nach 10 falschen Passwörtern in 15 Minuten aus demselben Netz (IPv4-Adresse, IPv6 /64) wird
+    // für dieses Netz 15 Minuten lang nicht mehr geprüft. Pro Netz, damit Fremde den Inhaber nicht aussperren können;
+    // statt einer Wartezeit pro Versuch, die bei vielen gleichzeitigen Versuchen den Server blockieren würde.
     $failFile = __DIR__ . '/data/login.php';
-    if (count(login_fails($failFile, false)) >= 10) $msg = 'Zu viele Fehlversuche. Bitte versuchen Sie es in 15 Minuten noch einmal.';
+    $who = hash_hmac('sha256', login_net($_SERVER['REMOTE_ADDR'] ?? ''), $pass);
+    if (count(login_fails($failFile, $who, false)) >= 10) $msg = 'Zu viele Fehlversuche. Bitte versuchen Sie es in 15 Minuten noch einmal.';
     elseif (strlen($pass) >= 12 && is_string($_POST['pw'] ?? null) && hash_equals($pass, $_POST['pw'])) $ok = true;
-    else { login_fails($failFile, true); usleep(300000); $msg = 'Das Passwort stimmt nicht.'; }
+    else { login_fails($failFile, $who, true); usleep(300000); $msg = 'Das Passwort stimmt nicht.'; }
 }
 
 $rows = [];

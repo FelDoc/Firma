@@ -57,8 +57,9 @@ return [
     'min_elapsed_ms' => 3000,
     'max_per_hour'   => 5,
 
-    // Höchstens so viele neue Buchungen pro Tag insgesamt (Schutz davor, dass jemand den Kalender zubucht)
-    'max_per_day'    => 10,
+    // Höchstens so viele Buchungen in 24 Stunden aus demselben Netz (IPv4 /24, IPv6 /48),
+    // damit niemand den Kalender zubucht; dazu höchstens ein offener Termin pro E-Mail-Adresse
+    'max_per_net_per_day' => 5,
 
     // Die Apps (iOS/Android) dürfen die Termine abrufen und buchen. Nicht ändern, außer die App-Konfiguration ändert sich.
     'app_origins' => ['capacitor://localhost', 'https://localhost'],

@@ -45,10 +45,10 @@ function nalvo_store_path(): string {
     damit er nie durch einen leeren überschrieben wird. */
 function nalvo_parse_store(string $raw): array {
     if (strpos($raw, NALVO_STORE_HEADER) === 0) $raw = substr($raw, strlen(NALVO_STORE_HEADER));
-    if (trim($raw) === '') return ['bookings' => [], 'recent' => []];
+    if (trim($raw) === '') return ['bookings' => [], 'recent' => [], 'daily' => []];
     $store = json_decode($raw, true);
     if (!is_array($store)) throw new RuntimeException('Speicher beschädigt');
-    return $store + ['bookings' => [], 'recent' => []];
+    return $store + ['bookings' => [], 'recent' => [], 'daily' => []];
 }
 
 /** Öffnet den Speicher exklusiv (Sperrdatei), ruft $fn(array &$store) auf und schreibt zurück.
@@ -70,7 +70,9 @@ function nalvo_with_store(callable $fn) {
         if (!is_string($store['salt'] ?? null) || strlen($store['salt']) < 32) $store['salt'] = bin2hex(random_bytes(32));
         nalvo_purge($store);
         $result = $fn($store);
-        $out = NALVO_STORE_HEADER . json_encode($store, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+        $json = json_encode($store, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+        if ($json === false) throw new RuntimeException('Speicher nicht kodierbar');
+        $out = NALVO_STORE_HEADER . $json;
         $tmp = $path . '.tmp';
         if (@file_put_contents($tmp, $out) !== strlen($out) || !@rename($tmp, $path)) {
             @unlink($tmp);
@@ -83,13 +85,14 @@ function nalvo_with_store(callable $fn) {
     }
 }
 
-/** Nur lesen. Die Datei wird beim Speichern als Ganzes ersetzt, daher ist der gelesene Stand immer vollständig. */
+/** Nur lesen. Die Datei wird beim Speichern als Ganzes ersetzt, daher ist der gelesene Stand immer vollständig.
+    Ist sie unlesbar oder beschädigt, gibt es einen Fehler (sonst würden alle Termine fälschlich als frei angezeigt). */
 function nalvo_read_store(): array {
     $path = nalvo_store_path();
-    if (!is_file($path)) return ['bookings' => [], 'recent' => []];
+    if (!is_file($path)) return ['bookings' => [], 'recent' => [], 'daily' => []];
     $raw = @file_get_contents($path);
-    if ($raw === false) return ['bookings' => [], 'recent' => []];
-    try { return nalvo_parse_store($raw); } catch (RuntimeException $e) { return ['bookings' => [], 'recent' => []]; }
+    if ($raw === false) throw new RuntimeException('Speicher nicht lesbar');
+    return nalvo_parse_store($raw);
 }
 
 /** Schlüssel für das Spam-Limit: die IPv4-Adresse bzw. bei IPv6 das /64-Netz des Anschlusses
@@ -100,6 +103,25 @@ function nalvo_ip_key(string $ip): string {
     if (strlen($bin) === 16 && substr($bin, 0, 12) === str_repeat("\0", 10) . "\xff\xff") return 'v4:' . inet_ntop(substr($bin, 12));
     if (strlen($bin) === 16) return 'v6:' . bin2hex(substr($bin, 0, 8));
     return 'v4:' . $ip;
+}
+
+/** Netz des Anschlusses für das Tageslimit: IPv4 /24, IPv6 /48. */
+function nalvo_net_key(string $ip): string {
+    $bin = @inet_pton($ip);
+    if ($bin === false) return 'x:' . $ip;
+    if (strlen($bin) === 16 && substr($bin, 0, 12) === str_repeat("\0", 10) . "\xff\xff") $bin = substr($bin, 12);
+    return strlen($bin) === 16 ? 'n6:' . bin2hex(substr($bin, 0, 6)) : 'n4:' . bin2hex(substr($bin, 0, 3));
+}
+
+/** E-Mail-Adresse für den Vergleich "schon ein Termin offen?": klein, ohne Anführungszeichen und ohne +Zusatz. */
+function nalvo_email_key(string $e): string {
+    $e = strtolower(trim($e));
+    $at = strrpos($e, '@');
+    if ($at === false) return $e;
+    $local = trim(substr($e, 0, $at), '"');
+    $plus = strpos($local, '+');
+    if ($plus !== false) $local = substr($local, 0, $plus);
+    return $local . '@' . rtrim(substr($e, $at + 1), '.');
 }
 
 /** Schutz vor Buchungen über fremde Websites (CSRF): Browser schicken bei POST immer ihre Herkunft (Origin) mit.
@@ -122,6 +144,8 @@ function nalvo_purge(array &$store): void {
     }
     $hourAgo = time() - 3600;
     $store['recent'] = array_values(array_filter($store['recent'], function ($r) use ($hourAgo) { return ($r['t'] ?? 0) > $hourAgo; }));
+    $dayAgo = time() - 86400;
+    $store['daily'] = array_values(array_filter(is_array($store['daily'] ?? null) ? $store['daily'] : [], function ($r) use ($dayAgo) { return is_array($r) && ($r['t'] ?? 0) > $dayAgo; }));
 }
 
 /** Alle angebotenen Tage mit Slots und Status. */
