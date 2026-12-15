@@ -28,8 +28,8 @@
   <link rel="preload" href="../assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <style>@view-transition{navigation:auto}</style>
-  <link rel="stylesheet" href="../assets/style.min.css?v=7d45dcc6">
-  <link rel="stylesheet" href="../assets/pages.min.css?v=1a167828">
+  <link rel="stylesheet" href="../assets/style.min.css?v=c5862c80">
+  <link rel="stylesheet" href="../assets/pages.min.css?v=9f29578e">
   <script>document.documentElement.classList.add('js');(function(){var t=null;try{t=localStorage.getItem('nalvo-theme');}catch(e){}if(!t){var m=/(?:^|;)nalvo-theme=(dark|light)/.exec(window.name||'');if(m)t=m[1];}document.documentElement.setAttribute('data-mode',t==='dark'?'dark':'light');})();</script>
   <script src="../assets/main.min.js?v=de4c796e" defer></script>
   <script src="../assets/motion.min.js?v=a95a7c00" defer></script>
@@ -106,10 +106,10 @@
             <span class="tl-pin" aria-hidden="true">1</span>
             <div class="tl-text">
               <h3>Der Anruf kommt an</h3>
-              <p>Ruftakt meldet sich mit Ihrem Firmennamen, sagt offen, dass ein KI-Assistent spricht, und fragt nach dem Anliegen.</p>
+              <p>Ruftakt meldet sich mit Ihrem Firmennamen, sagt offen, dass ein <span class="nowrap">KI-Assistent</span> spricht, und fragt nach dem Anliegen.</p>
             </div>
             <div class="tl-ex">
-              <div class="ex-row is-sys"><time>00:00</time><span class="ex-sys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Eingehender Anruf, Ruftakt nimmt an</span></div><div class="ex-row ai"><time>00:01</time><span class="who">Ruftakt</span><p>Guten Tag, hier spricht der KI-Assistent von Muster Immobilien. Wie kann ich Ihnen helfen?</p></div>
+              <div class="ex-row is-sys"><time>00:00</time><span class="ex-sys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Eingehender Anruf, Ruftakt nimmt an</span></div><div class="ex-row ai"><time>00:01</time><span class="who">Ruftakt</span><p>Guten Tag, hier spricht der <span class="nowrap">KI-Assistent</span> von Muster Immobilien. Wie kann ich Ihnen helfen?</p></div>
             </div>
           </li>
           <li class="tl-step" data-tl-step>
@@ -119,9 +119,9 @@
               <p>Name, Objekt oder Thema und Rückrufnummer werden strukturiert festgehalten. Standardfragen beantwortet Ruftakt aus der Wissensbasis, die wir bei der Einrichtung mit Ihnen anlegen.</p>
             </div>
             <div class="tl-ex">
-              <div class="ex-row caller"><time>00:09</time><span class="who">Anruferin</span><p>Ich interessiere mich für die 3-Zimmer-Wohnung in der Gartenstraße. Kann ich sie diese Woche noch ansehen?</p></div><div class="ex-row is-card"><time>00:21</time><div class="ex-card"><div class="mini">
+              <div class="ex-row caller"><time>00:09</time><span class="who">Anruferin</span><p>Ich interessiere mich für die <span class="nowrap">3-Zimmer</span>-Wohnung in der Gartenstraße. Kann ich sie diese Woche noch ansehen?</p></div><div class="ex-row is-card"><time>00:21</time><div class="ex-card"><div class="mini">
                   <div class="field-line"><span>Name</span>Anna Berger</div>
-                  <div class="field-line"><span>Objekt</span>3-Zimmer-Wohnung, Gartenstraße</div>
+                  <div class="field-line"><span>Objekt</span><span class="nowrap">3-Zimmer</span>-Wohnung, Gartenstraße</div>
                   <div class="field-line"><span>Rückruf</span>Mobilnummer erfasst</div>
                   <div class="field-line"><span>Wunsch</span>Besichtigung diese Woche</div>
                 </div></div></div>
@@ -136,7 +136,7 @@
             <div class="tl-ex">
               <div class="ex-row is-sys"><time>00:58</time><span class="ex-sys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Ruftakt prüft freie Besichtigungstermine</span></div><div class="ex-row ai"><time>01:04</time><span class="who">Ruftakt</span><p>Gern. Am Donnerstag um 17:30 Uhr ist noch ein Termin frei. Passt Ihnen das?</p></div><div class="ex-row caller"><time>01:12</time><span class="who">Anruferin</span><p>Ja, Donnerstag um halb sechs passt gut.</p></div><div class="ex-row is-card"><time>01:15</time><div class="ex-card"><div class="proposal">
                   <div class="cal"><span>Do</span><b>17:30</b></div>
-                  <div class="proposal-text"><strong>Termin eingetragen</strong><small>Besichtigung, 3-Zimmer-Wohnung · Anna Berger</small></div>
+                  <div class="proposal-text"><strong>Termin eingetragen</strong><small>Besichtigung, <span class="nowrap">3-Zimmer</span>-Wohnung · Anna Berger</small></div>
                 </div>
                 <ul class="ex-alt">
                   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span><b>Nachricht hinterlegt</b> wenn kein Termin gewünscht ist</span></li>
@@ -148,14 +148,14 @@
             <span class="tl-pin" aria-hidden="true">4</span>
             <div class="tl-text">
               <h3>Die Notiz kommt bei Ihnen an</h3>
-              <p>Die Notiz geht per E-Mail an Sie. Mit der geplanten CRM-Anbindung erscheint sie auch im CRM, zuerst für onOffice enterprise.</p>
+              <p>Die Notiz geht per <span class="nowrap">E-Mail</span> an Sie. Mit der geplanten <span class="nowrap">CRM-Anbindung</span> erscheint sie auch im CRM, zuerst für onOffice enterprise.</p>
             </div>
             <div class="tl-ex">
               <div class="ex-row is-sys"><time>02:18</time><span class="ex-sys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" opacity=".25"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>Gespräch beendet</span></div><div class="ex-row is-card"><time>02:20</time><div class="ex-card"><div class="mini">
-                  <div class="crm-head"><span class="mini-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>E-Mail an Sie<span class="tag">16:44</span></div>
+                  <div class="crm-head"><span class="mini-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span class="nowrap">E-Mail</span> an Sie<span class="tag">16:44</span></div>
                   <div class="field-line"><span>Betreff</span>Neue Besichtigung: Anna Berger</div>
                   <div class="field-line"><span>Termin</span>Donnerstag, 17:30 Uhr</div>
-                  <div class="field-line"><span>Notiz</span>Im Anhang dieser E-Mail</div>
+                  <div class="field-line"><span>Notiz</span>Im Anhang dieser <span class="nowrap">E-Mail</span></div>
                 </div></div></div>
             </div>
           </li>
@@ -172,7 +172,7 @@
           <p class="band-note">Informieren Sie Ihre Anrufer in Ihrer eigenen Datenschutzerklärung über den Einsatz von Ruftakt. Mehr dazu in unseren <a href="../agb/">AGB</a> und der <a href="../datenschutz/">Datenschutzerklärung</a>.</p>
         </div>
         <dl class="law-list">
-          <div><dt><span class="law-ref">Art. 50 EU-KI-Verordnung</span>Offener KI-Hinweis</dt><dd>Der Hinweis auf die KI ist Pflicht und fest eingebaut. Ruftakt nennt ihn zu Beginn jedes Gesprächs, bevor es um das Anliegen geht.</dd></div>
+          <div><dt><span class="law-ref">Art. 50 <span class="nowrap">EU-KI-Verordnung</span></span>Offener <span class="nowrap">KI-Hinweis</span></dt><dd>Der Hinweis auf die KI ist Pflicht und fest eingebaut. Ruftakt nennt ihn zu Beginn jedes Gesprächs, bevor es um das Anliegen geht.</dd></div>
           <div><dt><span class="law-ref">Art. 28 DSGVO</span>Vertrag zur Auftragsverarbeitung</dt><dd>Die Daten Ihrer Anrufer verarbeiten wir als Auftragsverarbeiter auf Grundlage eines Vertrags nach Art. 28 DSGVO. Verantwortlich bleiben Sie.</dd></div>
           <div><dt><span class="law-ref">Einwilligung</span>Aufzeichnung nur mit Zustimmung</dt><dd>Gespräche werden nur aufgezeichnet, wenn Sie es beauftragen und der Anrufer vorher ausdrücklich eingewilligt hat.</dd></div>
         </dl>
@@ -201,7 +201,7 @@
       <div class="footer-grid">
         <div class="footer-about">
           <a class="brand" href="../" aria-label="Ruftakt, zur Startseite"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="16" fill="#0F2A44"/><path d="M10 34 L21 24 L32 34 V47 H10 Z" fill="#14B8A6"/><path d="M38.5 26.6 A7 7 0 0 1 38.5 37.4" fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round"/><path d="M43 21.3 A14 14 0 0 1 43 42.7" fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round" opacity=".7"/><path d="M47.5 15.9 A21 21 0 0 1 47.5 48.1" fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round" opacity=".4"/></svg><span>ruftakt</span></a>
-          <p>KI-Telefonie und E-Mail-Automatisierung für Immobilienmakler und Dienstleister.</p>
+          <p><span class="nowrap">KI-Telefonie</span> und <span class="nowrap">E-Mail</span>-Automatisierung für Immobilienmakler und Dienstleister.</p>
         </div>
         <nav class="footer-col" aria-label="Ruftakt">
           <h2>Ruftakt</h2>
