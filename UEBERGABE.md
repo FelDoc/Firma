@@ -121,6 +121,7 @@ cd tessaro && php -d sendmail_path=$PWD/../werkzeuge/tests/fakesendmail.sh -S 12
 - `tests/a11y.js`: axe-core auf allen Seiten (axe-core außerhalb des Projekts installieren, Pfad per `AXE=`)
 - `tests/formtest.js`: beide Formulare live mit Unternehmer-Häkchen und Statistik-Schalter (8805 = nalvo-Kopie mit `demo: false`, 8804 mit fakesendmail)
 - Store-Screenshots: `node werkzeuge/grafik/storeshots.js` (App-Pakete auf 8811/8812), PWA-Screenshots: `node werkzeuge/grafik/icons.js --nur-screenshots` (8803/8804)
+- Sicherheits-Header (CSP mit Hashes der Inline-Skripte, HSTS, COOP) und die https/ohne-www-Weiterleitung in `nalvo/.htaccess` und `tessaro/.htaccess` schreibt `werkzeuge/generator/sicherheit_header.py` bei jedem `erzeugen.py`-Lauf zwischen `# BEGIN …`/`# END …`; diese Bereiche nicht von Hand ändern. Neues Inline-Skript = nach `erzeugen.py` automatisch erlaubt.
 - `.htaccess`-Regeln lassen sich nur in echtem Apache prüfen (`apt-get install apache2`, eigener vHost mit `AllowOverride All`); `php -S` ignoriert sie.
 - Einige ältere Skripte enthalten feste Ports oder Pfade. Vor dem Einsatz prüfen.
 
@@ -226,20 +227,12 @@ Vollständige Liste mit Begründungen: `RECHTLICHE-PRUEFLISTE.md` (Punkte 18/19)
     Ruftakt startet hell auch im Hero (Tagesfoto `hero-tag`, Abendfoto nur im Dunkelmodus). Tessaro: Bühne ändert sich beim Scrollen
     nicht mehr, Karten/Bilder fahren ohne Drehung ein (Schrift blieb sonst schief gerastert), Überschriften etwas weiter gesperrt
     (vorher bis −0,065 em, Buchstaben berührten sich).
-
-## 8. Stil- und Textregeln in Kürze
-
-Tessaro spricht in Ich-Form (Felix), Nalvo in Wir-Form; Rechtstexte beider Seiten in Wir-Form. Keine Kicker-Zeilen über Überschriften. Keine Aussagen wie „rechtssicher“ oder „beliebt“ ohne Beleg. Sie-Form, keine Ausrufezeichen, keine Werbefloskeln („nahtlos“, „revolutionär“, „next level“ u. ä.), nichts erfinden (keine Kunden, Bewertungen, Zahlen, Preise außer den genannten). Beispieldaten in Vorschauen tragen den Hinweis „Beispiel mit Musterdaten“; Musterfirma „Muster Immobilien“. Schriften nur lokal, keine externen Skripte. Tap-Ziele mindestens 44 px, Kontrast mindestens 4,5:1, sichtbarer Fokus, Skip-Link. Kein seitliches Scrollen bis 320 px. Bewegung nur dezent und aus bei `prefers-reduced-motion`.
-
-## 9. Hinweise für den nächsten Chat (Arbeitsumgebung)
-
-- **Node 24** wird für die Apps gebraucht; in der Cloud-Umgebung ist nur Node 22 da. Tarball von nodejs.org in den Arbeitsordner laden und per `PATH` voranstellen, dann in den App-Ordnern `npm ci`. `node_modules` liegt nicht im ZIP.
-- **Grafiken:** OG-Bilder `node werkzeuge/grafik/render-og.js` (Vorlagen `nalvo.html`, `tessaro.html`), App-Icons/Startbildschirme `node werkzeuge/grafik/appres.js` und danach `npm run icons` in den App-Ordnern. `render.js` ist überholt.
-- **Schriften beschneiden:** Newsreader ist auf wght 380–480 und opsz 16–72 reduziert (fonttools `instancer`), deshalb im CSS `font-weight: 380 480`. Schwerere Gewichte für die Serife gibt es nicht.
-- **git:** Der Projektordner ist ein lokales git-Repository mit dem Verlauf der Neugestaltung (`git log`).
-- **Python-Zwischendateien**: Generator mit `PYTHONDONTWRITEBYTECODE=1 python3 werkzeuge/generator/erzeugen.py` aufrufen. Löschbefehle mit Variablen wurden vom Sicherheitscheck blockiert.
-- **Testreste**: `mailtest.js`/`calltest.js`/`apptest.js` legen `shots/` an, Formulartests schreiben `werkzeuge/tests/mails.log`. Beides vor dem Packen aus dem Projekt nehmen. Testbuchungen nie im echten `nalvo/api/data/` machen, sondern in einer Kopie.
-- **Statistik zählt keine Test-Browser**: Playwright meldet sich als „HeadlessChrome“ und wird bewusst ignoriert; für Tests eine normale `userAgent` setzen. `stats/config.php` wird vom Generator nie überschrieben.
-- **Vorschauen**: Nur geänderte Dateien hochladen (`publish_files` mit aktueller `base_version`, vorher `get_artifact`/`list_files`). Die App-Vorschau nutzt verkleinerte Store-JPEGs aus `werkzeuge/app-vorschau/img/`.
-- **ZIPs**: Upload-Pakete `cd <site> && zip -qr -X ../upload/<site>-upload.zip . -x LIESMICH.md`; Übergabe-ZIP vom Ordner über `projekt/` aus, ohne `vorschau*`, `node_modules`, `__pycache__`, `upload/*`. Die ZIPs enthalten die Statistik-Passwörter.
-- **Design-Skill**: Für Design-Arbeit war der Skill „impeccable“ geladen (Kontext-Skript mit `sh` aufrufen; Telemetrie wurde abgeschaltet). Kicker/Eyebrows über Überschriften sind auf beiden Seiten bewusst entfernt.
+25. **Sicherheitsprüfung** (15.12.2026): Red-Team-Test gegen lokale Kopien (PHP-Server und Apache mit `.htaccess`), danach behoben:
+    Host-Header gelangte als Argument an sendmail (`nalvo_from_email`); Kontaktformular verschickte Angreifertext an beliebige Adressen
+    (Bestätigungsmails jetzt ohne Name/Nachricht); CSRF über fremde Seiten (`book.php` nur JSON, fremde Origins abgelehnt);
+    Kalender ließ sich zubuchen (ein offener Termin pro E-Mail, `max_per_day`, IPv6 pro /64, HMAC statt Datum);
+    Tessaro-Limit lag im geteilten Temp-Ordner (jetzt `tessaro/kontakt-daten/`, schlägt geschlossen fehl);
+    Buchungsspeicher wird atomar ersetzt; Statistik: Origin Pflicht, Sperre nach 10 Fehlversuchen; CSP/HSTS/COOP,
+    Sperrliste für versteckte Dateien/Sicherungen, Weiterleitung nur für die eigene Domain; Service Worker cacht keine
+    `no-store`-Antworten und kein `/stats/`; Apps: `allowBackup=false`, `@capacitor/cli` 9.2 (tar-Lücke). Offen (bewusst): Anti-Spam-Zeit
+    `elapsed` kommt vom Browser; `css-what` in `@capacitor/assets` (nur Entwicklung, kein Fix verfügbar); Actions nicht per SHA gepinnt.

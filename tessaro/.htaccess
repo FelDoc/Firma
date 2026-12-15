@@ -1,8 +1,9 @@
 # Keine Verzeichnislisten
 Options -Indexes
 
-# Interne Hinweise nicht ausliefern
-<FilesMatch "^(LIESMICH\.md|\.htaccess)$">
+# Interne Hinweise und Dateien, die nie öffentlich sein sollen, nicht ausliefern:
+# versteckte Dateien (.htaccess, .user.ini, .DS_Store, .git…), Notizen, Sicherungen, Logs, Skripte, Archive
+<FilesMatch "(^\.|\.(md|bak|orig|old|swp|log|py|sh|sql|ini|map|dist|zip)$|~$)">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>
@@ -51,14 +52,24 @@ Options -Indexes
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Permissions-Policy "camera=(), geolocation=(), payment=()"
+  # BEGIN Sicherheits-Header (erzeugt von werkzeuge/generator/sicherheit_header.py, nicht von Hand ändern)
+  # Nur eigene Dateien laden; erlaubte Inline-Skripte per Hash (siehe werkzeuge/generator/sicherheit_header.py)
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-QAf5p/K6CBUAiyFhT9VdhhEFro3+a+Z2pz6+xpecVjM=' 'sha256-e4zPATHLnTlzwj9N2V7N2VYueRdJOyhxR6hORVFlyyU=' 'sha256-fIvpARg3O9EOjx70TSx6tNS2LjoOjZ5zLt6fophvS1A='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+  # Browser merken sich für ein Jahr, die Seite nur über HTTPS aufzurufen (nur über HTTPS gesendet; ohne Subdomains)
+  Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  # END Sicherheits-Header
 </IfModule>
 
+# BEGIN Weiterleitung (erzeugt von werkzeuge/generator/sicherheit_header.py, nicht von Hand ändern)
 # Immer auf https und auf die Adresse ohne www umleiten (z. B. http://www.tessaro-studio.de/ -> https://tessaro-studio.de/).
+# Nur für die eigene Adresse: Eine fremde Host-Angabe in der Anfrage wird nie in die Weiterleitung übernommen.
 # Voraussetzung: SSL-Zertifikat (Let's Encrypt) im ALL-INKL-KAS für tessaro-studio.de UND www.tessaro-studio.de aktiviert.
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^(www\.)?tessaro\-studio\.de$ [NC]
   RewriteCond %{HTTPS} !=on [OR]
   RewriteCond %{HTTP_HOST} ^www\. [NC]
-  RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
-  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+  RewriteRule ^ https://tessaro-studio.de%{REQUEST_URI} [L,R=301]
 </IfModule>
+# END Weiterleitung

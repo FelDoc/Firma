@@ -6,6 +6,6 @@ import os, runpy, sys
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, here)
 runpy.run_path(os.path.join(os.path.dirname(here), 'minifizieren.py'), run_name='__main__')
-for name in ['nalvo_home', 'nalvo_pages', 'nalvo_legal', 'tessaro_home', 'tessaro_pages', 'tessaro_legal', 'app_pages', 'seo_dateien', 'stats_dateien']:
+for name in ['nalvo_home', 'nalvo_pages', 'nalvo_legal', 'tessaro_home', 'tessaro_pages', 'tessaro_legal', 'app_pages', 'seo_dateien', 'stats_dateien', 'sicherheit_header']:
     runpy.run_path(os.path.join(here, name + '.py'), run_name='__main__')
 print('Alle Seiten erzeugt.')

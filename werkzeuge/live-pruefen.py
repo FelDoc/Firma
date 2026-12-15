@@ -99,8 +99,11 @@ for seite in seiten:
     for u in t.urls:
         dateien.add(urllib.parse.urljoin(seite, u))
     if seite == BASE:
-        for k in ('X-Content-Type-Options', 'Referrer-Policy'):
+        for k in ('X-Content-Type-Options', 'Referrer-Policy', 'Content-Security-Policy', 'Cross-Origin-Opener-Policy'):
             pruefe(k in h, f'Header {k} fehlt (mod_headers / .htaccess)')
+        if BASE.startswith('https://'):
+            pruefe('Strict-Transport-Security' in h, 'Header Strict-Transport-Security fehlt (mod_headers / .htaccess)')
+        pruefe('X-Powered-By' not in h, 'Header X-Powered-By verrät die PHP-Version')
 
 for d in sorted(dateien):
     if urllib.parse.urlparse(d).hostname != host:
