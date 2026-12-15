@@ -233,6 +233,8 @@ Vollständige Liste mit Begründungen: `RECHTLICHE-PRUEFLISTE.md` (Punkte 18/19)
     dem Text, Stein-Zeichen einheitlich, Portfolio-Platzhalter durch Modellfoto ersetzt, Kennzahlen mobil einspaltig, Karten-Titel gleich hoch;
     Ruftakt u. a. Erzählung bei reduzierter Bewegung ohne Leerraum, Notiz im Dunkelmodus gedämpft, Grundriss auf gemeinsamem Raster,
     Termin-Tagesleiste 4 Spalten, FAQ-Fragen im H3-Stil, Abschluss mit gemeinsamer Kante. Bindestrich-Vorsilben (KI-, E-) brechen nicht mehr um.
+    Feinschliff Runde 2: einheitliche Abstände und Zeilenlängen, Hover/Fokus/Active-Zustände, ruhige Einblendungen, Dunkelmodus-Details,
+    `prefers-color-scheme`-Doppelblöcke entfernt (das Kopf-Skript setzt den Modus immer; ohne Skript ist hell Standard), passende `sizes`.
 
 ## 8. Stil- und Textregeln in Kürze
 
