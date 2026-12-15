@@ -119,7 +119,7 @@ Zeichen: ✅ umgesetzt · 🟡 umgesetzt, aber etwas ist noch von Ihnen zu tun �
 
 ## 12. Tastaturbedienbare Formulare
 - Alle Felder haben sichtbare Beschriftungen, Pflichtfelder sind markiert, Fehler stehen am Feld und werden vorgelesen,
-  der Fokus springt zum ersten Fehler. Skip-Link, sichtbarer Fokus, Tap-Ziele mindestens 44 Pixel. Mit Tastatur getestet.
+  der Fokus springt zum ersten Fehler. Skip-Link, sichtbarer Fokus, Tap-Ziele mindestens 44 Pixel (ausgenommen Links im Fließtext, WCAG 2.5.8). Mit Tastatur getestet.
 
 ## 13. Klare Button-Beschriftungen
 - Knöpfe sagen, was passiert („Termin buchen“, „Anfrage senden“, „Statistik für diesen Browser abschalten“), Symbolknöpfe haben
@@ -242,3 +242,15 @@ gleich, mit diesen Ausnahmen:
   Startseite und die Website-Vorschauen sind Grafiken …“ und „Die 3D-Szene entfällt bei ‚Bewegung reduzieren‘; dann zeigt die
   Startseite stattdessen ein Foto.“ (Der Knopf „Intro überspringen“ existiert nicht mehr.)
 - Der versteckte Absatz zur Vorab-Version auf GitHub Pages (`pages-only`, Punkt 20) ist unverändert erhalten.
+- **Nachtrag Audit (15.12.2026)**:
+  - **Barrierefreiheit, „Was umgesetzt ist“**: Die Zusage „Knöpfe und Links sind mindestens 44 × 44 Pixel groß“ stimmte für Links im
+    Fließtext nicht (z. B. „AGB“ in den Pakete-Fragen, Links in den Rechtstexten, etwa 20 px hoch). Sie lautet jetzt: „Knöpfe, Formularfelder
+    und die Links in Navigation, Menü und Fußzeile sind mindestens 44 × 44 Pixel groß und klar beschriftet. Links im Fließtext sind unterstrichen
+    und so groß wie der umgebende Text.“ Links im Fließtext sind nach WCAG 2.2, Erfolgskriterium 2.5.8 (Zielgröße, Minimum), ausdrücklich
+    ausgenommen („Inline“); die Seiten mussten dafür nicht geändert werden. Die Kontrast-Zusage heißt jetzt „mindestens 4,5 : 1 (große Schrift 3 : 1),
+    in hellem und dunklem Design, auch über Fotos“. Dafür wurde der Seitenabschluss umgebaut: Der Text steht nicht mehr auf dem Foto
+    (vorher an den hellsten Stellen etwa 3,6 : 1), sondern links auf der dunklen Bühne, das Foto rechts daneben.
+  - **Impressum, Bildnachweis**: „(Figma, Funktion „generate_image“)“ heißt jetzt „mit dem KI-Bildwerkzeug von Figma erzeugt“; der genaue
+    Werkzeugname steht weiter in `BILDNACHWEIS.md`.
+  - **Pakete, Frage „Gibt es versteckte Kosten?“**: Der Satz „Wünsche außerhalb des Angebots rechne ich nur nach Absprache ab.“ ist entfallen,
+    weil der Stundensatz noch offen ist (AGB § 3, TODO). Die Kündigung der Pflege steht überall gleich wie in AGB § 8: „mit einem Monat Frist zum Monatsende“.

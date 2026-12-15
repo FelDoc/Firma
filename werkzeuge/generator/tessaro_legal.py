@@ -62,10 +62,11 @@ def legal(slug, title, desc, h1, lead, body):
     </section>
     <section class="section legal-section">
       <div class="wrap legal-layout">
-        <details class="toc" open data-toc>
+        <details class="toc" data-toc>
           <summary>Inhalt dieser Seite</summary>
           <nav aria-label="Inhalt dieser Seite"><ol>{items}</ol></nav>
         </details>
+        <script>if(matchMedia('(min-width: 1024px)').matches)document.currentScript.previousElementSibling.open=true</script>
         <div class="legal">
 {text}
         </div>
@@ -108,7 +109,7 @@ legal('impressum', 'Impressum', 'Impressum von Tessaro, Inhaber Felix Docter, Be
 
           <h2>Schriftarten, Bilder und Bibliotheken</h2>
           <p>Schriftarten: Funnel Display und Funnel Sans, jeweils lizenziert unter der SIL Open Font License 1.1. In den Vorschauen der Design-Stile zusätzlich Bricolage Grotesque, Instrument Sans und Fraunces, ebenfalls unter der SIL Open Font License 1.1.</p>
-          <p>Bilder: Die Fotos von Modellen, Steinen und Materialien auf dieser Website sind mit künstlicher Intelligenz erzeugt (Figma, Funktion „generate_image“). Sie zeigen keine Personen. Grafiken und Website-Vorschauen sind eigene Gestaltungen von Tessaro; es werden keine fremden Fotos verwendet.</p>
+          <p>Bilder: Die Fotos von Modellen, Steinen und Materialien auf dieser Website sind mit dem KI-Bildwerkzeug von Figma erzeugt. Sie zeigen keine Personen. Grafiken und Website-Vorschauen sind eigene Gestaltungen von Tessaro; es werden keine fremden Fotos verwendet.</p>
           <p>Bibliotheken: three.js (MIT-Lizenz), GSAP (Standard „No Charge“ License) und Lenis (MIT-Lizenz). Schriften, Bibliotheken und Bilder werden von unserem eigenen Server geladen.</p>
           <!-- Bildnachweis: vollständige Liste aller Bilder mit Werkzeug, Modell und Lizenzhinweis in BILDNACHWEIS.md (Projektordner).
                Werden später fremde Fotos verwendet (z. B. Unsplash), hier Quelle und Urheber nennen. -->
@@ -308,7 +309,7 @@ legal('barrierefreiheit', 'Barrierefreiheit', 'Erklärung zur Barrierefreiheit d
           <p>Wir möchten, dass alle Menschen diese Website nutzen können. Sie wurde nach den Web Content Accessibility Guidelines (WCAG) 2.2, Stufe AA, gestaltet und auf dieser Grundlage geprüft.</p>
 
           <h2>Was umgesetzt ist</h2>
-          <ul><li>Alle Funktionen lassen sich mit der Tastatur bedienen; der Fokus ist immer sichtbar.</li><li>Ein Link „Zum Inhalt springen“ am Seitenanfang überspringt die Navigation.</li><li>Texte haben einen Kontrast von mindestens 4,5 : 1, in hellem und dunklem Design.</li><li>Bilder und Grafiken haben Textalternativen; rein dekorative Elemente werden von Screenreadern übergangen.</li><li>Formularfelder haben sichtbare Beschriftungen; Fehler werden direkt am Feld beschrieben und vorgelesen.</li><li>Knöpfe und Links sind mindestens 44 × 44 Pixel groß und klar beschriftet.</li><li>Die Seiten funktionieren ab 320 Pixel Breite und bei 200 % Vergrößerung ohne seitliches Scrollen.</li><li>Bewegungen und Animationen entfallen, wenn Ihr Gerät „Bewegung reduzieren“ eingestellt hat.</li></ul>
+          <ul><li>Alle Funktionen lassen sich mit der Tastatur bedienen; der Fokus ist immer sichtbar.</li><li>Ein Link „Zum Inhalt springen“ am Seitenanfang überspringt die Navigation.</li><li>Texte haben einen Kontrast von mindestens 4,5 : 1 (große Schrift 3 : 1), in hellem und dunklem Design, auch über Fotos.</li><li>Bilder und Grafiken haben Textalternativen; rein dekorative Elemente werden von Screenreadern übergangen.</li><li>Formularfelder haben sichtbare Beschriftungen; Fehler werden direkt am Feld beschrieben und vorgelesen.</li><li>Knöpfe, Formularfelder und die Links in Navigation, Menü und Fußzeile sind mindestens 44 × 44 Pixel groß und klar beschriftet. Links im Fließtext sind unterstrichen und so groß wie der umgebende Text.</li><li>Die Seiten funktionieren ab 320 Pixel Breite und bei 200 % Vergrößerung ohne seitliches Scrollen.</li><li>Bewegungen und Animationen entfallen, wenn Ihr Gerät „Bewegung reduzieren“ eingestellt hat.</li></ul>
 
           <h2>Bekannte Einschränkungen</h2>
           <ul><li>Die 3D-Szene mit den neun Steinen auf der Startseite und die Website-Vorschauen sind Grafiken. Sie haben eine Textbeschreibung; ihr Inhalt ist für die Nutzung der Website nicht nötig.</li><li>Die 3D-Szene entfällt bei „Bewegung reduzieren“; dann zeigt die Startseite stattdessen ein Foto.</li></ul>

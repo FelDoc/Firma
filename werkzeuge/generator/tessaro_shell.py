@@ -47,18 +47,29 @@ THEME_BTN = '''<button class="icon-btn theme-toggle" type="button" data-mode-tog
           <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         </button>'''
 
-NAV = [('leistungen/', 'Leistungen', 'leistungen'), ('pakete/', 'Pakete', 'pakete'), ('portfolio/', 'Portfolio', 'portfolio'), ('ueber-uns/', 'Über mich', 'ueber-uns')]
+NAV = [('leistungen/', 'Leistungen', 'leistungen'), ('pakete/', 'Pakete', 'pakete'), ('portfolio/', 'Stile', 'portfolio'), ('ueber-uns/', 'Über mich', 'ueber-uns')]
 
-def closing(title='Erzählen Sie mir von Ihrem Projekt.', img='buehne-hero'):
-    """Abschluss jeder Seite mit seitenbezogener Überschrift, auf der dunklen Bühne."""
-    media = pic(img, '', '100vw', 'closing-img') if img else ''
-    return '''    <section class="closing" aria-labelledby="closing-title">
-      <div class="closing-media" aria-hidden="true">''' + media + '''</div>
+# Abschlusssatz je Seite: Fakten bleiben gleich (Erstgespräch kostenlos, Antwort werktags in 24 Stunden, festes Angebot)
+CLOSING_TEXT = 'Das Erstgespräch ist kostenlos und unverbindlich. Ich antworte werktags innerhalb von 24 Stunden, nach dem Gespräch erhalten Sie ein festes Angebot.'
+
+
+def closing(title='Erzählen Sie mir von Ihrem Projekt.', img='buehne-hero', text=CLOSING_TEXT, pos='50% 50%'):
+    """Abschluss jeder Seite mit seitenbezogener Überschrift und eigenem Bühnenbild.
+    Das Foto steht ab 1024 px rechts neben dem Text und läuft nach links in die Bühne aus; Text liegt nie auf dem Foto.
+    img=None: statt Foto liegen die neun Steine als Zeichnung im Licht. pos: Bildausschnitt (object-position)."""
+    if img:
+        media = '<div class="closing-media" aria-hidden="true" style="--pos:' + pos + '">' + pic(img, '', '(min-width: 1024px) 50vw, 100vw', 'closing-img') + '</div>'
+        cls = 'closing'
+    else:
+        media = '<div class="closing-media closing-stones" aria-hidden="true">' + stones((0, 1, 4, 7), (2,), cls='cs-glyph') + '</div>'
+        cls = 'closing closing--stones'
+    return f'''    <section class="{cls}" aria-labelledby="closing-title">
+      {media}
       <div class="wrap closing-grid">
-        <h2 id="closing-title">''' + title + '''</h2>
+        <h2 id="closing-title">{title}</h2>
         <div class="closing-side">
-          <p>Das Erstgespräch ist kostenlos und unverbindlich. Ich antworte werktags innerhalb von 24 Stunden, nach dem Gespräch erhalten Sie ein festes Angebot.</p>
-          <a class="btn btn-lg" href="{P}kontakt/">''' + CTA + ' ' + I['arrow'] + '''</a>
+          <p>{text}</p>
+          <a class="btn btn-lg" href="{{P}}kontakt/">{CTA} {I['arrow']}</a>
           <ul class="closing-meta">
             <li><a href="mailto:felixdocter@icloud.com">felixdocter@icloud.com</a></li>
             <li><a href="tel:+491605006190">+49 160 5006190</a></li>
@@ -114,9 +125,6 @@ def page(slug, title, desc, main, active=None, extra_head='', body_start='', bod
   <link rel="stylesheet" href="{p}assets/style.css">{extra_head}{JSONLD if slug == '' else ''}
   <script>document.documentElement.classList.add('js');(function(){{var t=null;try{{t=localStorage.getItem('tessaro-theme');}}catch(e){{}}if(!t){{var m=/(?:^|;)tessaro-theme=(dark|light)/.exec(window.name||'');if(m)t=m[1];}}document.documentElement.setAttribute('data-mode',t==='dark'?'dark':'light');}})();</script>
   <script src="{p}assets/main.js" defer></script>
-  <script src="{p}assets/vendor/lenis.min.js" defer></script>
-  <script src="{p}assets/vendor/gsap.min.js" defer></script>
-  <script src="{p}assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="{p}assets/motion.js" defer></script>
 </head>
 <body{body_attr}>{body_start}
@@ -129,7 +137,7 @@ def page(slug, title, desc, main, active=None, extra_head='', body_start='', bod
       </nav>
       <div class="header-actions">
         {THEME_BTN}
-        <a class="btn btn-sm header-cta" href="{p}kontakt/"{cur_cta}><span class="cta-long">{CTA}</span><span class="cta-short">Anfragen</span></a>
+        <a class="btn btn-sm header-cta" href="{p}kontakt/"{cur_cta}><span class="cta-long">{CTA}</span><span class="cta-short">Erstgespräch</span></a>
         <button class="icon-btn menu-btn" id="menu-open" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü öffnen">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -167,7 +175,7 @@ def page(slug, title, desc, main, active=None, extra_head='', body_start='', bod
           <ul>
             <li><a href="{p}leistungen/">Leistungen</a></li>
             <li><a href="{p}pakete/">Pakete</a></li>
-            <li><a href="{p}portfolio/">Portfolio</a></li>
+            <li><a href="{p}portfolio/">Stile</a></li>
             <li><a href="{p}ueber-uns/">Über mich</a></li>
           </ul>
         </nav>

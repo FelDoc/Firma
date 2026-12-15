@@ -119,7 +119,9 @@ self.addEventListener('fetch', (event) => {{
           if (res.ok) {{ const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); }}
           return res;
         }})
-        .catch(() => caches.match(req, {{ ignoreSearch: true }}).then((hit) => hit || caches.match(new URL('./', self.location).href)))
+        // Ohne Verbindung: gespeicherte Seite; sonst Weiterleitung zur Startseite (nicht deren HTML unter fremder Adresse,
+        // sonst stimmen die relativen Pfade zu CSS und Bildern nicht)
+        .catch(() => caches.match(req, {{ ignoreSearch: true }}).then((hit) => hit || Response.redirect(new URL('./', self.location).href, 302)))
     );
     return;
   }}
@@ -154,6 +156,10 @@ def build(site):
         paper = shell.pic('textur-karton', '', '100vw', 'phead-img', eager=True)
         main = main.replace('<section class="page-hero" aria-labelledby="t">',
                             f'<section class="page-hero app-head" aria-labelledby="t">\n      <div class="phead-media" aria-hidden="true">{paper}</div>', 1)
+        # Abschluss wie auf den übrigen Unterseiten statt eines einzelnen leisen Knopfs
+        import re
+        main = re.sub(r'\n        <p class="pwa-more">.*?</p>', '', main, count=1)
+        main += '\n\n' + shell.closing('Sprechen wir über Ihre Website.', img='buehne-kante', pos='35% 50%')
         extra_head = pages.PAGES_CSS
     shell.page('app', f'{c["short"]} als App installieren',
                f'{c["short"]} auf dem Home-Bildschirm von iPhone und Android: so installieren Sie die Website als App, auch offline nutzbar.',
@@ -181,8 +187,12 @@ def build(site):
         rel = os.path.relpath(p, out)
         if not os.path.isfile(p) or rel.startswith(('api', 'stats')) or rel.endswith(('.php', '.md', '.txt', '.xml', '.htaccess')) or 'screenshot' in rel or 'og-image' in rel or rel == 'sw.js':
             continue
-        # Nur das Nötige vorab speichern; Rechtstexte, große Symbole, Fotos und die Schrift der Stil-Vorschauen lädt der Service Worker bei Bedarf
-        if rel.split('/')[0] in ('impressum', 'datenschutz', 'agb', 'cookies', 'barrierefreiheit') or any(k in rel for k in ('fraunces', 'icon-512', 'icon-maskable', 'apple-touch', 'OFL')) or rel.endswith(('.jpg', '.jpeg', '.webp', '.avif')):
+        # Nur das Nötige vorab speichern; große Symbole, Fotos und die Schriften der Stil-Vorschauen lädt der Service Worker bei Bedarf.
+        # Die Rechtstexte sind klein und gehören dazu, damit Impressum und Datenschutz auch offline erreichbar sind.
+        if any(k in rel for k in ('fraunces', 'icon-512', 'icon-maskable', 'apple-touch', 'OFL')) or rel.endswith(('.jpg', '.jpeg', '.webp', '.avif')):
+            continue
+        # Tessaro: die 3D-Bühne (three.js) lädt die Startseite nur auf geeigneten Geräten; die Muster-Schriften braucht nur der Stil-Wähler
+        if site == 'tessaro' and any(k in rel for k in ('stage.js', 'bricolage', 'instrument')):
             continue
         if rel.endswith('index.html'):
             rel = rel[:-len('index.html')] or './'

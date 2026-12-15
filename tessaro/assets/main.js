@@ -103,9 +103,8 @@
   else window.requestAnimationFrame(function () { window.requestAnimationFrame(start); });
 
   /* ---------- Inhaltsverzeichnis (Rechtstexte) und Stil-Leiste (Portfolio): aktueller Abschnitt ---------- */
-  // Auf schmalen Bildschirmen startet das Inhaltsverzeichnis zugeklappt; ohne JavaScript bleibt es offen.
+  // Das Inhaltsverzeichnis kommt zugeklappt; ab 1024 px öffnet es ein Inline-Skript vor dem ersten Zeichnen (kein Layoutsprung).
   var toc = document.querySelector('[data-toc]');
-  if (toc && window.matchMedia && window.matchMedia('(max-width: 1023px)').matches) toc.open = false;
   var spy = function (nav) {
     if (!nav || !('IntersectionObserver' in window)) return;
     var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));

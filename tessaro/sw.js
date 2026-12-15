@@ -3,23 +3,25 @@
 const VERSION = 'tessaro-1';
 const PRECACHE = [
   "./",
+  "agb/",
   "app/",
   "assets/favicon.svg",
-  "assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2",
   "assets/fonts/funnel-display-latin-wght-normal.woff2",
   "assets/fonts/funnel-sans-latin-wght-normal.woff2",
-  "assets/fonts/instrument-sans-latin-wght-normal.woff2",
   "assets/home.css",
   "assets/icon-192.png",
   "assets/logo.svg",
   "assets/main.js",
   "assets/motion.js",
   "assets/pages.css",
-  "assets/stage.js",
   "assets/style.css",
   "assets/vendor/ScrollTrigger.min.js",
   "assets/vendor/gsap.min.js",
   "assets/vendor/lenis.min.js",
+  "barrierefreiheit/",
+  "cookies/",
+  "datenschutz/",
+  "impressum/",
   "kontakt/",
   "leistungen/",
   "manifest.webmanifest",
@@ -56,7 +58,9 @@ self.addEventListener('fetch', (event) => {
           if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); }
           return res;
         })
-        .catch(() => caches.match(req, { ignoreSearch: true }).then((hit) => hit || caches.match(new URL('./', self.location).href)))
+        // Ohne Verbindung: gespeicherte Seite; sonst Weiterleitung zur Startseite (nicht deren HTML unter fremder Adresse,
+        // sonst stimmen die relativen Pfade zu CSS und Bildern nicht)
+        .catch(() => caches.match(req, { ignoreSearch: true }).then((hit) => hit || Response.redirect(new URL('./', self.location).href, 302)))
     );
     return;
   }

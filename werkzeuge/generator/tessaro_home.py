@@ -1,4 +1,4 @@
-from tessaro_shell import I, page, CTA, CLOSING, closing, stones, pic
+from tessaro_shell import I, page, CTA, closing, stones, pic
 
 STYLES = [
     ('minimal', 'Minimal & Clean', 'Beratung, Kanzleien, Praxen', '#FFFFFF', 'Weniger ist mehr.', 'Viel Weißraum und klare Typografie, dazu ein einziger ruhiger Akzent.', 'Ruhig aufgebaut, damit Ihre Inhalte und Leistungen im Vordergrund stehen.'),
@@ -70,7 +70,7 @@ def plans(h='h3'):
 
 
 CARE = '''        <div class="care" id="pflege">
-          <div><h3>Hosting & Pflege</h3><p>Für jede Website, auch nachträglich. Monatlich kündbar.</p></div>
+          <div><h3>Hosting & Pflege</h3><p>Für jede Website, auch nachträglich. Kündbar mit einem Monat Frist zum Monatsende.</p></div>
           <ul><li>Hosting in Deutschland</li><li>Updates</li><li>Backups</li><li>SSL-Zertifikat</li><li>Kleine Änderungen</li></ul>
           <p class="price"><b>49 €</b><small>pro Monat, netto</small></p>
         </div>
@@ -105,7 +105,7 @@ if __name__ == '__main__':
                           ('Start', '890 €', 'einmalig', 'One-Pager, fertig in ca. 2 Wochen', 'plan-start', False),
                           ('Business', '1.990 €', 'einmalig', 'Bis zu 6 Unterseiten, ca. 3–4&nbsp;Wochen', 'plan-business', True),
                           ('Premium', 'ab 3.490 €', 'einmalig', 'Umfangreiche Website, 12 Monate Pflege inklusive', 'plan-premium', False),
-                          ('Hosting & Pflege', '49 €', 'pro Monat', 'Monatlich kündbar', 'pflege', False)])
+                          ('Hosting & Pflege', '49 €', 'pro Monat', 'Kündbar mit einem Monat Frist zum Monatsende', 'pflege', False)])
     svc_cards = '\n'.join(f'''          <li>
             <a class="svc-card" href="leistungen/#{a}">
               {pic(img, '', '(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw', 'svc-img')}
@@ -180,7 +180,7 @@ if __name__ == '__main__':
               <p class="si-desc" id="si-desc">{s0[6]}</p>
               <dl><dt>Ideal für</dt><dd id="si-fit">{s0[2]}</dd></dl>
               <div class="swatches" id="si-swatches" aria-hidden="true"><i style="background:#FFFFFF"></i><i style="background:#3355FF"></i><i style="background:#F1F5F9"></i><i style="background:#0F172A"></i></div>
-              <a class="text-link" href="portfolio/"><span>Alle Stile im Portfolio</span>{I['arrow']}</a>
+              <a class="text-link" href="portfolio/"><span>Alle Stile im Überblick</span>{I['arrow']}</a>
             </div>
           </div>
         </div>
@@ -212,12 +212,12 @@ if __name__ == '__main__':
         <ul class="pk-list">
 {pk_items}
         </ul>
-        <a class="pk-care" href="pakete/#pflege"><span>Hosting &amp; Pflege</span><span>Für jede Website, auch nachträglich. Monatlich kündbar.</span><b>49 € <small>pro Monat</small></b></a>
+        <a class="pk-care" href="pakete/#pflege"><span>Hosting &amp; Pflege</span><span>Für jede Website, auch nachträglich. Kündbar mit einem Monat Frist zum Monatsende.</span><b>49 € <small>pro Monat</small></b></a>
         <p class="fine">Alle Preise netto zzgl. gesetzlicher Umsatzsteuer. Das Angebot richtet sich ausschließlich an Unternehmer.</p>
       </div>
     </section>
 
-{closing('Erzählen Sie mir von Ihrem Projekt.', img='buehne-hero')}'''
+{closing('Erzählen Sie mir von Ihrem Projekt.', img='buehne-hero', pos='62% 55%')}'''
 
     page('', 'Tessaro · Webdesign-Agentur: Websites, die wirken',
          'Tessaro gestaltet und entwickelt individuelle Websites für Unternehmen: Design, Entwicklung, SEO, Hosting und Pflege aus einer Hand. Websites ab 890 € netto, Erstgespräch kostenlos.',
