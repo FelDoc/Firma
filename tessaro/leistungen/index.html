@@ -25,11 +25,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Tessaro">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/funnel-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js');(function(){var t=null;try{t=localStorage.getItem('tessaro-theme');}catch(e){}if(!t){var m=/(?:^|;)tessaro-theme=(dark|light)/.exec(window.name||'');if(m)t=m[1];}if(t==='dark'||t==='light')document.documentElement.setAttribute('data-mode',t);})();</script>
   <link rel="stylesheet" href="../assets/style.css">
   <script src="../assets/main.js" defer></script>
+  <script src="../assets/vendor/lenis.min.js" defer></script>
+  <script src="../assets/vendor/gsap.min.js" defer></script>
+  <script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/motion.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -148,6 +152,7 @@
     </section>
 
     <section class="closing" aria-labelledby="closing-title">
+      <div class="closing-media" aria-hidden="true"><picture class="closing-img"><source type="image/avif" srcset="../assets/img/buehne-hero-640.avif 640w, ../assets/img/buehne-hero-1024.avif 1024w, ../assets/img/buehne-hero-1600.avif 1600w, ../assets/img/buehne-hero-2048.avif 2048w" sizes="100vw"><source type="image/webp" srcset="../assets/img/buehne-hero-640.webp 640w, ../assets/img/buehne-hero-1024.webp 1024w, ../assets/img/buehne-hero-1600.webp 1600w, ../assets/img/buehne-hero-2048.webp 2048w" sizes="100vw"><img src="../assets/img/buehne-hero-1024.webp" alt="" width="2048" height="1152" loading="lazy" decoding="async"></picture></div>
       <div class="wrap closing-grid">
         <h2 id="closing-title">Was soll Ihre Website können?</h2>
         <div class="closing-side">

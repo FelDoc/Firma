@@ -470,8 +470,8 @@ html.intro .intro-layer { display: block; position: fixed; inset: 0; z-index: 20
 /* ---------- Abschluss ---------- */
 .closing { position: relative; isolation: isolate; padding: calc(var(--section) * 1.4) 0 var(--section); background: var(--studio); color: #E8EBF2; overflow: hidden; }
 .closing-media { position: absolute; inset: 0; z-index: 0; }
-.closing-media picture, .closing-media img { width: 100%; height: 100%; object-fit: cover; }
-.closing-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11, 12, 16, .92) 0%, rgba(11, 12, 16, .7) 45%, rgba(11, 12, 16, .25) 100%), linear-gradient(0deg, rgba(11, 12, 16, .85), transparent 50%); }
+.closing-media picture, .closing-media img { width: 100%; height: 100%; object-fit: cover; object-position: 85% 50%; }
+.closing-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11, 12, 16, .94) 0%, rgba(11, 12, 16, .82) 60%, rgba(11, 12, 16, .35) 100%), linear-gradient(0deg, rgba(11, 12, 16, .85), transparent 50%); }
 .closing .img-missing { display: none; }
 :root[data-mode="dark"] .closing { background: #070A12; border-top: 1px solid var(--line); }
 @media (prefers-color-scheme: dark) { :root:not([data-mode="light"]) .closing { background: #070A12; border-top: 1px solid var(--line); } }

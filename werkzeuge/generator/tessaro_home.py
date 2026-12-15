@@ -115,7 +115,7 @@ if __name__ == '__main__':
                 <p>{d}</p>
               </span>
             </a>
-          </li>''' for (t, d, on, a), img in zip(services, ['leistung-webdesign', 'leistung-entwicklung', 'leistung-seo', 'leistung-hosting']))
+          </li>''' for (t, d, on, a), img in zip(services, ['detail-werkzeug', 'detail-geraete', 'detail-klotzstapel', 'detail-server']))
 
     pk = []
     for (pid, name, tag, price, items, dur, feat), img in zip(PLANS_DATA, ['paket-start', 'paket-business', 'paket-premium']):

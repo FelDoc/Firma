@@ -1,0 +1,435 @@
+[
+  {
+    "name": "hero-abend",
+    "motiv": "Hero: Schaufenster des Maklerbüros zur blauen Stunde, von der Straße",
+    "alt": "Beleuchtetes Schaufenster eines kleinen Maklerbüros am Abend mit leerem Eichenschreibtisch, Tischtelefon und Exposé-Aushängen an Drähten, davor ein regennasser Bürgersteig.",
+    "breite": 1536,
+    "hoehe": 1024,
+    "seitenverhaeltnis": "3:2",
+    "farbe": "#3e332b",
+    "dateien": [
+      "assets/img/hero-abend-640.webp",
+      "assets/img/hero-abend-640.avif",
+      "assets/img/hero-abend-1024.webp",
+      "assets/img/hero-abend-1024.avif",
+      "assets/img/hero-abend-1600.webp",
+      "assets/img/hero-abend-1600.avif",
+      "assets/img/hero-abend-2048.webp",
+      "assets/img/hero-abend-2048.avif"
+    ],
+    "original": "werkzeuge/bilder-quelle/nalvo/hero-abend.png",
+    "quelle": "KI-generiert mit Figma generate_image (Modell gpt-image-2.5-flare), Datum 2026-12-15",
+    "prompt": "View from a quiet European old-town street at blue hour into the lit shop window of a small, high-end real estate agency office. Inside: an empty oak desk with a classic desk telephone with a tiny teal indicator light, a brass desk lamp, linen-colored walls in lime plaster; a few property listing sheets (exposés) hang on thin steel wires behind the glass, showing only blurred photo blocks and no legible text. The telephone sits in the right third of the frame; the left third is calm dark facade and deep blue dusk, empty space for headline text. Sidewalk slightly wet, reflecting warm window light. Lighting: blue hour, deep blue sky and street outside, warm tungsten light inside. Photographic, analog medium-format film feel, 40mm lens, eye level, calm straight vertical lines, natural materials (oak, lime plaster, linen, brass, paper), muted cool shadows with warm light, subtle film grain. No people, no hands, no readable text, letters, numbers, signage or logos anywhere, no screens with content, no kitsch, not perfectly symmetrical.",
+    "ersetzen_durch": "eigenes Foto des Büros zur blauen Stunde (Schaufenster von außen)"
+  },
+  {
+    "name": "hero-abend-hoch",
+    "motiv": "Hero Hochformat: Schaufenster zur blauen Stunde, oben ruhige Fassade",
+    "alt": "Beleuchtetes Schaufenster eines Maklerbüros an einer abendlichen Altstadtfassade, innen ein Schreibtisch mit Telefon und Lampe, davor nasses Pflaster.",
+    "breite": 1024,
+    "hoehe": 1536,
+    "seitenverhaeltnis": "2:3",
+    "farbe": "#3b322f",
+    "dateien": [
+      "assets/img/hero-abend-hoch-480.webp",
+      "assets/img/hero-abend-hoch-480.avif",
+      "assets/img/hero-abend-hoch-800.webp",
+      "assets/img/hero-abend-hoch-800.avif",
+      "assets/img/hero-abend-hoch-1080.webp",
+      "assets/img/hero-abend-hoch-1080.avif"
+    ],
+    "original": "werkzeuge/bilder-quelle/nalvo/hero-abend-hoch.png",
+    "quelle": "KI-generiert mit Figma generate_image (Modell gpt-image-2.5-sunburst), Datum 2026-12-15",
+    "prompt": "Vertical view from a quiet European old-town sidewalk at blue hour into the lit shop window of a small, high-end real estate agency office. The upper half of the frame is calm, dark stone facade and deep blue dusk sky with almost nothing in it, empty space for headline text. In the lower third, behind the glass: an empty oak desk with a classic dark desk telephone with a tiny teal indicator light, a brass desk lamp, lime plaster wall; two property listing sheets (exposés) hang on thin steel wires, showing only blurred photo blocks and no legible text. Wet sidewalk at the bottom edge reflecting warm window light. Lighting: blue hour, deep blue outside, warm tungsten light inside. Photographic, analog medium-format film feel, 40mm lens, eye level, calm straight vertical lines, natural materials (oak, lime plaster, linen, brass, paper), muted cool shadows with warm light, subtle film grain. No people, no hands, no readable text, letters, numbers, signage or logos anywhere, no screens with content, no kitsch, not perfectly symmetrical.",
+    "ersetzen_durch": "eigenes Foto des Büros zur blauen Stunde (Hochformat)"
+  },
+  {
+    "name": "buero-telefon-nah",
+    "motiv": "Nahaufnahme Tischtelefon auf Eichentisch, abends, Teal-Licht",
+    "alt": "Dunkles Tischtelefon mit kleinem türkisfarbenem Licht auf einem Eichenschreibtisch im Schein einer Messinglampe, im Hintergrund ein Fenster zur Abenddämmerung.",
+    "breite": 1536,
+    "hoehe": 1024,
+    "seitenverhaeltnis": "3:2",
+    "farbe": "#4f3d2e",
+    "dateien": [
+      "assets/img/buero-telefon-nah-480.webp",
+      "assets/img/buero-telefon-nah-480.avif",
+      "assets/img/buero-telefon-nah-800.webp",
+      "assets/img/buero-telefon-nah-800.avif",
+      "assets/img/buero-telefon-nah-1200.webp",
+      "assets/img/buero-telefon-nah-1200.avif"
+    ],
+    "original": "werkzeuge/bilder-quelle/nalvo/buero-telefon-nah.png",
+    "quelle": "KI-generiert mit Figma generate_image (Modell gpt-image-2.5-flare), Datum 2026-12-15",
+    "prompt": "Close-up of a classic dark desk telephone with a coiled cord resting on a solid oak desk in a small real estate agency office in the evening; a tiny teal indicator light glows on the telephone; a brass desk lamp casts a warm pool of light; behind, softly out of focus, a lime plaster wall and a window showing deep blue dusk. Shallow depth of field, telephone placed off-center. Lighting: blue hour, deep blue outside, warm tungsten light inside. Photographic, analog medium-format film feel, 50mm lens, eye level, calm straight lines, natural materials (oak, lime plaster, linen, brass, paper), muted cool shadows with warm light, subtle film grain. No people, no hands, no readable text, letters, numbers, keypad digits or logos anywhere, no screens with content, no kitsch, not perfectly symmetrical.",
+    "ersetzen_durch": "eigenes Foto des Bürotelefons"
+  },
+  {
+    "name": "buero-schreibtisch-abend",
+    "motiv": "Leerer Schreibtisch mit Exposé-Mappe und Schlüssel, Fenster zur blauen Stunde",
+    "alt": "Leerer Eichenschreibtisch mit Leinenmappe, Schlüssel und Messinglampe vor einem hohen Fenster mit Blick auf eine abendliche Straße.",
+    "breite": 1536,
+    "hoehe": 1024,
+    "seitenverhaeltnis": "3:2",
+    "farbe": "#4c3930",
+    "dateien": [
+      "assets/img/buero-schreibtisch-abend-640.webp",
+      "assets/img/buero-schreibtisch-abend-640.avif",
+      "assets/img/buero-schreibtisch-abend-1024.webp",
+      "assets/img/buero-schreibtisch-abend-1024.avif",
+      "assets/img/buero-schreibtisch-abend-1536.webp",
+      "assets/img/buero-schreibtisch-abend-1536.avif"
+    ],
+    "original": "werkzeuge/bilder-quelle/nalvo/buero-schreibtisch-abend.png",
+    "quelle": "KI-generiert mit Figma generate_image (Modell gpt-image-2.5-flare), Datum 2026-12-15",
+    "prompt": "An empty oak desk in a small, high-end real estate agency office in the evening: a closed linen-bound property exposé folder, a single brass key with a plain leather tag, a brass desk lamp switched on, an empty chair pushed in; behind the desk a tall window showing a deep blue dusk street. Quiet, tidy, nobody there. Lighting: blue hour, deep blue outside, warm tungsten light inside. Photographic, analog medium-format film feel, 40mm lens, eye level, calm straight vertical lines, natural materials (oak, lime plaster, linen, brass, paper), muted cool shadows with warm light, subtle film grain. No people, no hands, no readable text, letters, numbers or logos anywhere, no screens with content, no kitsch, not perfectly symmetrical.",
+    "ersetzen_durch": "eigenes Foto des Arbeitsplatzes im Büro"
+  },
+  {
+    "name": "schluesselbrett",
+    "motiv": "Schlüsselbrett mit Messinghaken und unbeschrifteten Anhängern",
+    "alt": "Mehrere Hausschlüssel mit leeren Leder- und Papieranhängern an Messinghaken auf einer Eichenleiste vor einer hellen Putzwand.",
+    "breite": 1024,
+    "hoehe": 1024,
+    "seitenverhaeltnis": "1:1",
+    "farbe": "#9e9888",
+    "dateien": [
+      "assets/img/schluesselbrett-480.webp",
+      "assets/img/schluesselbrett-480.avif",
+      "assets/img/schluesselbrett-800.webp",
+      "assets/img/schluesselbrett-800.avif",
+      "assets/img/schluesselbrett-1024.webp",
+      "assets/img/schluesselbrett-1024.avif"
+    ],
+    "original": "werkzeuge/bilder-quelle/nalvo/schluesselbrett.png",
+    "quelle": "KI-generiert mit Figma generate_image (Modell gpt-image-2.5-flare), Datum 2026-12-15",
+    "prompt": "Detail of a key board in a real estate agency office: a short row of simple brass hooks on an oak strip mounted on a lime plaster wall, several house keys hanging from them with plain blank leather and paper tags, one hook empty. Calm still life, slightly off-center. Lighting: Exposé daylight, soft raking side light of a late afternoon, cool white overall. Photographic, analog medium-format film feel, 50mm lens, eye level, calm straight lines, natural materials (oak, lime plaster, linen, brass, paper), muted cool shadows with warm accents, subtle film grain. No people, no hands, no readable text, letters, numbers or logos anywhere, tags completely blank, no kitsch, not perfectly symmetrical.",
+    "ersetzen_durch": "eigenes Foto des Schlüsselbretts im Büro"
+  },
+  {
+    "name": "expose-mappe",
+    "motiv": "Exposé und Grundriss auf Eichentisch, Tageslicht",
+    "alt": "Aufgeschlagenes Immobilien-Exposé und ein Grundriss ohne Beschriftung auf einem hellen Eichentisch im seitlichen Tageslicht.",
+    "breite": 1536,
+    "hoehe": 1024,
+    "seitenverhaeltnis": "3:2",
+    "farbe": "#a19992",
+    "dateien": [
+      "assets/img/expose-mappe-480.webp",
+      "assets/img/expose-mappe-480.avif",
+      "assets/img/expose-mappe-800.webp",
+      "assets/img/expose-mappe-800.avif",
+      "assets/img/expose-mappe-1200.webp",
+      "assets/img/expose-mappe-1200.avif"
+    ],
+    "original": "werkzeuge/bilder-quelle/nalvo/expose-mappe.png",
+    "quelle": "KI-generiert mit Figma generate_image (Modell gpt-image-2.5-flare), Datum 2026-12-15",
+    "prompt": "Still life on a pale oak table: a printed property exposé lying open next to an architectural floor plan drawn only in thin black lines (walls, doors, windows) with no labels, no numbers and no lettering, a brass pencil, a sheet of heavy cool-white paper. Slightly elevated eye-level view at a gentle angle, not top-down. Lighting: Exposé daylight, soft raking side light of a late afternoon from a window on the left, cool white overall. Photographic, analog medium-format film feel, 50mm lens, calm straight lines, natural materials (oak, lime plaster, linen, brass, paper), muted cool shadows, subtle film grain. No people, no hands, no readable text, letters, numbers or logos anywhere (any print appears only as blurred grey blocks), no screens, no kitsch, not perfectly symmetrical.",
+    "ersetzen_durch": "eigenes Foto eines echten Exposés (mit Freigabe)"
+  },
+  {
+    "name": "raum-altbau-wohnzimmer",
+    "motiv": "Leeres Altbau-Wohnzimmer mit Stuck und Fischgrätparkett",
+    "alt": "Leeres Altbauzimmer mit Stuckdecke, Fischgrätparkett, zwei hohen Sprossenfenstern und weißer Flügeltür im Nachmittagslicht.",
+    "breite": 1536,
+    "hoehe": 1024,
+    "seitenverhaeltnis": "3:2",
+    "farbe": "#968e86",
+    "dateien": [
+      "assets/img/raum-altbau-wohnzimmer-640.webp",
+      "assets/img/raum-altbau-wohnzimmer-640.avif",
+      "assets/img/raum-altbau-wohnzimmer-1024.webp",
+      "assets/img/raum-altbau-wohnzimmer-1024.avif",
+      "assets/img/raum-altbau-wohnzimmer-1536.webp",
+      "assets/img/raum-altbau-wohnzimmer-1536.avif"
+    ],
+    "original": "werkzeuge/bilder-quelle/nalvo/raum-altbau-wohnzimmer.png",
+    "quelle": "KI-generiert mit Figma generate_image (Modell gpt-image-2.5-flare), Datum 2026-12-15",
+    "prompt": "Empty living room in a German Gründerzeit Altbau apartment: high ceiling with restrained plaster stucco cornice, herringbone oak parquet floor, two tall double-casement windows with white wooden frames, white lime plaster walls, a closed white panelled double door, completely unfurnished. Architectural real estate photography, camera at eye level slightly off-axis from a corner. Lighting: Exposé daylight, soft raking side light of a late afternoon, cool white overall, light patches on the parquet. Photographic, analog medium-format film feel, 35mm lens, calm straight vertical lines with no distortion, natural materials (oak, lime plaster, linen, brass, paper), muted cool shadows, subtle film grain. No people, no hands, no readable text, letters, numbers or logos anywhere, no screens, no kitsch, not perfectly symmetrical.",
+    "ersetzen_durch": "Objektfoto aus einem eigenen Exposé (mit Freigabe)"
+  },
+  {
+    "name": "raum-neubau-wohnraum",
+    "motiv": "Heller Neubau-Wohnraum mit Fensterfront",
+    "alt": "Leerer Neubau-Wohnraum mit bodentiefer Fensterfront zu Baumkronen, hellem Eichendielenboden und Sichtbetondecke.",
+    "breite": 1536,
+    "hoehe": 1024,
+    "seitenverhaeltnis": "3:2",
+    "farbe": "#aba192",
+    "dateien": [
+      "assets/img/raum-neubau-wohnraum-640.webp",
+      "assets/img/raum-neubau-wohnraum-640.avif",
+      "assets/img/raum-neubau-wohnraum-1024.webp",
+      "assets/img/raum-neubau-wohnraum-1024.avif",
+      "assets/img/raum-neubau-wohnraum-1536.webp",
+      "assets/img/raum-neubau-wohnraum-1536.avif"
+    ],
+    "original": "werkzeuge/bilder-quelle/nalvo/raum-neubau-wohnraum.png",
+    "quelle": "KI-generiert mit Figma generate_image (Modell gpt-image-2.5-flare), Datum 2026-12-15",
+    "prompt": "Empty bright living space in a high-quality new-build apartment in Germany: floor-to-ceiling window front with slim dark frames looking onto quiet green treetops, wide-plank light oak floor, smooth white walls, a flush exposed concrete ceiling, completely unfurnished. Architectural real estate photography, camera at eye level at a slight angle. Lighting: Exposé daylight, soft side light of a late afternoon, cool white overall, long gentle shadows of the window mullions on the floor. Photographic, analog medium-format film feel, 35mm lens, calm straight vertical lines with no distortion, natural materials (oak, lime plaster, linen, brass, paper), muted cool shadows, subtle film grain. No people, no hands, no readable text, letters, numbers or logos anywhere, no screens, no kitsch, not perfectly symmetrical.",
+    "ersetzen_durch": "Objektfoto aus einem eigenen Exposé (mit Freigabe)"
+  },
+  {
+    "name": "raum-kueche",
+    "motiv": "Küche mit Natursteinplatte",
+    "alt": "Leere, helle Küche mit grifflosen Fronten, Natursteinarbeitsplatte und Messingarmatur im seitlichen Tageslicht.",
+    "breite": 1536,
+    "hoehe": 1024,
+    "seitenverhaeltnis": "3:2",
+    "farbe": "#998e83",
+    "dateien": [
+      "assets/img/raum-kueche-640.webp",
+      "assets/img/raum-kueche-640.avif",
+      "assets/img/raum-kueche-1024.webp",
+      "assets/img/raum-kueche-1024.avif",
+      "assets/img/raum-kueche-1536.webp",
+      "assets/img/raum-kueche-1536.avif"
+    ],
+    "original": "werkzeuge/bilder-quelle/nalvo/raum-kueche.png",
+    "quelle": "KI-generiert mit Figma generate_image (Modell gpt-image-2.5-flare), Datum 2026-12-15",
+    "prompt": "Empty, clean kitchen in a high-quality apartment: matte off-white handleless cabinet fronts, a long pale natural stone worktop with subtle veining, a brass tap, oak floor, a window on the left letting in daylight, nothing on the counters except one ceramic bowl. Architectural real estate photography, eye level at a slight angle. Lighting: Exposé daylight, soft raking side light of a late afternoon, cool white overall. Photographic, analog medium-format film feel, 40mm lens, calm straight vertical lines with no distortion, natural materials (oak, stone, lime plaster, linen, brass), muted cool shadows, subtle film grain. No people, no hands, no readable text, letters, numbers or logos anywhere, no appliance displays, no screens, no kitsch, not perfectly symmetrical.",
+    "ersetzen_durch": "Objektfoto aus einem eigenen Exposé (mit Freigabe)"
+  },
+  {
+    "name": "raum-flur",
+    "motiv": "Flur mit Garderobe im Altbau",
+    "alt": "Altbauflur mit Fischgrätparkett, Eichenbank und Garderobenleiste mit Messinghaken, am Ende eine offene Tür zu einem hellen Zimmer.",
+    "breite": 1024,
+    "hoehe": 1536,
+    "seitenverhaeltnis": "2:3",
+    "farbe": "#958c82",
+    "dateien": [
+      "assets/img/raum-flur-480.webp",
+      "assets/img/raum-flur-480.avif",
+      "assets/img/raum-flur-800.webp",
+      "assets/img/raum-flur-800.avif",
+      "assets/img/raum-flur-1024.webp",
+      "assets/img/raum-flur-1024.avif"
+    ],
+    "original": "werkzeuge/bilder-quelle/nalvo/raum-flur.png",
+    "quelle": "KI-generiert mit Figma generate_image (Modell gpt-image-2.5-flare), Datum 2026-12-15",
+    "prompt": "Entrance hallway of an empty Altbau apartment: a simple oak wall-mounted coat rail with brass hooks and one linen coat bag hanging, a small oak bench, herringbone parquet leading toward an open white panelled door with daylight from the next room, white lime plaster walls, tall ceiling. Architectural real estate photography, eye level, looking down the hall slightly off-center. Lighting: Exposé daylight, soft side light of a late afternoon spilling in from the right, cool white overall. Photographic, analog medium-format film feel, 35mm lens, calm straight vertical lines with no distortion, natural materials (oak, lime plaster, linen, brass, paper), muted cool shadows, subtle film grain. No people, no hands, no readable text, letters, numbers or logos anywhere, no screens, no kitsch, not perfectly symmetrical.",
+    "ersetzen_durch": "Objektfoto aus einem eigenen Exposé (mit Freigabe)"
+  },
+  {
+    "name": "raum-treppenhaus",
+    "motiv": "Treppenhaus Altbau bei Tag",
+    "alt": "Altbautreppenhaus mit Eichenstufen, gedrechseltem Holzgeländer und hohem Fenster im Tageslicht.",
+    "breite": 1024,
+    "hoehe": 1536,
+    "seitenverhaeltnis": "2:3",
+    "farbe": "#7a7464",
+    "dateien": [
+      "assets/img/raum-treppenhaus-480.webp",
+      "assets/img/raum-treppenhaus-480.avif",
+      "assets/img/raum-treppenhaus-800.webp",
+      "assets/img/raum-treppenhaus-800.avif",
+      "assets/img/raum-treppenhaus-1024.webp",
+      "assets/img/raum-treppenhaus-1024.avif"
+    ],
+    "original": "werkzeuge/bilder-quelle/nalvo/raum-treppenhaus.png",
+    "quelle": "KI-generiert mit Figma generate_image (Modell gpt-image-2.5-flare), Datum 2026-12-15",
+    "prompt": "Stairwell of a well-kept German Altbau apartment building: worn oak stair treads, a turned wooden banister with a dark handrail curving upward, walls in pale lime plaster with a simple painted dado, a tall stairwell window with old wavy glass letting in daylight. Architectural real estate photography, eye level from the landing, slightly off-center. Lighting: Exposé daylight, soft side light of a late afternoon, cool white overall. Photographic, analog medium-format film feel, 35mm lens, calm straight vertical lines with no distortion, natural materials (oak, lime plaster, linen, brass, paper), muted cool shadows, subtle film grain. No people, no hands, no readable text, letters, numbers, signs or logos anywhere, no screens, no kitsch, not perfectly symmetrical.",
+    "ersetzen_durch": "Objektfoto aus einem eigenen Exposé (mit Freigabe)"
+  },
+  {
+    "name": "raum-fensterbank-hof",
+    "motiv": "Fensterbank mit Blick in den Hof",
+    "alt": "Geöffnetes Kastenfenster mit Messingbeschlägen und tiefer Fensterbank, dahinter ein Innenhof mit Kastanienbaum.",
+    "breite": 1024,
+    "hoehe": 1536,
+    "seitenverhaeltnis": "2:3",
+    "farbe": "#797a73",
+    "dateien": [
+      "assets/img/raum-fensterbank-hof-480.webp",
+      "assets/img/raum-fensterbank-hof-480.avif",
+      "assets/img/raum-fensterbank-hof-800.webp",
+      "assets/img/raum-fensterbank-hof-800.avif",
+      "assets/img/raum-fensterbank-hof-1024.webp",
+      "assets/img/raum-fensterbank-hof-1024.avif"
+    ],
+    "original": "werkzeuge/bilder-quelle/nalvo/raum-fensterbank-hof.png",
+    "quelle": "KI-generiert mit Figma generate_image (Modell gpt-image-2.5-flare), Datum 2026-12-15",
+    "prompt": "A deep window sill of thick white-painted wood in an empty Altbau apartment, an old box-type casement window with brass fittings partly open, view out into a quiet green inner courtyard with a chestnut tree and the plastered rear facade of the neighbouring building. A small ceramic cup on the sill. Eye-level detail photograph, slightly off-center. Lighting: Exposé daylight, soft side light of a late afternoon, cool white overall. Photographic, analog medium-format film feel, 50mm lens, calm straight vertical lines, natural materials (oak, lime plaster, linen, brass, paper), muted cool shadows, subtle film grain. No people, no hands, no readable text, letters, numbers or logos anywhere, no screens, no kitsch, not perfectly symmetrical.",
+    "ersetzen_durch": "Objektfoto aus einem eigenen Exposé (mit Freigabe)"
+  },
+  {
+    "name": "raum-schlafzimmer",
+    "motiv": "Leeres Schlafzimmer mit Leinenvorhang",
+    "alt": "Leeres Zimmer mit Eichendielen, hohem Fenster und bodenlangem Leinenvorhang im weichen Nachmittagslicht.",
+    "breite": 1536,
+    "hoehe": 1024,
+    "seitenverhaeltnis": "3:2",
+    "farbe": "#9f978d",
+    "dateien": [
+      "assets/img/raum-schlafzimmer-640.webp",
+      "assets/img/raum-schlafzimmer-640.avif",
+      "assets/img/raum-schlafzimmer-1024.webp",
+      "assets/img/raum-schlafzimmer-1024.avif",
+      "assets/img/raum-schlafzimmer-1536.webp",
+      "assets/img/raum-schlafzimmer-1536.avif"
+    ],
+    "original": "werkzeuge/bilder-quelle/nalvo/raum-schlafzimmer.png",
+    "quelle": "KI-generiert mit Figma generate_image (Modell gpt-image-2.5-flare), Datum 2026-12-15",
+    "prompt": "Empty bedroom in a high-quality apartment: a tall window with a floor-length natural linen curtain gently drawn to one side, oak floorboards, white lime plaster walls, a simple white radiator under the window, completely unfurnished. Architectural real estate photography, eye level at a slight angle. Lighting: Exposé daylight, soft side light of a late afternoon filtering through the linen, cool white overall. Photographic, analog medium-format film feel, 40mm lens, calm straight vertical lines with no distortion, natural materials (oak, lime plaster, linen, brass, paper), muted cool shadows, subtle film grain. No people, no hands, no readable text, letters, numbers or logos anywhere, no screens, no kitsch, not perfectly symmetrical.",
+    "ersetzen_durch": "Objektfoto aus einem eigenen Exposé (mit Freigabe)"
+  },
+  {
+    "name": "raum-loggia",
+    "motiv": "Loggia mit Blick über Baumkronen",
+    "alt": "Leere Loggia mit Holzdielen, Betonbrüstung und Geländer, Blick über Baumkronen und Dächer einer Stadt.",
+    "breite": 1536,
+    "hoehe": 1024,
+    "seitenverhaeltnis": "3:2",
+    "farbe": "#928d84",
+    "dateien": [
+      "assets/img/raum-loggia-640.webp",
+      "assets/img/raum-loggia-640.avif",
+      "assets/img/raum-loggia-1024.webp",
+      "assets/img/raum-loggia-1024.avif",
+      "assets/img/raum-loggia-1536.webp",
+      "assets/img/raum-loggia-1536.avif"
+    ],
+    "original": "werkzeuge/bilder-quelle/nalvo/raum-loggia.png",
+    "quelle": "KI-generiert mit Figma generate_image (Modell gpt-image-2.5-flare), Datum 2026-12-15",
+    "prompt": "Empty loggia of a modern apartment building in a German city: light grey concrete parapet with a slim steel railing, wooden deck boards, plastered side walls, a floor-to-ceiling glass door to the interior on one side, view over leafy treetops and distant rooftops. Architectural real estate photography, eye level, slightly off-axis. Lighting: Exposé daylight, soft side light of a late afternoon, cool white overall. Photographic, analog medium-format film feel, 35mm lens, calm straight vertical lines with no distortion, natural materials (oak, concrete, lime plaster, linen, brass), muted cool shadows, subtle film grain. No people, no hands, no furniture, no readable text, letters, numbers or logos anywhere, no screens, no kitsch, not perfectly symmetrical.",
+    "ersetzen_durch": "Objektfoto aus einem eigenen Exposé (mit Freigabe)"
+  },
+  {
+    "name": "raum-hauseingang",
+    "motiv": "Hauseingangstür Altbau mit leerem Klingelschild",
+    "alt": "Dunkelgraue Altbau-Haustür mit Messinggriff, daneben ein Klingeltableau aus Messing mit leeren Namensschildern.",
+    "breite": 1024,
+    "hoehe": 1536,
+    "seitenverhaeltnis": "2:3",
+    "farbe": "#77787a",
+    "dateien": [
+      "assets/img/raum-hauseingang-480.webp",
+      "assets/img/raum-hauseingang-480.avif",
+      "assets/img/raum-hauseingang-800.webp",
+      "assets/img/raum-hauseingang-800.avif",
+      "assets/img/raum-hauseingang-1024.webp",
+      "assets/img/raum-hauseingang-1024.avif"
+    ],
+    "original": "werkzeuge/bilder-quelle/nalvo/raum-hauseingang.png",
+    "quelle": "KI-generiert mit Figma generate_image (Modell gpt-image-2.5-flare), Datum 2026-12-15",
+    "prompt": "Front entrance of a renovated German Altbau apartment building: a tall dark-painted wooden double door with simple panels and a brass handle, a stone step, plastered facade around it, and beside the door a small brushed brass doorbell panel with a few round buttons and completely blank name plates. Eye-level architectural photograph, slightly off-axis from the left. Lighting: Exposé daylight, soft side light of a late afternoon, cool white overall. Photographic, analog medium-format film feel, 40mm lens, calm straight vertical lines with no distortion, natural materials (oak, lime plaster, stone, brass), muted cool shadows, subtle film grain. No people, no hands, no readable text, letters, house numbers, names or logos anywhere, all plates blank, no screens, no kitsch, not perfectly symmetrical.",
+    "ersetzen_durch": "Objektfoto aus einem eigenen Exposé (mit Freigabe)"
+  },
+  {
+    "name": "detail-tuerklinke",
+    "motiv": "Detail Türklinke aus Messing",
+    "alt": "Patinierte Messingtürklinke mit Langschild an einer weißen Kassettentür im seitlichen Licht.",
+    "breite": 1024,
+    "hoehe": 1536,
+    "seitenverhaeltnis": "2:3",
+    "farbe": "#979491",
+    "dateien": [
+      "assets/img/detail-tuerklinke-480.webp",
+      "assets/img/detail-tuerklinke-480.avif",
+      "assets/img/detail-tuerklinke-800.webp",
+      "assets/img/detail-tuerklinke-800.avif",
+      "assets/img/detail-tuerklinke-1024.webp",
+      "assets/img/detail-tuerklinke-1024.avif"
+    ],
+    "original": "werkzeuge/bilder-quelle/nalvo/detail-tuerklinke.png",
+    "quelle": "KI-generiert mit Figma generate_image (Modell gpt-image-2.5-flare), Datum 2026-12-15",
+    "prompt": "Close detail of a classic brass lever door handle with a long rectangular back plate on a white panelled Altbau interior door, the brass slightly patinated, the painted wood showing fine brush texture. Shallow depth of field, handle placed off-center, door edge visible. Lighting: Exposé daylight, soft raking side light of a late afternoon, cool white overall with a warm glint on the brass. Photographic, analog medium-format film feel, 50mm lens, eye level, calm straight vertical lines, natural materials (oak, lime plaster, linen, brass, paper), muted cool shadows, subtle film grain. No people, no hands, no readable text, letters, numbers or logos anywhere, no screens, no kitsch, not perfectly symmetrical.",
+    "ersetzen_durch": "eigenes Detailfoto aus einem Objekt"
+  },
+  {
+    "name": "abend-strasse",
+    "motiv": "Altstadtstraße mit beleuchtetem Maklerbüro von weiter weg",
+    "alt": "Abendliche Altstadtstraße mit nassem Kopfsteinpflaster, Laterne und einem warm beleuchteten Büroschaufenster im Erdgeschoss.",
+    "breite": 1536,
+    "hoehe": 1024,
+    "seitenverhaeltnis": "3:2",
+    "farbe": "#383744",
+    "dateien": [
+      "assets/img/abend-strasse-640.webp",
+      "assets/img/abend-strasse-640.avif",
+      "assets/img/abend-strasse-1024.webp",
+      "assets/img/abend-strasse-1024.avif",
+      "assets/img/abend-strasse-1536.webp",
+      "assets/img/abend-strasse-1536.avif"
+    ],
+    "original": "werkzeuge/bilder-quelle/nalvo/abend-strasse.png",
+    "quelle": "KI-generiert mit Figma generate_image (Modell gpt-image-2.5-flare), Datum 2026-12-15",
+    "prompt": "Wide view of a quiet cobblestone street in a German old town at blue hour, seen from a distance along the sidewalk: a row of plastered townhouses, and on the ground floor one small shop window glowing warmly, the office of a real estate agent with an empty desk and a few blank listing sheets hanging in the window, too far away to read anything. A street lamp, slightly wet pavement with reflections, no cars. Lighting: blue hour, deep blue sky and street, warm tungsten light from the shop window. Photographic, analog medium-format film feel, 40mm lens, eye level, calm straight vertical lines, natural materials (stone, lime plaster, oak, brass), muted cool shadows with warm light, subtle film grain. No people, no hands, no readable text, letters, numbers, shop signs or logos anywhere, no screens, no kitsch, not perfectly symmetrical.",
+    "ersetzen_durch": "eigenes Foto der Straße mit dem Büro"
+  },
+  {
+    "name": "abend-fenster-innen",
+    "motiv": "Telefon im Büro, Blick durchs Schaufenster nach außen",
+    "alt": "Tischtelefon mit türkisfarbenem Licht auf einem Schreibtisch, dahinter das Schaufenster mit leeren Aushängen und eine Straße in der Abenddämmerung.",
+    "breite": 1536,
+    "hoehe": 1024,
+    "seitenverhaeltnis": "3:2",
+    "farbe": "#413939",
+    "dateien": [
+      "assets/img/abend-fenster-innen-640.webp",
+      "assets/img/abend-fenster-innen-640.avif",
+      "assets/img/abend-fenster-innen-1024.webp",
+      "assets/img/abend-fenster-innen-1024.avif",
+      "assets/img/abend-fenster-innen-1536.webp",
+      "assets/img/abend-fenster-innen-1536.avif"
+    ],
+    "original": "werkzeuge/bilder-quelle/nalvo/abend-fenster-innen.png",
+    "quelle": "KI-generiert mit Figma generate_image (Modell gpt-image-2.5-flare), Datum 2026-12-15",
+    "prompt": "View from inside a small real estate agency office at blue hour, looking past a classic dark desk telephone with a tiny teal indicator light on an oak desk in the foreground, toward the large shop window and the deep blue street outside; the backs of a few blank listing sheets hang on thin wires in the window, reflections of a warm brass lamp in the glass. Telephone in the lower left third, sharp; street softly out of focus. Lighting: blue hour, deep blue outside, warm tungsten light inside. Photographic, analog medium-format film feel, 40mm lens, eye level, calm straight vertical lines, natural materials (oak, lime plaster, linen, brass, paper), muted cool shadows with warm light, subtle film grain. No people, no hands, no readable text, letters, numbers, keypad digits or logos anywhere, no screens with content, no kitsch, not perfectly symmetrical.",
+    "ersetzen_durch": "eigenes Foto aus dem Büro nach draußen"
+  },
+  {
+    "name": "abend-treppenhaus",
+    "motiv": "Treppenhaus Altbau am Abend",
+    "alt": "Altbautreppenhaus am Abend mit Holzgeländer, warmer Wandleuchte und einem Fenster in tiefem Dämmerungsblau.",
+    "breite": 1024,
+    "hoehe": 1536,
+    "seitenverhaeltnis": "2:3",
+    "farbe": "#523e2b",
+    "dateien": [
+      "assets/img/abend-treppenhaus-480.webp",
+      "assets/img/abend-treppenhaus-480.avif",
+      "assets/img/abend-treppenhaus-800.webp",
+      "assets/img/abend-treppenhaus-800.avif",
+      "assets/img/abend-treppenhaus-1024.webp",
+      "assets/img/abend-treppenhaus-1024.avif"
+    ],
+    "original": "werkzeuge/bilder-quelle/nalvo/abend-treppenhaus.png",
+    "quelle": "KI-generiert mit Figma generate_image (Modell gpt-image-2.5-flare), Datum 2026-12-15",
+    "prompt": "Stairwell of a German Altbau apartment building in the evening: oak stair treads and a turned wooden banister with a dark handrail, pale lime plaster walls, a single warm wall lamp with a white glass globe lighting the landing, and a tall stairwell window showing deep blue dusk outside. Quiet and empty. Architectural photograph from the landing, eye level, slightly off-center. Lighting: blue hour, deep blue through the window, warm tungsten light inside. Photographic, analog medium-format film feel, 35mm lens, calm straight vertical lines with no distortion, natural materials (oak, lime plaster, linen, brass, paper), muted cool shadows with warm light, subtle film grain. No people, no hands, no readable text, letters, numbers, signs or logos anywhere, no screens, no kitsch, not perfectly symmetrical.",
+    "ersetzen_durch": "Objektfoto aus einem eigenen Exposé (mit Freigabe)"
+  },
+  {
+    "name": "textur-papier",
+    "motiv": "Textur: feine kühlweiße Papierstruktur (Exposé)",
+    "alt": "",
+    "breite": 1024,
+    "hoehe": 1024,
+    "seitenverhaeltnis": "1:1",
+    "farbe": "#e0e1e3",
+    "dateien": [
+      "assets/img/textur-papier-512.webp"
+    ],
+    "original": "werkzeuge/bilder-quelle/nalvo/textur-papier.png",
+    "quelle": "KI-generiert mit Figma generate_image (Modell gpt-image-2.5-flare), Datum 2026-12-15",
+    "prompt": "Seamless flat texture: close macro photograph of fine uncoated cool-white paper for a property exposé, subtle felt and fibre structure, very even soft light, no folds, no objects, no edges, no vignette, uniform tone. Photographic, analog medium-format film feel, subtle film grain, natural material (paper), muted cool white. No text, no letters, no numbers, no logos, no pattern repetition, no kitsch.",
+    "ersetzen_durch": "bleibt (dekorative Textur), optional Scan des eigenen Exposé-Papiers"
+  },
+  {
+    "name": "textur-navy-leinen",
+    "motiv": "Textur: Navy-Leinen",
+    "alt": "",
+    "breite": 1024,
+    "hoehe": 1024,
+    "seitenverhaeltnis": "1:1",
+    "farbe": "#091f3b",
+    "dateien": [
+      "assets/img/textur-navy-leinen-512.webp"
+    ],
+    "original": "werkzeuge/bilder-quelle/nalvo/textur-navy-leinen.png",
+    "quelle": "KI-generiert mit Figma generate_image (Modell gpt-image-2.5-flare), Datum 2026-12-15",
+    "prompt": "Seamless flat texture: close photograph of deep navy blue linen fabric (color close to #0F2A44), fine irregular slub weave, stretched completely flat, very even soft light, no folds, no wrinkles, no objects, no edges, no vignette, uniform tone. Photographic, analog medium-format film feel, subtle film grain, natural material (linen), muted cool shadows. No text, no letters, no numbers, no logos, no kitsch.",
+    "ersetzen_durch": "bleibt (dekorative Textur), optional Scan eines echten Leinenstoffs"
+  }
+]

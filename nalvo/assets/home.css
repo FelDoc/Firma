@@ -35,10 +35,11 @@
 .hn-scroll svg { width: 16px; height: 16px; transform: rotate(90deg); }
 .hn-scroll:hover { color: #FFFFFF; }
 @media (max-width: 720px) {
-  .hero-night { min-height: 100svh; }
-  .hn-media img { object-position: 50% 30%; }
-  .hn-media::after { background: linear-gradient(0deg, rgba(10, 26, 43, .97) 0%, rgba(10, 26, 43, .88) 44%, rgba(10, 26, 43, .2) 70%, rgba(10, 26, 43, 0) 100%); }
-  .hn-content { padding-bottom: 72px; gap: 18px; }
+  .hero-night { min-height: 0; align-content: start; }
+  .hn-media { position: relative; inset: auto; height: 60svh; min-height: 380px; z-index: 0; }
+  .hn-media img { object-position: 50% 72%; }
+  .hn-media::after { background: linear-gradient(0deg, var(--night) 0%, rgba(10, 26, 43, 0) 30%), linear-gradient(180deg, rgba(10, 26, 43, .55) 0%, rgba(10, 26, 43, 0) 22%); }
+  .hn-content { padding-top: 8px; padding-bottom: 64px; gap: 18px; margin-top: -40px; }
   .hn-scroll { display: none; }
   .hero-night .btn-row .btn { width: 100%; }
 }

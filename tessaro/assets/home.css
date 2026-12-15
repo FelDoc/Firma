@@ -43,8 +43,9 @@
 /* ---------- Leistungen als Modell-Sockel ---------- */
 .svc-section { background: var(--ground); }
 .svc-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-.svc-card { position: relative; display: grid; grid-template-rows: auto 1fr; height: 100%; color: var(--text); text-decoration: none; background: var(--surface); border-radius: var(--r3); overflow: hidden; transition: transform var(--t-ui) var(--ease-out), box-shadow var(--t-ui); }
-.svc-card picture, .svc-card img, .svc-card .img-missing { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.svc-card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; height: 100%; color: var(--text); text-decoration: none; background: var(--surface); border-radius: var(--r3); overflow: hidden; transition: transform var(--t-ui) var(--ease-out), box-shadow var(--t-ui); }
+.svc-card picture { display: block; overflow: hidden; }
+.svc-card picture, .svc-card img, .svc-card .img-missing { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
 .svc-plinth { display: grid; gap: 10px; align-content: start; padding: 22px 22px 26px; border-top: 1px solid var(--line); }
 .svc-plinth .glyph { width: 30px; height: 30px; }
 .svc-plinth h3 { font-size: clamp(24px, 2.1vw, 30px); }
@@ -64,8 +65,9 @@
 /* ---------- Pakete mit Modellfotos ---------- */
 .pk-section { background: var(--ground-2); }
 .pk-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-.pk a { display: grid; height: 100%; background: var(--surface); border-radius: var(--r3); overflow: hidden; color: var(--text); text-decoration: none; border: 1px solid var(--line); transition: transform var(--t-ui) var(--ease-out), box-shadow var(--t-ui), border-color var(--t-ui); }
+.pk a { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; height: 100%; background: var(--surface); border-radius: var(--r3); overflow: hidden; color: var(--text); text-decoration: none; border: 1px solid var(--line); transition: transform var(--t-ui) var(--ease-out), box-shadow var(--t-ui), border-color var(--t-ui); }
 .pk.featured a { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+.pk picture { display: block; overflow: hidden; }
 .pk picture, .pk img, .pk .img-missing { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .pk-body { display: grid; gap: 8px; padding: 22px 24px 26px; }
 .pk-name { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 17px; }

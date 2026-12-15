@@ -28,7 +28,7 @@ PLAN = '''<svg class="plan-svg" viewBox="0 0 600 400" aria-hidden="true" focusab
 </svg>'''
 
 CLOSING = f'''    <section class="closing-night" aria-labelledby="closing-title">
-      <div class="cn-media">{pic('strasse-abend', '', '100vw', 'cn-img', mobile='hero-abend-hoch')}</div>
+      <div class="cn-media">{pic('abend-strasse', '', '100vw', 'cn-img', mobile='hero-abend-hoch')}</div>
       <div class="wrap cn-grid">
         <h2 id="closing-title">Sprechen wir über Ihre Anrufe.</h2>
         <div class="cn-side">
@@ -81,7 +81,7 @@ STEPS = [
 ]
 step_items = '\n'.join(f'''          <li class="room room-{i}"><span class="room-no">{i}</span><h3>{t}</h3><p>{d}</p></li>''' for i, (t, d) in enumerate(STEPS, 1))
 
-MAIN = f'''    <section class="hero-night" aria-labelledby="hero-title" data-hero>
+MAIN = f'''    <section class="hero-night" aria-labelledby="hero-title" data-hero data-phone="0.902,0.62" data-phone-mobile="0.493,0.635">
       <div class="hn-media">
         {pic('hero-abend', 'Blick durch das beleuchtete Schaufenster eines Maklerbüros zur blauen Stunde, auf dem leeren Schreibtisch leuchtet ein Telefon.', '100vw', 'hn-img', eager=True, mobile='hero-abend-hoch')}
         <canvas class="hn-gl" aria-hidden="true" data-gl></canvas>
@@ -170,7 +170,7 @@ MAIN = f'''    <section class="hero-night" aria-labelledby="hero-title" data-her
     <section class="expose" aria-labelledby="leistungen-title">
       <div class="wrap xp-grid">
         <figure class="xp-photo">
-          {pic('raum-wohnzimmer-altbau', 'Leeres Altbau-Wohnzimmer mit Fischgrätparkett und hohem Fenster im Nachmittagslicht.', '(min-width: 1024px) 50vw, 100vw', 'xp-img')}
+          {pic('raum-altbau-wohnzimmer', 'Leeres Altbau-Wohnzimmer mit Fischgrätparkett und hohem Fenster im Nachmittagslicht.', '(min-width: 1024px) 50vw, 100vw', 'xp-img')}
           <figcaption>Telefon und Postfach laufen weiter, während Sie im Termin sind.</figcaption>
         </figure>
         <div class="xp-body">

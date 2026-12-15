@@ -1,156 +1,123 @@
-# DESIGN.md: Nalvo und Tessaro
+# DESIGN.md: Nalvo und Tessaro (Neugestaltung 2)
 
-Stand: 13.12.2026. Gemeinsame Grundlage für alle Arbeiten an beiden Websites. Fakten stehen in `PROJEKT-BRIEF.md`,
-die Analyse der Referenzseiten in `RECHERCHE.md`. Verbindliche Regeln: `werkzeuge/AUFTRAG-ORIGINAL.md`.
-Wer an den Seiten arbeitet, liest diese Datei zuerst und hält sich daran.
+Stand: 15.12.2026. Ersetzt das System vom 13.12.2026 („Gesprächsnotiz“ / „Setzkasten“). Fakten: `PROJEKT-BRIEF.md`, Produktwahrheit: `PRODUCT.md`,
+Recherche: `RECHERCHE.md` und `recherche-2/`. Entwürfe der Wahl: `entwuerfe/` (Figma-Datei „Nalvo & Tessaro – Neugestaltung“).
+Wer an den Seiten arbeitet, liest diese Datei zuerst.
 
-## 1. Recherche in einem Absatz
+## 0. Entscheidung des Inhabers (Phase B)
 
-Die guten Seiten der Branche (Synthflow, Parloa, Linear, Propstack) halten ein einziges Abschnittsmuster durch:
-Überschrift links, ein erklärender Satz rechts, darunter das echte Produkt. Sie zeigen glaubwürdige Daten in der
-Sprache der Kundschaft statt Symbolbildern, und sie haben genau einen starken Button. Die guten Studios
-(Locomotive, Studio Freight, Rauno) zeigen Können durch Ordnung: ein sichtbares Raster, große Typografie zwischen
-Haarlinien, eine einzige Akzentfarbe, ein starker Moment pro Seite. Gemieden werden: lila Verläufe, Leuchtkugeln,
-Frau mit Headset, Zahlenbänder ohne Beleg, Logo-Wände, sechs gleiche Icon-Kacheln, überladene erste Bildschirme.
+Je Marke wurden drei Welten als Bildentwurf gezeigt (impeccable `concept-seed`, Seeds Nalvo `seed:ec491b45d78627b6`, Tessaro Lauf `82a42c10…`).
+Gewählt wurde jeweils eine **Kombination**:
 
-## 2. Richtungen und Wahl
+| Marke | Gewählt | Lesart |
+|---|---|---|
+| Nalvo | A „Schaufenster am Abend“ + B „Exposé“ | Die Seite öffnet zur blauen Stunde im beleuchteten Maklerbüro, das Telefon klingelt, Nalvo nimmt ab. Darunter spricht die Seite die Sprache eines Exposés: Raumfotos leerer Wohnungen, Grundriss-Linien, Datenblätter. |
+| Tessaro | A „Modellbau“ + C „Studio-Standard“ | Material und Licht vom Architektur-Modellbautisch (Hartschaum, Karton, Streiflicht), Maßstab und Technik eines Award-Studios: sehr große Schrift, echte 3D-Szene, dunkle Bühnen-Abschnitte. |
 
-### Nalvo
+## 1. Gemeinsame Regeln
 
-| | A „Gesprächsnotiz“ | B „Leitstelle“ | C „Exposé“ |
+- **Recht und Wahrheit** (unverändert): nichts erfinden, Beispielansichten tragen sichtbar „Beispiel mit Musterdaten“, keine Menschen in generierten Bildern,
+  jedes Bild in `BILDNACHWEIS.md`, Rechtsseiten inhaltlich unverändert, nichts von fremden Servern.
+- **Ein Hauptbutton pro Bildschirm.** Zweitaktion ist ein Textlink.
+- **Kein Abschnittsmuster zweimal hintereinander.** Jeder Abschnitt hat ein eigenes Bild oder Erlebnis.
+- **Bilder**: `pic()` aus `werkzeuge/generator/bilder.py` (AVIF + WebP, mehrere Breiten, feste Maße, `loading="lazy"` außer Hero). Quellen in
+  `werkzeuge/bilder-quelle/<marke>/` mit `BILDER.json` (Alt-Texte, Prompt). Dekorative Bilder `alt=""`.
+- **Bewegung**: Lenis (weiches Scrollen) + GSAP ScrollTrigger in `assets/motion.js`, selbst gehostet in `assets/vendor/`. Alles Inhaltliche ist ohne
+  Skript sichtbar. `prefers-reduced-motion`: kein Lenis, keine Scroll-Animationen, keine WebGL-Szene, Fotos als Ersatz.
+- **WebGL**: nur je ein Signature-Moment pro Website, pausiert außerhalb des Sichtfelds und im Hintergrund-Tab, Pixelverhältnis begrenzt.
+- **Barrierefreiheit**: WCAG 2.2 AA, Kontrast ≥ 4,5 : 1 (auch Text auf Fotos, dafür Verläufe als Abdunkelung), Fokus sichtbar (auf dunklen
+  Flächen helle Fokusfarbe), Tap-Ziele ≥ 44 px, kein seitliches Scrollen ab 320 px.
+- **Texte**: Sie-Form, keine Ausrufezeichen, Nalvo „wir“, Tessaro „ich“, Rechtstexte „wir“; mit „unslop“ geprüft.
+
+## 2. Nalvo: „Abendbüro mit Exposé“
+
+**These:** Nalvo ist das Büro, das abends noch ans Telefon geht. Statt KI-Dashboard (Kategorie-Standard) zeigt die Seite einen Ort und ein Dokument,
+die jeder Makler kennt: das eigene Schaufenster nach Feierabend und das Exposé.
+
+### Farbe (Strategie: Committed, Navy trägt Hero, Rechtsband, Abschluss und Fuß)
+| Token | Hell | Dunkel | Rolle |
 |---|---|---|---|
-| Moodboard | Telefonnotizblock und Maklerakte: helles, leicht graues Papier, Navy-Tinte, Haarlinien, Uhrzeiten am Rand, gesprochene Sätze wie ein gesetztes Protokoll | Dunkle Leitstelle in der Nacht: Navy fast schwarz, leuchtendes Teal, Wellenformen, Statusanzeigen | Hochglanz-Exposé: große Raumfotos, viel Weiß, dünne Versalien |
-| Schriftpaar | Newsreader (Serife mit optischer Größe) + Geist, Zeiten und Daten in Geist Mono | Geist + Geist Mono | Cormorant + Inter |
-| Farbe | Off-White #F4F5F1, Navy #0F2A44, Teal nur als Signal | Navy #07131F, Teal #2DD4BF | Weiß, Graphit, Gold |
-| Prägende Idee | Das Telefonat wird als gesetztes Gesprächsprotokoll gezeigt: Sprecher in Mono am Rand, gesprochene Sätze in der Serife | Live-Dashboard mit pulsierender Wellenform | Vollbild-Fotos von Wohnungen |
-| Urteil | **gewählt** | KI-Klischee, wirkt technisch und kühl auf Makler | keine echten Fotos vorhanden, Stockfotos verboten |
+| `--night` | #0A1A2B | #0A1A2B | Abendflächen (Hero, Rechtsband, Abschluss, Fuß) |
+| `--night-ink` / `--night-muted` | #EEF1F4 / #A9B8C7 | gleich | Text auf Abend (15,5 : 1 / 8,7 : 1) |
+| `--lamp` | #F2C38B | gleich | Wolfram-Licht: Rechtsverweise, Fokus auf Abend (10,8 : 1) |
+| `--paper` | #F3F4F1 | #0A1A2B | Exposé-Tag: Grund |
+| `--surface` | #FFFFFF | #11253B | Datenblätter, Fenster |
+| `--ink` | #0F2A44 | #ECEEE8 | Text |
+| `--muted` | #4F5F6F | #A3B2C0 | Nebentext (≥ 6 : 1) |
+| `--primary` | #14B8A6 | #2DD4BF | Hauptbutton, Text darauf Navy #0F2A44 (5,9 : 1 / 7,9 : 1) |
+| `--link` | #0F766E | #5EEAD4 | Links (5,0 : 1 auf Papier) |
+| `--signal` | #14B8A6 | #2DD4BF | Live-Punkte, Grundriss-Route |
 
-**Warum A:** Makler arbeiten mit Exposés, Akten und Gesprächsnotizen, nicht mit Dashboards. Eine ruhige, gesetzte
-Seite auf Papierton wirkt wie ein verlässliches Büro und nicht wie ein KI-Start-up. Das Gesprächsprotokoll zeigt
-das Produkt selbst als stärkstes Bild und bleibt bei den Fakten, ohne Stockfotos oder erfundene Zahlen.
+Markenfarben Navy #0F2A44 und Teal #14B8A6 bleiben im Logo unverändert.
 
-### Tessaro
+### Schrift
+- **Archivo** (variabel, wght 100–900, wdth 62–125 %, OFL) für alles Gesetzte. Überschriften schmal (`font-stretch` 72–88 %), Gewicht 620–660,
+  Laufweite −0,02 bis −0,035 em: das wirkt wie Schaufensterbeschriftung und Exposé-Titel. Fließtext 100 % Breite, 400.
+- **Geist Mono** nur für Uhrzeiten, Daten, Etiketten („16:42“, „Art. 50 EU-KI-Verordnung“).
+- Skala: Display `clamp(46px, 8vw, 128px)`, H1 `clamp(42px, 6vw, 92px)`, H2 `clamp(34px, 4.6vw, 68px)`, H3 `clamp(23px, 2vw, 28px)`, Lead
+  `clamp(18px, 1.5vw, 21px)`, Text 17 px, Klein 15 px, Mono 13 px.
+- Kaufschriften zum späteren Tausch: siehe Abschnitt 4.
 
-| | A „Setzkasten“ | B „Atelier“ | C „Nachtstudio“ |
+### Komponenten und Muster
+- **Hero** `.hero-night`: Bildplatte `hero-abend` (Hochformat `hero-abend-hoch` bis 720 px), WebGL-Ebene `hero-gl.js` (Klingeln im deutschen
+  Rhythmus, nach drei Rufen werden daraus die drei Schallbögen des Logos). Kopfzeile liegt transparent darüber (`body.home`).
+- **Erzählung** `.story`: „Ein Anruf, vom Klingeln bis zur Notiz“. Ab 1024 px angeheftete Bühne mit drei Zuständen (`data-stage` 1 Klingeln,
+  2 Gespräch = Gesprächsdemo, 3 Gesprächsnotiz als Exposé-Datenblatt). Darunter nacheinander.
+- **Exposé** `.expose`: Raumfoto links (angeheftet), Leistungen als Objektdaten (`.xp-row`: Schlüssel in Mono, Titel, Satz, Pfeil-Knopf).
+- **Postfach** `#postfach`: interaktive Vorschau (unverändert in Funktion).
+- **Grundriss** `.plan`: Ablauf in vier Räumen, die Route des Anrufs zeichnet sich beim Scrollen.
+- **Abend-Bänder** `.law-night`, `.closing-night`: Navy mit Foto, Text immer auf abgedunkelter Fläche.
+- **Unterseiten**: Seitenkopf mit eigenem Foto (Exposé-Tag), Datenblatt-Raster für Fakten, Abschluss am Abend.
+- Radien: 4 px für Fotos (Papierabzug), 10–16 px für Programmfenster, Pillen nur für Etiketten. Schatten nur unter Fenstern.
+
+### Bewegung (`--ease-out: cubic-bezier(.16,1,.3,1)`)
+Hero-Eintritt einmal (CSS `data-enter`), Bilder decken sich von unten auf (`clip-path`, 1,2 s), Erzählung wechselt Zustand mit 0,6 s Überblendung,
+Grundriss-Route an Scrollposition gekoppelt, Hero-Bild zieht beim Wegscrollen um 12 % zurück.
+
+## 3. Tessaro: „Modellbau auf der Studio-Bühne“
+
+**These:** Eine Website wird gebaut wie ein Architekturmodell: Stein für Stein, unter echtem Licht. Statt Glas-Blob und Laufband (Studio-Standard)
+zeigt die Seite das Logo als neun Modellbau-Steine, die sich vor den Augen des Besuchers zur Website fügen.
+
+### Farbe (Strategie: Restrained auf dem Tisch, Drenched auf der Bühne)
+| Token | Hell | Dunkel | Rolle |
 |---|---|---|---|
-| Moodboard | Schweizer Raster, Setzkasten und Mosaikfuge: weiße Fläche, feine Spaltenlinien, große Grotesk, das 3×3-Logo als Maßeinheit | Skizzenbuch: warmes Papier, Serife, Bleistiftlinien | Dunkle Bühne, WebGL, eigener Cursor |
-| Schriftpaar | Bricolage Grotesque (Display) + Instrument Sans (Text) | Fraunces + Inter | Space Grotesk + JetBrains Mono |
-| Farbe | Weiß und Nebel #F4F5F8, Ink #0F172A, Mosaik-Blau #3355FF für Aktionen, genau ein orangener Stein pro Seite | Creme, Braun, Blau | Schwarz, Neonblau |
-| Prägende Idee | Das Raster ist sichtbar und selbst die Marke: Partikel-Logo setzt sich zur Website-Skizze zusammen, der Stil-Wähler ist ein Musterbuch | Handgezeichnete Prozess-Skizzen | Effekte und Szenen |
-| Urteil | **gewählt** | zu nah an Nalvo, verkauft kein präzises Handwerk | Technik als Selbstzweck, schreckt kleine Firmen ab |
+| `--ground` / `--ground-2` | #F3F2EF / #E9E8E4 | #0B0C10 / #14161C | Modellbautisch |
+| `--table` / `--table-2` | #E9E8E4 / #DEDDD8 | #101217 / #171A20 | Hero-Licht |
+| `--studio` / `--studio-2` | #0B0C10 / #14161C | gleich | Bühne: Stil-Wähler, Pflege-Leiste, Abschluss, Fuß |
+| `--text` / `--muted` | #0F172A / #475569 | #E8EBF2 / #9AA3B5 | Text |
+| `--primary` | #3355FF | #3355FF | Hauptbutton (weiße Schrift 5,4 : 1) |
+| `--stone-blue/orange/grey` | #3355FF / #FF8A3D / #E2E6EE | grau #3A3F4B | Steine der 3D-Szene und Icons |
 
-**Warum A:** Tessaro heißt Mosaikstein, und das Logo ist bereits ein Raster: Wenn das Raster die Seite ordnet, wird
-der Name sichtbar, ohne erklärt zu werden. Die Kundschaft sind kleine Unternehmen, die eine klare, verlässliche
-Website wollen, und genau das beweist eine präzise, ruhige Seite mit einem einzigen starken Moment. Bricolage
-Grotesque hat mehr Charakter als die üblichen Groteskschriften und bleibt trotzdem sachlich.
+Orange nur am Logo-Stein (3D-Szene, Logo), höchstens ein Akzent pro Seite.
 
-## 3. Gemeinsame Regeln
+### Schrift
+- **Funnel Display** (OFL, 300–800) für Überschriften, Gewicht 500–560, Laufweite −0,04 bis −0,055 em. Riesenwörter `--fs-mega: clamp(52px, 8.4vw, 152px)`.
+- **Funnel Sans** (OFL) für Text.
+- Bricolage Grotesque, Instrument Sans und Fraunces nur noch innerhalb der Stil-Vorschauen (dort stehen sie für andere Stile).
 
-- Ein Abschnittsmuster pro Website, überall gleich: Überschrift links (7 von 12 Spalten), Satz und Textlink rechts
-  (Klasse `.sec-head`), darunter der Inhalt. Auf dem Handy untereinander.
-- 12-Spalten-Raster, Spaltenabstand 24 px, Inhaltsbreite 1240 px, Seitenrand `clamp(20px, 4vw, 56px)`.
-- Ein Hauptbutton pro Bildschirm; die Zweitaktion ist ein Textlink oder ein leiser Button.
-- Keine Kicker-Zeilen über Überschriften, keine Abschnittsnummern außer bei echten Reihenfolgen (Ablauf).
-- Keine gleichen Icon-Kacheln als Gestaltungsidee: Leistungen sind Verzeichnisse zwischen Haarlinien, mit echtem
-  Ausschnitt (Nalvo) oder Stein-Index (Tessaro).
-- Keine Verläufe, kein Glas-Effekt, keine farbigen Leuchtschatten, keine Seitenbalken an Karten.
-- Bewegung: Hero erscheint einmal (`data-enter`), sonst nur Hover und die genannten Momente. Nichts blendet beim
-  Scrollen ein. Bei `prefers-reduced-motion` steht alles still und ist sofort sichtbar.
-- Texte: Sie-Form, keine Ausrufezeichen, keine Floskeln, nichts erfinden. Nalvo „wir“, Tessaro „ich“,
-  Rechtstexte „wir“. Beispielansichten tragen sichtbar „Beispiel mit Musterdaten“.
-- Platzhalter für fehlende Inhalte nie sichtbar auf der Seite (Auftrag), sondern als HTML-Kommentar
-  `<!-- [TODO: …] -->` im Generator und in `PROJEKT-BRIEF.md`.
-
-## 4. Nalvo: System
-
-### Typografie
-| Stufe | Schrift | Größe | Zeilenhöhe | Laufweite |
-|---|---|---|---|---|
-| Display (Hero-H1, Abschluss) | Newsreader 400 | `clamp(44px, 6.9vw, 100px)` | .98 | −.028em |
-| H1 Unterseite | Newsreader 400 | `clamp(42px, 5.6vw, 80px)` | 1.02 | −.024em |
-| H2 | Newsreader 420 | `clamp(34px, 4.2vw, 60px)` | 1.06 | −.018em |
-| H3 | Newsreader 420 | `clamp(23px, 2vw, 28px)` | 1.18 | −.01em |
-| Lead | Geist 400 | `clamp(18px, 1.5vw, 21px)` | 1.55 | 0 |
-| Text | Geist 400 | 17 px | 1.6 | 0 |
-| Klein | Geist | 15 px | 1.5 | 0 |
-| Daten, Zeiten, Etiketten | Geist Mono | 12.5–13 px | 1.4 | .01–.04em |
-
-`text-wrap: balance` für Überschriften (Hero-H1 `wrap`, damit „Immobilienmakler“ ganz bleibt), `pretty` für Text,
-`tabular-nums` für alle Zeiten. UI-Texte in Programmansichten bleiben in Geist.
-
-### Farben
-| Token | Hell | Dunkel | Verwendung |
-|---|---|---|---|
-| `--paper` | #F4F5F1 | #0B1A29 | Seitengrund |
-| `--paper-2` | #EBEDE6 | #0E2134 | Wechselflächen, Footer |
-| `--surface` | #FFFFFF | #11253B | Programmfenster, Felder |
-| `--ink` | #0F2A44 | #ECEEE8 | Text (13,4 : 1 / 15,0 : 1) |
-| `--muted` | #4F5F6F | #A3B2C0 | Nebentext (6,0 : 1 / 8,1 : 1) |
-| `--primary` | #0F2A44 | #ECEEE8 | Hauptbutton (Primärfarbe Navy) |
-| `--link` | #0F766E | #5EEAD4 | Links, Textlinks (5,0 : 1 / 11,9 : 1) |
-| `--signal` | #14B8A6 | #2DD4BF | Akzent Teal: Punkte, Live, Schallbögen. Nie für Text auf Hell |
-| `--band` | #0F2A44 | #071321 | Rechtsband |
-
-### Abstände, Radien, Schatten
-- Abstände: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 px (`--s1` bis `--s10`). Abschnitte `clamp(80px, 10vw, 144px)`.
-- Radien: 6 px (Etiketten, kleine Knöpfe), 10 px (Buttons, Felder, kleine Karten), 16 px (Programmfenster, Panels).
-- Schatten: `--shadow-1` (kleine Ausschnitte), `--shadow-2` (Programmfenster). Sonst Haarlinien.
+### Komponenten und Muster
+- **Hero** `.hero-stage`: 3D-Bühne `stage.js` (Quelle `werkzeuge/stage/stage-src.js`, gebaut mit esbuild, three.js 0.187 MIT). Steine kommen
+  verstreut an, fügen sich zum Logo, ordnen sich beim Scrollen zur Website-Skizze um; Klick oder Knopf „Zwischen Logo und Website wechseln“
+  wechselt. Ersatz: Foto `tisch-hero`. Ersetzt Partikel-Logo und Intro.
+- **Leistungen** `.svc-cards`: vier Modellfotos mit Sockel (Stein-Icon, Titel, Satz).
+- **Stil-Wähler** `#stile` auf `.stage-dark` mit Riesenwort-Überschrift (`.mega-2`).
+- **Ablauf**: Riesenziffern 01–04, Steine legen sich.
+- **Pakete** `.pk-list`: Modellfoto je Paket, großer Preis, „Meine Empfehlung“ als Rahmen in Blau; Pflege als dunkle Leiste.
+- **Abschluss** `closing(title, img)`: dunkle Bühne mit Foto, Riesenwort.
+- Radien 14 px (Karten), 8 px (Felder, Buttons). Schatten groß und weich nur beim Anheben (Hover).
 
 ### Bewegung
-`--t-fast` 140 ms (Hover), `--t-ui` 240 ms (Zustände), `--t-enter` 700 ms (Eintritt). Easing `--ease-out`
-`cubic-bezier(.16, 1, .3, 1)`. Momente: Gesprächsprotokoll im Hero (Zeilen erscheinen nacheinander, Gesprächsdauer
-zählt), Postfach-Vorschau (bedienbar). Schallbögen im Abschluss pulsieren ruhig.
+Steine: Ankunft 2,2 s (kubisch), Umordnen am Scroll gekoppelt mit Nachlauf; Karten legen sich beim Erscheinen (y 48 px, ±1,2° Drehung,
+versetzt 0,09 s); Riesenwörter fahren 18 % ein. Hover: Karte hebt sich 6 px, Foto skaliert 1,04 in 1,2 s.
 
-### Komponenten (Klassen)
-- Button `.btn` (Navy), `.btn-quiet` (Umriss), `.btn-sm`, `.btn-lg`; Zustände hover (hebt 1 px), active (drückt),
-  focus-visible (2 px Teal-Ring), `[disabled]`, Laden `.is-loading` oder `[aria-busy="true"]`.
-- Textlink `.text-link` mit Pfeil und gezeichneter Unterstreichung.
-- Felder: `input`, `select`, `textarea` mit 48 px Höhe, Fehler `[aria-invalid="true"]` + `.field-error`.
-- Abschnittskopf `.sec-head`, Leistungsverzeichnis `.svc-list`, Ablauf `.flow`, Rechtsband `.law`, Fragen `.faq-grid`,
-  Abschluss `.closing`, Programmfenster `.protocol` und `.app`, Ausschnitt `.mini`, Etikett `.tag`.
-- Navigation: helle Kopfzeile, Haarlinie ab dem ersten Scrollen, Unterstreichung bei Hover und aktueller Seite.
-- Footer: Wechselfläche, Spaltenköpfe in Mono-Versalien.
+## 4. Schriften zum Kaufen (optional, später tauschbar)
 
-## 5. Tessaro: System
-
-### Typografie
-| Stufe | Schrift | Größe | Zeilenhöhe | Laufweite |
-|---|---|---|---|---|
-| Display (Hero-H1, Abschluss) | Bricolage Grotesque 600 | `clamp(48px, 7.4vw, 108px)` | .92 | −.038em |
-| H1 Unterseite | Bricolage Grotesque 600 | `clamp(44px, 6vw, 88px)` | .96 | −.04em |
-| H2 | Bricolage Grotesque 600 | `clamp(36px, 4.6vw, 64px)` | 1 | −.035em |
-| H3 | Bricolage Grotesque 600 | `clamp(22px, 1.9vw, 27px)` | 1.15 | −.02em |
-| Lead | Instrument Sans 400 | `clamp(18px, 1.5vw, 21px)` | 1.5 | 0 |
-| Text | Instrument Sans 400 | 17 px | 1.6 | 0 |
-| Index, Preise | Bricolage Grotesque, `tabular-nums` | | | |
-
-### Farben
-| Token | Hell | Dunkel | Verwendung |
+| Marke | Vorschlag | Anbieter | Preis Web (ca., Stand 2026, bitte vor Kauf prüfen) |
 |---|---|---|---|
-| `--ground` | #FFFFFF | #0B0F1A | Seitengrund |
-| `--ground-2` | #F4F5F8 (Nebel) | #111726 | Wechselflächen |
-| `--surface` | #FFFFFF | #151C2C | Karten, Felder |
-| `--ink` | #0F172A | #E8EBF2 | Text (17,9 : 1) |
-| `--muted` | #475569 | #9AA3B5 | Nebentext (6,9 : 1 auf Nebel / 7,5 : 1) |
-| `--primary` | #3355FF | #3355FF | Buttons, aktive Zustände (weißer Text 5,4 : 1) |
-| `--link` | #2A44E8 | #8DA0FF | Links (6,8 : 1 / 7,8 : 1) |
-| `--orange` | #FF8A3D | #FF8A3D | Akzent: genau ein Stein pro Seite (Logo ausgenommen), nie Text |
-| `--stone` | #E2E6EE | #242C3E | graue Steine im Logo und Mosaik |
+| Nalvo | Söhne + Söhne Schmal | Klim Type Foundry | ab ca. 160–250 € je Schnitt, Pakete teurer |
+| Nalvo | GT America (Condensed + Mono) | Grilli Type | Web-Lizenz ab ca. 200–400 € je Familie |
+| Tessaro | Neue Montreal / PP Mori | Pangram Pangram | Web ab ca. 40–60 € je Schnitt, Familie ca. 200–300 € |
+| Tessaro | ABC Diatype / ABC Favorit | Dinamo | Web ab ca. 100–200 € je Schnitt |
 
-### Raster und Maß
-Das Logo hat Steine 8 und Fugen 3. Daraus: Spaltenlinien im Hero und Footer als feine Haarlinien, Mosaik-Marker aus
-drei Steinen an Abschnittsanfängen statt Kicker-Text (nur als Ornament, `aria-hidden`).
-
-### Abstände, Radien, Schatten
-Gleiches 4/8-System wie Nalvo. Radien 4 px (Steine, Etiketten), 8 px (Buttons, Felder), 14 px (Browserrahmen,
-Karten). Schatten nur für Browserrahmen der Vorschauen.
-
-### Bewegung
-Gleiche Dauern und Easings wie Nalvo. Momente: Partikel-Logo setzt sich zur Website-Skizze zusammen (Startseite,
-einmal), Stil-Wähler wechselt die Beispiel-Website (Klick). Steine im Mosaik-Marker heben sich bei Hover.
-
-## 6. Prüfen
-
-Jede Änderung: `PYTHONDONTWRITEBYTECODE=1 python3 werkzeuge/generator/erzeugen.py`, dann Screenshots bei
-1440, 1024, 768, 390 und 320 px in Hell und Dunkel (`werkzeuge/tests/shot.js`), kein seitliches Scrollen,
-keine Konsolenfehler, axe ohne Verstöße, Lighthouse ≥ 95 in allen Kategorien.
+Tausch: Datei nach `assets/fonts/`, `@font-face` und `--serif`/`--sans` bzw. `--head`/`--body` in `style.css` ändern, Vorladen in `*_shell.py`.
