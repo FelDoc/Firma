@@ -142,6 +142,8 @@ In der Vorschau funktionieren PHP, Mailversand und Service Worker nicht; das ist
 
 - **Adressen:** https://feldoc.github.io/Firma/ (Einstieg), https://feldoc.github.io/Firma/nalvo/, https://feldoc.github.io/Firma/tessaro/.
   Repository: https://github.com/FelDoc/Firma (öffentlich, Zweig `main`; zusätzlich `claude/determined-goodall-3obmkz`).
+- **Einmalig einschalten (nur im Browser):** github.com/FelDoc/Firma → Settings → Pages → Source „GitHub Actions“. Weder das
+  `GITHUB_TOKEN` des Workflows noch die Cloud-Umgebung von Claude dürfen das (Stand 15.12.2026 noch offen). Danach Actions → Pages → „Run workflow“.
 - **Ablauf:** Jeder Push auf `main` startet `.github/workflows/pages.yml`: `python3 werkzeuge/pages-bauen.py` baut `pages-build/`
   (gitignored), danach Upload und Veröffentlichung über GitHub Actions. Manuell: Actions → Pages → „Run workflow“.
 - **`werkzeuge/pages-bauen.py`** (nur Standardbibliothek, leert `pages-build/` jedes Mal, arbeitet generisch über alle Dateien):
