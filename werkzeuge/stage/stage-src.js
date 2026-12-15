@@ -48,7 +48,7 @@ function init() {
   const rname = dbg ? String(glc.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : '';
   // ?gl=1 erzwingt die Szene (nur für Screenshots in Testumgebungen)
   if (!/[?&]gl=1/.test(location.search) && /swiftshader|llvmpipe|software|basic render/i.test(rname) || (navigator.connection && navigator.connection.saveData)) { renderer.dispose(); return; }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFShadowMap;
   renderer.outputColorSpace = SRGBColorSpace; renderer.toneMapping = ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
 
@@ -122,7 +122,8 @@ function init() {
   let px = 0, py = 0, cx = 0, cy = 0;
   root.addEventListener('pointermove', e => { const r = root.getBoundingClientRect(); px = (e.clientX - r.left) / r.width - 0.5; py = (e.clientY - r.top) / r.height - 0.5; });
   root.addEventListener('pointerleave', () => { px = py = 0; });
-  const toggle = () => { toggled = !toggled; };
+  const btn = root.querySelector('.hs-toggle');
+  const toggle = () => { toggled = !toggled; if (btn) btn.setAttribute('aria-pressed', String(toggled)); };
   root.addEventListener('click', toggle);
   root.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
 
@@ -130,11 +131,13 @@ function init() {
   const hero = root.closest('section') || root;
   const scrollW = () => { const r = hero.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / (r.height * 0.55))); };
 
-  let running = false, visible = true, raf = 0;
+  let running = false, visible = true, raf = 0, dead = false, io = null;
+  const stop = () => { dead = true; running = false; if (raf) cancelAnimationFrame(raf); raf = 0; if (io) io.disconnect(); root.classList.remove('is-live'); if (btn) btn.hidden = true; };
+  let lastKey = '';
   let slow = 0, last = 0, frames = 0;
   const frame = now => {
     raf = 0; if (!running) return;
-    if (!/[?&]gl=1/.test(location.search) && last && frames < 40) { frames++; if (now - last > 50) slow++; if (slow > 10) { running = false; root.classList.remove('is-live'); return; } }
+    if (!/[?&]gl=1/.test(location.search) && last && frames < 40) { frames++; if (now - last > 50) slow++; if (slow > 10) { stop(); return; } }
     last = now;
     const t = (now - t0) / 1000;
     a = Math.min(1.35, t / 2.2);
@@ -144,21 +147,22 @@ function init() {
     cx += (px - cx) * 0.05; cy += (py - cy) * 0.05;
     camera.position.x += (cx * 1.4 + baseX - camera.position.x) * 0.08;
     camera.lookAt(look.x + cx * 0.3, look.y, look.z + cy * 0.3);
-    place();
-    renderer.render(scene, camera);
+    const key = [a.toFixed(3), w.toFixed(4), camera.position.x.toFixed(3), cx.toFixed(3), cy.toFixed(3)].join('|');
+    if (key !== lastKey) { lastKey = key; place(); renderer.render(scene, camera); }
     raf = requestAnimationFrame(frame);
   };
-  const sync = () => { const go = visible && !document.hidden; if (go && !running) { running = true; if (!raf) raf = requestAnimationFrame(frame); } if (!go) running = false; };
+  const sync = () => { if (dead) return; const go = visible && !document.hidden; if (go && !running) { running = true; if (!raf) raf = requestAnimationFrame(frame); } if (!go) running = false; };
 
   resize(); place();
-  new IntersectionObserver(en => { visible = en[0].isIntersecting; sync(); }).observe(root);
+  io = new IntersectionObserver(en => { visible = en[0].isIntersecting; sync(); }); io.observe(root);
   document.addEventListener('visibilitychange', sync);
   let to; window.addEventListener('resize', () => { clearTimeout(to); to = setTimeout(resize, 120); });
   // Hell/Dunkel folgt
-  new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-mode'] });
+  new MutationObserver(() => { paint(); lastKey = ''; }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-mode'] });
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
   renderer.compile(scene, camera);
   root.classList.add('is-live');
+  if (btn) { btn.hidden = false; btn.setAttribute('aria-pressed', 'false'); }
   sync();
 }
 

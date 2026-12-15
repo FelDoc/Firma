@@ -132,7 +132,7 @@ if __name__ == '__main__':
       <div class="hs-scene" data-stage3d>
         <div class="stage-fallback">{pic('tisch-hero', 'Neun Modellbau-Steine auf einer Kartonplatte bilden das Tessaro-Logo, dahinter stehen weiße Karton-Modelle von Webseiten.', '100vw', 'hs-img', eager=True, mobile='tisch-hero-hoch')}</div>
         <canvas aria-hidden="true"></canvas>
-        <button class="hs-toggle" type="button">Zwischen Logo und Website wechseln</button>
+        <button class="hs-toggle" type="button" hidden>Zwischen Logo und Website wechseln</button>
       </div>
       <div class="wrap hs-copy">
         <h1 id="hero-title" class="mega" data-enter style="--e:1">Websites, <span class="nowrap">Stein für Stein</span> gebaut</h1>

@@ -73,13 +73,13 @@
     P = [(ox + ph[0] * dw) * dpr, (oy + ph[1] * dh) * dpr];
   };
 
-  var t0 = performance.now(), running = false, visible = true, raf = 0, pick = 0;
+  var t0 = performance.now(), running = false, visible = true, raf = 0, pick = 0, dead = false, io = null;
   var slow = 0, last = 0, frames = 0;
   var frame = function (now) {
     raf = 0;
     if (!running) return;
     // Bricht ab, wenn das Gerät zu langsam zeichnet (mehr als 10 von 40 Bildern über 50 ms)
-    if (!/[?&]gl=1/.test(location.search) && last && frames < 40) { frames++; if (now - last > 50) slow++; if (slow > 10) { running = false; canvas.classList.remove('is-on'); return; } }
+    if (!/[?&]gl=1/.test(location.search) && last && frames < 40) { frames++; if (now - last > 50) slow++; if (slow > 10) { dead = true; running = false; canvas.classList.remove('is-on'); if (io) io.disconnect(); return; } }
     last = now;
     var t = (now - t0) / 1000;
     // Nach drei Rufen (15 s) nimmt Nalvo ab
@@ -93,13 +93,14 @@
     raf = requestAnimationFrame(frame);
   };
   var sync = function () {
+    if (dead) return;
     var should = visible && !document.hidden;
     if (should && !running) { running = true; if (!raf) raf = requestAnimationFrame(frame); }
     if (!should) running = false;
   };
   var go = function () {
     resize(); canvas.classList.add('is-on');
-    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; sync(); }).observe(hero);
+    io = new IntersectionObserver(function (en) { visible = en[0].isIntersecting; sync(); }); io.observe(hero);
     document.addEventListener('visibilitychange', sync);
     var to; window.addEventListener('resize', function () { clearTimeout(to); to = setTimeout(resize, 120); });
     sync();
