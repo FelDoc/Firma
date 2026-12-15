@@ -4,7 +4,7 @@
 
 /* Bilder: Höhe folgt dem Seitenverhältnis, nicht dem height-Attribut */
 .home picture { display: block; }
-.home picture img { height: auto; }
+.xp-photo img, .faq-img img { height: auto; }
 
 /* ---------- Kopfzeile über dem dunklen Hero ---------- */
 .home .site-header { position: fixed; inset: 0 0 auto; background: transparent; color: var(--night-ink); transition: background-color var(--t-ui), border-color var(--t-ui), color var(--t-ui), backdrop-filter var(--t-ui); }
@@ -13,6 +13,8 @@
 .home .site-header:not(.scrolled) .icon-btn:hover { background: rgba(238, 241, 244, .08); }
 .home .site-header:not(.scrolled) .brand svg { box-shadow: 0 0 0 1px rgba(238, 241, 244, .22); border-radius: 8px; }
 .home .site-header:not(.scrolled) :focus-visible { outline-color: var(--lamp); }
+.home .site-header:not(.scrolled) .header-cta.is-quiet { color: var(--night-ink); border-color: var(--night-line); }
+.home .site-header:not(.scrolled) .header-cta.is-quiet:hover { background: rgba(238, 241, 244, .08); color: #FFFFFF; }
 .home .site-header.scrolled { background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); }
 .home main { padding-top: 0; }
 
@@ -74,6 +76,7 @@
 @keyframes ring { from { transform: scale(1); opacity: .8; } to { transform: scale(2.6); opacity: 0; } }
 .st-label, .st-sub, .st-take { font-family: var(--mono); font-size: var(--fs-micro); color: var(--night-muted); }
 .st-ring b { font-size: clamp(30px, 3vw, 44px); font-weight: 640; font-stretch: 78%; letter-spacing: -.02em; color: #FFFFFF; }
+.st-sample { position: absolute; left: 24px; bottom: 20px; font-family: var(--mono); font-size: 12px; color: var(--night-muted); }
 .st-take { margin-top: 16px; padding: 8px 14px; border: 1px solid var(--night-line); border-radius: var(--pill); color: var(--signal); }
 /* Schritt 2: das Gespräch (Protokoll aus style.css, hier ohne Rahmenabstand) */
 .story-stage .protocol { margin: 0; overflow: auto; color: var(--ink); }
@@ -128,7 +131,7 @@
   .xp-photo { grid-column: 1 / span 5; position: sticky; top: calc(var(--header-h) + 32px); }
   .xp-body { grid-column: 7 / -1; }
 }
-@media (max-width: 560px) { .xp-row { grid-template-columns: minmax(0, 1fr) 44px; } .xp-key { grid-row: auto; grid-column: 1 / -1; padding: 0; } .xp-row p { grid-column: 1 / -1; } .xp-go { grid-row: 2; } }
+@media (max-width: 560px) { .xp-row { grid-template-columns: minmax(0, 1fr) 44px; grid-template-areas: "key key" "title go" "text text"; } .xp-key { grid-area: key; grid-row: auto; padding: 0; } .xp-row h3 { grid-area: title; } .xp-row p { grid-area: text; grid-column: auto; } .xp-go { grid-area: go; grid-row: auto; grid-column: auto; } }
 
 /* ---------- Grundriss: Ablauf in vier Räumen ---------- */
 .plan-section { padding: var(--section) 0; background: var(--paper); }

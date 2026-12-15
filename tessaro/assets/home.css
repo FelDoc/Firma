@@ -4,10 +4,10 @@
 
 /* Bilder: Höhe folgt dem Seitenverhältnis */
 .home picture { display: block; }
-.home picture img { height: auto; }
+.svc-card img, .pk img { height: auto; }
 
 /* ---------- Hero: Modellbautisch, darüber die große Schrift ---------- */
-.hero-stage { position: relative; isolation: isolate; min-height: max(680px, 100svh); display: grid; align-items: end; background: radial-gradient(90% 70% at 72% 38%, var(--surface) 0%, var(--table) 55%, var(--table-2) 100%); overflow: hidden; }
+.hero-stage { position: relative; isolation: isolate; min-height: max(680px, 100svh); display: grid; align-items: end; background: radial-gradient(90% 70% at 72% 38%, rgba(255, 255, 255, .7) 0%, rgba(233, 232, 228, .55) 55%, rgba(222, 221, 216, .85) 100%), url("img/textur-schaum-512.webp") 0 0 / 384px auto, var(--table); overflow: hidden; }
 :root[data-mode="dark"] .hero-stage { background: radial-gradient(60% 60% at 70% 40%, #1C1F27 0%, var(--studio) 70%); }
 @media (prefers-color-scheme: dark) { :root:not([data-mode="light"]) .hero-stage { background: radial-gradient(60% 60% at 70% 40%, #1C1F27 0%, var(--studio) 70%); } }
 .hs-scene { position: absolute; inset: 0; z-index: 0; cursor: pointer; }
@@ -22,7 +22,7 @@
 .hs-toggle:hover { border-color: var(--text); }
 .hs-copy { position: relative; z-index: 1; padding-top: calc(var(--header-h) + 32px); padding-bottom: clamp(40px, 6vh, 72px); pointer-events: none; display: grid; gap: 22px; }
 .hs-copy > * { pointer-events: auto; }
-.mega { font-size: var(--fs-mega); line-height: .86; letter-spacing: -.055em; font-weight: 560; max-width: 7.2em; }
+.mega { margin-bottom: .14em; font-size: var(--fs-mega); line-height: .86; letter-spacing: -.055em; font-weight: 560; max-width: 7.2em; }
 .hero-stage .lead { max-width: 30em; color: var(--text); }
 .hero-stage .btn-row { align-items: center; gap: 14px 28px; }
 .hero-stage .hero-facts { display: flex; flex-wrap: wrap; gap: 12px 48px; margin: 8px 0 0; padding-top: 20px; border-top: 1px solid var(--line-strong); max-width: 44em; }
@@ -37,9 +37,11 @@
 }
 @media (max-width: 1023px) {
   .hero-stage { align-items: end; min-height: 100svh; }
-  .hs-scene { inset: 0 0 auto; height: 54svh; }
-  .hs-copy { padding-top: calc(54svh - 40px); }
-  .hs-toggle { bottom: auto; top: calc(var(--header-h) + 12px); }
+  .hs-scene { inset: 0 0 auto; height: 40svh; }
+  .hs-copy { padding-top: calc(40svh + 20px); gap: 16px; padding-bottom: 40px; }
+  .stage-fallback::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(0deg, var(--table), transparent); }
+  .hs-toggle { bottom: auto; top: calc(40svh - 56px); right: var(--gutter); font-size: 13px; }
+  .hero-stage .hero-facts dd { font-size: 18px; }
   .hero-stage .btn-row .btn { width: 100%; }
 }
 @media (max-width: 380px) { .mega { font-size: 48px; } }

@@ -61,7 +61,7 @@
   color-scheme: light;
 }
 :root[data-mode="dark"] {
-  --ground: #0B0C10; --ground-2: #14161C; --surface: #1A1D24; --stone-grey: #3A3F4B; --table: #101217; --table-2: #171A20;
+  --ground: #121419; --ground-2: #181B21; --studio: #070809; --studio-2: #0F1115; --surface: #1A1D24; --stone-grey: #3A3F4B; --table: #101217; --table-2: #171A20;
   --text: #E8EBF2; --muted: #9AA3B5; --line: #222B3F; --line-strong: #344058; --stone: #263048;
   --primary: #3355FF; --primary-hover: #2440E0; --link: #8DA0FF; --link-hover: #B4C0FF;
   --accent: #3355FF; --accent-hover: #4D6BFF; --accent-ink: #8DA0FF; --accent-soft: rgba(110, 135, 255, .14);
@@ -72,7 +72,7 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-mode="light"]) {
-    --ground: #0B0C10; --ground-2: #14161C; --surface: #1A1D24; --stone-grey: #3A3F4B; --table: #101217; --table-2: #171A20;
+    --ground: #121419; --ground-2: #181B21; --studio: #070809; --studio-2: #0F1115; --surface: #1A1D24; --stone-grey: #3A3F4B; --table: #101217; --table-2: #171A20;
     --text: #E8EBF2; --muted: #9AA3B5; --line: #222B3F; --line-strong: #344058; --stone: #263048;
     --primary: #3355FF; --primary-hover: #2440E0; --link: #8DA0FF; --link-hover: #B4C0FF;
     --accent: #3355FF; --accent-hover: #4D6BFF; --accent-ink: #8DA0FF; --accent-soft: rgba(110, 135, 255, .14);

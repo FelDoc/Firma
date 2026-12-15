@@ -131,6 +131,7 @@ MAIN = f'''    <section class="hero-night" aria-labelledby="hero-title" data-her
             <b>Anna Berger</b>
             <span class="st-sub">Mobil · 16:42</span>
             <span class="st-take">Nalvo nimmt an</span>
+            <span class="st-sample">Beispiel mit Musterdaten</span>
           </div>
           <div class="protocol" data-play aria-hidden="true">
             <div class="pr-head">

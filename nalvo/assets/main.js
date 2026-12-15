@@ -22,10 +22,18 @@
 
   /* ---------- Kopfzeile: Button leise, solange der Hauptbutton im Hero sichtbar ist (ein starker Button pro Bildschirm) ---------- */
   var headCta = document.querySelector('.header-cta');
-  var heroCta = document.querySelector('.hero .btn, [data-primary-action]');
-  if (headCta && heroCta && 'IntersectionObserver' in window) {
-    headCta.classList.add('is-quiet');
-    new IntersectionObserver(function (en) { headCta.classList.toggle('is-quiet', en[0].isIntersecting); }).observe(heroCta);
+  var mainCtas = document.querySelectorAll('.hero-night .btn-row .btn, .closing-night .btn, [data-primary-action]');
+  if (headCta && mainCtas.length && 'IntersectionObserver' in window) {
+    var visibleCtas = [];
+    var ctaObserver = new IntersectionObserver(function (en) {
+      en.forEach(function (e) {
+        var k = visibleCtas.indexOf(e.target);
+        if (e.isIntersecting && k < 0) visibleCtas.push(e.target);
+        if (!e.isIntersecting && k > -1) visibleCtas.splice(k, 1);
+      });
+      headCta.classList.toggle('is-quiet', visibleCtas.length > 0);
+    });
+    mainCtas.forEach(function (b) { ctaObserver.observe(b); });
   }
 
   /* ---------- Menü auf dem Handy ---------- */
@@ -293,6 +301,7 @@
     };
 
     // Beispieldaten nur für die Vorschau ohne Server
+    var DEMO_BLOCKED = ['2026-12-24', '2026-12-25', '2026-12-26', '2026-12-31', '2027-01-01', '2027-01-06'];
     var demoDays = function () {
       var out = [];
       var d = new Date();
@@ -302,6 +311,8 @@
         var w = d.getDay();
         if (w === 0 || w === 6) continue;
         var date = isoDate(d);
+        // Gesperrte Tage wie in api/config.php (Feiertage, Betriebsruhe)
+        if (DEMO_BLOCKED.indexOf(date) > -1) continue;
         var n = out.length;
         out.push({ date: date, slots: DEFAULT_TIMES.map(function (t, j) {
           return { time: t, key: date + '_' + t, status: ((n * 3 + j) % 5 === 1) ? 'booked' : 'free' };
