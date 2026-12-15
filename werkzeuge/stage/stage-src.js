@@ -116,6 +116,38 @@ function init() {
     baseX = narrow ? 2.0 : 3.0 + look.x;
     camera.position.set(baseX, narrow ? 11.5 : 10.5, narrow ? 9.8 : 9.4);
     camera.lookAt(look); camera.updateProjectionMatrix();
+    // Breit: Steine an die Textspalte binden (etwa drei Viertel der Inhaltsbreite), sonst rutschen sie auf sehr
+    // breiten Bildschirmen unter die Überschrift. Verschiebung als View-Offset, die Perspektive bleibt gleich.
+    camera.clearViewOffset();
+    const copy = !narrow && root.closest('section') && root.closest('section').querySelector('.hs-copy');
+    camera.zoom = 1; camera.updateProjectionMatrix();
+    if (copy) {
+      const xs = LOGO.map(q => q[0]), zs = LOGO.map(q => q[1]);
+      const mx = (Math.min(...xs) + Math.max(...xs)) / 2, mz = zs.reduce((t, v) => t + v, 0) / zs.length;
+      const measure = () => {
+        camera.updateMatrixWorld();
+        const sx = v => (v.project(camera).x + 1) / 2 * W;
+        // Bildschirm-Ausdehnung aller acht Ecken des Quaders um die Steine (Perspektive und Höhe eingerechnet)
+        let left = Infinity, right = -Infinity;
+        for (const X of [Math.min(...xs) - 0.6, Math.max(...xs) + 0.6]) for (const Y of [0, 1.2]) for (const Z of [Math.min(...zs) - 0.6, Math.max(...zs) + 0.6]) {
+          const v = sx(new Vector3(X, Y, Z)); left = Math.min(left, v); right = Math.max(right, v);
+        }
+        return { now: sx(new Vector3(mx, 0.5, mz)), left, right };
+      };
+      const cr = copy.getBoundingClientRect();
+      const h1 = copy.querySelector('h1');
+      // tatsächliches Ende der Schrift (nicht die Breite des Überschriften-Kastens)
+      let textRight = cr.left + cr.width * 0.5;
+      if (h1) { const rg = document.createRange(); rg.selectNodeContents(h1); textRight = rg.getBoundingClientRect().right; }
+      textRight -= r.left;
+      let m = measure();
+      const room = W - 16 - (textRight + 32);
+      if (m.right - m.left > room && room > 0) { camera.zoom = Math.max(0.6, room / (m.right - m.left)); camera.updateProjectionMatrix(); m = measure(); }
+      // Ziel: etwa drei Viertel der Inhaltsbreite, aber nie über der Überschrift und nie über den rechten Rand hinaus
+      let target = Math.max(cr.left - r.left + cr.width * 0.76, textRight + 32 + (m.now - m.left));
+      target = Math.min(target, W - 16 - (m.right - m.now));
+      camera.setViewOffset(W, H, m.now - target, 0, W, H);
+    }
   };
 
   // Maus: Kamera folgt leicht

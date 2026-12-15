@@ -1,23 +1,24 @@
 /* Ruftakt – Service Worker: macht die Website offline nutzbar und installierbar.
-   Nach Änderungen an der Website VERSION erhöhen, damit alle Geräte die neuen Dateien laden. */
+   Der Name bleibt fest (die Cookie-Seite nennt ihn). CSS/JS tragen einen Inhalts-Stempel (?v=..., werkzeuge/generator/versionen.py);
+   ändert sich etwas, ändert sich diese Datei, und die neue Fassung leert den Speicher beim Installieren und füllt ihn neu. */
 const VERSION = 'nalvo-1';
 const PRECACHE = [
   "./",
   "ablauf/",
   "agb/",
   "app/",
-  "assets/config.js",
+  "assets/config.js?v=6d304b03",
   "assets/favicon.svg",
   "assets/fonts/archivo-latin-standard-normal.woff2",
   "assets/fonts/geist-mono-latin-wght-normal.woff2",
-  "assets/hero-gl.min.js",
-  "assets/home.min.css",
+  "assets/hero-gl.min.js?v=f1145801",
+  "assets/home.min.css?v=4b0bcfab",
   "assets/icon-192.png",
   "assets/logo.svg",
-  "assets/main.min.js",
-  "assets/motion.min.js",
-  "assets/pages.min.css",
-  "assets/style.min.css",
+  "assets/main.min.js?v=de4c796e",
+  "assets/motion.min.js?v=a95a7c00",
+  "assets/pages.min.css?v=1a167828",
+  "assets/style.min.css?v=7d45dcc6",
   "assets/vendor/ScrollTrigger.min.js",
   "assets/vendor/gsap.min.js",
   "assets/vendor/lenis.min.js",
@@ -32,7 +33,7 @@ const PRECACHE = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(VERSION).then((cache) => cache.addAll(PRECACHE)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.delete(VERSION).then(() => caches.open(VERSION)).then((cache) => cache.addAll(PRECACHE)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {

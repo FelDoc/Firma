@@ -87,12 +87,13 @@ def app_main(site, c, checks):
 
 
 SW = '''/* {brand} – Service Worker: macht die Website offline nutzbar und installierbar.
-   Nach Änderungen an der Website VERSION erhöhen, damit alle Geräte die neuen Dateien laden. */
+   Der Name bleibt fest (die Cookie-Seite nennt ihn). CSS/JS tragen einen Inhalts-Stempel (?v=..., werkzeuge/generator/versionen.py);
+   ändert sich etwas, ändert sich diese Datei, und die neue Fassung leert den Speicher beim Installieren und füllt ihn neu. */
 const VERSION = '{brand_l}-1';
 const PRECACHE = {precache};
 
 self.addEventListener('install', (event) => {{
-  event.waitUntil(caches.open(VERSION).then((cache) => cache.addAll(PRECACHE)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.delete(VERSION).then(() => caches.open(VERSION)).then((cache) => cache.addAll(PRECACHE)).then(() => self.skipWaiting()));
 }});
 
 self.addEventListener('activate', (event) => {{

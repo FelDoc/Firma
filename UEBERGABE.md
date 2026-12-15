@@ -226,6 +226,9 @@ Vollständige Liste mit Begründungen: `RECHTLICHE-PRUEFLISTE.md` (Punkte 18/19)
     Ruftakt startet hell auch im Hero (Tagesfoto `hero-tag`, Abendfoto nur im Dunkelmodus). Tessaro: Bühne ändert sich beim Scrollen
     nicht mehr, Karten/Bilder fahren ohne Drehung ein (Schrift blieb sonst schief gerastert), Überschriften etwas weiter gesperrt
     (vorher bis −0,065 em, Buchstaben berührten sich).
+    Nachbesserung: Funnel Display hat sehr schmale Vorbreiten (runde Buchstaben ~0,03 em je Seite); Überschriften jetzt höchstens
+    −0,02 em, große Schriftstufe 7,9 vw (max. 144 px); die 3D-Steine richten sich am Ende der Überschrift aus und zoomen bei Bedarf heraus.
+    CSS/JS tragen einen Inhalts-Stempel (`?v=…`, `werkzeuge/generator/versionen.py`), der Service Worker leert seinen Speicher bei jeder neuen Fassung.
 
 ## 8. Stil- und Textregeln in Kürze
 

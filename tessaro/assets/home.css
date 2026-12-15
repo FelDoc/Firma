@@ -28,7 +28,7 @@
 .hs-toggle:hover { border-color: var(--text); }
 .hs-copy { position: relative; z-index: 1; padding-top: calc(var(--header-h) + 32px); padding-bottom: clamp(40px, 6vh, 72px); pointer-events: none; display: grid; gap: 22px; }
 .hs-copy > * { pointer-events: auto; }
-.mega { margin-bottom: .14em; font-size: var(--fs-mega); line-height: .86; letter-spacing: -.036em; font-weight: 560; max-width: 7.2em; }
+.mega { margin-bottom: .14em; font-size: var(--fs-mega); line-height: .86; letter-spacing: -.018em; font-weight: 560; max-width: 7.2em; }
 .hero-stage .lead { max-width: 30em; color: var(--text); }
 .hero-stage .btn-row { align-items: center; gap: 14px 28px; }
 .hero-stage .hero-facts { display: flex; flex-wrap: wrap; gap: 12px 48px; margin: 8px 0 0; padding-top: 20px; border-top: 1px solid var(--line-strong); max-width: 44em; }
@@ -68,11 +68,11 @@
 
 /* ---------- Stil-Wähler auf der dunklen Bühne ---------- */
 .stage-dark { background: var(--studio); color: var(--studio-ink); --text: var(--studio-ink); --muted: var(--studio-muted); --line: var(--studio-line); --line-strong: rgba(242, 242, 239, .28); --surface: var(--studio-2); --ground-2: var(--studio-2); --link: #8DA0FF; --link-hover: #B4C0FF; --focus: #8DA0FF; }
-.stage-dark .mega-2 { font-size: clamp(44px, 7vw, 120px); line-height: .9; letter-spacing: -.032em; }
+.stage-dark .mega-2 { font-size: clamp(44px, 7vw, 120px); line-height: .9; letter-spacing: -.016em; }
 
 /* ---------- Ablauf: Riesenziffern, die Steine legen sich ---------- */
 .process-section { background: var(--ground); }
-.process-section .num { font-family: var(--head); font-size: clamp(72px, 9vw, 148px); line-height: .8; letter-spacing: -.04em; font-weight: 500; color: var(--text); }
+.process-section .num { font-family: var(--head); font-size: clamp(72px, 9vw, 148px); line-height: .8; letter-spacing: -.02em; font-weight: 500; color: var(--text); }
 
 /* ---------- Pakete mit Modellfotos ---------- */
 .pk-section { background: var(--ground-2); }
@@ -83,13 +83,13 @@
 .pk picture, .pk img, .pk .img-missing { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .pk-body { display: grid; gap: 8px; padding: 22px 24px 26px; }
 .pk-name { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 17px; }
-.pk-price { font-family: var(--head); font-size: clamp(40px, 4vw, 60px); font-weight: 560; letter-spacing: -.022em; line-height: 1; }
+.pk-price { font-family: var(--head); font-size: clamp(40px, 4vw, 60px); font-weight: 560; letter-spacing: -.01em; line-height: 1; }
 .pk-note { color: var(--muted); font-size: 15px; }
 .pk a:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); color: var(--text); }
 .pk-care { display: grid; grid-template-columns: 1fr; gap: 6px 24px; align-items: center; margin-top: 16px; padding: 22px 24px; border-radius: var(--r3); background: var(--studio); color: var(--studio-ink); text-decoration: none; }
 .pk-care span:first-child { font-family: var(--head); font-size: 24px; font-weight: 560; letter-spacing: -.02em; }
 .pk-care span:nth-child(2) { color: var(--studio-muted); }
-.pk-care b { font-family: var(--head); font-size: 34px; font-weight: 560; letter-spacing: -.03em; }
+.pk-care b { font-family: var(--head); font-size: 34px; font-weight: 560; letter-spacing: -.015em; }
 .pk-care small { font: 400 14px var(--body); color: var(--studio-muted); letter-spacing: 0; }
 .pk-care:hover { color: #FFFFFF; }
 .pk-care:focus-visible { outline-color: var(--primary); }
