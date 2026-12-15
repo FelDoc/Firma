@@ -268,3 +268,15 @@ gleich, mit diesen Ausnahmen:
     Sprechtest-Kopf; 320, 390 und 1440 px, hell und dunkel) ist der schlechteste Wert 5,3 : 1; axe-core meldet auf allen Nalvo-Seiten keine Verstöße.
   - **Impressum, Bildnachweis**: „(Figma, Werkzeug „generate_image“)“ heißt jetzt „mit dem KI-Bildwerkzeug von Figma erzeugt“; der genaue
     Werkzeugname steht weiter in `BILDNACHWEIS.md`.
+
+## 23. Namens- und Domainwechsel (15.12.2026)
+
+- `nalvo.de` ist vergeben; die Website dort gehört der Firma „nalvo IT Solutions“ (IT-Branche). Neben der Domain besteht damit
+  ein Risiko der Verwechslung im geschäftlichen Verkehr (§§ 5, 15 MarkenG). Der Inhaber sucht einen neuen Namen; Vorschläge
+  mit Domainprüfung in `NAMENSVORSCHLAEGE.md`. Für den gewählten Namen bitte Punkt 19 Nr. 2 (Markenrecherche) vor dem Domainkauf.
+- `tessaro.de` ist vergeben (private Familien-Website). Vorgesehen ist eine andere Domain bei gleichem Namen (z. B. tessaro-studio.de).
+  Bitte prüfen, ob der Name „Tessaro“ als Unternehmenskennzeichen trotzdem unbedenklich ist.
+- Bei der Umstellung ändert `werkzeuge/marke-umbenennen.py` den Namen und die Domain auch in Impressum, Datenschutzerklärung,
+  AGB, Cookie-Hinweis und Barrierefreiheitserklärung (nur Name und Adressen, kein anderer Inhalt). Nach der Umstellung bitte
+  diese Seiten einmal gegenlesen. Die technischen Speicher-Einträge heißen weiter `nalvo-theme` und `nalvo-stats-off`;
+  die Datenschutzerklärung nennt sie unter diesen Namen und bleibt damit korrekt.

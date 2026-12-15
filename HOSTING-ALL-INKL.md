@@ -1,6 +1,13 @@
 # Nalvo und Tessaro bei ALL-INKL online stellen
 
-Stand: 11.12.2026. Beide Websites sind für **https://nalvo.de/** und **https://tessaro.de/** fertig eingestellt:
+Stand: 15.12.2026.
+
+> **Wichtig: Beide Wunschdomains sind vergeben** (DENIC-Abfrage 15.12.2026). `nalvo.de` gehört der Firma „nalvo IT Solutions“,
+> `tessaro.de` einer privaten Familien-Website. Vor allem anderen deshalb **Schritt 0**: neuen Namen bzw. neue Domain festlegen
+> (Vorschläge mit Prüfung: `NAMENSVORSCHLAEGE.md`) und mit `werkzeuge/marke-umbenennen.py` umstellen.
+> Alle Adressen unten heißen noch `nalvo.de`/`tessaro.de`; nach der Umstellung gelten sinngemäß die neuen.
+
+Beide Websites sind für **https://nalvo.de/** und **https://tessaro.de/** fertig eingestellt:
 canonical-Links, `og:url`, `og:image`, `sitemap.xml`, `robots.txt`, Hoster in der Datenschutzerklärung,
 Umleitung auf https und auf die Adresse ohne www (`.htaccess`), Domain in den Apps (`apps/*/app.config.json`).
 
@@ -9,6 +16,24 @@ Postfächer angelegt sind (Schritt 4).
 
 Die Menünamen im ALL-INKL-Kundenbereich (KAS) können sich ändern. Wenn etwas anders heißt, hilft die
 Suche im KAS oder der ALL-INKL-Support.
+
+## 0. Name und Domain festlegen
+
+1. Namen bzw. Domain aussuchen (`NAMENSVORSCHLAEGE.md`), vor der Bestellung eine Markenrecherche (DPMA/EUIPO, Klassen 9, 35, 38, 42)
+   machen lassen und die Domain sofort sichern (z. B. direkt bei ALL-INKL, Schritt 1).
+2. Im Projektordner erst die Vorschau, dann die Umstellung:
+
+```bash
+python3 werkzeuge/marke-umbenennen.py nalvo --name NEUERNAME --domain neuername.de
+```
+
+```bash
+python3 werkzeuge/marke-umbenennen.py nalvo --name NEUERNAME --domain neuername.de --ausfuehren
+```
+
+   Für Tessaro bei gleichem Namen nur die Domain, z. B. `python3 werkzeuge/marke-umbenennen.py tessaro --domain tessaro-studio.de --ausfuehren`.
+3. Danach og-image, PWA-Screenshots und App-Grafiken neu rendern (`werkzeuge/grafik/`), prüfen, committen.
+   Die geänderten Namen in Impressum, Datenschutz und AGB gehören zur anwaltlichen Prüfung.
 
 ## 1. Domains und Paket
 
@@ -27,7 +52,14 @@ Suche im KAS oder der ALL-INKL-Support.
 
 ## 2. Hochladen
 
-Am einfachsten mit den fertigen Paketen aus `upload/`:
+Am einfachsten mit den fertigen Paketen aus `upload/`. Sie entstehen mit
+
+```bash
+python3 werkzeuge/upload-bauen.py
+```
+
+(ohne lesbare CSS/JS-Quellen und ohne Testdaten, mit `.htaccess` und `stats/config.php`; das Skript warnt, solange Demo-Modus
+und private Kontaktadresse aktiv sind). Nach `live-schalten.py` die Pakete neu bauen.
 
 | Datei | Inhalt | Ziel auf dem Server |
 |---|---|---|
@@ -48,6 +80,20 @@ Die Auswertung steht unter `https://nalvo.de/stats/` bzw. `https://tessaro.de/st
 (mindestens 12 Zeichen) und die Datei neu hochladen.
 
 ## 3. Prüfen
+
+Automatisch (Umleitungen, alle Seiten und Dateien, gesperrte Dateien, Header, AVIF, Komprimierung):
+
+```bash
+python3 werkzeuge/live-pruefen.py https://nalvo.de/
+```
+
+```bash
+python3 werkzeuge/live-pruefen.py https://tessaro.de/
+```
+
+Am 15.12.2026 mit beiden Paketen in einem lokalen Apache 2.4 mit PHP 8.3 und https getestet: 221 bzw. 216 Prüfungen bestanden.
+
+Von Hand:
 
 - `http://www.nalvo.de/termin/` muss auf `https://nalvo.de/termin/` springen (ebenso bei Tessaro).
 - `https://nalvo.de/sitemap.xml` und `https://tessaro.de/sitemap.xml` öffnen sich.
@@ -90,5 +136,4 @@ Zurück in den Demo-Modus: `python3 werkzeuge/live-schalten.py --demo`.
 - **Datenschutzerklärungen**: Sie nennen Apple iCloud Mail als Postfach. Liegen die neuen Postfächer bei ALL-INKL
   (ohne Weiterleitung zu iCloud), diesen Satz anpassen lassen.
 - **Service Worker**: Nach jeder späteren Änderung an der Live-Website in `sw.js` die `VERSION` hochzählen.
-- **Domain ändern**: nur in `werkzeuge/generator/domain.py`, dann `python3 werkzeuge/generator/erzeugen.py`.
-  Zusätzlich `.htaccess`-Kommentar, `apps/*/app.config.json` und `werkzeuge/live-schalten.py` anpassen.
+- **Domain oder Name ändern**: `werkzeuge/marke-umbenennen.py` (Schritt 0) erledigt alle Stellen und erzeugt die Seiten neu.
