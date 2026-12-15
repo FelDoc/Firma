@@ -1,6 +1,6 @@
 # Übergabe: Nalvo und Tessaro (Websites, Web-Apps, Store-Apps)
 
-Stand: 13.12.2026. Dieses Dokument enthält alles, was ein neuer Chat zum Weiterarbeiten braucht.
+Stand: 15.12.2026 (Neugestaltung 2). Dieses Dokument enthält alles, was ein neuer Chat zum Weiterarbeiten braucht.
 Lies danach `werkzeuge/AUFTRAG-ORIGINAL.md` (verbindliche Regeln), `DESIGN.md` (Designsystem seit der Neugestaltung), `PROJEKT-BRIEF.md` (Fakten) und die LIESMICH-Dateien.
 
 ## 1. Kurzfassung
@@ -127,14 +127,14 @@ cd tessaro && php -d sendmail_path=$PWD/../werkzeuge/tests/fakesendmail.sh -S 12
 
 | Titel | Link | Slug | Version zuletzt |
 |---|---|---|---|
-| Nalvo – Website-Vorschau | https://claude.ai/artifact/45jZ8FDUp8v8wCkoiTbAwR | 18f49da6-4ff7-416f-8dfa-ccfe721e6428 | 1797204644-fe77 |
-| Tessaro – Website-Vorschau | https://claude.ai/artifact/GRNV3HogNP7onj6iSLyMrm | 7ce02b86-6949-42fd-a124-2a1b9b92d866 | 1797204662-e0f7 |
-| App-Vorschau: Nalvo und Tessaro | https://claude.ai/artifact/QRnDXsam2X4Rbp4xtWhK1q | bdb7e7b1-b3d1-4a9c-916b-9558bacd1ee8 | 1797204734-be84 |
+| Nalvo – Website-Vorschau | https://claude.ai/artifact/45jZ8FDUp8v8wCkoiTbAwR | 18f49da6-4ff7-416f-8dfa-ccfe721e6428 | 1797366683-6cec |
+| Tessaro – Website-Vorschau | https://claude.ai/artifact/GRNV3HogNP7onj6iSLyMrm | 7ce02b86-6949-42fd-a124-2a1b9b92d866 | 1797366730-0d15 |
+| App-Vorschau: Nalvo und Tessaro | https://claude.ai/artifact/QRnDXsam2X4Rbp4xtWhK1q | bdb7e7b1-b3d1-4a9c-916b-9558bacd1ee8 | 1797366826-7614 |
 
 Aktualisieren:
 1. `python3 werkzeuge/vorschau-bauen.py` (für die App-Vorschau vorher in beiden App-Ordnern `npm run build:vorschau`).
 2. Aktuelle Version mit `get_artifact` holen.
-3. Geänderte Dateien mit `publish_files` (slug, base_version) hochladen: `vorschau/nalvo/*` bzw. `vorschau/tessaro/*` bzw. `vorschau-app/*`.
+3. Geänderte Dateien mit `publish_files` (slug, base_version) hochladen: `vorschau/nalvo/*` bzw. `vorschau/tessaro/*` bzw. `vorschau-app/*`. AVIF-Dateien lässt `vorschau-bauen.py` weg (claude.ai kann AVIF nicht prüfen), die Seiten nutzen dort WebP.
 
 In der Vorschau funktionieren PHP, Mailversand und Service Worker nicht; das ist bekannt und erwartet.
 
@@ -206,6 +206,19 @@ Vollständige Liste mit Begründungen: `RECHTLICHE-PRUEFLISTE.md` (Punkte 18/19)
 
 22. **Nächster Schritt vorbereitet** (15.12.2026): Auftrag für eine zweite, deutlich mutigere Neugestaltung mit Bildwelt, WebGL und Motion in `werkzeuge/PROMPT-NEUGESTALTUNG-2.md`, Startnachricht in `STARTNACHRICHT.txt`. Der Inhaber hat die gestalterischen Vorgaben dafür aufgehoben; rechtliche und inhaltliche Regeln gelten weiter.
 
+23. **Neugestaltung 2** (15.12.2026, Auftrag `werkzeuge/PROMPT-NEUGESTALTUNG-2.md`). Details: `DESIGN.md`, `RECHERCHE-2.md`, `WERKZEUGE.md`, `BILDNACHWEIS.md`, `audits/`.
+    - Phase B: je Marke drei Welten als Bildentwürfe (Figma, `entwuerfe/`); gewählt Nalvo A+B „Abendbüro mit Exposé“, Tessaro A+C „Modellbau auf der Studio-Bühne“.
+    - Bildwelt: 41 KI-generierte Fotos (Figma generate_image), AVIF/WebP in mehreren Breiten unter `*/assets/img/`, Quellen und Prompts in `werkzeuge/bilder-quelle/`. Einbinden über `pic()` aus `werkzeuge/generator/bilder.py`.
+    - Nalvo: Archivo + Geist Mono; Hero-Foto mit WebGL-Klingeln (`assets/hero-gl.js`), angeheftete Erzählung „Ein Anruf, vom Klingeln bis zur Notiz“ (drei Zustände, Gesprächsdemo in Stufe 2), Leistungen als Exposé-Datenblatt, Ablauf als Grundriss, Abend-Bänder; Unterseiten mit Seitenkopf `.sh` (day/calm/night), Datenblatt `.ds`, `pages.css`.
+    - Tessaro: Funnel Display + Funnel Sans; 3D-Bühne `assets/stage.js` (three.js, Quelle `werkzeuge/stage/stage-src.js`, bauen mit `NODE_MODULES=… sh werkzeuge/stage/build.sh`) ersetzt Partikel-Logo und Intro (`particles.js` und `tessaro-intro` entfallen); Riesenwörter, dunkle Studio-Bühnen, Pakete mit Modellfotos; `pages.css`.
+    - Bewegung: `motion.js` lädt Lenis und GSAP/ScrollTrigger (`assets/vendor/`) nur auf Seiten mit Animation und nie bei reduzierter Bewegung; Seitenwechsel mit View Transitions. WebGL läuft nur mit Grafikbeschleunigung (Software-Renderer und Datensparmodus bekommen das Foto), pausiert außerhalb des Sichtfelds, bricht auf langsamen Geräten ab; `?gl=1` erzwingt die Szene für Test-Screenshots.
+    - Hell ist Standard, Dunkel nur nach eigener Wahl über den Schalter (Wunsch des Inhabers).
+    - Audits (Design/UX, Barrierefreiheit, Performance, Code) umgesetzt; axe-core ohne Verstöße auf allen Seiten, Lighthouse mobil 95–100, Desktop 100, A11y/Best Practices/SEO 100.
+    - Rechtsseiten: nur die in `RECHTLICHE-PRUEFLISTE.md` (Punkte 20–22 ff.) genannten Änderungen (Schriften, Bilder, Bibliotheken, GitHub-Pages-Absatz, Intro-Eintrag entfernt, Präzisierung Barrierefreiheit).
+    - Vorab-Version öffentlich über GitHub Pages: https://feldoc.github.io/Firma/nalvo/ und https://feldoc.github.io/Firma/tessaro/ (noindex, Demo-Modus, Formular sendet nicht). Repository https://github.com/FelDoc/Firma (öffentlich), Workflow `.github/workflows/pages.yml`, Skript `werkzeuge/pages-bauen.py`. Jeder Push auf `main` veröffentlicht neu.
+    - Figma: Datei „Nalvo & Tessaro – Neugestaltung“ mit Entwürfen, Variablen (Hell; Dunkelwerte als Gruppe, weil der Tarif nur einen Modus erlaubt), Textstilen und Komponenten.
+
+
 ## 8. Stil- und Textregeln in Kürze
 
 Tessaro spricht in Ich-Form (Felix), Nalvo in Wir-Form; Rechtstexte beider Seiten in Wir-Form. Keine Kicker-Zeilen über Überschriften. Keine Aussagen wie „rechtssicher“ oder „beliebt“ ohne Beleg. Sie-Form, keine Ausrufezeichen, keine Werbefloskeln („nahtlos“, „revolutionär“, „next level“ u. ä.), nichts erfinden (keine Kunden, Bewertungen, Zahlen, Preise außer den genannten). Beispieldaten in Vorschauen tragen den Hinweis „Beispiel mit Musterdaten“; Musterfirma „Muster Immobilien“. Schriften nur lokal, keine externen Skripte. Tap-Ziele mindestens 44 px, Kontrast mindestens 4,5:1, sichtbarer Fokus, Skip-Link. Kein seitliches Scrollen bis 320 px. Bewegung nur dezent und aus bei `prefers-reduced-motion`.
@@ -222,4 +235,3 @@ Tessaro spricht in Ich-Form (Felix), Nalvo in Wir-Form; Rechtstexte beider Seite
 - **Vorschauen**: Nur geänderte Dateien hochladen (`publish_files` mit aktueller `base_version`, vorher `get_artifact`/`list_files`). Die App-Vorschau nutzt verkleinerte Store-JPEGs aus `werkzeuge/app-vorschau/img/`.
 - **ZIPs**: Upload-Pakete `cd <site> && zip -qr -X ../upload/<site>-upload.zip . -x LIESMICH.md`; Übergabe-ZIP vom Ordner über `projekt/` aus, ohne `vorschau*`, `node_modules`, `__pycache__`, `upload/*`. Die ZIPs enthalten die Statistik-Passwörter.
 - **Design-Skill**: Für Design-Arbeit war der Skill „impeccable“ geladen (Kontext-Skript mit `sh` aufrufen; Telemetrie wurde abgeschaltet). Kicker/Eyebrows über Überschriften sind auf beiden Seiten bewusst entfernt.
-
