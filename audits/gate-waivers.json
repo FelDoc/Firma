@@ -1,0 +1,7 @@
+[
+  {"check": "placeholder", "target": "Beispiel mit Musterdaten", "reason": "Pflichthinweis laut Brief und § 5 UWG: Beispielansichten mit erfundenen Daten müssen sichtbar als Muster gekennzeichnet sein."},
+  {"check": "phone-number", "target": "+49 160 5006190", "reason": "Pflichtangabe nach § 5 DDG (Impressum/Kontakt); die echte Telefonnummer des Inhabers, kein Platzhalter."},
+  {"check": "street-number", "target": "Haidstraße 5", "reason": "Echte ladungsfähige Anschrift des Inhabers in den strukturierten Daten, identisch mit dem Impressum."},
+  {"check": "postcode", "target": "63856", "reason": "Echte Postleitzahl des Inhabers (Bessenbach), identisch mit dem Impressum."},
+  {"check": "menu-toggle", "target": "theme-toggle", "reason": "Der Knopf ist der Hell/Dunkel-Schalter mit aria-pressed, kein Menüknopf; der echte Menüknopf hat aria-expanded."}
+]

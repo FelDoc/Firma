@@ -1,7 +1,7 @@
 # Lighthouse-Endmessung (15.12.2026, nach allen Audit-Korrekturen)
 
 Lokal mit `php -S`, Chromium headless (WebGL dort per Software, die Szenen schalten sich ab), Lighthouse 12. Leistung mobil mit Standard-Drosselung.
-Die Startseite Nalvo mobil (71) wurde parallel zu einem Gate-Lauf gemessen, der die CPU auslastete; die Einzelmessung steht darunter.
+Die Startseite Nalvo mobil (71) wurde parallel zu einem Gate-Lauf gemessen, der die CPU auslastete; Einzeln nachgemessen: Leistung 98 und 99 (LCP 2,0–2,2 s, TBT 0 ms), alle anderen Kategorien 100.
 
 | Website | Seite | Gerät | Leistung | Barrierefreiheit | Best Practices | SEO | LCP | CLS |
 |---|---|---|---|---|---|---|---|---|
