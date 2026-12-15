@@ -1,0 +1,200 @@
+/* Nalvo – Startseite, Welt „Abendbüro mit Exposé“ (DESIGN.md, Abschnitt Nalvo)
+   Aufbau: Kopf über dem Hero · Hero (Bildplatte + WebGL) · Erzählung (angeheftet) · Exposé (Leistungen) ·
+   Postfach · Grundriss (Ablauf) · Rechtsband am Abend · Fragen · Abschluss am Abend */
+
+/* ---------- Kopfzeile über dem dunklen Hero ---------- */
+.home .site-header { position: fixed; inset: 0 0 auto; background: transparent; color: var(--night-ink); transition: background-color var(--t-ui), border-color var(--t-ui), color var(--t-ui), backdrop-filter var(--t-ui); }
+.home .site-header:not(.scrolled) .brand, .home .site-header:not(.scrolled) .nav a, .home .site-header:not(.scrolled) .icon-btn { color: var(--night-ink); }
+.home .site-header:not(.scrolled) .icon-btn { border-color: var(--night-line); }
+.home .site-header:not(.scrolled) .icon-btn:hover { background: rgba(238, 241, 244, .08); }
+.home .site-header:not(.scrolled) .brand svg { box-shadow: 0 0 0 1px rgba(238, 241, 244, .22); border-radius: 8px; }
+.home .site-header:not(.scrolled) :focus-visible { outline-color: var(--lamp); }
+.home .site-header.scrolled { background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); }
+.home main { padding-top: 0; }
+
+/* ---------- Hero: Schaufenster zur blauen Stunde ---------- */
+.hero-night { position: relative; isolation: isolate; min-height: max(640px, 100svh); display: grid; align-content: end; color: var(--night-ink); background: var(--night); overflow: hidden; }
+.hn-media { position: absolute; inset: 0; z-index: -1; }
+.hn-media picture, .hn-media img, .hn-gl { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hn-media img { object-fit: cover; object-position: 62% 50%; }
+.hn-gl { pointer-events: none; opacity: 0; transition: opacity 1.2s var(--ease-out); }
+.hn-gl.is-on { opacity: 1; }
+/* Lesbarkeit: Nacht von links und unten, das Fenster bleibt frei */
+.hn-media::after { content: ""; position: absolute; inset: 0; background:
+  linear-gradient(90deg, rgba(10, 26, 43, .92) 0%, rgba(10, 26, 43, .72) 34%, rgba(10, 26, 43, .1) 62%, rgba(10, 26, 43, 0) 80%),
+  linear-gradient(0deg, rgba(10, 26, 43, .85) 0%, rgba(10, 26, 43, 0) 38%); }
+.hn-content { position: relative; padding-top: calc(var(--header-h) + 40px); padding-bottom: clamp(88px, 12vh, 140px); display: grid; gap: 24px; }
+.hero-night h1 { font-size: var(--fs-display); line-height: .92; letter-spacing: -.035em; font-weight: 660; font-stretch: 72%; max-width: 9.5em; color: #FFFFFF; text-wrap: wrap; }
+.hero-night .lead { color: var(--night-ink); opacity: .9; max-width: 31em; }
+.hero-night .btn-row { align-items: center; gap: 14px 28px; margin-top: 8px; }
+.hero-night .text-link { color: var(--night-ink); }
+.hero-night .text-link:hover { color: #FFFFFF; }
+.hero-night :focus-visible { outline-color: var(--lamp); }
+.hero-night .hero-facts { border-top-color: var(--night-line); color: var(--night-muted); max-width: 40em; padding-top: 16px; margin-top: 8px; }
+.hn-scroll { position: absolute; right: var(--gutter); bottom: 28px; display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-family: var(--mono); font-size: var(--fs-micro); color: var(--night-muted); text-decoration: none; }
+.hn-scroll svg { width: 16px; height: 16px; transform: rotate(90deg); }
+.hn-scroll:hover { color: #FFFFFF; }
+@media (max-width: 720px) {
+  .hero-night { min-height: 100svh; }
+  .hn-media img { object-position: 50% 30%; }
+  .hn-media::after { background: linear-gradient(0deg, rgba(10, 26, 43, .97) 0%, rgba(10, 26, 43, .88) 44%, rgba(10, 26, 43, .2) 70%, rgba(10, 26, 43, 0) 100%); }
+  .hn-content { padding-bottom: 72px; gap: 18px; }
+  .hn-scroll { display: none; }
+  .hero-night .btn-row .btn { width: 100%; }
+}
+@media (max-width: 380px) { .hero-night h1 { font-size: 40px; } }
+
+/* ---------- Erzählung: ein Anruf über drei Bildschirme ---------- */
+.story { padding: var(--section) 0; background: var(--paper); }
+.story-grid { display: grid; gap: 40px; }
+.story-text h2 { font-size: var(--fs-h2); max-width: 11em; }
+.story-steps { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 28px; }
+.story-steps li { position: relative; padding: 24px 0 0 28px; border-top: 1px solid var(--line); }
+.story-steps li::before { content: ""; position: absolute; left: 0; top: 33px; width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); transition: background-color var(--t-ui), box-shadow var(--t-ui); }
+.story-steps li.is-active::before { background: var(--signal); box-shadow: 0 0 0 6px var(--signal-soft); }
+.story-time { font-family: var(--mono); font-size: var(--fs-micro); color: var(--muted); }
+.story-steps h3 { margin: 6px 0 10px; font-size: clamp(24px, 2.2vw, 32px); }
+.story-steps p { color: var(--muted); max-width: 30em; }
+
+.story-stage { position: relative; min-height: 520px; border-radius: var(--r3); background: var(--night); color: var(--night-ink); overflow: hidden; box-shadow: var(--shadow-2); }
+.story-stage::before { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 80% at 80% 0%, rgba(242, 195, 139, .14), transparent 60%); pointer-events: none; }
+.story-stage > * { transition: opacity .6s var(--ease-out), transform .8s var(--ease-out), visibility 0s linear .8s; }
+.st-ring, .story-stage .protocol, .st-note { position: absolute; inset: 24px; visibility: hidden; opacity: 0; transform: translateY(18px); }
+.story-stage[data-stage="1"] .st-ring, .story-stage[data-stage="2"] .protocol, .story-stage[data-stage="3"] .st-note { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+/* Schritt 1: der Anruf klingelt */
+.st-ring { display: grid; place-content: center; justify-items: center; text-align: center; gap: 6px; }
+.st-pulse { position: relative; width: 84px; height: 84px; border-radius: 50%; background: var(--signal); margin-bottom: 22px; }
+.st-pulse::before, .st-pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--signal); animation: ring 2.2s var(--ease-out) infinite; }
+.st-pulse::after { animation-delay: .7s; }
+@keyframes ring { from { transform: scale(1); opacity: .8; } to { transform: scale(2.6); opacity: 0; } }
+.st-label, .st-sub, .st-take { font-family: var(--mono); font-size: var(--fs-micro); color: var(--night-muted); }
+.st-ring b { font-size: clamp(30px, 3vw, 44px); font-weight: 640; font-stretch: 78%; letter-spacing: -.02em; color: #FFFFFF; }
+.st-take { margin-top: 16px; padding: 8px 14px; border: 1px solid var(--night-line); border-radius: var(--pill); color: var(--signal); }
+/* Schritt 2: das Gespräch (Protokoll aus style.css, hier ohne Rahmenabstand) */
+.story-stage .protocol { margin: 0; overflow: auto; }
+/* Schritt 3: die Notiz als Exposé-Datenblatt */
+.st-note { background: #FBFBF8; color: #0F2A44; border-radius: var(--r2); padding: clamp(22px, 3vw, 36px); display: grid; align-content: start; gap: 20px; background-image: linear-gradient(rgba(15, 42, 68, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(15, 42, 68, .05) 1px, transparent 1px); background-size: 24px 24px; }
+.sn-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: baseline; border-bottom: 2px solid #0F2A44; padding-bottom: 12px; }
+.sn-head span:first-child { font-size: clamp(26px, 2.6vw, 36px); font-weight: 660; font-stretch: 78%; letter-spacing: -.02em; }
+.sn-tag { font-family: var(--mono); font-size: 12px; color: #4A5B6C; }
+.sn-data { margin: 0; display: grid; }
+.sn-data div { display: grid; grid-template-columns: 9em 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(15, 42, 68, .14); }
+.sn-data dt { font-family: var(--mono); font-size: 12.5px; color: #4A5B6C; padding-top: 3px; }
+.sn-data dd { margin: 0; font-weight: 520; }
+.sn-hl dd { color: #0F766E; font-weight: 640; }
+@media (max-width: 520px) { .sn-data div { grid-template-columns: 1fr; gap: 2px; } }
+
+@media (min-width: 1024px) {
+  .story-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
+  .story-text { grid-column: 1 / span 5; }
+  .story-steps { gap: 0; margin-top: 48px; }
+  .story-steps li { min-height: 62vh; padding-top: 28px; }
+  .story-steps li:last-child { min-height: 48vh; }
+  .story-stage { grid-column: 7 / -1; position: sticky; top: calc(var(--header-h) + 32px); height: min(640px, calc(100vh - var(--header-h) - 64px)); min-height: 0; }
+}
+@media (max-width: 1023px) {
+  /* Ohne Anheften: jeder Schritt zeigt seine Ansicht direkt darunter */
+  .story-stage { min-height: 0; background: none; box-shadow: none; overflow: visible; display: grid; gap: 16px; }
+  .story-stage::before { display: none; }
+  .st-ring, .story-stage .protocol, .st-note { position: relative; inset: auto; visibility: visible; opacity: 1; transform: none; }
+  .st-ring { background: var(--night); border-radius: var(--r3); padding: 48px 20px; }
+}
+
+/* ---------- Exposé: Leistungen als Objektdaten ---------- */
+.expose { padding: var(--section) 0; background: var(--surface); }
+.xp-grid { display: grid; gap: 40px; }
+.xp-photo { margin: 0; position: relative; }
+.xp-photo picture, .xp-photo img, .xp-photo .img-missing { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; }
+.xp-photo figcaption { margin-top: 14px; font-family: var(--mono); font-size: var(--fs-micro); color: var(--muted); max-width: 32em; }
+.xp-body h2 { font-size: var(--fs-h2); max-width: 10em; }
+.xp-intro { margin-top: 18px; font-size: var(--fs-lead); color: var(--muted); }
+.xp-list { list-style: none; margin: 40px 0 28px; padding: 0; border-top: 2px solid var(--ink); }
+.xp-row { display: grid; grid-template-columns: 7.5em minmax(0, 1fr) 44px; gap: 6px 20px; padding: 22px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.xp-key { grid-row: 1 / span 2; font-family: var(--mono); font-size: 12.5px; color: var(--muted); padding-top: 7px; }
+.xp-row h3 { font-size: clamp(22px, 2vw, 28px); }
+.xp-row p { grid-column: 2; color: var(--muted); max-width: 34em; }
+.xp-go { grid-column: 3; grid-row: 1; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-strong); transition: background-color var(--t-ui), color var(--t-ui), transform var(--t-ui) var(--ease-out); }
+.xp-go svg { width: 18px; height: 18px; }
+.xp-row:hover { color: var(--ink); }
+.xp-row:hover .xp-go { background: var(--primary); border-color: var(--primary); color: var(--on-primary); transform: translateX(4px); }
+@media (min-width: 1024px) {
+  .xp-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
+  .xp-photo { grid-column: 1 / span 5; position: sticky; top: calc(var(--header-h) + 32px); }
+  .xp-body { grid-column: 7 / -1; }
+}
+@media (max-width: 560px) { .xp-row { grid-template-columns: minmax(0, 1fr) 44px; } .xp-key { grid-row: auto; grid-column: 1 / -1; padding: 0; } .xp-row p { grid-column: 1 / -1; } .xp-go { grid-row: 2; } }
+
+/* ---------- Grundriss: Ablauf in vier Räumen ---------- */
+.plan-section { padding: var(--section) 0; background: var(--paper); }
+.plan-head { display: grid; gap: 16px; margin-bottom: 48px; }
+.plan-head h2 { font-size: var(--fs-h2); }
+.plan-head p { color: var(--muted); font-size: var(--fs-lead); }
+.plan { position: relative; }
+.plan-svg { width: 100%; height: auto; overflow: visible; }
+.plan-walls path { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: square; }
+.plan-doors path, .plan-fixtures * { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+.plan-route { fill: none; stroke: var(--signal); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 10; }
+.plan-pins circle { fill: var(--paper); stroke: var(--signal); stroke-width: 3; }
+.plan-rooms { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 28px; counter-reset: room; }
+.room { display: grid; grid-template-columns: 44px 1fr; gap: 4px 16px; }
+.room-no { grid-row: 1 / span 2; width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--signal); display: grid; place-items: center; font-family: var(--mono); font-size: 14px; font-weight: 600; }
+.room h3 { font-size: clamp(21px, 1.8vw, 25px); }
+.room p { color: var(--muted); font-size: var(--fs-small); }
+@media (min-width: 1024px) {
+  .plan-head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; }
+  .plan-head h2 { grid-column: 1 / span 7; }
+  .plan-head p, .plan-head .text-link { grid-column: 9 / -1; }
+  .plan-head p { grid-row: 1; align-self: end; margin-bottom: 52px; }
+  .plan-head .text-link { grid-row: 1; align-self: end; }
+  /* Die Schritte liegen in den Räumen des Grundrisses */
+  .plan-rooms { position: absolute; inset: 1.7% 1.7% 2.5%; margin: 0; grid-template-columns: 240fr 170fr 170fr; grid-template-rows: 220fr 160fr; gap: 0; }
+  .room { padding: clamp(20px, 2.6vw, 40px); align-content: start; }
+  .room-1 { grid-column: 1; grid-row: 1; padding-top: 22%; }
+  .room-2 { grid-column: 2 / span 2; grid-row: 1; padding-left: 14%; padding-top: 18%; }
+  .room-3 { grid-column: 1 / span 2; grid-row: 2; padding-top: 7%; padding-right: 34%; }
+  .room-4 { grid-column: 3; grid-row: 2; padding-top: 7%; }
+  .room p { max-width: 22em; }
+}
+
+/* ---------- Rechtsband am Abend ---------- */
+.law-night { position: relative; isolation: isolate; background: var(--night); color: var(--night-ink); padding: var(--section) 0; overflow: hidden; }
+.ln-media { position: absolute; inset: 0 0 0 auto; width: min(46%, 720px); z-index: -1; }
+.ln-media picture, .ln-media img { width: 100%; height: 100%; object-fit: cover; }
+.ln-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--night) 0%, rgba(10, 26, 43, .55) 40%, rgba(10, 26, 43, .2) 100%); }
+.ln-grid { display: grid; gap: 40px; }
+.law-night h2 { font-size: var(--fs-h2); color: #FFFFFF; max-width: 12em; }
+.law-night .law-head p { margin-top: 18px; color: var(--night-muted); font-size: var(--fs-lead); max-width: 30em; }
+.law-night .law-list { margin: 0; display: grid; gap: 0; max-width: 46em; border-top: 1px solid var(--night-line); }
+.law-night .law-list div { padding: 24px 0; border-bottom: 1px solid var(--night-line); display: grid; gap: 8px; }
+.law-night .law-list dt { font-family: var(--sans); font-size: clamp(21px, 1.8vw, 26px); font-weight: 620; font-stretch: 86%; color: #FFFFFF; display: grid; gap: 6px; }
+.law-night .law-ref { font-family: var(--mono); font-size: 12.5px; font-weight: 400; color: var(--lamp); letter-spacing: .02em; }
+.law-night .law-list dd { margin: 0; color: var(--night-muted); max-width: 36em; }
+@media (min-width: 1024px) { .ln-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; } .law-head { grid-column: 1 / span 6; } .law-night .law-list { grid-column: 1 / span 7; } }
+@media (max-width: 1023px) { .ln-media { position: relative; inset: auto; width: auto; height: 260px; margin: calc(var(--section) * -1) 0 40px; } .ln-media::after { background: linear-gradient(0deg, var(--night), transparent 70%); } }
+
+/* ---------- Fragen ---------- */
+.faq-section { background: var(--paper); }
+.faq-img { display: block; margin-top: 32px; }
+.faq-img img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; }
+@media (max-width: 1023px) { .faq-img { display: none; } }
+
+/* ---------- Abschluss am Abend ---------- */
+.closing-night { position: relative; isolation: isolate; min-height: min(86vh, 820px); display: grid; align-content: end; background: var(--night); color: var(--night-ink); overflow: hidden; }
+.cn-media { position: absolute; inset: 0; z-index: -1; }
+.cn-media picture, .cn-media img { width: 100%; height: 100%; object-fit: cover; }
+.cn-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 26, 43, .95) 0%, rgba(10, 26, 43, .6) 45%, rgba(10, 26, 43, .25) 100%); }
+.cn-grid { display: grid; gap: 32px; padding-top: 160px; padding-bottom: clamp(64px, 9vw, 120px); }
+.closing-night h2 { font-size: var(--fs-display); line-height: .94; letter-spacing: -.034em; font-stretch: 72%; color: #FFFFFF; max-width: 8em; }
+.cn-side { display: grid; gap: 22px; justify-items: start; max-width: 30em; }
+.cn-side p { color: var(--night-ink); opacity: .9; }
+.closing-night .meta-list { color: var(--night-muted); }
+.closing-night :focus-visible { outline-color: var(--lamp); }
+@media (min-width: 1024px) { .cn-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; } .closing-night h2 { grid-column: 1 / span 7; } .cn-side { grid-column: 9 / -1; } }
+
+/* Fehlendes Bild: ruhige Fläche statt Lücke */
+.img-missing { background: linear-gradient(135deg, var(--paper-2), var(--surface)); min-height: 200px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .st-pulse::before, .st-pulse::after { animation: none; opacity: .4; transform: scale(1.6); }
+  .story-stage > * { transition: none; }
+}

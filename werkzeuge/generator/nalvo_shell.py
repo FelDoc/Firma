@@ -37,7 +37,46 @@ JSONLD = '''
 NAV = [('leistungen/', 'Leistungen', 'leistungen'), ('ablauf/', 'Ablauf', 'ablauf'), ('sprechtest/', 'Sprechtest', 'sprechtest'), ('#fragen', 'Fragen', 'fragen')]
 
 
-def page(slug, title, desc, main, active=None, extra_head='', extra_scripts=''):
+def pic(name, alt='', sizes='100vw', cls='', eager=False, mobile=None, mq='(max-width: 720px)'):
+    """<picture> aus assets/img/<name>-<breite>.avif/.webp. Feste Maße aus der größten Datei.
+    mobile: optional anderes Motiv (Hochformat) für schmale Bildschirme."""
+    import glob, re
+    imgdir = os.path.join(OUT, 'assets', 'img')
+    def sets(n):
+        out = {}
+        for ext in ('avif', 'webp'):
+            fs = []
+            for f in glob.glob(os.path.join(imgdir, n + '-*.' + ext)):
+                m = re.match(re.escape(n) + r'-(\d+)\.' + ext + '$', os.path.basename(f))
+                if m: fs.append((int(m.group(1)), os.path.basename(f)))
+            out[ext] = sorted(fs)
+        return out
+    def dims(n, s):
+        if not s['webp']: return (1600, 1000)
+        try:
+            from PIL import Image
+            with Image.open(os.path.join(imgdir, s['webp'][-1][1])) as im: return im.size
+        except Exception: return (1600, 1000)
+    s = sets(name)
+    if not s['webp']:
+        return f'<div class="img-missing {cls}" data-img="{name}" role="img" aria-label="{alt}"></div>' if alt else f'<div class="img-missing {cls}" data-img="{name}" aria-hidden="true"></div>'
+    w, h = dims(name, s)
+    srcset = lambda l: ', '.join(f'{{P}}assets/img/{f} {wd}w' for wd, f in l)
+    src = []
+    if mobile:
+        ms = sets(mobile)
+        if ms['webp']:
+            if ms['avif']: src.append(f'<source media="{mq}" type="image/avif" srcset="{srcset(ms["avif"])}" sizes="100vw">')
+            src.append(f'<source media="{mq}" type="image/webp" srcset="{srcset(ms["webp"])}" sizes="100vw">')
+    if s['avif']: src.append(f'<source type="image/avif" srcset="{srcset(s["avif"])}" sizes="{sizes}">')
+    src.append(f'<source type="image/webp" srcset="{srcset(s["webp"])}" sizes="{sizes}">')
+    mid = s['webp'][min(1, len(s['webp']) - 1)][1]
+    load = 'fetchpriority="high" loading="eager" decoding="async"' if eager else 'loading="lazy" decoding="async"'
+    alt_attr = alt.replace('"', '&quot;')
+    return f'<picture class="{cls}">' + ''.join(src) + f'<img src="{{P}}assets/img/{mid}" alt="{alt_attr}" width="{w}" height="{h}" {load}></picture>'
+
+
+def page(slug, title, desc, main, active=None, extra_head='', extra_scripts='', body_class=''):
     """slug: '' für Startseite, sonst Ordnername."""
     p = '' if slug == '' else '../'
     home = './' if slug == '' else '../'
@@ -50,6 +89,7 @@ def page(slug, title, desc, main, active=None, extra_head='', extra_scripts=''):
     mnav = '\n'.join(f'        <a href="{href(h)}">{t}</a>' for h, t, k in NAV)
     full_title = title if slug == '' else f'{title} · Nalvo'
     cur_cta = ' aria-current="page"' if slug == 'termin' else ''
+    body_attr = f' class="{body_class}"' if body_class else ''
     canonical = site_url('nalvo', slug)
     og_image = site_url('nalvo') + 'assets/og-image.png'
     html = f'''<!doctype html>
@@ -59,8 +99,8 @@ def page(slug, title, desc, main, active=None, extra_head='', extra_scripts=''):
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{full_title}</title>
   <meta name="description" content="{desc}">
-  <meta name="theme-color" content="#F4F5F1" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0B1A29" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F3F4F1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0A1A2B" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
   <meta property="og:site_name" content="Nalvo">
@@ -79,14 +119,17 @@ def page(slug, title, desc, main, active=None, extra_head='', extra_scripts=''):
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Nalvo">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="preload" href="{p}assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{p}assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{p}assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{p}assets/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js');(function(){{var t=null;try{{t=localStorage.getItem('nalvo-theme');}}catch(e){{}}if(!t){{var m=/(?:^|;)nalvo-theme=(dark|light)/.exec(window.name||'');if(m)t=m[1];}}if(t==='dark'||t==='light')document.documentElement.setAttribute('data-mode',t);}})();</script>
   <link rel="stylesheet" href="{p}assets/style.css">{extra_head}{JSONLD if slug == '' else ''}
   <script src="{p}assets/main.js" defer></script>
+  <script src="{p}assets/vendor/lenis.min.js" defer></script>
+  <script src="{p}assets/vendor/gsap.min.js" defer></script>
+  <script src="{p}assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="{p}assets/motion.js" defer></script>
 </head>
-<body>
+<body{body_attr}>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
   <header class="site-header">
     <div class="wrap header-inner">

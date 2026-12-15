@@ -1,21 +1,44 @@
-from nalvo_shell import I, page, CTA
+# Nalvo-Startseite, Welt „Abendbüro mit Exposé“ (siehe DESIGN.md)
+from nalvo_shell import I, page, CTA, pic
 
 LOGO_SMALL = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0F2A44"/><path d="M10 34 L21 24 L32 34 V47 H10 Z" fill="#14B8A6"/><path d="M38.5 26.6 A7 7 0 0 1 38.5 37.4" fill="none" stroke="#FFF" stroke-width="5" stroke-linecap="round"/><path d="M43 21.3 A14 14 0 0 1 43 42.7" fill="none" stroke="#FFF" stroke-width="5" stroke-linecap="round" opacity=".7"/></svg>'
 
-# Drei Schallbögen aus dem Logo, als ruhiges Zeichen im Abschluss
-WAVES = '<svg class="closing-waves" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 22.6 A13 13 0 0 1 20 41.4" /><path d="M30 14.3 A24 24 0 0 1 30 49.7" /><path d="M40 6 A35 35 0 0 1 40 58" /></svg>'
+# Grundriss als Linienzeichnung (viewBox 600 × 400). Räume: 1 links oben, 2 rechts oben, 3 links unten, 4 rechts unten.
+PLAN = '''<svg class="plan-svg" viewBox="0 0 600 400" aria-hidden="true" focusable="false">
+  <g class="plan-walls">
+    <path d="M10 10 H590 V390 H10 Z"/>
+    <path d="M250 10 V120 M250 168 V230"/>
+    <path d="M10 230 H300 M348 230 H590"/>
+    <path d="M420 230 V300 M420 348 V390"/>
+  </g>
+  <g class="plan-doors">
+    <path d="M250 120 A48 48 0 0 1 298 168"/>
+    <path d="M300 230 A48 48 0 0 0 348 278"/>
+    <path d="M420 300 A48 48 0 0 0 372 348"/>
+  </g>
+  <g class="plan-fixtures">
+    <rect x="470" y="150" width="90" height="50" rx="3"/>
+    <circle cx="150" cy="345" r="24"/>
+    <rect x="450" y="350" width="110" height="30" rx="3"/>
+  </g>
+  <path class="plan-route" d="M60 196 C 150 196, 220 170, 262 148 S 320 178, 326 200 S 322 300, 340 340 S 400 330, 430 330 S 490 360, 505 365"/>
+  <g class="plan-pins">
+    <circle cx="60" cy="196" r="7"/><circle cx="326" cy="200" r="7"/><circle cx="340" cy="340" r="7"/><circle cx="505" cy="365" r="7"/>
+  </g>
+</svg>'''
 
-CLOSING = '''    <section class="closing" aria-labelledby="closing-title">
-      <div class="wrap closing-grid">
-        <h2 id="closing-title">Sprechen wir über Ihre <span class="nowrap">Anrufe.''' + WAVES + '''</span></h2>
-        <div class="closing-side">
+CLOSING = f'''    <section class="closing-night" aria-labelledby="closing-title">
+      <div class="cn-media">{pic('strasse-abend', '', '100vw', 'cn-img', mobile='hero-abend-hoch')}</div>
+      <div class="wrap cn-grid">
+        <h2 id="closing-title">Sprechen wir über Ihre Anrufe.</h2>
+        <div class="cn-side">
           <p>Im Beratungstermin klären wir, welche Anrufe Nalvo übernehmen soll und wie es in die Abläufe Ihres Büros passt. Kostenlos und unverbindlich.</p>
           <ul class="meta-list">
             <li>45 Minuten</li>
             <li>Per Telefon oder Video</li>
             <li>Mit Felix Docter</li>
           </ul>
-          <a class="btn btn-lg" href="{P}termin/">''' + CTA + ' ' + I['arrow'] + '''</a>
+          <a class="btn btn-lg" href="{{P}}termin/">{CTA} {I['arrow']}</a>
         </div>
       </div>
     </section>'''
@@ -30,58 +53,45 @@ calls = [
 ]
 call_items = '\n'.join(f'''                  <li class="pr-call{' is-live' if s == 'live' else ''}{' is-urgent' if s == 'urgent' else ''}"><time>{t}</time><span><b>{n}</b><small>{d}</small></span></li>''' for t, n, d, s in calls)
 
-# Leistungen als Verzeichnis: Titel, Satz, kleiner Ausschnitt der Oberfläche
+# Leistungen als Objektdaten eines Exposés
 SERVICES = [
-    ('telefonie', 'Anrufe annehmen',
-     'Nalvo meldet sich mit Ihrem Firmennamen, sagt offen, dass ein KI-Assistent spricht, und erfasst Name, Objekt und Rückrufnummer.',
-     f'''<div class="mini">
-                <div class="mini-row"><span class="mini-icon ring">{I['phone']}</span><span><b>Eingehender Anruf</b><small>Nalvo nimmt an</small></span><span class="tag teal">00:04</span></div>
-                <div class="field-line"><span>Name</span>Thomas Keller</div>
-                <div class="field-line"><span>Objekt</span>Einfamilienhaus, Waldweg</div>
-                <div class="field-line"><span>Rückruf</span>Heute ab 18 Uhr</div>
-              </div>'''),
-    ('e-mail', 'E-Mails sortieren',
-     'Eingehende Mails bekommen ein Thema und einen Antwortentwurf. Routinefälle beantwortet Nalvo automatisch, wenn Sie das freigegeben haben.',
-     '''<div class="mini">
-                <div class="inbox-row"><b>Exposé-Anfrage Gartenstraße</b><small>Antwort mit Exposé verschickt</small><span class="tag teal">Erledigt</span></div>
-                <div class="inbox-row"><b>Frage zur Nebenkostenabrechnung</b><small>Antwortentwurf liegt bereit</small><span class="tag warn">Freigabe</span></div>
-                <div class="inbox-row"><b>Besichtigung verschieben</b><small>Neuer Termin vorgeschlagen</small><span class="tag">Termin</span></div>
-              </div>'''),
-    ('telefonie', 'Dringendes durchstellen',
-     'Was nicht warten kann, verbindet Nalvo direkt mit einem Mitarbeiter. Welche Anliegen als dringend gelten, legen wir bei der Einrichtung gemeinsam mit Ihnen fest.',
-     f'''<div class="mini">
-                <div class="mini-row"><span class="mini-icon">{I['phone']}</span><span><b>Miriam Sommer</b><small>Wasserschaden im Mietobjekt</small></span><span class="tag warn">Dringend</span></div>
-                <div class="mini-row"><span class="mini-icon navy">{I['forward']}</span><span><b>Wird durchgestellt</b><small>an Ihr Mobiltelefon</small></span></div>
-              </div>'''),
-    ('crm', 'Notizen ins CRM',
-     'Gesprächsnotizen, Kontakte und Termine landen in Ihrem Kundenverwaltungssystem. Der erste Anschluss ist für onOffice enterprise geplant.',
-     f'''<div class="mini">
-                <div class="crm-head"><span class="mini-icon">{I['note']}</span>Gesprächsnotiz<span class="tag">CRM</span></div>
-                <div class="field-line"><span>Kontakt</span>Anna Berger</div>
-                <div class="field-line"><span>Anliegen</span>Besichtigung, 3-Zimmer-Wohnung</div>
-                <div class="field-line"><span>Termin</span>Donnerstag, 17:30 Uhr</div>
-              </div>'''),
+    ('telefonie', 'Telefon', 'Anrufe annehmen',
+     'Nalvo meldet sich mit Ihrem Firmennamen, sagt offen, dass ein KI-Assistent spricht, und erfasst Name, Objekt und Rückrufnummer.'),
+    ('e-mail', 'Postfach', 'E-Mails sortieren',
+     'Eingehende Mails bekommen ein Thema und einen Antwortentwurf. Routinefälle beantwortet Nalvo automatisch, wenn Sie das freigegeben haben.'),
+    ('telefonie', 'Regeln', 'Dringendes durchstellen',
+     'Was nicht warten kann, verbindet Nalvo direkt mit einem Mitarbeiter. Welche Anliegen als dringend gelten, legen wir bei der Einrichtung gemeinsam mit Ihnen fest.'),
+    ('crm', 'System', 'Notizen ins CRM',
+     'Gesprächsnotizen, Kontakte und Termine landen in Ihrem Kundenverwaltungssystem. Der erste Anschluss ist für onOffice enterprise geplant.'),
 ]
-service_rows = '\n'.join(f'''          <li>
-            <a class="svc" href="leistungen/#{a}">
-              <h3>{t}</h3>
-              <p>{d}</p>
-              <span class="svc-more" aria-hidden="true">{I['arrow']}</span>
-              <div class="svc-visual" aria-hidden="true">
-              {v}
-              </div>
-            </a>
-          </li>''' for a, t, d, v in SERVICES)
+service_rows = '\n'.join(f'''            <li>
+              <a class="xp-row" href="leistungen/#{a}">
+                <span class="xp-key">{k}</span>
+                <h3>{t}</h3>
+                <p>{d}</p>
+                <span class="xp-go" aria-hidden="true">{I['arrow']}</span>
+              </a>
+            </li>''' for a, k, t, d in SERVICES)
 
-MAIN = f'''    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
+STEPS = [
+    ('Der Anruf kommt an', 'Nalvo meldet sich mit Ihrem Firmennamen und sagt offen, dass ein KI-Assistent spricht.'),
+    ('Das Anliegen wird erfasst', 'Name, Objekt oder Thema und Rückrufnummer werden festgehalten. Standardfragen beantwortet Nalvo direkt.'),
+    ('Termin, Nachricht oder Durchstellen', 'Ein Termin wird eingetragen, eine Nachricht hinterlegt oder der Anruf an Sie durchgestellt.'),
+    ('Die Notiz kommt bei Ihnen an', 'Die Notiz kommt per E-Mail an Sie, mit der geplanten CRM-Anbindung direkt ins System.'),
+]
+step_items = '\n'.join(f'''          <li class="room room-{i}"><span class="room-no">{i}</span><h3>{t}</h3><p>{d}</p></li>''' for i, (t, d) in enumerate(STEPS, 1))
+
+MAIN = f'''    <section class="hero-night" aria-labelledby="hero-title" data-hero>
+      <div class="hn-media">
+        {pic('hero-abend', 'Blick durch das beleuchtete Schaufenster eines Maklerbüros zur blauen Stunde, auf dem leeren Schreibtisch leuchtet ein Telefon.', '100vw', 'hn-img', eager=True, mobile='hero-abend-hoch')}
+        <canvas class="hn-gl" aria-hidden="true" data-gl></canvas>
+      </div>
+      <div class="wrap hn-content">
         <h1 id="hero-title" data-enter style="--e:1">KI-Telefonie für <span class="nowrap">Immobilienmakler</span></h1>
-        <div class="hero-side">
-          <p class="lead" data-enter style="--e:2">Nalvo nimmt Ihre Anrufe rund um die Uhr an, trägt Besichtigungen ein und sortiert Ihr Postfach, auch während Sie selbst bei einer Besichtigung sind.</p>
-          <div class="btn-row" data-enter style="--e:3">
-            <a class="btn" href="termin/">{CTA} {I['arrow']}</a>
-            <a class="text-link" href="sprechtest/"><span>Beispielsätze anhören</span>{I['arrow']}</a>
-          </div>
+        <p class="lead" data-enter style="--e:2">Nalvo nimmt Ihre Anrufe rund um die Uhr an, trägt Besichtigungen ein und sortiert Ihr Postfach, auch während Sie selbst bei einer Besichtigung sind.</p>
+        <div class="btn-row" data-enter style="--e:3">
+          <a class="btn btn-lg" href="termin/">{CTA} {I['arrow']}</a>
+          <a class="text-link" href="sprechtest/"><span>Beispielsätze anhören</span>{I['arrow']}</a>
         </div>
         <ul class="hero-facts" data-enter style="--e:4">
           <li>Meldet sich offen als KI-Assistent</li>
@@ -89,68 +99,110 @@ MAIN = f'''    <section class="hero" aria-labelledby="hero-title">
           <li>Ihre Rufnummer bleibt</li>
         </ul>
       </div>
+      <a class="hn-scroll" href="#anruf" data-enter style="--e:5"><span>Ein Anruf, vom Klingeln bis zur Notiz</span>{I['arrow']}</a>
+    </section>
 
-      <div class="wrap">
-        <div class="protocol" data-play data-enter style="--e:5" role="img" aria-label="Beispielansicht mit Musterdaten: links die Anrufe von heute, rechts ein laufendes Gespräch, in dem Nalvo einer Anruferin eine Besichtigung am Donnerstag um 17:30 Uhr vorschlägt.">
-          <div class="pr-head" aria-hidden="true">
-            <span class="pr-title">{LOGO_SMALL}Anrufe heute</span>
-            <span class="pr-note">Beispiel mit Musterdaten</span>
-            <span class="pr-live"><span class="live-dot"></span>Gespräch läuft <span class="timer" data-timer>00:00</span></span>
+    <section class="story" id="anruf" aria-labelledby="story-title" data-story>
+      <div class="wrap story-grid">
+        <div class="story-text">
+          <h2 id="story-title">Ein Anruf, vom Klingeln bis zur Notiz</h2>
+          <ol class="story-steps">
+            <li data-step="1">
+              <span class="story-time">16:42</span>
+              <h3>Es klingelt. Sie sind gerade in einer Besichtigung.</h3>
+              <p>Ihre Rufnummer bleibt. Über eine Rufumleitung bei Ihrem Telefonanbieter nimmt Nalvo den Anruf an, rund um die Uhr.</p>
+            </li>
+            <li data-step="2">
+              <span class="story-time">16:42</span>
+              <h3>Nalvo meldet sich mit Ihrem Firmennamen.</h3>
+              <p>Es sagt offen, dass ein KI-Assistent spricht, erfasst Name, Objekt und Rückrufnummer und beantwortet Standardfragen aus Ihrer Wissensbasis.</p>
+            </li>
+            <li data-step="3">
+              <span class="story-time">16:44</span>
+              <h3>Der Termin steht, die Notiz liegt bereit.</h3>
+              <p>Besichtigungen und Rückrufe landen direkt im Kalender, die Gesprächsnotiz kommt per E-Mail zu Ihnen. Dringendes stellt Nalvo nach Ihren Regeln sofort durch.</p>
+            </li>
+          </ol>
+        </div>
+        <div class="story-stage" data-stage="1" role="img" aria-label="Beispiel mit Musterdaten: Ein Anruf von Anna Berger kommt um 16:42 Uhr an, Nalvo schlägt im Gespräch eine Besichtigung am Donnerstag um 17:30 Uhr vor und legt danach eine Gesprächsnotiz mit dem eingetragenen Termin an.">
+          <div class="st-ring" aria-hidden="true">
+            <span class="st-pulse"></span>
+            <span class="st-label">Eingehender Anruf</span>
+            <b>Anna Berger</b>
+            <span class="st-sub">Mobil · 16:42</span>
+            <span class="st-take">Nalvo nimmt an</span>
           </div>
-          <div class="pr-body" aria-hidden="true">
-            <ol class="pr-calls">
+          <div class="protocol" data-play aria-hidden="true">
+            <div class="pr-head">
+              <span class="pr-title">{LOGO_SMALL}Anrufe heute</span>
+              <span class="pr-note">Beispiel mit Musterdaten</span>
+              <span class="pr-live"><span class="live-dot"></span>Gespräch läuft <span class="timer" data-timer>00:00</span></span>
+            </div>
+            <div class="pr-body">
+              <ol class="pr-calls">
 {call_items}
-            </ol>
-            <div class="pr-convo">
-              <div class="pr-caller"><b>Anna Berger</b><span>Mobil · Besichtigung</span></div>
-              <div class="pr-line ai step-in" style="--d:.4"><span class="who">Nalvo</span><p>Guten Tag, hier spricht der KI-Assistent von Muster Immobilien. Wie kann ich Ihnen helfen?</p></div>
-              <div class="pr-line step-in" style="--d:1.6"><span class="who">Anruferin</span><p>Ich interessiere mich für die 3-Zimmer-Wohnung in der Gartenstraße. Kann ich sie diese Woche noch ansehen?</p></div>
-              <div class="pr-sys step-in" style="--d:2.9">{I['search']}Nalvo prüft freie Besichtigungstermine</div>
-              <div class="pr-line ai step-in" style="--d:4"><span class="who">Nalvo</span><p>Gern. Am Donnerstag um 17:30 Uhr ist noch ein Termin frei. Passt Ihnen das?</p></div>
-              <div class="pr-line step-in" style="--d:5.3"><span class="who">Anruferin</span><p>Ja, Donnerstag um halb sechs passt gut.</p></div>
-              <div class="proposal step-in" style="--d:6.4">
-                <div class="cal"><span>Do</span><b>17:30</b></div>
-                <div class="proposal-text"><strong>Besichtigung, 3-Zimmer-Wohnung</strong><small>Anna Berger · Rückrufnummer erfasst</small></div>
-                <div class="proposal-actions"><span class="btn btn-sm">Termin eintragen</span><span class="btn btn-sm btn-quiet">Notiz ansehen</span></div>
+              </ol>
+              <div class="pr-convo">
+                <div class="pr-caller"><b>Anna Berger</b><span>Mobil · Besichtigung</span></div>
+                <div class="pr-line ai step-in" style="--d:.4"><span class="who">Nalvo</span><p>Guten Tag, hier spricht der KI-Assistent von Muster Immobilien. Wie kann ich Ihnen helfen?</p></div>
+                <div class="pr-line step-in" style="--d:1.6"><span class="who">Anruferin</span><p>Ich interessiere mich für die 3-Zimmer-Wohnung in der Gartenstraße. Kann ich sie diese Woche noch ansehen?</p></div>
+                <div class="pr-sys step-in" style="--d:2.9">{I['search']}Nalvo prüft freie Besichtigungstermine</div>
+                <div class="pr-line ai step-in" style="--d:4"><span class="who">Nalvo</span><p>Gern. Am Donnerstag um 17:30 Uhr ist noch ein Termin frei. Passt Ihnen das?</p></div>
+                <div class="pr-line step-in" style="--d:5.3"><span class="who">Anruferin</span><p>Ja, Donnerstag um halb sechs passt gut.</p></div>
               </div>
             </div>
           </div>
+          <div class="st-note" aria-hidden="true">
+            <div class="sn-head"><span>Gesprächsnotiz</span><span class="sn-tag">Beispiel mit Musterdaten</span></div>
+            <dl class="sn-data">
+              <div><dt>Kontakt</dt><dd>Anna Berger</dd></div>
+              <div><dt>Rückruf</dt><dd>Mobilnummer erfasst</dd></div>
+              <div><dt>Objekt</dt><dd>3-Zimmer-Wohnung, Gartenstraße</dd></div>
+              <div><dt>Anliegen</dt><dd>Besichtigung diese Woche</dd></div>
+              <div class="sn-hl"><dt>Termin</dt><dd>Donnerstag, 17:30 Uhr · eingetragen</dd></div>
+              <div><dt>Zugestellt</dt><dd>per E-Mail an Sie, 16:44</dd></div>
+            </dl>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="leistungen-title">
-      <div class="wrap">
-        <div class="sec-head">
+    <section class="expose" aria-labelledby="leistungen-title">
+      <div class="wrap xp-grid">
+        <figure class="xp-photo">
+          {pic('raum-wohnzimmer-altbau', 'Leeres Altbau-Wohnzimmer mit Fischgrätparkett und hohem Fenster im Nachmittagslicht.', '(min-width: 1024px) 50vw, 100vw', 'xp-img')}
+          <figcaption>Telefon und Postfach laufen weiter, während Sie im Termin sind.</figcaption>
+        </figure>
+        <div class="xp-body">
           <h2 id="leistungen-title">Was Nalvo in Ihrem Büro übernimmt</h2>
-          <p>Telefon und Postfach laufen weiter, während Sie im Termin sind. Sie bekommen fertige Notizen statt verpasster Anrufe.</p>
+          <p class="xp-intro">Sie bekommen fertige Notizen statt verpasster Anrufe.</p>
+          <ul class="xp-list">
+{service_rows}
+          </ul>
           <a class="text-link" href="leistungen/"><span>Alle Leistungen im Detail</span>{I['arrow']}</a>
         </div>
-        <ul class="svc-list">
-{service_rows}
-        </ul>
-        <p class="svc-note">Ausschnitte: Beispiel mit Musterdaten</p>
       </div>
     </section>
 
-    <section class="section alt" aria-labelledby="ablauf-title">
+    <section class="plan-section" aria-labelledby="ablauf-title">
       <div class="wrap">
-        <div class="sec-head">
+        <div class="plan-head">
           <h2 id="ablauf-title">Ein Anruf in vier Schritten</h2>
           <p>Vom Klingeln bis zur fertigen Notiz in Ihrem System.</p>
           <a class="text-link" href="ablauf/"><span>Ablauf im Detail</span>{I['arrow']}</a>
         </div>
-        <ol class="flow">
-          <li><span class="flow-no">1</span><h3>Der Anruf kommt an</h3><p>Nalvo meldet sich mit Ihrem Firmennamen und sagt offen, dass ein KI-Assistent spricht.</p></li>
-          <li><span class="flow-no">2</span><h3>Das Anliegen wird erfasst</h3><p>Name, Objekt oder Thema und Rückrufnummer werden festgehalten. Standardfragen beantwortet Nalvo direkt.</p></li>
-          <li><span class="flow-no">3</span><h3>Termin, Nachricht oder Durchstellen</h3><p>Ein Termin wird eingetragen, eine Nachricht hinterlegt oder der Anruf an Sie durchgestellt.</p></li>
-          <li><span class="flow-no">4</span><h3>Die Notiz kommt bei Ihnen an</h3><p>Die Notiz kommt per E-Mail an Sie, mit der geplanten CRM-Anbindung direkt ins System.</p></li>
-        </ol>
+        <div class="plan" data-plan>
+          {PLAN}
+          <ol class="plan-rooms">
+{step_items}
+          </ol>
+        </div>
       </div>
     </section>
 
-    <section class="section band" aria-labelledby="recht-title">
-      <div class="wrap law">
+    <section class="law-night" aria-labelledby="recht-title">
+      <div class="ln-media">{pic('buero-telefon-nah', '', '(min-width: 1024px) 45vw, 100vw', 'ln-img')}</div>
+      <div class="wrap ln-grid">
         <div class="law-head">
           <h2 id="recht-title">So setzt Nalvo die gesetzlichen Vorgaben um</h2>
           <p>Wer bei Ihnen anruft, weiß, mit wem er spricht. Die Daten Ihrer Anrufer verarbeiten wir nur in Ihrem Auftrag.</p>
@@ -163,11 +215,12 @@ MAIN = f'''    <section class="hero" aria-labelledby="hero-title">
       </div>
     </section>
 
-    <section class="section" id="fragen" aria-labelledby="fragen-title">
+    <section class="section faq-section" id="fragen" aria-labelledby="fragen-title">
       <div class="wrap faq-grid">
         <div class="faq-head">
           <h2 id="fragen-title">Häufige Fragen</h2>
           <p>Ihre Frage ist nicht dabei? Im Beratungstermin ist Zeit dafür.</p>
+          {pic('schluesselbrett', '', '(min-width: 1024px) 30vw, 100vw', 'faq-img')}
         </div>
         <dl class="faq">
           <div><dt>Merken Anrufer, dass sie mit einer KI sprechen?</dt><dd>Ja. Nalvo sagt zu Beginn jedes Gesprächs, dass ein KI-Assistent spricht. Das schreibt Art. 50 der EU-KI-Verordnung vor, deshalb lässt sich der Hinweis nicht abschalten.</dd></div>
@@ -183,10 +236,11 @@ MAIN = f'''    <section class="hero" aria-labelledby="hero-title">
 {CLOSING}'''
 
 from nalvo_mail import section as mail_section
-MAIN = MAIN.replace('    <section class="section alt" aria-labelledby="ablauf-title">',
-                    mail_section(LOGO_SMALL) + '\n\n    <section class="section alt" aria-labelledby="ablauf-title">', 1)
+MAIN = MAIN.replace('    <section class="plan-section"', mail_section(LOGO_SMALL) + '\n\n    <section class="plan-section"', 1)
 assert 'id="postfach"' in MAIN
 
 page('', 'Nalvo · KI-Telefonie für Immobilienmakler',
      'Nalvo nimmt Anrufe an, erfasst Name, Objekt und Rückrufnummer, trägt Besichtigungen ein und sortiert E-Mails. Für Immobilienmakler und Dienstleister mit viel Anrufaufkommen.',
-     MAIN)
+     MAIN, body_class='home',
+     extra_head='\n  <link rel="stylesheet" href="assets/home.css">',
+     extra_scripts='\n  <script src="assets/hero-gl.js" defer></script>')

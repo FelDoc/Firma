@@ -113,6 +113,11 @@
     };
     var app = document.querySelector('[data-play]');
     if (!app) return;
+    // In der angehefteten Erzählung (ab 1024 px) startet motion.js das Gespräch bei Schritt 2
+    if (!reduceMotion && app.closest('[data-story]') && window.matchMedia('(min-width: 1024px)').matches) {
+      window.nalvoPlay = function () { if (!app.classList.contains('play')) { app.classList.add('play'); runTimer(app); } };
+      return;
+    }
     if (reduceMotion || !('IntersectionObserver' in window)) { app.classList.add('play'); var tt = app.querySelector('[data-timer]'); if (tt) tt.textContent = '01:12'; return; }
     var io = new IntersectionObserver(function (en) {
       if (en[0].isIntersecting) { app.classList.add('play'); io.disconnect(); runTimer(app); }
