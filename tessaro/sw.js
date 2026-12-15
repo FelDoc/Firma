@@ -42,20 +42,24 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// Antworten mit "Cache-Control: no-store" nie im Speicher ablegen
+const cacheable = (res) => res.ok && !/no-store/i.test(res.headers.get('Cache-Control') || '');
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  // Buchung und Formular immer live, nie aus dem Speicher
-  if (url.pathname.includes('/api/') || url.pathname.endsWith('.php')) return;
+  // Buchung, Formular und Statistik immer live, nie aus dem Speicher
+  if (url.pathname.includes('/api/') || url.pathname.includes('/stats/') || url.pathname.endsWith('.php')) return;
 
   if (req.mode === 'navigate') {
     // Seiten: zuerst aus dem Netz (immer aktuell), ohne Verbindung aus dem Speicher
     event.respondWith(
       fetch(req)
         .then((res) => {
-          if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); }
+          // Nur speichern, was gespeichert werden darf; Seiten ohne Suchparameter ablegen, damit der Speicher nicht wächst
+          if (cacheable(res)) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(url.origin + url.pathname, copy)); }
           return res;
         })
         // Ohne Verbindung: gespeicherte Seite; sonst Weiterleitung zur Startseite (nicht deren HTML unter fremder Adresse,
@@ -69,7 +73,7 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.match(req).then((hit) => {
       const net = fetch(req).then((res) => {
-        if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); }
+        if (cacheable(res)) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); }
         return res;
       }).catch(() => hit);
       return hit || net;

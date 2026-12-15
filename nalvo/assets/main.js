@@ -425,7 +425,7 @@
       });
       box.appendChild(row);
       slotsEl.appendChild(box);
-      var again = focusKey ? slotsEl.querySelector('[data-key="' + focusKey + '"]') : (focusDay ? slotsEl.querySelector('[data-day="' + focusDay + '"]') : null);
+      var again = focusKey ? slotsEl.querySelector('[data-key="' + CSS.escape(focusKey) + '"]') : (focusDay ? slotsEl.querySelector('[data-day="' + CSS.escape(focusDay) + '"]') : null);
       if (again) again.focus();
     };
 
