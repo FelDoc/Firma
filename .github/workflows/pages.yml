@@ -1,4 +1,5 @@
 # Vorab-Version beider Websites auf GitHub Pages (siehe UEBERGABE.md, Abschnitt „Vorab-Version auf GitHub Pages“).
+# Voraussetzung (einmalig, nur im Browser möglich): Repository → Settings → Pages → Source: „GitHub Actions“.
 # Baut mit werkzeuge/pages-bauen.py eine statische Kopie ohne PHP, Statistik und Formularversand.
 name: Pages
 
@@ -29,9 +30,6 @@ jobs:
           PYTHONDONTWRITEBYTECODE: '1'
         run: python3 werkzeuge/pages-bauen.py
       - uses: actions/configure-pages@v6
-        with:
-          # schaltet Pages (Quelle: GitHub Actions) beim ersten Lauf ein, falls noch nicht geschehen
-          enablement: true
       - uses: actions/upload-pages-artifact@v5
         with:
           path: pages-build
