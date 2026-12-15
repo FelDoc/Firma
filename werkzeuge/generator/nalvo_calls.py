@@ -1,4 +1,4 @@
-# Anrufprotokoll-Vorschau (KI-Telefonie) für die Nalvo-Leistungsseite
+# Anrufprotokoll-Vorschau (KI-Telefonie) für die Ruftakt-Leistungsseite
 from nalvo_shell import I
 
 SPARK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg>'
@@ -17,7 +17,7 @@ CALLS = [
          title='Besichtigung 3-Zimmer-Wohnung', topic=('Besichtigung', ''), status='termin',
          lines=[GREET,
                 ('caller', 'Ich interessiere mich für die 3-Zimmer-Wohnung in der Gartenstraße. Kann ich sie diese Woche noch ansehen?'),
-                ('sys', 'Nalvo prüft freie Besichtigungstermine'),
+                ('sys', 'Ruftakt prüft freie Besichtigungstermine'),
                 ('ai', 'Gern. Am Donnerstag um 17:30 Uhr ist noch ein Termin frei. Passt Ihnen das?'),
                 ('caller', 'Ja, Donnerstag um halb sechs passt gut.'),
                 ('ai', 'Dann habe ich Sie für Donnerstag um 17:30 Uhr eingetragen. Bis dann, Frau Berger.')],
@@ -46,7 +46,7 @@ CALLS = [
          facts=[('Name', 'Miriam Sommer'), ('Rückrufnummer', 'Mobil, erfasst'), ('Objekt', 'Mietobjekt Lindenweg'), ('Anliegen', 'Wasserschaden, dringend'), ('Ergebnis', 'An Sie durchgestellt'), ('Wortlaut', 'Mit Einwilligung gespeichert')],
          result='An Sie durchgestellt um 14:21', rcls='warn',
          note='Miriam Sommer meldet einen Wasserschaden im Bad (Wasser tropft von der Decke). Anruf wurde als dringend erkannt und an Ihr Mobiltelefon durchgestellt.',
-         action=('Als erledigt markieren', 'done', 'Erledigt', 'Als erledigt markiert um'), why='Wann Nalvo durchstellt und an wen, legen wir bei der Einrichtung gemeinsam mit Ihnen fest.'),
+         action=('Als erledigt markieren', 'done', 'Erledigt', 'Als erledigt markiert um'), why='Wann Ruftakt durchstellt und an wen, legen wir bei der Einrichtung gemeinsam mit Ihnen fest.'),
     dict(id='jonas', ini='JW', who='Jonas Weber', time='12:05', when='Mobil · heute, 12:05 · 1:52 min',
          title='Beratung Gewerbefläche', topic=('Gewerbe', ''), status='rueckruf',
          lines=[GREET,
@@ -87,7 +87,7 @@ def _line(kind, text, step, typing=''):
     t = f' data-typing="{typing}"' if typing else ''
     if kind == 'sys':
         return f'<div class="sys" data-step="{step}"{t}>{I["search"] if "prüft" in text else I["forward"]}{text}</div>'
-    who = 'Nalvo' if kind == 'ai' else 'Anrufer'
+    who = 'Ruftakt' if kind == 'ai' else 'Anrufer'
     return f'<div class="msg-row {kind}" data-step="{step}"{t}><span class="who">{who}</span><div class="bubble">{text}</div></div>'
 
 
@@ -115,12 +115,12 @@ def _view(c, first, female):
         actions = f'<button type="button" class="btn" data-approve data-keep-actions data-to="{to}" data-label="{slabel}" data-done="{done}">{label}</button>'
     actions = f'<div class="mv-actions">{actions}<button type="button" class="btn ghost" data-edit aria-pressed="false">Notiz bearbeiten</button></div>'
     why = f'<p class="mv-why"{" data-why" if c["action"] else ""}>{c["why"]}</p>'
-    return f'''                <article class="mail-view" id="cv-{c['id']}" data-view="{c['id']}" data-typing0="Eingehender Anruf, Nalvo nimmt ab" aria-labelledby="cv-{c['id']}-t"{'' if first else ' hidden'}>
+    return f'''                <article class="mail-view" id="cv-{c['id']}" data-view="{c['id']}" data-typing0="Eingehender Anruf, Ruftakt nimmt ab" aria-labelledby="cv-{c['id']}-t"{'' if first else ' hidden'}>
                   <h3 id="cv-{c['id']}-t">{c['title']}</h3>
                   <p class="mv-from"><span class="avatar" aria-hidden="true">{c['ini']}</span><span><b>{c['who']}</b><small>{c['when']}</small></span></p>
                   <div class="mv-text call-transcript">{''.join(lines)}</div>
-                  <div class="mv-nalvo" data-step="{n + 1}" data-typing="Nalvo schreibt die Gesprächsnotiz">
-                    <p class="mv-detect"><span class="mini-icon">{SPARK}</span><b>Nalvo hat erfasst</b></p>
+                  <div class="mv-nalvo" data-step="{n + 1}" data-typing="Ruftakt schreibt die Gesprächsnotiz">
+                    <p class="mv-detect"><span class="mini-icon">{SPARK}</span><b>Ruftakt hat erfasst</b></p>
                     <dl class="mv-facts call-facts">{facts}</dl>
                   </div>
                   <div class="mv-reply" data-step="{n + 2}">
@@ -142,13 +142,13 @@ def block():
     return f'''    <section class="calls-night" id="anrufe" aria-labelledby="anrufe-t">
       <div class="wrap">
         <div class="sec-head">
-          <h2 id="anrufe-t">Ein Tag am Telefon mit Nalvo</h2>
-          <p>Jeder Anruf landet mit fertiger Notiz in der Übersicht, je nach Anliegen mit eingetragenem Termin, geplantem Rückruf oder Hinweis aufs Durchstellen. Den Wortlaut speichert Nalvo nur, wenn Sie das beauftragt haben und der Anrufer eingewilligt hat. Klicken Sie sich durch das Beispiel.</p>
+          <h2 id="anrufe-t">Ein Tag am Telefon mit Ruftakt</h2>
+          <p>Jeder Anruf landet mit fertiger Notiz in der Übersicht, je nach Anliegen mit eingetragenem Termin, geplantem Rückruf oder Hinweis aufs Durchstellen. Den Wortlaut speichert Ruftakt nur, wenn Sie das beauftragt haben und der Anrufer eingewilligt hat. Klicken Sie sich durch das Beispiel.</p>
           <a class="text-link" href="../sprechtest/"><span>Typische Sätze im Sprechtest anhören</span>{I['arrow']}</a>
         </div>
         <div class="app mail-app call-app" id="call-app" data-inbox data-pace="1000">
           <div class="app-bar" aria-hidden="true">
-            <div class="app-title">{logo}Nalvo · Anrufe heute</div>
+            <div class="app-title">{logo}Ruftakt · Anrufe heute</div>
             <div class="app-status"><span class="live-dot"></span><span class="long">Beispiel mit Musterdaten</span></div>
           </div>
           <div class="mail-body">

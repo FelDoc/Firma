@@ -1,6 +1,6 @@
 // Kopiert die Website in den App-Ordner www/ und passt sie für die App an.
 // Aufruf: node scripts/build-web.mjs            (für die Store-Version, Domain muss gesetzt sein)
-//         node scripts/build-web.mjs --vorschau (zum Ausprobieren ohne Domain: Nalvo im Demo-Modus,
+//         node scripts/build-web.mjs --vorschau (zum Ausprobieren ohne Domain: Ruftakt im Demo-Modus,
 //                                                Tessaro-Formular ohne Versand)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -12,7 +12,7 @@ const preview = process.argv.includes('--vorschau');
 const src = path.resolve(root, cfg.websiteFolder);
 const out = path.join(root, 'www');
 
-// Vorschau: Domain bewusst ignorieren (Nalvo im Demo-Modus, Tessaro-Formular ohne Versand)
+// Vorschau: Domain bewusst ignorieren (Ruftakt im Demo-Modus, Tessaro-Formular ohne Versand)
 let website = preview ? '' : (cfg.website || '').trim();
 if (website && !/^https:\/\/[^/]+/.test(website)) fail('"website" in app.config.json muss mit https:// beginnen, z. B. "https://www.ihre-domain.de/".');
 if (website && !website.endsWith('/')) website += '/';
@@ -62,7 +62,7 @@ for (const file of walk(out).filter((f) => f.endsWith('.html'))) {
   pages++;
 }
 
-// Nalvo: Terminbuchung über die Live-Website
+// Ruftakt: Terminbuchung über die Live-Website
 if (cfg.brand === 'nalvo') {
   const conf = path.join(out, 'assets', 'config.js');
   let js = fs.readFileSync(conf, 'utf8');

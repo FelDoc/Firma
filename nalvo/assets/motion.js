@@ -1,4 +1,4 @@
-/* Nalvo – Bewegung: weiches Scrollen (Lenis), angeheftete Erzählung und Grundriss-Linie (GSAP ScrollTrigger).
+/* Ruftakt – Bewegung: weiches Scrollen (Lenis), angeheftete Erzählung und Grundriss-Linie (GSAP ScrollTrigger).
    Alles optional: Ohne Skript oder bei reduzierter Bewegung steht der Inhalt vollständig da. */
 (function () {
   'use strict';

@@ -53,8 +53,8 @@ Options -Indexes
   Header always set Permissions-Policy "camera=(), geolocation=(), payment=()"
 </IfModule>
 
-# Immer auf https und auf die Adresse ohne www umleiten (z. B. http://www.nalvo.de/ -> https://nalvo.de/).
-# Voraussetzung: SSL-Zertifikat (Let's Encrypt) im ALL-INKL-KAS für nalvo.de UND www.nalvo.de aktiviert.
+# Immer auf https und auf die Adresse ohne www umleiten (z. B. http://www.ruftakt.de/ -> https://ruftakt.de/).
+# Voraussetzung: SSL-Zertifikat (Let's Encrypt) im ALL-INKL-KAS für ruftakt.de UND www.ruftakt.de aktiviert.
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteCond %{HTTPS} !=on [OR]

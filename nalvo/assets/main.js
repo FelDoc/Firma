@@ -1,4 +1,4 @@
-/* Nalvo – Skripte der Website
+/* Ruftakt – Skripte der Website
    Inhalt: Grundlagen (Jahr, Kopfzeile, Menü, Hell/Dunkel, Einblenden) · Sprechtest · Terminbuchung
    Die Terminbuchung spricht mit api/slots.php und api/book.php (Einstellungen in assets/config.js). */
 (function () {

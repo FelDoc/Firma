@@ -35,7 +35,7 @@ Options -Indexes
 </IfModule>
 '''
 
-for site, name in [('nalvo', 'Nalvo'), ('tessaro', 'Tessaro')]:
+for site, name in [('nalvo', 'Ruftakt'), ('tessaro', 'Tessaro')]:
     out = os.path.join(ROOT, site, 'stats')
     os.makedirs(os.path.join(out, 'data'), exist_ok=True)
     for f in ['hit.php', 'index.php']:

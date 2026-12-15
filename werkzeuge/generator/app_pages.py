@@ -3,12 +3,12 @@ import json, os, glob, importlib
 
 SITES = {
     'nalvo': dict(
-        name='Nalvo – KI-Telefonie für Immobilienmakler', short='Nalvo',
+        name='Ruftakt – KI-Telefonie für Immobilienmakler', short='Ruftakt',
         desc='KI-Telefonie und E-Mail-Automatisierung für Immobilienmakler: Leistungen, Ablauf, Sprechtest und Beratungstermin.',
         bg='#F4F5F1', theme='#F4F5F1',
         shortcuts=[('Beratungstermin buchen', 'termin/'), ('Sprechtest', 'sprechtest/')],
         kicker='',
-        lead='Legen Sie Nalvo auf den Home-Bildschirm Ihres Smartphones. Die Website startet dann wie eine App: mit eigenem Symbol, ohne Browserleiste und auch ohne Internet.',
+        lead='Legen Sie Ruftakt auf den Home-Bildschirm Ihres Smartphones. Die Website startet dann wie eine App: mit eigenem Symbol, ohne Browserleiste und auch ohne Internet.',
         offline='Leistungen, Ablauf, Fragen und Rechtstexte sind auch ohne Internet abrufbar. Für die Terminbuchung braucht die App eine Verbindung.',
         cta=('Beratungstermin buchen', 'termin/'),
     ),
@@ -146,7 +146,7 @@ def build(site):
     pages = importlib.import_module(f'{site}_pages')
     main, extra_head = app_main(site, c, pages.checks), ''
     if site == 'nalvo':
-        # Nalvo: Seitenkopf mit eigenem Foto (Exposé-Tag), das Handy steht davor; Gestaltung in assets/pages.css
+        # Ruftakt: Seitenkopf mit eigenem Foto (Exposé-Tag), das Handy steht davor; Gestaltung in assets/pages.css
         photo = shell.pic('schluesselbrett', '', '(min-width: 1024px) 46vw, 100vw', 'sh-img', eager=True)
         main = main.replace('<section class="page-hero" aria-labelledby="t">',
                             f'<section class="sh sh-day sh-app" aria-labelledby="t">\n      <figure class="sh-photo">{photo}</figure>', 1)

@@ -1,12 +1,12 @@
-# Nalvo und Tessaro als App für App Store und Google Play
+# Ruftakt und Tessaro als App für App Store und Google Play
 
 Zwei fertig eingerichtete Capacitor-Projekte (Capacitor 9). Jede App enthält die Inhalte der jeweiligen
 Website **lokal auf dem Gerät**: Sie startet ohne Internet und lädt nichts von fremden Servern.
-Nur Terminbuchung (Nalvo) und Kontaktformular (Tessaro) sprechen mit Ihrem Webserver.
+Nur Terminbuchung (Ruftakt) und Kontaktformular (Tessaro) sprechen mit Ihrem Webserver.
 
 ```
 apps/
-├── nalvo-app/        iOS- und Android-Projekt für Nalvo
+├── nalvo-app/        iOS- und Android-Projekt für Ruftakt
 ├── tessaro-app/      iOS- und Android-Projekt für Tessaro
 ├── store/            fertige Screenshots und Play-Store-Grafik
 ├── STORE-TEXTE.md    Store-Texte, Datenschutz-Angaben, Hinweise für die Prüfung
@@ -76,10 +76,10 @@ npm install
 
 ### 2. Domain (bereits eingetragen)
 
-In `app.config.json` steht schon `"website": "https://nalvo.de/"` bzw. `"https://tessaro.de/"`. Mit `npm run build` bucht die Nalvo-App echte Termine über `https://nalvo.de/api/`, und die Tessaro-App sendet an `https://tessaro.de/kontakt.php`.
+In `app.config.json` steht schon `"website": "https://ruftakt.de/"` bzw. `"https://tessaro-studio.de/"`. Mit `npm run build` bucht die Ruftakt-App echte Termine über `https://ruftakt.de/api/`, und die Tessaro-App sendet an `https://tessaro-studio.de/kontakt.php`.
 **Deshalb `npm run build` erst ausführen, wenn beide Websites online und live geschaltet sind** (`HOSTING-ALL-INKL.md`, Schritt 4).
 
-Zum Ausprobieren vorher gibt es `npm run build:vorschau`. Es ignoriert die Domain: Nalvo zeigt Beispieltermine (Demo-Modus), und das Tessaro-Formular kann nicht senden.
+Zum Ausprobieren vorher gibt es `npm run build:vorschau`. Es ignoriert die Domain: Ruftakt zeigt Beispieltermine (Demo-Modus), und das Tessaro-Formular kann nicht senden.
 
 ### 3. App-Inhalt erzeugen
 
@@ -137,7 +137,7 @@ Falls Apple ablehnt, helfen meist echte Gerätefunktionen, zum Beispiel Mitteilu
 
 ## Offene Punkte
 
-1. **Domain**: eingetragen (nalvo.de, tessaro.de). `npm run build` erst nach dem Livegang der Websites.
+1. **Domain**: eingetragen (ruftakt.de, tessaro-studio.de). `npm run build` erst nach dem Livegang der Websites.
 2. **Bundle-ID bestätigen:** `de.felixdocter.nalvo` und `de.felixdocter.tessaro`. Nach dem ersten Upload lässt sie sich nicht mehr ändern. Wenn Sie lieber z. B. `de.nalvo.app` möchten, vor dem ersten Upload ändern in: `capacitor.config.json` (`appId`), Xcode (**Signing & Capabilities → Bundle Identifier**), `android/app/build.gradle` (`applicationId` und `namespace`) und `android/app/src/main/res/values/strings.xml`. Bei Android muss dann zusätzlich der Java-Ordner `android/app/src/main/java/de/felixdocter/...` umbenannt werden; einfacher ist es, `android/` zu löschen und mit `npx cap add android` neu anzulegen, danach `npm run icons`.
 3. **Support- und Datenschutz-URL** in den Stores (brauchen die Domain).
 4. **Datenschutz-Angaben** in beiden Stores mit dem tatsächlichen Hosting abgleichen; anwaltliche Prüfung wie bei der Website.

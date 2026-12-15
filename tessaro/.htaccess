@@ -53,8 +53,8 @@ Options -Indexes
   Header always set Permissions-Policy "camera=(), geolocation=(), payment=()"
 </IfModule>
 
-# Immer auf https und auf die Adresse ohne www umleiten (z. B. http://www.tessaro.de/ -> https://tessaro.de/).
-# Voraussetzung: SSL-Zertifikat (Let's Encrypt) im ALL-INKL-KAS für tessaro.de UND www.tessaro.de aktiviert.
+# Immer auf https und auf die Adresse ohne www umleiten (z. B. http://www.tessaro-studio.de/ -> https://tessaro-studio.de/).
+# Voraussetzung: SSL-Zertifikat (Let's Encrypt) im ALL-INKL-KAS für tessaro-studio.de UND www.tessaro-studio.de aktiviert.
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteCond %{HTTPS} !=on [OR]

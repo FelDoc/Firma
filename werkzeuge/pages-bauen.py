@@ -10,7 +10,7 @@ In der Kopie:
   - assets/pages-hinweis.js wird eingebunden: verhindert die Anmeldung des Service Workers (der Cache würde
     die oft wechselnde Vorab-Version veraltet zeigen) und fängt Formulare ab, die sonst an eine PHP-Datei senden
   - Formulare mit PHP-Ziel: action="#", Senden-Knopf ohne JavaScript gesperrt, sichtbarer Hinweis über dem Knopf
-  - Nalvo: assets/config.js wird auf demo: true gezwungen (Beispieltermine, keine Buchung)
+  - Ruftakt: assets/config.js wird auf demo: true gezwungen (Beispieltermine, keine Buchung)
   - Blöcke zwischen <!-- pages-only:start --> und <!-- pages-only:end --> werden sichtbar (hidden entfernt),
     z. B. der Absatz zu GitHub Pages in der Datenschutzerklärung
 
@@ -73,7 +73,7 @@ INDEX_HTML = '''<!DOCTYPE html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Vorab-Version: Nalvo und Tessaro</title>
+  <title>Vorab-Version: Ruftakt und Tessaro</title>
   <style>
     body { font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; padding: 12vh 24px; color: #1b1f24; background: #f6f6f3; }
     main { max-width: 34rem; margin: 0 auto; }
@@ -90,10 +90,10 @@ INDEX_HTML = '''<!DOCTYPE html>
     <h1>Vorab-Version zweier Websites</h1>
     <p>Diese Seiten sind eine Vorschau vor dem Umzug auf die eigenen Domains. Formulare senden hier nicht, die Terminbuchung zeigt Beispieltermine.</p>
     <ul>
-      <li><a href="nalvo/">Nalvo – KI-Telefonie für Immobilienmakler</a></li>
+      <li><a href="nalvo/">Ruftakt – KI-Telefonie für Immobilienmakler</a></li>
       <li><a href="tessaro/">Tessaro – Websites für Unternehmen</a></li>
     </ul>
-    <p>Impressum: <a href="nalvo/impressum/">Nalvo</a> · <a href="tessaro/impressum/">Tessaro</a></p>
+    <p>Impressum: <a href="nalvo/impressum/">Ruftakt</a> · <a href="tessaro/impressum/">Tessaro</a></p>
   </main>
 </body>
 </html>

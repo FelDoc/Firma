@@ -1,6 +1,6 @@
 <?php
 /*
-  Nalvo – Einstellungen der Terminbuchung
+  Ruftakt – Einstellungen der Terminbuchung
   =======================================
   Diese Datei nach Bedarf anpassen. Sie wird von slots.php und book.php geladen
   und ist über den Browser nicht abrufbar (siehe .htaccess).
@@ -12,10 +12,10 @@ return [
     // Wer bekommt die Buchungsbenachrichtigung?
     'owner_email' => 'felixdocter@icloud.com',
     'owner_name'  => 'Felix Docter',
-    'brand'       => 'Nalvo',
+    'brand'       => 'Ruftakt',
 
     // Absenderadresse der E-Mails. Sie sollte zur Domain der Website gehören,
-    // sonst landen die Mails oft im Spam (z. B. 'termine@nalvo.de').
+    // sonst landen die Mails oft im Spam (z. B. 'termine@ruftakt.de').
     // Leer lassen = automatisch "noreply@<Domain der Website>".
     'from_email' => '',
 

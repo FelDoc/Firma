@@ -1,23 +1,23 @@
 const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch(); const out = [];
-  // 1) Nalvo live booking
+  // 1) Ruftakt live booking
   { const p = await b.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(String(e)));
     await p.goto('http://127.0.0.1:8805/', { waitUntil: 'networkidle' }); await p.evaluate(() => navigator.serviceWorker.ready); await p.goto('http://127.0.0.1:8805/termin/', { waitUntil: 'networkidle' }); out.push('SW aktiv: ' + await p.evaluate(() => !!navigator.serviceWorker.controller)); await p.waitForTimeout(3300);
-    out.push('Nalvo: Demo-Hinweis sichtbar (live)? ' + await p.locator('text=Die Termine sind Beispiele').isVisible().catch(()=>false));
+    out.push('Ruftakt: Demo-Hinweis sichtbar (live)? ' + await p.locator('text=Die Termine sind Beispiele').isVisible().catch(()=>false));
     const btn = p.locator('.slot:not([disabled])').first(); const key = await btn.getAttribute('data-key'); await btn.click();
-    out.push('Nalvo: Zusammenfassung: ' + (await p.textContent('#b-summary')).trim());
-    await p.click('#b-submit'); out.push('Nalvo: Leer absenden -> ' + (await p.textContent('#b-msg')) + ' | ' + await p.textContent('#b-name-error'));
+    out.push('Ruftakt: Zusammenfassung: ' + (await p.textContent('#b-summary')).trim());
+    await p.click('#b-submit'); out.push('Ruftakt: Leer absenden -> ' + (await p.textContent('#b-msg')) + ' | ' + await p.textContent('#b-name-error'));
     await p.fill('#b-name','Test Käufer'); await p.fill('#b-email','kaeufer@example.com'); await p.check('#b-business'); await p.check('#b-consent');
     await p.click('#b-submit'); await p.waitForTimeout(1500);
-    out.push('Nalvo: Nach Buchung -> ' + (await p.textContent('#b-done-title')).trim() + ' | ' + (await p.textContent('#b-done-when')).trim());
+    out.push('Ruftakt: Nach Buchung -> ' + (await p.textContent('#b-done-title')).trim() + ' | ' + (await p.textContent('#b-done-when')).trim());
     await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(500); await p.click(`.daybtn[data-day="${key.split('_')[0]}"]`);
-    out.push('Nalvo: Slot ' + key + ' nach Reload belegt: ' + await p.locator(`[data-key="${key}"]`).isDisabled());
+    out.push('Ruftakt: Slot ' + key + ' nach Reload belegt: ' + await p.locator(`[data-key="${key}"]`).isDisabled());
     const r = await p.evaluate(async (k) => { const res = await fetch('../api/book.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({slot:k,name:'Zweiter',email:'z@example.com',consent:true,business:true,website:'',elapsed:5000,topic:'Erstgespräch'})}); return res.status + ' ' + await res.text(); }, key);
-    out.push('Nalvo: Doppelbuchung -> ' + r); out.push('Nalvo JS-Fehler: ' + errs.length); await p.close(); }
-  // 2) Nalvo demo mode
+    out.push('Ruftakt: Doppelbuchung -> ' + r); out.push('Ruftakt JS-Fehler: ' + errs.length); await p.close(); }
+  // 2) Ruftakt demo mode
   { const p = await b.newPage(); await p.goto('http://127.0.0.1:8803/termin/', { waitUntil: 'networkidle' }); await p.waitForTimeout(800);
-    out.push('Nalvo Demo: Hinweis sichtbar ' + await p.locator('text=Die Termine sind Beispiele').isVisible() + ', freie Slots ' + await p.locator('.slot:not([disabled])').count()); await p.close(); }
+    out.push('Ruftakt Demo: Hinweis sichtbar ' + await p.locator('text=Die Termine sind Beispiele').isVisible() + ', freie Slots ' + await p.locator('.slot:not([disabled])').count()); await p.close(); }
   // 3) Tessaro contact
   { const p = await b.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(String(e)));
     await p.goto('http://127.0.0.1:8804/kontakt/?paket=business', { waitUntil: 'networkidle' });

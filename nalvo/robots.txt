@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /stats/
 
-Sitemap: https://nalvo.de/sitemap.xml
+Sitemap: https://ruftakt.de/sitemap.xml

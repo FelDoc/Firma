@@ -1,7 +1,7 @@
 """Prüft eine hochgeladene Website von außen (nach dem Upload bei ALL-INKL).
 
-Aufruf:  python3 werkzeuge/live-pruefen.py https://nalvo.de/
-         python3 werkzeuge/live-pruefen.py https://tessaro.de/
+Aufruf:  python3 werkzeuge/live-pruefen.py https://ruftakt.de/
+         python3 werkzeuge/live-pruefen.py https://tessaro-studio.de/
 Optional --unsicher: Zertifikat nicht prüfen (nur für lokale Tests mit selbst signiertem Zertifikat).
 
 Geprüft wird: Umleitung http -> https und www -> ohne www, alle Seiten aus sitemap.xml und alle dort eingebundenen
@@ -126,7 +126,7 @@ pruefe(h.get('Content-Encoding') == 'gzip' if s == 200 else False, 'CSS wird nic
 s, h, body = hole(BASE + 'assets/config.js')
 if s == 200:
     if re.search(rb'^\s*demo:\s*true', body, re.M):
-        print('HINWEIS Nalvo läuft im Demo-Modus (Beispieltermine, keine Buchungen).')
+        print('HINWEIS Ruftakt läuft im Demo-Modus (Beispieltermine, keine Buchungen).')
 
 print(f'\n{ok} Prüfungen bestanden, {len(fehler)} Fehler, {len(seiten)} Seiten, {len(dateien)} Dateien.')
 sys.exit(1 if fehler else 0)

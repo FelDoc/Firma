@@ -1,5 +1,5 @@
 <?php
-/* Nalvo – Termin buchen.
+/* Ruftakt – Termin buchen.
    Erwartet POST mit JSON: slot, name, email, phone, topic, message, consent, business, website, elapsed
    (business = Bestätigung, als Unternehmer zu buchen; Pflicht, da sich das Angebot nur an Unternehmer richtet)
    Antwort: {ok:true} oder {ok:false, message}; Status 409, wenn der Termin schon vergeben ist. */
@@ -72,7 +72,7 @@ $textCustomer = "Guten Tag {$b['name']},\n\n"
     . "Viele Grüße\n{$CFG['owner_name']}\n$brand\n";
 nalvo_mail($b['email'], "Ihr Beratungstermin am $label", $textCustomer, nalvo_ics($slot, $b, false), $CFG['owner_email']);
 
-// Benachrichtigung an Nalvo
+// Benachrichtigung an Ruftakt
 $textOwner = "Neue Buchung über die Website:\n\n"
     . "Termin: $label\nName: {$b['name']}\nE-Mail: {$b['email']}\nTelefon: " . ($b['phone'] ?: '-') . "\n"
     . "Thema: {$b['topic']}\nAls Unternehmer bestätigt: ja\nNachricht:\n" . ($b['message'] ?: '-') . "\n";

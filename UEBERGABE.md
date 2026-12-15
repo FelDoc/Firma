@@ -128,9 +128,9 @@ cd tessaro && php -d sendmail_path=$PWD/../werkzeuge/tests/fakesendmail.sh -S 12
 
 | Titel | Link | Slug | Version zuletzt |
 |---|---|---|---|
-| Nalvo – Website-Vorschau | https://claude.ai/artifact/45jZ8FDUp8v8wCkoiTbAwR | 18f49da6-4ff7-416f-8dfa-ccfe721e6428 | 1797371706-949e |
-| Tessaro – Website-Vorschau | https://claude.ai/artifact/GRNV3HogNP7onj6iSLyMrm | 7ce02b86-6949-42fd-a124-2a1b9b92d866 | 1797371709-2064 |
-| App-Vorschau: Nalvo und Tessaro | https://claude.ai/artifact/QRnDXsam2X4Rbp4xtWhK1q | bdb7e7b1-b3d1-4a9c-916b-9558bacd1ee8 | 1797366826-7614 |
+| Nalvo – Website-Vorschau | https://claude.ai/artifact/45jZ8FDUp8v8wCkoiTbAwR | 18f49da6-4ff7-416f-8dfa-ccfe721e6428 | 1797373280-b55d |
+| Tessaro – Website-Vorschau | https://claude.ai/artifact/GRNV3HogNP7onj6iSLyMrm | 7ce02b86-6949-42fd-a124-2a1b9b92d866 | 1797373281-e519 |
+| App-Vorschau: Nalvo und Tessaro | https://claude.ai/artifact/QRnDXsam2X4Rbp4xtWhK1q | bdb7e7b1-b3d1-4a9c-916b-9558bacd1ee8 | 1797373283-6fbe |
 
 Aktualisieren:
 1. `python3 werkzeuge/vorschau-bauen.py` (für die App-Vorschau vorher in beiden App-Ordnern `npm run build:vorschau`).
@@ -219,6 +219,13 @@ Vollständige Liste mit Begründungen: `RECHTLICHE-PRUEFLISTE.md` (Punkte 18/19)
     - Vorab-Version öffentlich über GitHub Pages: https://feldoc.github.io/Firma/nalvo/ und https://feldoc.github.io/Firma/tessaro/ (noindex, Demo-Modus, Formular sendet nicht). Repository https://github.com/FelDoc/Firma (öffentlich), Workflow `.github/workflows/pages.yml`, Skript `werkzeuge/pages-bauen.py`. Jeder Push auf `main` veröffentlicht neu.
     - Figma: Datei „Nalvo & Tessaro – Neugestaltung“ mit Entwürfen, Variablen (Hell; Dunkelwerte als Gruppe, weil der Tarif nur einen Modus erlaubt), Textstilen und Komponenten.
 
+
+24. **Folgearbeiten** (15.12.2026, neuer Chat): CSS/JS minifiziert (`werkzeuge/minifizieren.py`); Livegang vorbereitet
+    (`upload-bauen.py`, `live-pruefen.py`, `.htaccess` mit AVIF und Schutz-Headern); nalvo.de und tessaro.de vergeben, daher
+    **Nalvo heißt jetzt Ruftakt** (ruftakt.de) und Tessaro läuft unter tessaro-studio.de (`marke-umbenennen.py`, `NAMENSVORSCHLAEGE.md`).
+    Ruftakt startet hell auch im Hero (Tagesfoto `hero-tag`, Abendfoto nur im Dunkelmodus). Tessaro: Bühne ändert sich beim Scrollen
+    nicht mehr, Karten/Bilder fahren ohne Drehung ein (Schrift blieb sonst schief gerastert), Überschriften etwas weiter gesperrt
+    (vorher bis −0,065 em, Buchstaben berührten sich).
 
 ## 8. Stil- und Textregeln in Kürze
 

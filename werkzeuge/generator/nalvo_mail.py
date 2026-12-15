@@ -1,4 +1,4 @@
-# Postfach-Vorschau (E-Mail-Automatisierung) für die Nalvo-Startseite
+# Postfach-Vorschau (E-Mail-Automatisierung) für die Ruftakt-Startseite
 from nalvo_shell import I
 
 CLIP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg>'
@@ -23,7 +23,7 @@ MAILS = [
          text=['Guten Morgen,', 'im Bad tropft seit heute Nacht Wasser von der Decke. Bitte melden Sie sich so schnell wie möglich, ich bin den ganzen Tag zu Hause.', 'Miriam Sommer'],
          facts=[('Thema', 'Schadensmeldung'), ('Objekt', 'Mietobjekt Lindenweg'), ('Priorität', 'Dringend, markiert'), ('Nächster Schritt', 'Rückruf, Handwerker beauftragen')],
          reply=['Guten Morgen Frau Sommer,', 'danke für Ihre schnelle Meldung. Wir kümmern uns heute darum und rufen Sie innerhalb der nächsten Stunde an, um einen Termin mit dem Handwerker abzustimmen.', 'Freundliche Grüße<br>Muster Immobilien'],
-         sent='', attach='', why='Dringende Anliegen bleiben immer bei Ihnen. Nalvo schickt nichts ohne Ihre Freigabe.'),
+         sent='', attach='', why='Dringende Anliegen bleiben immer bei Ihnen. Ruftakt schickt nichts ohne Ihre Freigabe.'),
     dict(id='nebenkosten', ini='TK', who='Thomas Keller', time='08:47', when='heute, 08:47',
          subj='Frage zur Nebenkostenabrechnung 2025', topic=('Verwaltung', ''), status='review',
          text=['Hallo,', 'in der Abrechnung ist die Position Hausmeister deutlich höher als im Vorjahr. Können Sie mir erklären, woran das liegt?', 'Gruß<br>Thomas Keller'],
@@ -65,16 +65,16 @@ def _view(m, first):
     if m['status'] == 'filed':
         reply = f'''                  <div class="mv-reply" data-state="filed" data-step="2">
                     <div class="mv-reply-head"><b>Keine Antwort nötig</b><span class="tag">Aussortiert</span></div>
-                    <p class="mv-why">Werbung und Newsletter markiert Nalvo als aussortiert. Eine Antwort ist nicht nötig.</p>
+                    <p class="mv-why">Werbung und Newsletter markiert Ruftakt als aussortiert. Eine Antwort ist nicht nötig.</p>
                   </div>'''
     else:
         draft = ''.join(f'<p>{p}</p>' for p in m['reply'])
         attach = f'<div class="mv-attach">{CLIP}{m["attach"]}</div>' if m['attach'] else ''
         if m['status'] == 'auto':
-            head = f'<b>Antwort von Nalvo</b><span class="tag teal" data-reply-tag>{m["sent"]}</span>'
+            head = f'<b>Antwort von Ruftakt</b><span class="tag teal" data-reply-tag>{m["sent"]}</span>'
             actions = ''
         else:
-            head = '<b>Antwortentwurf von Nalvo</b><span class="tag warn" data-reply-tag>Wartet auf Ihre Freigabe</span>'
+            head = '<b>Antwortentwurf von Ruftakt</b><span class="tag warn" data-reply-tag>Wartet auf Ihre Freigabe</span>'
             actions = '<div class="mv-actions"><button type="button" class="btn" data-approve data-to="auto" data-label="Beantwortet" data-done="Von Ihnen freigegeben und gesendet um">Freigeben und senden</button><button type="button" class="btn ghost" data-edit aria-pressed="false">Entwurf bearbeiten</button></div>'
         why = f'<p class="mv-why" data-why>{m["why"]}</p>' if m['why'] else ''
         reply = f'''                  <div class="mv-reply" data-state="{m['status']}" data-step="2">
@@ -82,12 +82,12 @@ def _view(m, first):
                     <div class="mv-draft" data-draft>{draft}</div>
                     {attach}{actions}{why}
                   </div>'''
-    return f'''                <article class="mail-view" id="mv-{m['id']}" data-view="{m['id']}" data-typing0="Nalvo liest die Mail" aria-labelledby="mv-{m['id']}-t"{'' if first else ' hidden'}>
+    return f'''                <article class="mail-view" id="mv-{m['id']}" data-view="{m['id']}" data-typing0="Ruftakt liest die Mail" aria-labelledby="mv-{m['id']}-t"{'' if first else ' hidden'}>
                   <h3 id="mv-{m['id']}-t">{m['subj']}</h3>
                   <p class="mv-from"><span class="avatar" aria-hidden="true">{m['ini']}</span><span><b>{m['who']}</b><small>{m['when']}</small></span></p>
                   <div class="mv-text">{text}</div>
-                  <div class="mv-nalvo" data-step="1" data-typing="Nalvo schreibt die Antwort">
-                    <p class="mv-detect"><span class="mini-icon">{SPARK}</span><b>Nalvo hat erkannt</b></p>
+                  <div class="mv-nalvo" data-step="1" data-typing="Ruftakt schreibt die Antwort">
+                    <p class="mv-detect"><span class="mini-icon">{SPARK}</span><b>Ruftakt hat erkannt</b></p>
                     <dl class="mv-facts">{facts}</dl>
                   </div>
 {reply}
@@ -103,13 +103,13 @@ def section(logo_small):
     return f'''    <section class="section section-demo" id="postfach" aria-labelledby="postfach-title">
       <div class="wrap">
         <div class="sec-head">
-          <h2 id="postfach-title">So sortiert Nalvo Ihr Postfach</h2>
-          <p>Im Beispiel sehen Sie, welche Mails Nalvo selbst beantwortet, welche auf Ihre Freigabe warten und was aussortiert wird. Klicken Sie sich durch.</p>
+          <h2 id="postfach-title">So sortiert Ruftakt Ihr Postfach</h2>
+          <p>Im Beispiel sehen Sie, welche Mails Ruftakt selbst beantwortet, welche auf Ihre Freigabe warten und was aussortiert wird. Klicken Sie sich durch.</p>
           <a class="text-link" href="leistungen/#e-mail"><span>E-Mail-Automatisierung im Detail</span>{I['arrow']}</a>
         </div>
         <div class="app mail-app" id="mail-app" data-inbox>
           <div class="app-bar" aria-hidden="true">
-            <div class="app-title">{logo_small}Nalvo · Postfach</div>
+            <div class="app-title">{logo_small}Ruftakt · Postfach</div>
             <div class="app-status"><span class="live-dot"></span><span class="long">Beispiel mit Musterdaten</span></div>
           </div>
           <div class="mail-body">

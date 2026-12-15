@@ -1,4 +1,4 @@
-/* Nalvo – Stylesheet (Designsystem siehe DESIGN.md)
+/* Ruftakt – Stylesheet (Designsystem siehe DESIGN.md)
    Aufbau: Schriften · Tokens · Grundlagen · Typografie · Buttons · Felder · Kopfzeile · Menü · Abschnitte ·
    Hero-Bausteine und Gesprächsdemo · Fragen · Footer · Bausteine (mini, Tags, Programmfenster) · Postfach ·
    Anrufprotokoll · Bewegung · Seitenwechsel
@@ -350,7 +350,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: .55; cursor: not-a
 .site-footer li a:hover, .footer-bottom a:hover { color: var(--link); text-decoration: underline; }
 .footer-bottom { display: flex; flex-wrap: wrap; gap: 0 32px; align-items: center; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 .footer-bottom p:last-child { margin-left: auto; }
-/* Handy: Nalvo und Rechtliches nebeneinander, Kontakt (lange Mailadresse) über die volle Breite */
+/* Handy: Ruftakt und Rechtliches nebeneinander, Kontakt (lange Mailadresse) über die volle Breite */
 @media (max-width: 1023px) { .footer-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 20px; } .footer-about { grid-column: 1 / -1; } .footer-col:nth-child(3) { grid-column: 1 / -1; order: 1; } }
 @media (min-width: 1024px) { .footer-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; } .footer-about { grid-column: 1 / span 4; } .footer-col:nth-child(2) { grid-column: 6 / span 2; } .footer-col:nth-child(3) { grid-column: 8 / span 3; } .footer-col:nth-child(4) { grid-column: 11 / span 2; } }
 @media (max-width: 639px) { .footer-bottom p:last-child { margin-left: 0; } }
