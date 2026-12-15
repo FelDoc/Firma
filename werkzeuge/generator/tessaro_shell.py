@@ -5,6 +5,8 @@ from domain import url as site_url, KONTAKT
 ROOT = os.environ.get('PROJEKT_ROOT') or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 OUT = os.path.join(ROOT, 'tessaro')
 CTA = 'Erstgespräch anfragen'
+from bilder import make_pic
+pic = make_pic(OUT)
 
 # Strukturierte Daten (nur Startseite). Angaben wie im Impressum.
 JSONLD = '''
@@ -47,9 +49,11 @@ THEME_BTN = '''<button class="icon-btn theme-toggle" type="button" data-mode-tog
 
 NAV = [('leistungen/', 'Leistungen', 'leistungen'), ('pakete/', 'Pakete', 'pakete'), ('portfolio/', 'Portfolio', 'portfolio'), ('ueber-uns/', 'Über mich', 'ueber-uns')]
 
-def closing(title='Erzählen Sie mir von Ihrem Projekt.'):
-    """Abschluss jeder Seite mit seitenbezogener Überschrift."""
+def closing(title='Erzählen Sie mir von Ihrem Projekt.', img='buehne-hero'):
+    """Abschluss jeder Seite mit seitenbezogener Überschrift, auf der dunklen Bühne."""
+    media = pic(img, '', '100vw', 'closing-img') if img else ''
     return '''    <section class="closing" aria-labelledby="closing-title">
+      <div class="closing-media" aria-hidden="true">''' + media + '''</div>
       <div class="wrap closing-grid">
         <h2 id="closing-title">''' + title + '''</h2>
         <div class="closing-side">
@@ -67,13 +71,14 @@ def closing(title='Erzählen Sie mir von Ihrem Projekt.'):
 CLOSING = closing()
 
 
-def page(slug, title, desc, main, active=None, extra_head='', body_start=''):
+def page(slug, title, desc, main, active=None, extra_head='', body_start='', body_class='', extra_scripts=''):
     p = '' if slug == '' else '../'
     home = './' if slug == '' else '../'
     nav = '\n'.join(f'        <a href="{p}{h}"{" aria-current=\"page\"" if active == k else ""}>{t}</a>' for h, t, k in NAV)
     mnav = '\n'.join(f'      <a href="{p}{h}">{t}{I["arrow"].replace("<svg ", "<svg width=\"22\" height=\"22\" ")}</a>' for h, t, k in NAV)
     full_title = title if slug == '' else f'{title} · Tessaro'
     cur_cta = ' aria-current="page"' if slug == 'kontakt' else ''
+    body_attr = f' class="{body_class}"' if body_class else ''
     canonical = site_url('tessaro', slug)
     og_image = site_url('tessaro') + 'assets/og-image.png'
     html = f'''<!doctype html>
@@ -103,13 +108,17 @@ def page(slug, title, desc, main, active=None, extra_head='', body_start=''):
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Tessaro">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="preload" href="{p}assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{p}assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{p}assets/fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{p}assets/fonts/funnel-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js');(function(){{var t=null;try{{t=localStorage.getItem('tessaro-theme');}}catch(e){{}}if(!t){{var m=/(?:^|;)tessaro-theme=(dark|light)/.exec(window.name||'');if(m)t=m[1];}}if(t==='dark'||t==='light')document.documentElement.setAttribute('data-mode',t);}})();</script>
   <link rel="stylesheet" href="{p}assets/style.css">{extra_head}{JSONLD if slug == '' else ''}
   <script src="{p}assets/main.js" defer></script>
+  <script src="{p}assets/vendor/lenis.min.js" defer></script>
+  <script src="{p}assets/vendor/gsap.min.js" defer></script>
+  <script src="{p}assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="{p}assets/motion.js" defer></script>
 </head>
-<body>{body_start}
+<body{body_attr}>{body_start}
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
   <header class="site-header">
     <div class="wrap header-inner">
@@ -186,7 +195,7 @@ def page(slug, title, desc, main, active=None, extra_head='', body_start=''):
         <p><a href="{p}app/">Als App installieren</a></p>
       </div>
     </div>
-  </footer>
+  </footer>{extra_scripts}
 </body>
 </html>
 '''

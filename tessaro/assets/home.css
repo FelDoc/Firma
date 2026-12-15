@@ -1,0 +1,85 @@
+/* Tessaro – Startseite, Welt „Modellbau auf der Studio-Bühne“ (DESIGN.md, Abschnitt Tessaro)
+   Aufbau: Hero (3D-Bühne mit neun Steinen) · Leistungen als Modell-Sockel · Stil-Wähler auf dunkler Bühne ·
+   Ablauf mit Riesenziffern · Pakete mit Modellfotos · Abschluss (style.css) */
+
+/* ---------- Hero: Modellbautisch, darüber die große Schrift ---------- */
+.hero-stage { position: relative; isolation: isolate; min-height: max(680px, 100svh); display: grid; align-items: end; background: radial-gradient(90% 70% at 72% 38%, var(--surface) 0%, var(--table) 55%, var(--table-2) 100%); overflow: hidden; }
+:root[data-mode="dark"] .hero-stage { background: radial-gradient(60% 60% at 70% 40%, #1C1F27 0%, var(--studio) 70%); }
+@media (prefers-color-scheme: dark) { :root:not([data-mode="light"]) .hero-stage { background: radial-gradient(60% 60% at 70% 40%, #1C1F27 0%, var(--studio) 70%); } }
+.hs-scene { position: absolute; inset: 0; z-index: 0; cursor: pointer; }
+.hs-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1s var(--ease-out); }
+.hs-scene.is-live canvas { opacity: 1; }
+.stage-fallback { position: absolute; inset: 0; transition: opacity 1s var(--ease-out); }
+.stage-fallback picture, .stage-fallback img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
+.hs-scene.is-live .stage-fallback { opacity: 0; }
+.stage-fallback .img-missing { display: none; }
+.hs-toggle { position: absolute; right: var(--gutter); bottom: 28px; z-index: 2; min-height: 44px; padding: 0 16px; border-radius: var(--pill); border: 1px solid var(--line-strong); background: color-mix(in srgb, var(--surface) 70%, transparent); backdrop-filter: blur(8px); color: var(--text); font: 500 14px/1 var(--body); cursor: pointer; opacity: 0; transition: opacity var(--t-ui); }
+.hs-scene.is-live .hs-toggle { opacity: 1; }
+.hs-toggle:hover { border-color: var(--text); }
+.hs-copy { position: relative; z-index: 1; padding-top: calc(var(--header-h) + 32px); padding-bottom: clamp(40px, 6vh, 72px); pointer-events: none; display: grid; gap: 22px; }
+.hs-copy > * { pointer-events: auto; }
+.mega { font-size: var(--fs-mega); line-height: .86; letter-spacing: -.055em; font-weight: 560; max-width: 7.2em; }
+.hero-stage .lead { max-width: 30em; color: var(--text); }
+.hero-stage .btn-row { align-items: center; gap: 14px 28px; }
+.hero-stage .hero-facts { display: flex; flex-wrap: wrap; gap: 12px 48px; margin: 8px 0 0; padding-top: 20px; border-top: 1px solid var(--line-strong); max-width: 44em; }
+.hero-stage .hero-facts div { display: grid; gap: 2px; }
+.hero-stage .hero-facts dt { font-size: 13px; color: var(--muted); }
+.hero-stage .hero-facts dd { margin: 0; font-family: var(--head); font-size: 22px; font-weight: 560; letter-spacing: -.02em; }
+@media (min-width: 1024px) {
+  .hs-copy { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; }
+  .hs-copy .mega { grid-column: 1 / span 8; }
+  .hs-copy .lead, .hs-copy .btn-row, .hs-copy .hero-facts { grid-column: 1 / span 5; }
+  .hs-copy .hero-facts { grid-column: 1 / span 6; }
+}
+@media (max-width: 1023px) {
+  .hero-stage { align-items: end; min-height: 100svh; }
+  .hs-scene { inset: 0 0 auto; height: 54svh; }
+  .hs-copy { padding-top: calc(54svh - 40px); }
+  .hs-toggle { bottom: auto; top: calc(var(--header-h) + 12px); }
+  .hero-stage .btn-row .btn { width: 100%; }
+}
+@media (max-width: 380px) { .mega { font-size: 48px; } }
+
+/* ---------- Leistungen als Modell-Sockel ---------- */
+.svc-section { background: var(--ground); }
+.svc-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.svc-card { position: relative; display: grid; grid-template-rows: auto 1fr; height: 100%; color: var(--text); text-decoration: none; background: var(--surface); border-radius: var(--r3); overflow: hidden; transition: transform var(--t-ui) var(--ease-out), box-shadow var(--t-ui); }
+.svc-card picture, .svc-card img, .svc-card .img-missing { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.svc-plinth { display: grid; gap: 10px; align-content: start; padding: 22px 22px 26px; border-top: 1px solid var(--line); }
+.svc-plinth .glyph { width: 30px; height: 30px; }
+.svc-plinth h3 { font-size: clamp(24px, 2.1vw, 30px); }
+.svc-plinth p { color: var(--muted); font-size: 16px; }
+.svc-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); color: var(--text); }
+.svc-card img { transition: transform 1.2s var(--ease-out); }
+.svc-card:hover img { transform: scale(1.04); }
+
+/* ---------- Stil-Wähler auf der dunklen Bühne ---------- */
+.stage-dark { background: var(--studio); color: var(--studio-ink); --text: var(--studio-ink); --muted: var(--studio-muted); --line: var(--studio-line); --line-strong: rgba(242, 242, 239, .28); --surface: var(--studio-2); --ground-2: var(--studio-2); --link: #8DA0FF; --link-hover: #B4C0FF; --focus: #8DA0FF; }
+.stage-dark .mega-2 { font-size: clamp(44px, 7vw, 120px); line-height: .9; letter-spacing: -.05em; }
+
+/* ---------- Ablauf: Riesenziffern, die Steine legen sich ---------- */
+.process-section { background: var(--ground); }
+.process-section .num { font-family: var(--head); font-size: clamp(72px, 9vw, 148px); line-height: .8; letter-spacing: -.06em; font-weight: 500; color: var(--text); }
+
+/* ---------- Pakete mit Modellfotos ---------- */
+.pk-section { background: var(--ground-2); }
+.pk-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.pk a { display: grid; height: 100%; background: var(--surface); border-radius: var(--r3); overflow: hidden; color: var(--text); text-decoration: none; border: 1px solid var(--line); transition: transform var(--t-ui) var(--ease-out), box-shadow var(--t-ui), border-color var(--t-ui); }
+.pk.featured a { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+.pk picture, .pk img, .pk .img-missing { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.pk-body { display: grid; gap: 8px; padding: 22px 24px 26px; }
+.pk-name { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 17px; }
+.pk-price { font-family: var(--head); font-size: clamp(40px, 4vw, 60px); font-weight: 560; letter-spacing: -.04em; line-height: 1; }
+.pk-note { color: var(--muted); font-size: 15px; }
+.pk a:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); color: var(--text); }
+.pk-care { display: grid; grid-template-columns: 1fr; gap: 6px 24px; align-items: center; margin-top: 16px; padding: 22px 24px; border-radius: var(--r3); background: var(--studio); color: var(--studio-ink); text-decoration: none; }
+.pk-care span:first-child { font-family: var(--head); font-size: 24px; font-weight: 560; letter-spacing: -.02em; }
+.pk-care span:nth-child(2) { color: var(--studio-muted); }
+.pk-care b { font-family: var(--head); font-size: 34px; font-weight: 560; letter-spacing: -.03em; }
+.pk-care small { font: 400 14px var(--body); color: var(--studio-muted); letter-spacing: 0; }
+.pk-care:hover { color: #FFFFFF; }
+.pk-care:focus-visible { outline-color: var(--primary); }
+@media (min-width: 900px) { .pk-care { grid-template-columns: 14em 1fr auto; } }
+.pk-section .fine { margin-top: 20px; }
+
+@media (prefers-reduced-motion: reduce) { .svc-card, .pk a, .svc-card img { transition: none; } .svc-card:hover, .pk a:hover { transform: none; } }

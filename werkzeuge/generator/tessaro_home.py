@@ -1,4 +1,4 @@
-from tessaro_shell import I, page, CTA, CLOSING, closing, stones
+from tessaro_shell import I, page, CTA, CLOSING, closing, stones, pic
 
 STYLES = [
     ('minimal', 'Minimal & Clean', 'Beratung, Kanzleien, Praxen', '#FFFFFF', 'Weniger ist mehr.', 'Viel Weißraum und klare Typografie, dazu ein einziger ruhiger Akzent.', 'Ruhig aufgebaut, damit Ihre Inhalte und Leistungen im Vordergrund stehen.'),
@@ -106,27 +106,40 @@ if __name__ == '__main__':
                           ('Business', '1.990 €', 'einmalig', 'Bis zu 6 Unterseiten, ca. 3–4&nbsp;Wochen', 'plan-business', True),
                           ('Premium', 'ab 3.490 €', 'einmalig', 'Umfangreiche Website, 12 Monate Pflege inklusive', 'plan-premium', False),
                           ('Hosting & Pflege', '49 €', 'pro Monat', 'Monatlich kündbar', 'pflege', False)])
-    INTRO_HEAD = '''
-  <script>(function(){var seen=false;try{seen=!!sessionStorage.getItem('tessaro-intro');}catch(e){}try{if(seen||window.Capacitor||location.hash||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches))return;document.documentElement.classList.add('intro');}catch(e){}})();</script>
-  <script src="assets/particles.js" defer></script>'''
-    INTRO_LAYER = '''
-  <div class="intro-layer" id="intro-layer"><canvas aria-hidden="true"></canvas><button type="button" class="intro-skip" id="intro-skip">Intro überspringen</button></div>'''
-    MAIN = f'''    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <h1 id="hero-title" data-enter style="--e:1">Websites, <span class="nowrap">Stein für Stein</span> gebaut<span class="stone" aria-hidden="true"></span></h1>
-          <p class="lead" data-enter style="--e:2">Tessaro ist die Webdesign-Agentur von Felix Docter in Bessenbach. Ich gestalte und entwickle individuelle Websites für Unternehmen und übernehme Design, Entwicklung, SEO-Grundlagen, Hosting und Pflege aus einer Hand.</p>
-          <div class="btn-row" data-enter style="--e:3">
-            <a class="btn" href="kontakt/">{CTA} {I['arrow']}</a>
-            <a class="text-link" href="#stile"><span>Design-Stile ansehen</span>{I['arrow']}</a>
-          </div>
-        </div>
-        <div class="hero-visual hero-particles" data-enter style="--e:2">
-          <div class="particle-stage" data-particles>
-            {stones((0, 1, 4, 7), (2,), cls='particle-fallback')}
-            <canvas class="particle-logo" role="img" aria-label="Das Tessaro-Logo aus rund 1.800 Partikeln ordnet sich zur Skizze einer Website um: Navigation, Überschrift, Button, ein Bild aus vier Mosaiksteinen und drei Karten. Ein Klick wechselt zwischen Logo und Website."></canvas>
-          </div>
-          <div class="particle-hint"><span class="hint-mouse">Klicken wechselt zwischen Logo und Website</span><span class="hint-touch">Antippen wechselt zwischen Logo und Website</span><button type="button" id="intro-replay">Intro erneut abspielen</button></div>
+    svc_cards = '\n'.join(f'''          <li>
+            <a class="svc-card" href="leistungen/#{a}">
+              {pic(img, '', '(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw', 'svc-img')}
+              <span class="svc-plinth">
+                {stones(on[0], (), cls='glyph')}
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </span>
+            </a>
+          </li>''' for (t, d, on, a), img in zip(services, ['leistung-webdesign', 'leistung-entwicklung', 'leistung-seo', 'leistung-hosting']))
+
+    pk = []
+    for (pid, name, tag, price, items, dur, feat), img in zip(PLANS_DATA, ['paket-start', 'paket-business', 'paket-premium']):
+        badge = '<span class="badge">Meine Empfehlung</span>' if feat else ''
+        pk.append(f'''          <li class="pk{' featured' if feat else ''}">
+            <a href="pakete/#plan-{pid}">
+              {pic(img, '', '(min-width: 1024px) 30vw, 100vw', 'pk-img')}
+              <span class="pk-body"><span class="pk-name">{name}{badge}</span><b class="pk-price">{price}</b><span class="pk-note">{tag} {dur}.</span></span>
+            </a>
+          </li>''')
+    pk_items = '\n'.join(pk)
+
+    MAIN = f'''    <section class="hero-stage" aria-labelledby="hero-title">
+      <div class="hs-scene" data-stage3d>
+        <div class="stage-fallback">{pic('tisch-hero', 'Neun Modellbau-Steine auf einer Kartonplatte bilden das Tessaro-Logo, dahinter stehen weiße Karton-Modelle von Webseiten.', '100vw', 'hs-img', eager=True, mobile='tisch-hero-hoch')}</div>
+        <canvas aria-hidden="true"></canvas>
+        <button class="hs-toggle" type="button">Zwischen Logo und Website wechseln</button>
+      </div>
+      <div class="wrap hs-copy">
+        <h1 id="hero-title" class="mega" data-enter style="--e:1">Websites, <span class="nowrap">Stein für Stein</span> gebaut</h1>
+        <p class="lead" data-enter style="--e:2">Tessaro ist die Webdesign-Agentur von Felix Docter in Bessenbach. Ich gestalte und entwickle individuelle Websites für Unternehmen und übernehme Design, Entwicklung, SEO-Grundlagen, Hosting und Pflege aus einer Hand.</p>
+        <div class="btn-row" data-enter style="--e:3">
+          <a class="btn btn-lg" href="kontakt/">{CTA} {I['arrow']}</a>
+          <a class="text-link" href="#stile"><span>Design-Stile ansehen</span>{I['arrow']}</a>
         </div>
         <dl class="hero-facts" data-enter style="--e:4">
           <div><dt>Websites</dt><dd>ab 890 € netto</dd></div>
@@ -136,23 +149,23 @@ if __name__ == '__main__':
       </div>
     </section>
 
-    <section class="section" aria-labelledby="leistungen-title">
+    <section class="section svc-section" aria-labelledby="leistungen-title">
       <div class="wrap">
         <div class="sec-head">
           <h2 id="leistungen-title">Was ich für Ihre Website übernehme</h2>
           <p>Ein fester Ansprechpartner für Gestaltung, Technik und Betrieb, vom ersten Entwurf bis zur Pflege.</p>
           <a class="text-link" href="leistungen/"><span>Alle Leistungen im Detail</span>{I['arrow']}</a>
         </div>
-        <ul class="svc-list">
-{svc}
+        <ul class="svc-cards">
+{svc_cards}
         </ul>
       </div>
     </section>
 
-    <section class="section alt" id="stile" aria-labelledby="stile-title">
+    <section class="section stage-dark" id="stile" aria-labelledby="stile-title">
       <div class="wrap">
         <div class="sec-head">
-          <h2 id="stile-title">Welcher Stil passt zu Ihnen?</h2>
+          <h2 id="stile-title" class="mega-2">Welcher Stil passt zu Ihnen?</h2>
           <p>Dieselbe Beispiel-Website in sechs Stilen. Klicken Sie sich durch und sehen Sie, wie unterschiedlich eine Seite wirken kann.</p>
         </div>
         <div class="picker" id="style-picker">
@@ -174,13 +187,13 @@ if __name__ == '__main__':
       </div>
     </section>
 
-    <section class="section" aria-labelledby="ablauf-title">
+    <section class="section process-section" aria-labelledby="ablauf-title">
       <div class="wrap">
         <div class="sec-head">
           <h2 id="ablauf-title">In vier Schritten online</h2>
           <p>Sie wissen bei jedem Schritt, was als Nächstes passiert und was es kostet.</p>
         </div>
-        <ol class="process">
+        <ol class="process" data-process>
           <li style="--n:1"><span class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="num">01</span><h3>Erstgespräch</h3><p>Ich lerne Ihr Unternehmen, Ihre Ziele und Ihre Kunden kennen. Kostenlos und unverbindlich.</p></li>
           <li style="--n:2"><span class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="num">02</span><h3>Design-Entwurf</h3><p>Sie wählen den Stil, ich gestalte den ersten Entwurf und stimme ihn mit Ihnen ab.</p></li>
           <li style="--n:3"><span class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="num">03</span><h3>Umsetzung</h3><p>Entwicklung, Einbau Ihrer Texte und Bilder, Feinschliff, jeweils mit Ihrem Feedback.</p></li>
@@ -189,22 +202,24 @@ if __name__ == '__main__':
       </div>
     </section>
 
-    <section class="section alt" aria-labelledby="pakete-title">
+    <section class="section pk-section" aria-labelledby="pakete-title">
       <div class="wrap">
         <div class="sec-head">
           <h2 id="pakete-title">Klare Pakete, feste Preise</h2>
           <p>Jedes Projekt startet mit einem kostenlosen Erstgespräch und einem festen Angebot.</p>
           <a class="text-link" href="pakete/"><span>Alle Pakete im Vergleich</span>{I['arrow']}</a>
         </div>
-        <ul class="price-strip">
-{strip}
+        <ul class="pk-list">
+{pk_items}
         </ul>
+        <a class="pk-care" href="pakete/#pflege"><span>Hosting &amp; Pflege</span><span>Für jede Website, auch nachträglich. Monatlich kündbar.</span><b>49 € <small>pro Monat</small></b></a>
         <p class="fine">Alle Preise netto zzgl. gesetzlicher Umsatzsteuer. Das Angebot richtet sich ausschließlich an Unternehmer.</p>
       </div>
     </section>
 
-{CLOSING}'''
+{closing('Erzählen Sie mir von Ihrem Projekt.', img='buehne-hero')}'''
 
     page('', 'Tessaro · Webdesign-Agentur: Websites, die wirken',
          'Tessaro gestaltet und entwickelt individuelle Websites für Unternehmen: Design, Entwicklung, SEO, Hosting und Pflege aus einer Hand. Websites ab 890 € netto, Erstgespräch kostenlos.',
-         MAIN, extra_head=INTRO_HEAD, body_start=INTRO_LAYER)
+         MAIN, body_class='home', extra_head='\n  <link rel="stylesheet" href="assets/home.css">',
+         extra_scripts='\n  <script type="module" src="assets/stage.js"></script>')

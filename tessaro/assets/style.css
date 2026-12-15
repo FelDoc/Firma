@@ -3,8 +3,11 @@
    Hero · Leistungsverzeichnis · Stil-Wähler · Beispiel-Website · Ablauf · Pakete · Abschluss · Unterseiten · Footer · Bewegung */
 
 /* ---------- Schriften (selbst gehostet, SIL OFL 1.1) ---------- */
+@font-face { font-family: "Funnel Display"; src: url("fonts/funnel-display-latin-wght-normal.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
+@font-face { font-family: "Funnel Sans"; src: url("fonts/funnel-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
 @font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-grotesque-latin-opsz-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
 @font-face { font-family: "Instrument Sans"; src: url("fonts/instrument-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Funnel Fallback"; src: local("Arial"); size-adjust: 100%; ascent-override: 92%; descent-override: 24%; }
 @font-face { font-family: "Fraunces"; src: url("fonts/fraunces-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "Fraunces"; src: url("fonts/fraunces-latin-wght-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
 
@@ -14,7 +17,7 @@
   --ink: #0F172A; --blue: #3355FF; --orange: #FF8A3D; --nebel: #F4F5F8;
 
   /* Flächen und Text (hell) */
-  --ground: #FFFFFF; --ground-2: #F4F5F8; --surface: #FFFFFF;
+  --ground: #F3F2EF; --ground-2: #E9E8E4; --surface: #FFFFFF;
   --text: #0F172A; --muted: #475569; --line: #E2E6EE; --line-strong: #CBD3E1; --stone: #E2E6EE;
   --primary: #3355FF; --primary-hover: #2440E0; --on-primary: #FFFFFF;
   --link: #2A44E8; --link-hover: #1A33C8;
@@ -23,8 +26,11 @@
   --grid-line: rgba(15, 23, 42, .055);
 
   /* Schrift */
-  --head: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
-  --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --head: "Funnel Display", "Funnel Fallback", system-ui, sans-serif;
+  --body: "Funnel Sans", "Funnel Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --table: #E9E8E4; --table-2: #DEDDD8; --studio: #0B0C10; --studio-2: #14161C; --studio-ink: #F2F2EF; --studio-muted: #A6A9B2; --studio-line: rgba(242, 242, 239, .14);
+  --stone-blue: #3355FF; --stone-orange: #FF8A3D; --stone-grey: #E2E6EE;
+  --fs-mega: clamp(52px, 8.4vw, 152px);
   --fs-display: clamp(48px, 7.4vw, 108px);
   --fs-h1: clamp(44px, 6vw, 88px);
   --fs-h2: clamp(36px, 4.6vw, 64px);
@@ -54,7 +60,7 @@
   color-scheme: light;
 }
 :root[data-mode="dark"] {
-  --ground: #0B0F1A; --ground-2: #111726; --surface: #151C2C;
+  --ground: #0B0C10; --ground-2: #14161C; --surface: #1A1D24; --stone-grey: #3A3F4B; --table: #101217; --table-2: #171A20;
   --text: #E8EBF2; --muted: #9AA3B5; --line: #222B3F; --line-strong: #344058; --stone: #263048;
   --primary: #3355FF; --primary-hover: #2440E0; --link: #8DA0FF; --link-hover: #B4C0FF;
   --accent: #3355FF; --accent-hover: #4D6BFF; --accent-ink: #8DA0FF; --accent-soft: rgba(110, 135, 255, .14);
@@ -65,7 +71,7 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-mode="light"]) {
-    --ground: #0B0F1A; --ground-2: #111726; --surface: #151C2C;
+    --ground: #0B0C10; --ground-2: #14161C; --surface: #1A1D24; --stone-grey: #3A3F4B; --table: #101217; --table-2: #171A20;
     --text: #E8EBF2; --muted: #9AA3B5; --line: #222B3F; --line-strong: #344058; --stone: #263048;
     --primary: #3355FF; --primary-hover: #2440E0; --link: #8DA0FF; --link-hover: #B4C0FF;
     --accent: #3355FF; --accent-hover: #4D6BFF; --accent-ink: #8DA0FF; --accent-soft: rgba(110, 135, 255, .14);
@@ -99,7 +105,7 @@ a[href^="tel:"] { white-space: nowrap; }
 time, .tabular { font-variant-numeric: tabular-nums; }
 
 /* ---------- Typografie ---------- */
-h1, h2, h3, h4 { margin: 0; font-family: var(--head); font-weight: 600; line-height: 1; letter-spacing: -.035em; text-wrap: balance; font-optical-sizing: auto; }
+h1, h2, h3, h4 { margin: 0; font-family: var(--head); font-weight: 560; line-height: .98; letter-spacing: -.04em; text-wrap: balance; }
 h1 { font-size: var(--fs-h1); letter-spacing: -.04em; line-height: .96; }
 h2 { font-size: var(--fs-h2); }
 h3 { font-size: var(--fs-h3); line-height: 1.15; letter-spacing: -.02em; }
@@ -462,12 +468,16 @@ html.intro .intro-layer { display: block; position: fixed; inset: 0; z-index: 20
 }
 
 /* ---------- Abschluss ---------- */
-.closing { position: relative; padding: var(--section) 0; background: var(--ink); color: #E8EBF2; overflow: hidden; }
+.closing { position: relative; isolation: isolate; padding: calc(var(--section) * 1.4) 0 var(--section); background: var(--studio); color: #E8EBF2; overflow: hidden; }
+.closing-media { position: absolute; inset: 0; z-index: 0; }
+.closing-media picture, .closing-media img { width: 100%; height: 100%; object-fit: cover; }
+.closing-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11, 12, 16, .92) 0%, rgba(11, 12, 16, .7) 45%, rgba(11, 12, 16, .25) 100%), linear-gradient(0deg, rgba(11, 12, 16, .85), transparent 50%); }
+.closing .img-missing { display: none; }
 :root[data-mode="dark"] .closing { background: #070A12; border-top: 1px solid var(--line); }
 @media (prefers-color-scheme: dark) { :root:not([data-mode="light"]) .closing { background: #070A12; border-top: 1px solid var(--line); } }
 .closing { --grid-line: rgba(232, 235, 242, .06); }
 .closing-grid { position: relative; z-index: 1; display: grid; gap: 32px; }
-.closing h2 { font-size: var(--fs-display); line-height: .92; letter-spacing: -.038em; color: #FFFFFF; max-width: 10em; }
+.closing h2 { font-size: var(--fs-mega); line-height: .88; letter-spacing: -.05em; color: #FFFFFF; max-width: 8em; }
 .closing-side { display: grid; gap: 24px; justify-items: start; }
 .closing-side p { color: #B8C1D4; font-size: var(--fs-lead); max-width: 26em; }
 .closing .btn:focus-visible, .closing a:focus-visible { outline-color: #8DA0FF; }
@@ -748,7 +758,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 }
 
 /* ---------- Footer ---------- */
-.site-footer { padding: 72px 0 32px; font-size: 15px; border-top: 1px solid var(--line); }
+.site-footer { padding: 88px 0 32px; font-size: 15px; background: var(--studio); color: var(--studio-ink); --text: var(--studio-ink); --muted: var(--studio-muted); --line: var(--studio-line); --link: #8DA0FF; --focus: #8DA0FF; }
 .footer-grid { display: grid; grid-template-columns: 1fr; gap: 40px; }
 .footer-about p { margin-top: 14px; color: var(--muted); max-width: 22em; }
 .footer-about .slogan { font-family: var(--head); color: var(--text); font-size: 24px; font-weight: 600; letter-spacing: -.03em; margin-top: 20px; }
