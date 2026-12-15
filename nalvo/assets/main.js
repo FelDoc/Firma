@@ -22,7 +22,7 @@
 
   /* ---------- Kopfzeile: Button leise, solange der Hauptbutton im Hero sichtbar ist (ein starker Button pro Bildschirm) ---------- */
   var headCta = document.querySelector('.header-cta');
-  var heroCta = document.querySelector('.hero .btn');
+  var heroCta = document.querySelector('.hero .btn, [data-primary-action]');
   if (headCta && heroCta && 'IntersectionObserver' in window) {
     headCta.classList.add('is-quiet');
     new IntersectionObserver(function (en) { headCta.classList.toggle('is-quiet', en[0].isIntersecting); }).observe(heroCta);

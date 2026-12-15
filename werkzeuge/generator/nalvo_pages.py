@@ -264,7 +264,7 @@ page('ablauf', 'Ablauf: was bei einem Anruf passiert',
 
 # ---------------- Sprechtest ----------------
 # Pegel als Schallbögen des Logos: Haus und drei Bögen, die Bögen leuchten beim Vorlesen nacheinander auf
-WAVES = '''<svg class="meter" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="mt-house" d="M10 34 L21 24 L32 34 V47 H10 Z"/><path class="mt-arc mt-1" d="M38.5 26.6 A7 7 0 0 1 38.5 37.4"/><path class="mt-arc mt-2" d="M43 21.3 A14 14 0 0 1 43 42.7"/><path class="mt-arc mt-3" d="M47.5 15.9 A21 21 0 0 1 47.5 48.1"/></svg>'''
+WAVES = '''<svg class="meter" viewBox="7 12 46 40" aria-hidden="true" focusable="false"><path class="mt-house" d="M10 34 L21 24 L32 34 V47 H10 Z"/><path class="mt-arc mt-1" d="M38.5 26.6 A7 7 0 0 1 38.5 37.4"/><path class="mt-arc mt-2" d="M43 21.3 A14 14 0 0 1 43 42.7"/><path class="mt-arc mt-3" d="M47.5 15.9 A21 21 0 0 1 47.5 48.1"/></svg>'''
 
 ST_SHEET = datasheet([('Vorlagen', 'Begrüßung, Terminbestätigung, Exposé-Anfrage'), ('Stimme', 'vom Gerät, nicht die Nalvo-Stimme'), ('Länge', 'bis 400 Zeichen'), ('Ihr Text', 'wird von uns nicht gespeichert')], 'ds-night')
 
@@ -304,7 +304,7 @@ SPRECHTEST = f'''    <div class="pult-band">
             </div>
             <div class="speech-controls">
               {WAVES}
-              <button class="btn" id="speak-btn" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Text vorlesen</button>
+              <button class="btn" id="speak-btn" type="button" data-primary-action><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Text vorlesen</button>
               <button class="btn ghost" id="stop-btn" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Vorlesen stoppen</button>
             </div>
           </div>

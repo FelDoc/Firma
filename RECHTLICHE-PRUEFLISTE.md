@@ -205,3 +205,19 @@ github.com/FelDoc/Firma, gebaut mit `werkzeuge/pages-bauen.py`).
 - **Impressum, Datenschutz, AGB, Cookies, Barrierefreiheit** sind in der Vorab-Version vollständig erreichbar.
 - Offen: Das Impressum nennt noch keine Steuernummer/USt-IdNr. (Punkt 16); die Vorab-Version ist trotzdem ein öffentliches
   geschäftliches Angebot. Bei Zweifeln die Vorab-Version bis zur Prüfung abschalten (Repository → Settings → Pages).
+
+## 21. Nalvo: Inhaltsänderungen bei der Neugestaltung der Unterseiten (15.12.2026)
+Die Rechtsseiten von Nalvo wurden neu gestaltet (Seitenkopf mit Foto, Inhaltsverzeichnis, Datenblatt mit „Stand“ und Zahl der
+Abschnitte). Der Wortlaut blieb gleich, mit diesen Ausnahmen:
+- **Impressum, Abschnitt „Schriftarten und Grafiken“** heißt jetzt „Schriftarten, Bilder und Bibliotheken“ und nennt:
+  Schriften Archivo und Geist Mono (SIL OFL 1.1, statt Newsreader/Geist); die Fotos sind KI-generiert (Figma, Werkzeug
+  „generate_image“), zeigen keine Personen, Herkunft je Bild im Bildnachweis (`BILDNACHWEIS.md`); Grafiken und
+  Programmansichten sind eigene Gestaltungen; Bibliotheken GSAP (Standard „No Charge“ License) und Lenis (MIT), selbst gehostet.
+  Der frühere Satz „es werden keine fremden Fotos oder Bilder verwendet“ ist entfallen, weil er mit den KI-Bildern nicht mehr stimmt.
+  ⚠️ Bitte prüfen lassen: ob die Angabe zu KI-Bildern so genügt (Kennzeichnung, Nutzungsbedingungen von Figma) und ob der
+  Bildnachweis öffentlich verlinkt werden sollte.
+- **Datenschutz, Abschnitt 10 „Schriftarten“**: ergänzt um den Satz „Auch die Skripte für Bewegungen (GSAP, Lenis) und alle
+  Bilder laden wir von unserem eigenen Server. Dabei werden keine Daten an Dritte übermittelt.“ Sinngemäß stand das bereits in
+  Abschnitt 7 („keine Inhalte oder Skripte von Servern Dritter“); die Ergänzung nennt die neuen Bibliotheken ausdrücklich.
+- Punkt 17 (Bildrechte) ist damit für Nalvo überholt: Es gibt jetzt KI-generierte Fotos (Liste in `BILDNACHWEIS.md`).
+- Der versteckte Absatz zur Vorab-Version auf GitHub Pages (`pages-only`, Punkt 20) ist unverändert erhalten.

@@ -51,7 +51,7 @@ def legal(slug, title, desc, h1, body):
     n = toc.count('<li>')
     sheet = datasheet([('Stand', 'Dezember 2026'), ('Abschnitte', str(n))])
     main = sub_hero(h1, '', PHOTOS[slug], '', sheet, variant='calm') + f'''
-    <section class="legal-section" aria-label="{h1}">
+    <section class="legal-section">
       <div class="wrap legal-grid">
         <nav class="legal-toc" aria-label="Inhalt dieser Seite">
           <p class="toc-title">Inhalt</p>
