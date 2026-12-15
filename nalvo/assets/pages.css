@@ -387,7 +387,8 @@ html:has(body.has-pick-bar) { scroll-padding-bottom: 104px; }
 .legal-toc a.is-current::before { content: ""; position: absolute; left: 0; top: 19px; width: 6px; height: 6px; border-radius: 50%; background: var(--signal); }
 .toc-no { flex: none; min-width: 30px; font-family: var(--mono); font-size: 12px; font-weight: 400; font-variant-numeric: tabular-nums; color: var(--muted); }
 .legal { min-width: 0; max-width: 720px; overflow-wrap: break-word; }
-@media (max-width: 640px) { .legal { overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; } }
+/* Handy: nur lange Wörter trennen (mindestens 10 Zeichen, je Seite 4), damit die Zeilen ruhig bleiben */
+@media (max-width: 640px) { .legal { -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 10 4 4; -webkit-hyphenate-limit-before: 4; -webkit-hyphenate-limit-after: 4; } }
 .legal > p:first-child { font-size: var(--fs-lead); line-height: 1.55; }
 .legal h2 { font-size: clamp(26px, 2.4vw, 34px); line-height: 1.08; letter-spacing: -.02em; font-weight: 640; font-stretch: 80%; margin: 56px 0 16px; padding-top: 22px; border-top: 1px solid var(--line-strong); }
 .legal > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
