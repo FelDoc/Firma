@@ -11,7 +11,7 @@ const SITES = { nalvo: ['http://127.0.0.1:8803/', ['', 'leistungen/', 'ablauf/',
   for (const [site, [base, pages]] of Object.entries(SITES)) {
     for (const [w, mode] of [[1440, 'light'], [1440, 'dark'], [390, 'light'], [390, 'dark']]) {
       const ctx = await b.newContext({ viewport: { width: w, height: 900 }, reducedMotion: 'reduce' });
-      await ctx.addInitScript(([s, m]) => { localStorage.setItem(s + '-theme', m); sessionStorage.setItem('tessaro-intro', '1'); }, [site, mode]);
+      await ctx.addInitScript(([s, m]) => { localStorage.setItem(s + '-theme', m); }, [site, mode]);
       const p = await ctx.newPage();
       for (const pg of pages) {
         await p.goto(base + pg, { waitUntil: 'networkidle' }); await p.waitForTimeout(250);

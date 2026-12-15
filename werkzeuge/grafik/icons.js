@@ -25,10 +25,10 @@ const T = (m, r) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-m} ${-m
   // Screenshots fürs Installationsfenster
   for (const [site, port] of [['nalvo', 8803], ['tessaro', 8804]]) {
     const c1 = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
-    const q = await c1.newPage(); await q.addInitScript(() => { try { sessionStorage.setItem('tessaro-intro', '1'); } catch (e) {} }); await q.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'networkidle' }); await q.waitForTimeout(400);
+    const q = await c1.newPage(); await q.addInitScript(() => { }); await q.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'networkidle' }); await q.waitForTimeout(400);
     await q.screenshot({ path: A(site, 'screenshot-narrow.png') }); await c1.close();
     const c2 = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
-    const w = await c2.newPage(); await w.addInitScript(() => { try { sessionStorage.setItem('tessaro-intro', '1'); } catch (e) {} }); await w.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'networkidle' }); await w.waitForTimeout(400);
+    const w = await c2.newPage(); await w.addInitScript(() => { }); await w.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'networkidle' }); await w.waitForTimeout(400);
     await w.screenshot({ path: A(site, 'screenshot-wide.png') }); await c2.close();
   }
   await b.close();
