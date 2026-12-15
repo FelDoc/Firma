@@ -29,13 +29,9 @@
   <link rel="preload" href="../assets/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <style>@view-transition{navigation:auto}</style>
   <link rel="stylesheet" href="../assets/style.css">
-  <link rel="stylesheet" href="../assets/home.css">
   <link rel="stylesheet" href="../assets/pages.css">
   <script>document.documentElement.classList.add('js');(function(){var t=null;try{t=localStorage.getItem('nalvo-theme');}catch(e){}if(!t){var m=/(?:^|;)nalvo-theme=(dark|light)/.exec(window.name||'');if(m)t=m[1];}document.documentElement.setAttribute('data-mode',t==='dark'?'dark':'light');})();</script>
   <script src="../assets/main.js" defer></script>
-  <script src="../assets/vendor/lenis.min.js" defer></script>
-  <script src="../assets/vendor/gsap.min.js" defer></script>
-  <script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="../assets/motion.js" defer></script>
 </head>
 <body>
@@ -168,8 +164,7 @@
       </div>
     </section>
 
-    <section class="law-night law-sub" aria-labelledby="recht-title">
-      <div class="ln-media"><picture class="ln-img"><source type="image/avif" srcset="../assets/img/abend-treppenhaus-480.avif 480w, ../assets/img/abend-treppenhaus-800.avif 800w, ../assets/img/abend-treppenhaus-1024.avif 1024w" sizes="(min-width: 1024px) 45vw, 100vw"><source type="image/webp" srcset="../assets/img/abend-treppenhaus-480.webp 480w, ../assets/img/abend-treppenhaus-800.webp 800w, ../assets/img/abend-treppenhaus-1024.webp 1024w" sizes="(min-width: 1024px) 45vw, 100vw"><img src="../assets/img/abend-treppenhaus-800.webp" alt="" width="1024" height="1536" loading="lazy" decoding="async"></picture></div>
+    <section class="law-day law-sub" aria-labelledby="recht-title">
       <div class="wrap ln-grid">
         <div class="law-head">
           <h2 id="recht-title">Gesetzliche Vorgaben im Gespräch</h2>
@@ -185,11 +180,11 @@
     </section>
 
     <section class="closing-night" aria-labelledby="closing-title">
-      <div class="cn-media"><picture class="cn-img"><source media="(max-width: 720px)" type="image/avif" srcset="../assets/img/hero-abend-hoch-480.avif 480w, ../assets/img/hero-abend-hoch-800.avif 800w, ../assets/img/hero-abend-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 720px)" type="image/webp" srcset="../assets/img/hero-abend-hoch-480.webp 480w, ../assets/img/hero-abend-hoch-800.webp 800w, ../assets/img/hero-abend-hoch-1080.webp 1080w" sizes="100vw"><source type="image/avif" srcset="../assets/img/abend-strasse-640.avif 640w, ../assets/img/abend-strasse-1024.avif 1024w, ../assets/img/abend-strasse-1536.avif 1536w" sizes="100vw"><source type="image/webp" srcset="../assets/img/abend-strasse-640.webp 640w, ../assets/img/abend-strasse-1024.webp 1024w, ../assets/img/abend-strasse-1536.webp 1536w" sizes="100vw"><img src="../assets/img/abend-strasse-1024.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"></picture></div>
+      <div class="cn-media"><picture class="cn-img"><source type="image/avif" srcset="../assets/img/abend-treppenhaus-480.avif 480w, ../assets/img/abend-treppenhaus-800.avif 800w, ../assets/img/abend-treppenhaus-1024.avif 1024w" sizes="100vw"><source type="image/webp" srcset="../assets/img/abend-treppenhaus-480.webp 480w, ../assets/img/abend-treppenhaus-800.webp 800w, ../assets/img/abend-treppenhaus-1024.webp 1024w" sizes="100vw"><img src="../assets/img/abend-treppenhaus-800.webp" alt="" width="1024" height="1536" loading="lazy" decoding="async"></picture></div>
       <div class="wrap cn-grid">
-        <h2 id="closing-title">Sprechen wir über Ihre Anrufe.</h2>
+        <h2 id="closing-title">Wie klingt das mit Ihren Objekten?</h2>
         <div class="cn-side">
-          <p>Im Beratungstermin klären wir, welche Anrufe Nalvo übernehmen soll und wie es in die Abläufe Ihres Büros passt. Kostenlos und unverbindlich.</p>
+          <p>Im Beratungstermin sprechen wir über die Anrufe in Ihrem Büro und darüber, wie Nalvo in Ihre Abläufe passt. Kostenlos und unverbindlich.</p>
           <ul class="meta-list">
             <li>45 Minuten</li>
             <li>Per Telefon oder Video</li>

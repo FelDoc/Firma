@@ -3,8 +3,10 @@
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var gsap = window.gsap, ST = window.ScrollTrigger;
   var story = document.querySelector('[data-story]');
+  var me = document.currentScript;
+  var base = me && me.src ? me.src.replace(/motion\.js(\?.*)?$/, '') : 'assets/';
+  var gsap, ST;
 
   /* Erzählung: welcher Schritt ist aktiv */
   var setStep = function (n) {
@@ -15,7 +17,7 @@
     if (n >= 2 && window.nalvoPlay) window.nalvoPlay();
   };
 
-  if (reduce || !gsap || !ST) {
+  var fallback = function () {
     // Ohne Bibliotheken: Schritte über IntersectionObserver
     if (story && 'IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (en) {
@@ -23,9 +25,20 @@
       }, { rootMargin: '-45% 0px -45% 0px' });
       story.querySelectorAll('.story-steps li').forEach(function (li) { io.observe(li); });
     }
-    return;
-  }
+  };
+  if (reduce) { fallback(); return; }
 
+  /* Lenis, GSAP und ScrollTrigger erst nach der Prüfung laden: Bei reduzierter Bewegung kommen 0 KB dazu.
+     async = false hält die Reihenfolge ein (ScrollTrigger braucht GSAP). */
+  var libs = ['vendor/lenis.min.js', 'vendor/gsap.min.js', 'vendor/ScrollTrigger.min.js'], left = libs.length, failed = false;
+  libs.forEach(function (src) {
+    var el = document.createElement('script');
+    el.src = base + src; el.async = false;
+    el.onload = el.onerror = function (e) { if (e.type === 'error') failed = true; if (--left === 0) { gsap = window.gsap; ST = window.ScrollTrigger; (failed || !gsap || !ST) ? fallback() : run(); } };
+    document.head.appendChild(el);
+  });
+
+  function run() {
   gsap.registerPlugin(ST);
 
   /* Weiches Scrollen, an ScrollTrigger gekoppelt. Anker-Links laufen über Lenis. */
@@ -82,6 +95,7 @@
   /* Hero-Bild zieht beim Wegscrollen leicht zurück */
   var heroImg = document.querySelector('.hn-media');
   if (heroImg) gsap.to(heroImg, { yPercent: 12, scale: 1.04, ease: 'none', scrollTrigger: { trigger: '.hero-night', start: 'top top', end: 'bottom top', scrub: true } });
+  }
 })();
 
 /* Rechtsseiten: das Inhaltsverzeichnis zeigt den Abschnitt, der gerade gelesen wird (ohne Bewegung, daher immer aktiv) */

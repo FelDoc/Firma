@@ -27,12 +27,17 @@ PLAN = '''<svg class="plan-svg" viewBox="0 0 600 400" aria-hidden="true" focusab
   </g>
 </svg>'''
 
-CLOSING = f'''    <section class="closing-night" aria-labelledby="closing-title">
-      <div class="cn-media">{pic('abend-strasse', '', '100vw', 'cn-img', mobile='hero-abend-hoch')}</div>
+CLOSING_TEXT = 'Im Beratungstermin klären wir, welche Anrufe Nalvo übernehmen soll und wie es in die Abläufe Ihres Büros passt. Kostenlos und unverbindlich.'
+
+
+def closing(title, img, text=CLOSING_TEXT, mobile=None):
+    """Abschluss am Abend: je Seite eigene Überschrift, eigener Satz und eigenes Abendfoto (Gestaltung in style.css)."""
+    return f'''    <section class="closing-night" aria-labelledby="closing-title">
+      <div class="cn-media">{pic(img, '', '100vw', 'cn-img', mobile=mobile)}</div>
       <div class="wrap cn-grid">
-        <h2 id="closing-title">Sprechen wir über Ihre Anrufe.</h2>
+        <h2 id="closing-title">{title}</h2>
         <div class="cn-side">
-          <p>Im Beratungstermin klären wir, welche Anrufe Nalvo übernehmen soll und wie es in die Abläufe Ihres Büros passt. Kostenlos und unverbindlich.</p>
+          <p>{text}</p>
           <ul class="meta-list">
             <li>45 Minuten</li>
             <li>Per Telefon oder Video</li>
@@ -88,7 +93,7 @@ MAIN = f'''    <section class="hero-night" aria-labelledby="hero-title" data-her
       </div>
       <div class="wrap hn-content">
         <h1 id="hero-title" data-enter style="--e:1">KI-Telefonie für <span class="nowrap">Immobilienmakler</span></h1>
-        <p class="lead" data-enter style="--e:2">Nalvo nimmt Ihre Anrufe rund um die Uhr an, trägt Besichtigungen ein und sortiert Ihr Postfach, auch während Sie selbst bei einer Besichtigung sind.</p>
+        <p class="lead" data-enter style="--e:2">Nalvo nimmt Ihre Anrufe rund um die Uhr an, trägt Besichtigungen ein und sortiert Ihr Postfach, auch während Sie selbst beim Kunden sind.</p>
         <div class="btn-row" data-enter style="--e:3">
           <a class="btn btn-lg" href="termin/">{CTA} {I['arrow']}</a>
           <a class="text-link" href="sprechtest/"><span>Beispielsätze anhören</span>{I['arrow']}</a>
@@ -171,7 +176,7 @@ MAIN = f'''    <section class="hero-night" aria-labelledby="hero-title" data-her
     <section class="expose" aria-labelledby="leistungen-title">
       <div class="wrap xp-grid">
         <figure class="xp-photo">
-          {pic('raum-altbau-wohnzimmer', 'Leeres Altbau-Wohnzimmer mit Fischgrätparkett und hohem Fenster im Nachmittagslicht.', '(min-width: 1024px) 50vw, 100vw', 'xp-img')}
+          {pic('raum-altbau-wohnzimmer', 'Leeres Altbau-Wohnzimmer mit Fischgrätparkett und hohem Fenster im Nachmittagslicht.', '(min-width: 1024px) 35vw, 100vw', 'xp-img')}
           <figcaption>Telefon und Postfach laufen weiter, während Sie im Termin sind.</figcaption>
         </figure>
         <div class="xp-body">
@@ -221,7 +226,7 @@ MAIN = f'''    <section class="hero-night" aria-labelledby="hero-title" data-her
         <div class="faq-head">
           <h2 id="fragen-title">Häufige Fragen</h2>
           <p>Ihre Frage ist nicht dabei? Im Beratungstermin ist Zeit dafür.</p>
-          {pic('schluesselbrett', '', '(min-width: 1024px) 30vw, 100vw', 'faq-img')}
+          {pic('schluesselbrett', '', '(min-width: 1024px) 40vw, 100vw', 'faq-img')}
         </div>
         <dl class="faq">
           <div><dt>Merken Anrufer, dass sie mit einer KI sprechen?</dt><dd>Ja. Nalvo sagt zu Beginn jedes Gesprächs, dass ein KI-Assistent spricht. Das schreibt Art. 50 der EU-KI-Verordnung vor, deshalb lässt sich der Hinweis nicht abschalten.</dd></div>
@@ -234,7 +239,7 @@ MAIN = f'''    <section class="hero-night" aria-labelledby="hero-title" data-her
       </div>
     </section>
 
-{CLOSING}'''
+{closing('Sprechen wir über Ihre Anrufe.', 'abend-strasse', mobile='hero-abend-hoch')}'''
 
 from nalvo_mail import section as mail_section
 MAIN = MAIN.replace('    <section class="plan-section"', mail_section(LOGO_SMALL) + '\n\n    <section class="plan-section"', 1)

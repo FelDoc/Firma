@@ -112,7 +112,7 @@
 .lv-media { position: relative; margin: 0; }
 .lv-media > picture, .lv-media > picture img, .lv-media > .img-missing { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; }
 .lv-mail .lv-media > picture, .lv-mail .lv-media > picture img { aspect-ratio: 5 / 4; }
-@media (max-width: 1023px) { .lv-media > picture, .lv-media > picture img { aspect-ratio: 4 / 3; } }
+@media (max-width: 1023px) { .lv-media > picture, .lv-media > picture img { aspect-ratio: 4 / 3; } .lv-media > picture img { height: auto; } }
 .lv-card { margin: -72px 0 0 clamp(12px, 4vw, 32px); position: relative; width: min(420px, calc(100% - clamp(12px, 4vw, 32px))); display: grid; gap: 10px; justify-items: start; }
 .lv-card > div { width: 100%; display: grid; }
 .lv-card .mini { max-width: none; box-shadow: 0 1px 2px rgba(15, 42, 68, .08), 0 32px 64px -28px rgba(10, 26, 43, .55); }
@@ -123,6 +123,13 @@
 .module-link { margin-top: 18px; }
 .badge-planned { display: flex; align-items: baseline; gap: 10px; margin-top: 22px; font-family: var(--mono); font-size: 12.5px; line-height: 1.5; color: var(--ink); }
 .badge-planned i { width: 7px; height: 7px; border-radius: 50%; background: var(--warn-ink); flex: none; position: relative; top: -1px; }
+/* Handy: Überschrift vor dem Foto, Foto im Querformat, Karte unter dem Foto statt darauf */
+@media (max-width: 720px) {
+  .lv-grid { gap: 28px; }
+  .lv-tel .lv-text { order: -1; }
+  .lv-text > p:first-of-type { margin-top: 16px; }
+  .lv-card { margin: 16px 0 0; width: 100%; }
+}
 @media (min-width: 1024px) {
   .lv-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center; }
   .lv-tel .lv-media { grid-column: 1 / span 6; }
@@ -217,11 +224,19 @@
   .tl-ex { margin-left: -48px; }
   .ex-row p { padding-right: 0; }
 }
-/* Rechtsband der Ablaufseite: Hinweis mit Links */
-.law-sub .band-note { margin-top: 24px; color: var(--night-muted); font-size: 15.5px; max-width: 34em; }
-.law-sub a { color: var(--lamp); }
-.law-sub a:hover { color: #FFFFFF; }
-.law-sub :focus-visible { outline-color: var(--lamp); }
+/* Rechtsband der Ablaufseite im Exposé-Tag: Papier und Datenblatt, damit danach nur der Abschluss am Abend folgt.
+   Die Lampenfarbe bleibt als Marke an den Etiketten, der Text steht in Tinte. */
+.law-day { background: var(--surface-2); padding: var(--section) 0; border-top: 1px solid var(--line); }
+.law-day h2 { font-size: var(--fs-h2); max-width: 12em; }
+.law-day .law-head p { margin-top: 18px; color: var(--muted); font-size: var(--fs-lead); max-width: 30em; }
+.law-day .law-head .band-note { margin-top: 24px; font-size: 15.5px; max-width: 34em; }
+.law-day .law-list { margin: 0; border-top: 2px solid var(--ink); }
+.law-day .law-list div { display: grid; gap: 8px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.law-day .law-list dt { font-family: var(--sans); font-size: clamp(21px, 1.8vw, 26px); font-weight: 620; font-stretch: 86%; line-height: 1.15; display: grid; gap: 8px; }
+.law-day .law-ref { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12.5px; font-weight: 400; letter-spacing: .02em; color: var(--muted); }
+.law-day .law-ref::before { content: ""; width: 14px; height: 3px; border-radius: 2px; background: var(--lamp); flex: none; }
+.law-day .law-list dd { margin: 0; color: var(--muted); max-width: 36em; }
+@media (min-width: 1024px) { .law-day .ln-grid { align-items: start; } .law-day .law-head { grid-column: 1 / span 5; } .law-day .law-list { grid-column: 7 / -1; } }
 
 /* ---------- Sprechtest: Abend-Pult ---------- */
 .pult-section { padding: 0 0 clamp(80px, 9vw, 128px); }
@@ -233,7 +248,7 @@
 .console-text .console-label { margin-bottom: 12px; }
 .console-text textarea { display: block; width: calc(100% + 28px); margin: 0 -14px; padding: 8px 14px; min-height: 0; border-color: transparent; background: transparent; color: #FFFFFF; caret-color: var(--lamp); font-size: clamp(26px, 3vw, 44px); font-weight: 520; font-stretch: 84%; line-height: 1.22; letter-spacing: -.018em; resize: vertical; }
 .console-text textarea:hover { border-color: var(--line); }
-.console-text textarea:focus-visible { border-color: var(--lamp); box-shadow: 0 0 0 4px rgba(242, 195, 139, .18); }
+.console-text textarea:focus-visible { outline-color: var(--lamp); border-color: var(--lamp); box-shadow: 0 0 0 4px rgba(242, 195, 139, .18); }
 @supports (field-sizing: content) { .console-text textarea { field-sizing: content; min-height: calc(3 * 1.22em + 18px); } }
 .console-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 24px; padding: 22px clamp(20px, 4.4vw, 64px) 26px; border-top: 1px solid var(--line); }
 .console-voice { flex: 1 1 280px; max-width: 460px; }
@@ -366,7 +381,15 @@ html:has(body.has-pick-bar) { scroll-padding-bottom: 104px; }
   .book-pick { grid-column: 1 / span 7; border-right: 1px solid var(--line); }
   .book-side { grid-column: 8 / -1; }
 }
-@media (max-width: 1023px) { .book-pick { border-bottom: 1px solid var(--line); } }
+/* Handy und Tablet: Erklärtext und Mail-Alternative ans Ende der Karte, damit Uhrzeit und „Ihre Angaben“ direkt aufeinander folgen */
+@media (max-width: 1023px) {
+  .book-pick { display: contents; }
+  .book-pick-head, .days { padding-inline: clamp(20px, 3vw, 40px); background: var(--surface-2); }
+  .book-pick-head { margin-bottom: 0; padding-top: clamp(20px, 3vw, 40px); padding-bottom: 22px; }
+  .days { padding-bottom: clamp(20px, 3vw, 40px); border-bottom: 1px solid var(--line); }
+  .book-side { order: 1; }
+  .book-info { order: 2; margin-top: 0; padding: 0 clamp(20px, 3vw, 40px) clamp(20px, 3vw, 40px); }
+}
 @media (max-width: 639px) {
   .book-steps { gap: 6px 16px; }
   .book-steps li { gap: 8px; }

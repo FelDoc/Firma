@@ -611,7 +611,12 @@
         if (li.getAttribute('data-id') === id) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
       });
       root.querySelectorAll('[data-view]').forEach(function (v) { v.hidden = v.getAttribute('data-view') !== id; });
-      if (scroll && window.innerWidth <= 860 && main) main.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      if (scroll && window.innerWidth <= 860 && main) {
+        main.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        // Handy: Fokus folgt in die Detailansicht, damit Tastaturnutzer nicht durch die restliche Liste müssen
+        var view = root.querySelector('[data-view="' + id + '"]');
+        if (view) { view.setAttribute('tabindex', '-1'); setTimeout(function () { view.focus({ preventScroll: true }); }, reduceMotion ? 0 : 400); }
+      }
     };
     var counts = function () {
       filters.forEach(function (f) {

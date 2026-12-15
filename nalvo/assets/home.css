@@ -27,10 +27,10 @@
 .hn-gl.is-on { opacity: 1; }
 /* Lesbarkeit: Nacht von links und unten, das Fenster bleibt frei */
 .hn-media::after { content: ""; position: absolute; inset: 0; background:
-  linear-gradient(90deg, rgba(10, 26, 43, .92) 0%, rgba(10, 26, 43, .72) 34%, rgba(10, 26, 43, .1) 62%, rgba(10, 26, 43, 0) 80%),
+  linear-gradient(90deg, rgba(10, 26, 43, .92) 0%, rgba(10, 26, 43, .78) 36%, rgba(10, 26, 43, .4) 52%, rgba(10, 26, 43, .1) 64%, rgba(10, 26, 43, 0) 80%),
   linear-gradient(0deg, rgba(10, 26, 43, .85) 0%, rgba(10, 26, 43, 0) 38%); }
 .hn-content { position: relative; padding-top: calc(var(--header-h) + 40px); padding-bottom: clamp(88px, 12vh, 140px); display: grid; gap: 24px; }
-.hero-night h1 { font-size: var(--fs-display); line-height: .92; letter-spacing: -.035em; font-weight: 660; font-stretch: 72%; max-width: 9.5em; color: #FFFFFF; text-wrap: wrap; }
+.hero-night h1 { font-size: var(--fs-display); line-height: .92; letter-spacing: -.035em; font-weight: 660; font-stretch: 72%; max-width: 9.5em; color: #FFFFFF; text-wrap: wrap; word-spacing: .08em; }
 .hero-night .lead { color: var(--night-ink); opacity: .9; max-width: 31em; }
 .hero-night .btn-row { align-items: center; gap: 14px 28px; margin-top: 8px; }
 .hero-night .text-link { color: var(--night-ink); }
@@ -44,7 +44,8 @@
   .hero-night { min-height: 0; align-content: start; }
   .hn-media { position: relative; inset: auto; height: 60svh; min-height: 380px; z-index: 0; }
   .hn-media img { object-position: 50% 72%; }
-  .hn-media::after { background: linear-gradient(0deg, var(--night) 0%, rgba(10, 26, 43, 0) 30%), linear-gradient(180deg, rgba(10, 26, 43, .55) 0%, rgba(10, 26, 43, 0) 22%); }
+  /* Unten wird das Bild zur Nacht, bevor die H1 beginnt: Reflexe im Pflaster liegen nie unter der Schrift (Kontrast ≥ 4,5 : 1) */
+  .hn-media::after { background: linear-gradient(0deg, var(--night) 0%, var(--night) 9%, rgba(10, 26, 43, .82) 20%, rgba(10, 26, 43, 0) 46%), linear-gradient(180deg, rgba(10, 26, 43, .55) 0%, rgba(10, 26, 43, 0) 22%); }
   .hn-content { padding-top: 8px; padding-bottom: 64px; gap: 18px; margin-top: -40px; }
   .hn-scroll { display: none; }
   .hero-night .btn-row .btn { width: 100%; }
@@ -165,44 +166,11 @@
   .room p { max-width: 22em; }
 }
 
-/* ---------- Rechtsband am Abend ---------- */
-.law-night { position: relative; isolation: isolate; background: var(--night); color: var(--night-ink); padding: var(--section) 0; overflow: hidden; }
-.ln-media { position: absolute; inset: 0 0 0 auto; width: min(46%, 720px); z-index: -1; }
-.ln-media picture, .ln-media img { width: 100%; height: 100%; object-fit: cover; }
-.ln-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--night) 0%, rgba(10, 26, 43, .55) 40%, rgba(10, 26, 43, .2) 100%); }
-.ln-grid { display: grid; gap: 40px; }
-.law-night h2 { font-size: var(--fs-h2); color: #FFFFFF; max-width: 12em; }
-.law-night .law-head p { margin-top: 18px; color: var(--night-muted); font-size: var(--fs-lead); max-width: 30em; }
-.law-night .law-list { margin: 0; display: grid; gap: 0; max-width: 46em; border-top: 1px solid var(--night-line); }
-.law-night .law-list div { padding: 24px 0; border-bottom: 1px solid var(--night-line); display: grid; gap: 8px; }
-.law-night .law-list dt { font-family: var(--sans); font-size: clamp(21px, 1.8vw, 26px); font-weight: 620; font-stretch: 86%; color: #FFFFFF; display: grid; gap: 6px; }
-.law-night .law-ref { font-family: var(--mono); font-size: 12.5px; font-weight: 400; color: var(--lamp); letter-spacing: .02em; }
-.law-night .law-list dd { margin: 0; color: var(--night-muted); max-width: 36em; }
-@media (min-width: 1024px) { .ln-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; } .law-head { grid-column: 1 / span 6; } .law-night .law-list { grid-column: 1 / span 7; } }
-@media (max-width: 1023px) { .ln-media { position: relative; inset: auto; width: auto; height: 260px; margin: calc(var(--section) * -1) 0 40px; } .ln-media::after { background: linear-gradient(0deg, var(--night), transparent 70%); } }
-
 /* ---------- Fragen ---------- */
 .faq-section { background: var(--paper); }
 .faq-img { display: block; margin-top: 32px; }
 .faq-img img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; }
 @media (max-width: 1023px) { .faq-img { display: none; } }
-
-/* ---------- Abschluss am Abend ---------- */
-.closing-night { position: relative; isolation: isolate; min-height: min(86vh, 820px); display: grid; align-content: end; background: var(--night); color: var(--night-ink); overflow: hidden; }
-.cn-media { position: absolute; inset: 0; z-index: -1; }
-.cn-media picture { display: block; height: 100%; }
-.cn-media picture, .cn-media img { width: 100%; height: 100%; object-fit: cover; }
-.cn-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 26, 43, .95) 0%, rgba(10, 26, 43, .6) 45%, rgba(10, 26, 43, .25) 100%); }
-.cn-grid { display: grid; gap: 32px; padding-top: 160px; padding-bottom: clamp(64px, 9vw, 120px); }
-.closing-night h2 { font-size: var(--fs-display); line-height: .94; letter-spacing: -.034em; font-stretch: 72%; color: #FFFFFF; max-width: 8em; }
-.cn-side { display: grid; gap: 22px; justify-items: start; max-width: 30em; }
-.cn-side p { color: var(--night-ink); opacity: .9; }
-.closing-night .meta-list { color: var(--night-muted); }
-.closing-night :focus-visible { outline-color: var(--lamp); }
-@media (min-width: 1024px) { .cn-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; } .closing-night h2 { grid-column: 1 / span 7; } .cn-side { grid-column: 9 / -1; } }
-
-/* Fehlendes Bild: ruhige Fläche statt Lücke */
-.img-missing { background: linear-gradient(135deg, var(--paper-2), var(--surface)); min-height: 200px; }
 
 @media (prefers-reduced-motion: reduce) {
   .st-pulse::before, .st-pulse::after { animation: none; opacity: .4; transform: scale(1.6); }

@@ -1,10 +1,10 @@
 # Nalvo-Unterseiten (Leistungen, Ablauf, Sprechtest, Termin), Welt „Abendbüro mit Exposé“ (DESIGN.md, Abschnitt 2).
-# Gestaltung in assets/pages.css; Abschluss am Abend (closing-night) und Rechtsband (law-night) kommen aus assets/home.css.
+# Gestaltung in assets/pages.css; Abschluss am Abend (closing-night) und Rechtsband (law-night) stehen in assets/style.css.
 from nalvo_shell import I, page, CTA, pic
-from nalvo_home import CLOSING
+from nalvo_home import closing
 
-# Seiten-CSS: home.css liefert die gemeinsamen Abend-Bausteine, pages.css die Unterseiten
-HEAD_CSS = '\n  <link rel="stylesheet" href="../assets/home.css">\n  <link rel="stylesheet" href="../assets/pages.css">'
+# Seiten-CSS der Unterseiten (home.css lädt nur die Startseite)
+HEAD_CSS = '\n  <link rel="stylesheet" href="../assets/pages.css">'
 
 # Grundriss-Ecke als Ornament über Fotos (Wand, Tür mit Schwenkbogen, Fenster), ohne Maße
 PLAN_CORNER = '''<svg class="plan-corner" viewBox="0 0 220 140" aria-hidden="true" focusable="false"><path class="pc-wall" d="M4 4 V136 H216"/><path class="pc-door" d="M4 52 A44 44 0 0 1 48 96 M4 96 H48"/><path class="pc-win" d="M120 136 H184 M120 130 H184"/></svg>'''
@@ -27,7 +27,7 @@ def sub_hero(h1, lead, img, alt, sheet='', variant='day', extra=''):
     lead = f'\n          <p class="lead" data-enter style="--e:2">{lead}</p>' if lead else ''
     return f'''    <section class="sh sh-{variant}" aria-labelledby="t">
       <figure class="sh-photo">
-        {pic(img, alt, '(min-width: 1024px) 46vw, 100vw', 'sh-img', eager=True)}{plan}
+        {pic(img, alt, '(min-width: 1024px) ' + ('46vw' if variant == 'day' else '34vw') + ', 100vw', 'sh-img', eager=True)}{plan}
       </figure>
       <div class="wrap sh-grid">
         <div class="sh-text">
@@ -91,14 +91,14 @@ index_rows = ''.join(f'<li><a href="#{a}"><span class="ds-key">{n}</span><span c
 LV_INDEX = f'''<nav class="ds ds-index" aria-label="Auf dieser Seite"><ol>{index_rows}</ol></nav>'''
 
 LEISTUNGEN = f'''{sub_hero('Telefon, Postfach und CRM: was Nalvo übernimmt',
-    'Drei Bausteine für Telefon, Postfach und CRM. Wir richten sie gemeinsam mit Ihnen ein: Begrüßung, Wissen über Ihre Objekte, Gesprächsabläufe und Weiterleitungsregeln.',
+    'Wir richten Telefon, Postfach und CRM-Anbindung gemeinsam mit Ihnen ein: Begrüßung, Wissen über Ihre Objekte, Gesprächsabläufe und Weiterleitungsregeln.',
     'raum-neubau-wohnraum', 'Leerer Neubau-Wohnraum mit bodentiefer Fensterfront zu Baumkronen, hellem Eichendielenboden und Sichtbetondecke.',
     LV_INDEX)}
 
     <section class="lv lv-tel" id="telefonie" aria-labelledby="telefonie-t">
       <div class="wrap lv-grid">
         <div class="lv-media">
-          {pic('buero-schreibtisch-abend', '', '(min-width: 1024px) 50vw, 100vw', 'lv-img')}
+          {pic('buero-schreibtisch-abend', '', '(min-width: 1024px) 42vw, 100vw', 'lv-img')}
           {card(MINI_TEL)}
         </div>
         <div class="lv-text">
@@ -142,7 +142,7 @@ LEISTUNGEN = f'''{sub_hero('Telefon, Postfach und CRM: was Nalvo übernimmt',
       </div>
     </section>
 
-{CLOSING}'''
+{closing('Welche Anrufe soll Nalvo übernehmen?', 'abend-fenster-innen', 'Das klären wir im Beratungstermin, zusammen mit der Frage, wie Nalvo in die Abläufe Ihres Büros passt. Kostenlos und unverbindlich.')}'''
 
 from nalvo_calls import block as calls_block
 LEISTUNGEN = LEISTUNGEN.replace('{CALLS}', calls_block(), 1)
@@ -239,8 +239,7 @@ ABLAUF = f'''{sub_hero('Was bei einem Anruf passiert',
       </div>
     </section>
 
-    <section class="law-night law-sub" aria-labelledby="recht-title">
-      <div class="ln-media">{pic('abend-treppenhaus', '', '(min-width: 1024px) 45vw, 100vw', 'ln-img')}</div>
+    <section class="law-day law-sub" aria-labelledby="recht-title">
       <div class="wrap ln-grid">
         <div class="law-head">
           <h2 id="recht-title">Gesetzliche Vorgaben im Gespräch</h2>
@@ -255,7 +254,7 @@ ABLAUF = f'''{sub_hero('Was bei einem Anruf passiert',
       </div>
     </section>
 
-{CLOSING}'''
+{closing('Wie klingt das mit Ihren Objekten?', 'abend-treppenhaus', 'Im Beratungstermin sprechen wir über die Anrufe in Ihrem Büro und darüber, wie Nalvo in Ihre Abläufe passt. Kostenlos und unverbindlich.')}'''
 
 page('ablauf', 'Ablauf: was bei einem Anruf passiert',
      'Schritt für Schritt: wie Nalvo einen Anruf annimmt, das Anliegen erfasst, Termine einträgt oder durchstellt, und welche Rechtsregeln dabei gelten.',
@@ -332,7 +331,7 @@ SPRECHTEST = f'''    <div class="pult-band">
       </div>
     </section>
 
-{CLOSING}'''
+{closing('Hören Sie Nalvo im Beratungstermin.', 'buero-schreibtisch-abend', 'Wählen Sie bei der Buchung das Thema „Demo der KI-Telefonie“. Dann hören Sie, wie Nalvo selbst am Telefon klingt. Kostenlos und unverbindlich.')}'''
 
 page('sprechtest', 'Sprechtest: typische Sätze anhören',
      'Typische Sätze aus einem Telefonat mit Nalvo anhören: Text eingeben oder Vorlage wählen, Stimme Ihres Geräts aussuchen und vorlesen lassen.',

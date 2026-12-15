@@ -150,6 +150,10 @@ def build(site):
         photo = shell.pic('schluesselbrett', '', '(min-width: 1024px) 46vw, 100vw', 'sh-img', eager=True)
         main = main.replace('<section class="page-hero" aria-labelledby="t">',
                             f'<section class="sh sh-day sh-app" aria-labelledby="t">\n      <figure class="sh-photo">{photo}</figure>', 1)
+        # Abschluss wie auf den übrigen Unterseiten statt eines einzelnen leisen Knopfs
+        import re
+        main = re.sub(r'\n        <p class="pwa-more">.*?</p>', '', main, count=1)
+        main += '\n\n' + pages.closing('Sprechen wir über Ihre Anrufe.', 'abend-strasse')
         extra_head = pages.HEAD_CSS
     elif site == 'tessaro':
         # Tessaro: Seitenkopf und Anleitung im Stil der übrigen Unterseiten (assets/pages.css)

@@ -4,6 +4,7 @@ const VERSION = 'nalvo-1';
 const PRECACHE = [
   "./",
   "ablauf/",
+  "agb/",
   "app/",
   "assets/config.js",
   "assets/favicon.svg",
@@ -20,6 +21,10 @@ const PRECACHE = [
   "assets/vendor/ScrollTrigger.min.js",
   "assets/vendor/gsap.min.js",
   "assets/vendor/lenis.min.js",
+  "barrierefreiheit/",
+  "cookies/",
+  "datenschutz/",
+  "impressum/",
   "leistungen/",
   "manifest.webmanifest",
   "sprechtest/",
@@ -54,7 +59,9 @@ self.addEventListener('fetch', (event) => {
           if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); }
           return res;
         })
-        .catch(() => caches.match(req, { ignoreSearch: true }).then((hit) => hit || caches.match(new URL('./', self.location).href)))
+        // Ohne Verbindung: gespeicherte Seite; sonst Weiterleitung zur Startseite (nicht deren HTML unter fremder Adresse,
+        // sonst stimmen die relativen Pfade zu CSS und Bildern nicht)
+        .catch(() => caches.match(req, { ignoreSearch: true }).then((hit) => hit || Response.redirect(new URL('./', self.location).href, 302)))
     );
     return;
   }

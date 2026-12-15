@@ -89,9 +89,6 @@ def page(slug, title, desc, main, active=None, extra_head='', extra_scripts='', 
   <link rel="stylesheet" href="{p}assets/style.css">{extra_head}{JSONLD if slug == '' else ''}
   <script>document.documentElement.classList.add('js');(function(){{var t=null;try{{t=localStorage.getItem('nalvo-theme');}}catch(e){{}}if(!t){{var m=/(?:^|;)nalvo-theme=(dark|light)/.exec(window.name||'');if(m)t=m[1];}}document.documentElement.setAttribute('data-mode',t==='dark'?'dark':'light');}})();</script>
   <script src="{p}assets/main.js" defer></script>
-  <script src="{p}assets/vendor/lenis.min.js" defer></script>
-  <script src="{p}assets/vendor/gsap.min.js" defer></script>
-  <script src="{p}assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="{p}assets/motion.js" defer></script>
 </head>
 <body{body_attr}>
