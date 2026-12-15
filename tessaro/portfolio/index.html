@@ -29,6 +29,7 @@
   <link rel="preload" href="../assets/fonts/funnel-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js');(function(){var t=null;try{t=localStorage.getItem('tessaro-theme');}catch(e){}if(!t){var m=/(?:^|;)tessaro-theme=(dark|light)/.exec(window.name||'');if(m)t=m[1];}if(t==='dark'||t==='light')document.documentElement.setAttribute('data-mode',t);})();</script>
   <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/pages.css">
   <script src="../assets/main.js" defer></script>
   <script src="../assets/vendor/lenis.min.js" defer></script>
   <script src="../assets/vendor/gsap.min.js" defer></script>
@@ -76,23 +77,27 @@
   </div>
 
   <main id="inhalt" tabindex="-1">
-    <section class="page-hero" aria-labelledby="t">
-      <div class="wrap ph-grid">
-        <h1 id="t" data-enter style="--e:1">Sechs Stile als Ausgangspunkt</h1>
-        <p class="lead" data-enter style="--e:2">Ich gestalte jede Website einzeln. Hier sehen Sie die sechs Design-Richtungen, mit denen ich in den Entwurf starte. Im Projekt kombiniere ich sie mit Ihren Farben, Ihrem Logo und Ihren Inhalten.</p>
+    <section class="phead phead--stage" aria-labelledby="t">
+      <div class="phead-media"><picture class="phead-img"><source type="image/avif" srcset="../assets/img/buehne-stein-480.avif 480w, ../assets/img/buehne-stein-800.avif 800w, ../assets/img/buehne-stein-1200.avif 1200w" sizes="100vw"><source type="image/webp" srcset="../assets/img/buehne-stein-480.webp 480w, ../assets/img/buehne-stein-800.webp 800w, ../assets/img/buehne-stein-1200.webp 1200w" sizes="100vw"><img src="../assets/img/buehne-stein-800.webp" alt="Ein einzelner orangener Stein steht im Lichtkegel auf dunklem Grund." width="1200" height="900" fetchpriority="high" loading="eager" decoding="async"></picture></div>
+      <div class="wrap phead-grid">
+        <h1 id="t"><span class="phead-word" data-enter style="--e:1">Portfolio</span><span class="sr-only">: </span><span class="phead-claim" data-enter style="--e:2">Sechs Stile als Ausgangspunkt</span></h1>
+        <p class="lead" data-enter style="--e:3">Ich gestalte jede Website einzeln. Hier sehen Sie die sechs Design-Richtungen, mit denen ich in den Entwurf starte. Im Projekt kombiniere ich sie mit Ihren Farben, Ihrem Logo und Ihren Inhalten.</p>
+        <nav class="style-nav" aria-label="Stile auf dieser Seite" data-enter style="--e:4"><ul><li><a href="#stil-minimal"><span class="dot" style="background:#FFFFFF" aria-hidden="true"></span><span>Minimal & Clean</span></a></li><li><a href="#stil-bold"><span class="dot" style="background:#FF8A3D" aria-hidden="true"></span><span>Bold & Laut</span></a></li><li><a href="#stil-dark"><span class="dot" style="background:#0B1020" aria-hidden="true"></span><span>Dark Tech</span></a></li><li><a href="#stil-editorial"><span class="dot" style="background:#F6F1E9" aria-hidden="true"></span><span>Editorial</span></a></li><li><a href="#stil-playful"><span class="dot" style="background:#C7D2FE" aria-hidden="true"></span><span>Verspielt</span></a></li><li><a href="#stil-luxury"><span class="dot" style="background:#111111" aria-hidden="true"></span><span>Luxus</span></a></li></ul></nav>
       </div>
     </section>
 
-    <section class="section flush" aria-labelledby="stile-title">
+    <section class="section styles-section" aria-labelledby="stile-title">
       <div class="wrap">
         <h2 id="stile-title" class="sr-only">Die sechs Design-Stile</h2>
-        <ul class="style-list">
-          <li class="style-row" id="stil-minimal">
-            <div class="sr-head">
+        <ul class="style-exhibits">
+          <li class="style-ex" id="stil-minimal">
+            <div class="se-head">
+              <span class="se-num" aria-hidden="true">01</span>
               <h3>Minimal & Clean</h3>
               <p class="sr-desc">Ruhig aufgebaut, damit Ihre Inhalte und Leistungen im Vordergrund stehen.</p>
             </div>
-            <div class="sr-body">
+            <div class="se-model"><picture class="se-img"><source type="image/avif" srcset="../assets/img/stil-minimal-480.avif 480w, ../assets/img/stil-minimal-800.avif 800w, ../assets/img/stil-minimal-1024.avif 1024w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 40vw, 80vw"><source type="image/webp" srcset="../assets/img/stil-minimal-480.webp 480w, ../assets/img/stil-minimal-800.webp 800w, ../assets/img/stil-minimal-1024.webp 1024w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 40vw, 80vw"><img src="../assets/img/stil-minimal-800.webp" alt="Karton-Modell einer schlichten weißen Webseite mit viel freier Fläche und wenigen grauen Elementen." width="1024" height="1280" loading="lazy" decoding="async"></picture></div>
+            <div class="se-preview">
               <div class="browser">
             <div class="browser-bar" aria-hidden="true"><div class="dots"><i></i><i></i><i></i></div><div class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ihre-marke.de</div><span class="browser-note">Beispiel mit Musterdaten</span></div>
             <div class="sv" data-style="minimal">
@@ -107,22 +112,22 @@
               </div>
             </div>
           </div>
-              <div class="sr-side">
               <dl class="sr-spec">
                 <div><dt>Ideal für</dt><dd>Beratung, Kanzleien, Praxen</dd></div>
                 <div><dt>Schrift</dt><dd class="sr-font f-instrument">Instrument Sans</dd></div>
                 <div><dt>Ecken</dt><dd>leicht gerundet</dd></div>
                 <div><dt>Beispielpalette</dt><dd><span class="palette"><span><i style="background:#FFFFFF"></i><small>#FFFFFF</small></span><span><i style="background:#3355FF"></i><small>#3355FF</small></span><span><i style="background:#F1F5F9"></i><small>#F1F5F9</small></span><span><i style="background:#0F172A"></i><small>#0F172A</small></span></span></dd></div>
               </dl>
-              </div>
             </div>
           </li>
-          <li class="style-row" id="stil-bold">
-            <div class="sr-head">
+          <li class="style-ex" id="stil-bold">
+            <div class="se-head">
+              <span class="se-num" aria-hidden="true">02</span>
               <h3>Bold & Laut</h3>
               <p class="sr-desc">Starke Kontraste und plakative Typografie, gut für Events und Aktionen.</p>
             </div>
-            <div class="sr-body">
+            <div class="se-model"><picture class="se-img"><source type="image/avif" srcset="../assets/img/stil-bold-480.avif 480w, ../assets/img/stil-bold-800.avif 800w, ../assets/img/stil-bold-1024.avif 1024w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 40vw, 80vw"><source type="image/webp" srcset="../assets/img/stil-bold-480.webp 480w, ../assets/img/stil-bold-800.webp 800w, ../assets/img/stil-bold-1024.webp 1024w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 40vw, 80vw"><img src="../assets/img/stil-bold-800.webp" alt="Karton-Modell einer Webseite mit großen blauen Farbflächen und einem kräftigen orangenen Dreieck." width="1024" height="1280" loading="lazy" decoding="async"></picture></div>
+            <div class="se-preview">
               <div class="browser">
             <div class="browser-bar" aria-hidden="true"><div class="dots"><i></i><i></i><i></i></div><div class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ihre-marke.de</div><span class="browser-note">Beispiel mit Musterdaten</span></div>
             <div class="sv" data-style="bold">
@@ -137,22 +142,22 @@
               </div>
             </div>
           </div>
-              <div class="sr-side">
               <dl class="sr-spec">
                 <div><dt>Ideal für</dt><dd>Events, Fitness, Gastro</dd></div>
                 <div><dt>Schrift</dt><dd class="sr-font f-bricolage-caps">Bricolage Grotesque, Versalien</dd></div>
                 <div><dt>Ecken</dt><dd>eckig</dd></div>
                 <div><dt>Beispielpalette</dt><dd><span class="palette"><span><i style="background:#FF8A3D"></i><small>#FF8A3D</small></span><span><i style="background:#0F172A"></i><small>#0F172A</small></span></span></dd></div>
               </dl>
-              </div>
             </div>
           </li>
-          <li class="style-row" id="stil-dark">
-            <div class="sr-head">
+          <li class="style-ex" id="stil-dark">
+            <div class="se-head">
+              <span class="se-num" aria-hidden="true">03</span>
               <h3>Dark Tech</h3>
               <p class="sr-desc">Passt zu Software, KI und IT, wo Besucher dunkle Oberflächen gewohnt sind.</p>
             </div>
-            <div class="sr-body">
+            <div class="se-model"><picture class="se-img"><source type="image/avif" srcset="../assets/img/stil-darktech-480.avif 480w, ../assets/img/stil-darktech-800.avif 800w, ../assets/img/stil-darktech-1024.avif 1024w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 40vw, 80vw"><source type="image/webp" srcset="../assets/img/stil-darktech-480.webp 480w, ../assets/img/stil-darktech-800.webp 800w, ../assets/img/stil-darktech-1024.webp 1024w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 40vw, 80vw"><img src="../assets/img/stil-darktech-800.webp" alt="Karton-Modell einer dunklen Webseite aus schwarzem Karton, durchzogen von einer feinen blauen Linie." width="1024" height="1280" loading="lazy" decoding="async"></picture></div>
+            <div class="se-preview">
               <div class="browser">
             <div class="browser-bar" aria-hidden="true"><div class="dots"><i></i><i></i><i></i></div><div class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ihre-marke.de</div><span class="browser-note">Beispiel mit Musterdaten</span></div>
             <div class="sv" data-style="dark">
@@ -167,22 +172,22 @@
               </div>
             </div>
           </div>
-              <div class="sr-side">
               <dl class="sr-spec">
                 <div><dt>Ideal für</dt><dd>Software, KI, IT</dd></div>
                 <div><dt>Schrift</dt><dd class="sr-font f-bricolage">Bricolage Grotesque</dd></div>
                 <div><dt>Ecken</dt><dd>gerundet</dd></div>
                 <div><dt>Beispielpalette</dt><dd><span class="palette"><span><i style="background:#0B1020"></i><small>#0B1020</small></span><span><i style="background:#22D3EE"></i><small>#22D3EE</small></span><span><i style="background:#1E293B"></i><small>#1E293B</small></span><span><i style="background:#E2E8F0"></i><small>#E2E8F0</small></span></span></dd></div>
               </dl>
-              </div>
             </div>
           </li>
-          <li class="style-row" id="stil-editorial">
-            <div class="sr-head">
+          <li class="style-ex" id="stil-editorial">
+            <div class="se-head">
+              <span class="se-num" aria-hidden="true">04</span>
               <h3>Editorial</h3>
               <p class="sr-desc">Für Betriebe, die ihre Arbeit in Ruhe und mit Bildern zeigen wollen.</p>
             </div>
-            <div class="sr-body">
+            <div class="se-model"><picture class="se-img"><source type="image/avif" srcset="../assets/img/stil-editorial-480.avif 480w, ../assets/img/stil-editorial-800.avif 800w, ../assets/img/stil-editorial-1024.avif 1024w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 40vw, 80vw"><source type="image/webp" srcset="../assets/img/stil-editorial-480.webp 480w, ../assets/img/stil-editorial-800.webp 800w, ../assets/img/stil-editorial-1024.webp 1024w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 40vw, 80vw"><img src="../assets/img/stil-editorial-800.webp" alt="Papier-Modell einer Webseite im Zeitschriftenstil mit schmalen Spalten aus erhabenen Papierstreifen." width="1024" height="1280" loading="lazy" decoding="async"></picture></div>
+            <div class="se-preview">
               <div class="browser">
             <div class="browser-bar" aria-hidden="true"><div class="dots"><i></i><i></i><i></i></div><div class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ihre-marke.de</div><span class="browser-note">Beispiel mit Musterdaten</span></div>
             <div class="sv" data-style="editorial">
@@ -197,22 +202,22 @@
               </div>
             </div>
           </div>
-              <div class="sr-side">
               <dl class="sr-spec">
                 <div><dt>Ideal für</dt><dd>Handwerk, Manufakturen</dd></div>
                 <div><dt>Schrift</dt><dd class="sr-font f-fraunces">Fraunces</dd></div>
                 <div><dt>Ecken</dt><dd>eckig</dd></div>
                 <div><dt>Beispielpalette</dt><dd><span class="palette"><span><i style="background:#F6F1E9"></i><small>#F6F1E9</small></span><span><i style="background:#9A3412"></i><small>#9A3412</small></span><span><i style="background:#E7DFD3"></i><small>#E7DFD3</small></span><span><i style="background:#1C1917"></i><small>#1C1917</small></span></span></dd></div>
               </dl>
-              </div>
             </div>
           </li>
-          <li class="style-row" id="stil-playful">
-            <div class="sr-head">
+          <li class="style-ex" id="stil-playful">
+            <div class="se-head">
+              <span class="se-num" aria-hidden="true">05</span>
               <h3>Verspielt</h3>
               <p class="sr-desc">Für Angebote, bei denen der persönliche Kontakt zählt.</p>
             </div>
-            <div class="sr-body">
+            <div class="se-model"><picture class="se-img"><source type="image/avif" srcset="../assets/img/stil-verspielt-480.avif 480w, ../assets/img/stil-verspielt-800.avif 800w, ../assets/img/stil-verspielt-1024.avif 1024w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 40vw, 80vw"><source type="image/webp" srcset="../assets/img/stil-verspielt-480.webp 480w, ../assets/img/stil-verspielt-800.webp 800w, ../assets/img/stil-verspielt-1024.webp 1024w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 40vw, 80vw"><img src="../assets/img/stil-verspielt-800.webp" alt="Karton-Modell einer verspielten Webseite mit Kreisen, Wellen und Pillenformen in Pastelltönen." width="1024" height="1280" loading="lazy" decoding="async"></picture></div>
+            <div class="se-preview">
               <div class="browser">
             <div class="browser-bar" aria-hidden="true"><div class="dots"><i></i><i></i><i></i></div><div class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ihre-marke.de</div><span class="browser-note">Beispiel mit Musterdaten</span></div>
             <div class="sv" data-style="playful">
@@ -227,22 +232,22 @@
               </div>
             </div>
           </div>
-              <div class="sr-side">
               <dl class="sr-spec">
                 <div><dt>Ideal für</dt><dd>Coaches, Apps, Kitas</dd></div>
                 <div><dt>Schrift</dt><dd class="sr-font f-bricolage">Bricolage Grotesque</dd></div>
                 <div><dt>Ecken</dt><dd>stark gerundet</dd></div>
                 <div><dt>Beispielpalette</dt><dd><span class="palette"><span><i style="background:#EEF2FF"></i><small>#EEF2FF</small></span><span><i style="background:#7C3AED"></i><small>#7C3AED</small></span><span><i style="background:#C7D2FE"></i><small>#C7D2FE</small></span><span><i style="background:#1E1B4B"></i><small>#1E1B4B</small></span></span></dd></div>
               </dl>
-              </div>
             </div>
           </li>
-          <li class="style-row" id="stil-luxury">
-            <div class="sr-head">
+          <li class="style-ex" id="stil-luxury">
+            <div class="se-head">
+              <span class="se-num" aria-hidden="true">06</span>
               <h3>Luxus</h3>
               <p class="sr-desc">Zurückhaltend gesetzt, mit Gold als einzigem Akzent.</p>
             </div>
-            <div class="sr-body">
+            <div class="se-model"><picture class="se-img"><source type="image/avif" srcset="../assets/img/stil-luxus-480.avif 480w, ../assets/img/stil-luxus-800.avif 800w, ../assets/img/stil-luxus-1024.avif 1024w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 40vw, 80vw"><source type="image/webp" srcset="../assets/img/stil-luxus-480.webp 480w, ../assets/img/stil-luxus-800.webp 800w, ../assets/img/stil-luxus-1024.webp 1024w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 40vw, 80vw"><img src="../assets/img/stil-luxus-800.webp" alt="Karton-Modell einer edlen Webseite aus mattschwarzem Karton mit schmaler Goldkante." width="1024" height="1280" loading="lazy" decoding="async"></picture></div>
+            <div class="se-preview">
               <div class="browser">
             <div class="browser-bar" aria-hidden="true"><div class="dots"><i></i><i></i><i></i></div><div class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ihre-marke.de</div><span class="browser-note">Beispiel mit Musterdaten</span></div>
             <div class="sv" data-style="luxury">
@@ -257,26 +262,24 @@
               </div>
             </div>
           </div>
-              <div class="sr-side">
               <dl class="sr-spec">
                 <div><dt>Ideal für</dt><dd>Immobilien, Hotels, Schmuck</dd></div>
                 <div><dt>Schrift</dt><dd class="sr-font f-fraunces-i">Fraunces kursiv</dd></div>
                 <div><dt>Ecken</dt><dd>fast eckig</dd></div>
                 <div><dt>Beispielpalette</dt><dd><span class="palette"><span><i style="background:#111111"></i><small>#111111</small></span><span><i style="background:#C8A96A"></i><small>#C8A96A</small></span><span><i style="background:#262320"></i><small>#262320</small></span><span><i style="background:#F5F0E6"></i><small>#F5F0E6</small></span></span></dd></div>
               </dl>
-              </div>
             </div>
           </li>
         </ul>
       </div>
     </section>
 
-    <section class="section alt" aria-labelledby="ref-title">
+    <section class="section next-section" aria-labelledby="ref-title">
       <div class="wrap">
         <div class="projects-next">
-          <svg class="pn-glyph" viewBox="0 0 30 30" aria-hidden="true"><rect class="on" x="0" y="0" width="8" height="8" rx="1.6"/><rect class="on" x="11" y="0" width="8" height="8" rx="1.6"/><rect class="or" x="22" y="0" width="8" height="8" rx="1.6"/><rect class="st" x="0" y="11" width="8" height="8" rx="1.6"/><rect class="on" x="11" y="11" width="8" height="8" rx="1.6"/><rect class="st" x="22" y="11" width="8" height="8" rx="1.6"/><rect class="st" x="0" y="22" width="8" height="8" rx="1.6"/><rect class="st" x="11" y="22" width="8" height="8" rx="1.6"/><rect class="st" x="22" y="22" width="8" height="8" rx="1.6"/></svg>
-          <h2 id="ref-title">Erste Kundenprojekte folgen</h2>
-          <div class="pn-side">
+          <div class="pn-plinth" aria-hidden="true"><svg class="pn-glyph" viewBox="0 0 30 30" aria-hidden="true"><rect class="on" x="0" y="0" width="8" height="8" rx="1.6"/><rect class="on" x="11" y="0" width="8" height="8" rx="1.6"/><rect class="or" x="22" y="0" width="8" height="8" rx="1.6"/><rect class="st" x="0" y="11" width="8" height="8" rx="1.6"/><rect class="on" x="11" y="11" width="8" height="8" rx="1.6"/><rect class="st" x="22" y="11" width="8" height="8" rx="1.6"/><rect class="st" x="0" y="22" width="8" height="8" rx="1.6"/><rect class="st" x="11" y="22" width="8" height="8" rx="1.6"/><rect class="st" x="22" y="22" width="8" height="8" rx="1.6"/></svg></div>
+          <div class="pn-text">
+            <h2 id="ref-title">Erste Kundenprojekte folgen</h2>
             <p>Tessaro ist neu. Sobald die ersten Websites online sind und die Kunden zustimmen, zeige ich sie hier mit Ausgangslage, Umsetzung und Ergebnis.</p>
           </div>
         </div>
@@ -284,25 +287,25 @@
           Vorbereitete Projektkarten. Zum Einblenden diesen Kommentar entfernen,
           Screenshot unter assets/projekte/ ablegen und Texte ersetzen.
           Nur mit Zustimmung des Kunden veröffentlichen (siehe AGB § 11).
-          Die Karten nutzen dieselbe Liste wie die Stile oben.
+          Die Karten nutzen dasselbe Aussehen wie die Stil-Exponate oben (assets/pages.css, .style-ex).
+          Den Abschnitt „Erste Kundenprojekte folgen“ darüber dann entfernen oder umbenennen.
 
-        <ul class="style-list projects">
-          <li class="style-row">
-            <div class="sr-head">
+        <ul class="style-exhibits projects">
+          <li class="style-ex">
+            <div class="se-head">
+              <span class="se-num" aria-hidden="true">01</span>
               <h3>KUNDENNAME</h3>
               <p class="sr-desc">Ausgangslage, was umgesetzt wurde, Ergebnis in zwei Sätzen.</p>
             </div>
-            <div class="sr-body">
+            <div class="se-preview">
               <div class="browser">
                 <div class="browser-bar" aria-hidden="true"><div class="dots"><i></i><i></i><i></i></div><div class="url">kunde-domain.de</div></div>
                 <img src="../assets/projekte/projekt-1.webp" alt="Startseite der Website von KUNDENNAME" width="1200" height="788" loading="lazy">
               </div>
-              <div class="sr-side">
-                <dl class="sr-spec"><div><dt>Branche</dt><dd>BRANCHE</dd></div><div><dt>Paket</dt><dd>Business</dd></div></dl>
-              </div>
+              <dl class="sr-spec"><div><dt>Branche</dt><dd>BRANCHE</dd></div><div><dt>Paket</dt><dd>Business</dd></div></dl>
             </div>
           </li>
-          <li class="style-row">
+          <li class="style-ex">
             ... zweite Projektkarte wie oben ...
           </li>
         </ul>
@@ -311,7 +314,7 @@
     </section>
 
     <section class="closing" aria-labelledby="closing-title">
-      <div class="closing-media" aria-hidden="true"><picture class="closing-img"><source type="image/avif" srcset="../assets/img/buehne-hero-640.avif 640w, ../assets/img/buehne-hero-1024.avif 1024w, ../assets/img/buehne-hero-1600.avif 1600w, ../assets/img/buehne-hero-2048.avif 2048w" sizes="100vw"><source type="image/webp" srcset="../assets/img/buehne-hero-640.webp 640w, ../assets/img/buehne-hero-1024.webp 1024w, ../assets/img/buehne-hero-1600.webp 1600w, ../assets/img/buehne-hero-2048.webp 2048w" sizes="100vw"><img src="../assets/img/buehne-hero-1024.webp" alt="" width="2048" height="1152" loading="lazy" decoding="async"></picture></div>
+      <div class="closing-media" aria-hidden="true"><picture class="closing-img"><source type="image/avif" srcset="../assets/img/buehne-kante-480.avif 480w, ../assets/img/buehne-kante-800.avif 800w, ../assets/img/buehne-kante-1200.avif 1200w" sizes="100vw"><source type="image/webp" srcset="../assets/img/buehne-kante-480.webp 480w, ../assets/img/buehne-kante-800.webp 800w, ../assets/img/buehne-kante-1200.webp 1200w" sizes="100vw"><img src="../assets/img/buehne-kante-800.webp" alt="" width="1200" height="900" loading="lazy" decoding="async"></picture></div>
       <div class="wrap closing-grid">
         <h2 id="closing-title">Welcher Stil passt zu Ihrem Unternehmen?</h2>
         <div class="closing-side">

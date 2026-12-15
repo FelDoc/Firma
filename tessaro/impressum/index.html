@@ -29,6 +29,7 @@
   <link rel="preload" href="../assets/fonts/funnel-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js');(function(){var t=null;try{t=localStorage.getItem('tessaro-theme');}catch(e){}if(!t){var m=/(?:^|;)tessaro-theme=(dark|light)/.exec(window.name||'');if(m)t=m[1];}if(t==='dark'||t==='light')document.documentElement.setAttribute('data-mode',t);})();</script>
   <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/pages.css">
   <script src="../assets/main.js" defer></script>
   <script src="../assets/vendor/lenis.min.js" defer></script>
   <script src="../assets/vendor/gsap.min.js" defer></script>
@@ -76,18 +77,22 @@
   </div>
 
   <main id="inhalt" tabindex="-1">
-    <section class="page-hero" aria-labelledby="t">
-      <div class="wrap ph-grid">
-        <h1 id="t" data-enter style="--e:1">Impressum<span class="stone" aria-hidden="true"></span></h1>
+    <section class="phead phead--paper" aria-labelledby="t">
+      <div class="phead-media" aria-hidden="true"><picture class="phead-img"><source type="image/webp" srcset="../assets/img/textur-karton-512.webp 512w" sizes="100vw"><img src="../assets/img/textur-karton-512.webp" alt="" width="512" height="512" fetchpriority="high" loading="eager" decoding="async"></picture></div>
+      <div class="wrap phead-grid">
+        <h1 id="t"><span class="phead-word" data-enter style="--e:1">Impressum<span class="stone" aria-hidden="true"></span></span></h1>
         <p class="lead" data-enter style="--e:2">Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG).</p>
       </div>
     </section>
-    <section class="section flush">
-      <div class="wrap">
+    <section class="section legal-section">
+      <div class="wrap legal-layout">
+        <details class="toc" open data-toc>
+          <summary>Inhalt dieser Seite</summary>
+          <nav aria-label="Inhalt dieser Seite"><ol><li><a href="#anbieter">Anbieter</a></li><li><a href="#kontakt">Kontakt</a></li><li><a href="#verantwortlich-fuer-den-inhalt-nach-p-18-abs-2-m">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</a></li><li><a href="#zielgruppe">Zielgruppe</a></li><li><a href="#verbraucherstreitbeilegung">Verbraucherstreitbeilegung</a></li><li><a href="#haftung-fuer-links">Haftung für Links</a></li><li><a href="#schriftarten-bilder-und-programmbibliotheken">Schriftarten, Bilder und Programmbibliotheken</a></li></ol></nav>
+        </details>
         <div class="legal">
-          <div class="lsec">
-            <div class="lsec-h"><h2>Anbieter</h2></div>
-            <div class="lsec-b">
+          <section class="lsec" aria-labelledby="anbieter">
+            <h2 id="anbieter">Anbieter</h2>
           <address>
             <p>Tessaro<br>
             Inhaber: Felix Docter, Einzelunternehmen (in Anmeldung)<br>
@@ -95,11 +100,9 @@
             63856 Bessenbach<br>
             Deutschland</p>
           </address>
-            </div>
-          </div>
-          <div class="lsec">
-            <div class="lsec-h"><h2>Kontakt</h2></div>
-            <div class="lsec-b">
+          </section>
+          <section class="lsec" aria-labelledby="kontakt">
+            <h2 id="kontakt">Kontakt</h2>
           <p>Telefon: <a href="tel:+491605006190">+49 160 5006190</a><br>
           E-Mail: <a href="mailto:felixdocter@icloud.com">felixdocter@icloud.com</a></p>
 
@@ -107,40 +110,32 @@
           <h2>Umsatzsteuer</h2>
           <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: DE XXX XXX XXX</p>
           Die Steuernummer gehört nicht ins Impressum. -->
-            </div>
-          </div>
-          <div class="lsec">
-            <div class="lsec-h"><h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2></div>
-            <div class="lsec-b">
+          </section>
+          <section class="lsec" aria-labelledby="verantwortlich-fuer-den-inhalt-nach-p-18-abs-2-m">
+            <h2 id="verantwortlich-fuer-den-inhalt-nach-p-18-abs-2-m">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
           <p>Felix Docter, Anschrift wie oben</p>
-            </div>
-          </div>
-          <div class="lsec">
-            <div class="lsec-h"><h2>Zielgruppe</h2></div>
-            <div class="lsec-b">
+          </section>
+          <section class="lsec" aria-labelledby="zielgruppe">
+            <h2 id="zielgruppe">Zielgruppe</h2>
           <p>Unser Angebot richtet sich ausschließlich an Unternehmer im Sinne von § 14 BGB, nicht an Verbraucher.</p>
-            </div>
-          </div>
-          <div class="lsec">
-            <div class="lsec-h"><h2>Verbraucherstreitbeilegung</h2></div>
-            <div class="lsec-b">
+          </section>
+          <section class="lsec" aria-labelledby="verbraucherstreitbeilegung">
+            <h2 id="verbraucherstreitbeilegung">Verbraucherstreitbeilegung</h2>
           <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
-            </div>
-          </div>
-          <div class="lsec">
-            <div class="lsec-h"><h2>Haftung für Links</h2></div>
-            <div class="lsec-b">
+          </section>
+          <section class="lsec" aria-labelledby="haftung-fuer-links">
+            <h2 id="haftung-fuer-links">Haftung für Links</h2>
           <p>Unsere Website enthält gegebenenfalls Links zu Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Für diese Inhalte ist der jeweilige Anbieter verantwortlich. Werden uns Rechtsverletzungen bekannt, entfernen wir solche Links umgehend.</p>
-            </div>
-          </div>
-          <div class="lsec">
-            <div class="lsec-h"><h2>Schriftarten und Grafiken</h2></div>
-            <div class="lsec-b">
-          <p>Bricolage Grotesque, Instrument Sans und Fraunces, jeweils lizenziert unter der SIL Open Font License 1.1. Alle Grafiken und Website-Vorschauen auf dieser Website sind eigene Gestaltungen von Tessaro; es werden keine fremden Fotos oder Bilder verwendet.</p>
-          <!-- Bildnachweise: Werden später fremde Fotos verwendet (z. B. Unsplash), hier Quelle und Urheber nennen. -->
-            </div>
-          </div>
-          <div class="lsec lsec-end"><div class="lsec-b"><p class="stand">Stand: Dezember 2026</p></div></div>
+          </section>
+          <section class="lsec" aria-labelledby="schriftarten-bilder-und-programmbibliotheken">
+            <h2 id="schriftarten-bilder-und-programmbibliotheken">Schriftarten, Bilder und Programmbibliotheken</h2>
+          <p>Schriftarten: Funnel Display und Funnel Sans, jeweils lizenziert unter der SIL Open Font License 1.1. In den Vorschauen der Design-Stile zusätzlich Bricolage Grotesque, Instrument Sans und Fraunces, ebenfalls unter der SIL Open Font License 1.1.</p>
+          <p>Bilder: Die Fotos von Modellen, Steinen und Materialien auf dieser Website sind mit künstlicher Intelligenz erzeugt (Figma, Funktion „generate_image“). Sie zeigen keine Personen. Grafiken und Website-Vorschauen sind eigene Gestaltungen von Tessaro; es werden keine fremden Fotos verwendet.</p>
+          <p>Programmbibliotheken: three.js (MIT-Lizenz), GSAP (Standard „No Charge“ License) und Lenis (MIT-Lizenz). Schriften, Bibliotheken und Bilder werden von unserem eigenen Server geladen.</p>
+          <!-- Bildnachweis: vollständige Liste aller Bilder mit Werkzeug, Modell und Lizenzhinweis in BILDNACHWEIS.md (Projektordner).
+               Werden später fremde Fotos verwendet (z. B. Unsplash), hier Quelle und Urheber nennen. -->
+          </section>
+          <div class="lsec lsec-end"><p class="stand">Stand: Dezember 2026</p></div>
         </div>
       </div>
     </section>

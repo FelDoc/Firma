@@ -139,7 +139,7 @@ def block():
     items = '\n'.join(_item(c, i == 0) for i, c in enumerate(CALLS))
     views = '\n'.join(_view(c, i == 0, c['id'] in female) for i, c in enumerate(CALLS))
     logo = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0F2A44"/><path d="M10 34 L21 24 L32 34 V47 H10 Z" fill="#14B8A6"/><path d="M38.5 26.6 A7 7 0 0 1 38.5 37.4" fill="none" stroke="#FFF" stroke-width="5" stroke-linecap="round"/><path d="M43 21.3 A14 14 0 0 1 43 42.7" fill="none" stroke="#FFF" stroke-width="5" stroke-linecap="round" opacity=".7"/></svg>'
-    return f'''    <section class="section alt calls-band" id="anrufe" aria-labelledby="anrufe-t">
+    return f'''    <section class="calls-night" id="anrufe" aria-labelledby="anrufe-t">
       <div class="wrap">
         <div class="sec-head">
           <h2 id="anrufe-t">Ein Tag am Telefon mit Nalvo</h2>

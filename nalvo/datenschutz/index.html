@@ -29,6 +29,8 @@
   <link rel="preload" href="../assets/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js');(function(){var t=null;try{t=localStorage.getItem('nalvo-theme');}catch(e){}if(!t){var m=/(?:^|;)nalvo-theme=(dark|light)/.exec(window.name||'');if(m)t=m[1];}if(t==='dark'||t==='light')document.documentElement.setAttribute('data-mode',t);})();</script>
   <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/home.css">
+  <link rel="stylesheet" href="../assets/pages.css">
   <script src="../assets/main.js" defer></script>
   <script src="../assets/vendor/lenis.min.js" defer></script>
   <script src="../assets/vendor/gsap.min.js" defer></script>
@@ -80,14 +82,19 @@
   </div>
 
   <main id="inhalt" tabindex="-1">
-    <section class="page-hero legal-hero" aria-labelledby="t">
-      <div class="wrap">
-        <h1 id="t">Datenschutzerklärung</h1>
+    <section class="sh sh-calm" aria-labelledby="t">
+      <figure class="sh-photo">
+        <picture class="sh-img"><source type="image/avif" srcset="../assets/img/detail-tuerklinke-480.avif 480w, ../assets/img/detail-tuerklinke-800.avif 800w, ../assets/img/detail-tuerklinke-1024.avif 1024w" sizes="(min-width: 1024px) 46vw, 100vw"><source type="image/webp" srcset="../assets/img/detail-tuerklinke-480.webp 480w, ../assets/img/detail-tuerklinke-800.webp 800w, ../assets/img/detail-tuerklinke-1024.webp 1024w" sizes="(min-width: 1024px) 46vw, 100vw"><img src="../assets/img/detail-tuerklinke-800.webp" alt="" width="1024" height="1536" fetchpriority="high" loading="eager" decoding="async"></picture>
+      </figure>
+      <div class="wrap sh-grid">
+        <div class="sh-text">
+          <h1 id="t" data-enter style="--e:1">Datenschutzerklärung</h1>
+        </div>
+        <div class="sh-sheet" data-enter style="--e:3"><div class="ds "><dl><div><dt>Stand</dt><dd>Dezember 2026</dd></div><div><dt>Abschnitte</dt><dd>14</dd></div></dl></div></div>
       </div>
     </section>
-    <section class="section flush legal-section">
-      <div class="wrap">
-      <div class="legal-grid">
+    <section class="legal-section" aria-label="Datenschutzerklärung">
+      <div class="wrap legal-grid">
         <nav class="legal-toc" aria-label="Inhalt dieser Seite">
           <p class="toc-title">Inhalt</p>
           <ol>
@@ -164,6 +171,7 @@
 
           <h2 id="10-schriftarten">10. Schriftarten</h2>
           <p>Die verwendeten Schriftarten werden von unserem eigenen Server geladen. Es findet keine Verbindung zu Servern von Google oder anderen Drittanbietern statt.</p>
+          <p>Auch die Skripte für Bewegungen (GSAP, Lenis) und alle Bilder laden wir von unserem eigenen Server. Dabei werden keine Daten an Dritte übermittelt.</p>
 
           <h2 id="11-empfaenger-ihrer-daten">11. Empfänger Ihrer Daten</h2>
           <p>Wir geben Ihre Daten nur weiter, soweit dies für die genannten Zwecke erforderlich ist: an unseren Hoster, unseren E-Mail- und Kalenderanbieter, gegebenenfalls an unseren Steuerberater sowie an Behörden, wenn wir gesetzlich dazu verpflichtet sind. Ein Verkauf von Daten findet nicht statt.</p>
@@ -189,7 +197,6 @@
 
           <p class="stand">Stand: Dezember 2026</p>
         </div>
-      </div>
       </div>
     </section>
   </main>

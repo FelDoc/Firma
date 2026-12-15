@@ -29,6 +29,7 @@
   <link rel="preload" href="../assets/fonts/funnel-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js');(function(){var t=null;try{t=localStorage.getItem('tessaro-theme');}catch(e){}if(!t){var m=/(?:^|;)tessaro-theme=(dark|light)/.exec(window.name||'');if(m)t=m[1];}if(t==='dark'||t==='light')document.documentElement.setAttribute('data-mode',t);})();</script>
   <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/pages.css">
   <script src="../assets/main.js" defer></script>
   <script src="../assets/vendor/lenis.min.js" defer></script>
   <script src="../assets/vendor/gsap.min.js" defer></script>
@@ -76,27 +77,29 @@
   </div>
 
   <main id="inhalt" tabindex="-1">
-    <section class="page-hero" aria-labelledby="t">
-      <div class="wrap ph-grid">
-        <h1 id="t" data-enter style="--e:1">Datenschutzerklärung<span class="stone" aria-hidden="true"></span></h1>
+    <section class="phead phead--paper" aria-labelledby="t">
+      <div class="phead-media" aria-hidden="true"><picture class="phead-img"><source type="image/webp" srcset="../assets/img/textur-karton-512.webp 512w" sizes="100vw"><img src="../assets/img/textur-karton-512.webp" alt="" width="512" height="512" fetchpriority="high" loading="eager" decoding="async"></picture></div>
+      <div class="wrap phead-grid">
+        <h1 id="t"><span class="phead-word" data-enter style="--e:1">Datenschutzerklärung<span class="stone" aria-hidden="true"></span></span></h1>
         <p class="lead" data-enter style="--e:2">Welche Daten wir verarbeiten, wofür und auf welcher Rechtsgrundlage, nach Art. 13 DSGVO.</p>
       </div>
     </section>
-    <section class="section flush">
-      <div class="wrap">
+    <section class="section legal-section">
+      <div class="wrap legal-layout">
+        <details class="toc" open data-toc>
+          <summary>Inhalt dieser Seite</summary>
+          <nav aria-label="Inhalt dieser Seite"><ol><li><a href="#1-verantwortlicher">1. Verantwortlicher</a></li><li><a href="#2-hosting-und-server-logfiles">2. Hosting und Server-Logfiles</a></li><li><a href="#3-ssl-tls-verschluesselung">3. SSL-/TLS-Verschlüsselung</a></li><li><a href="#4-kontaktformular-und-e-mail">4. Kontaktformular und E-Mail</a></li><li><a href="#5-cookies-lokaler-speicher-und-besucherstatistik">5. Cookies, lokaler Speicher und Besucherstatistik</a></li><li><a href="#6-schriftarten">6. Schriftarten</a></li><li><a href="#7-kunden-und-vertragsdaten">7. Kunden- und Vertragsdaten</a></li><li><a href="#8-hosting-und-pflege-fuer-kunden">8. Hosting und Pflege für Kunden</a></li><li><a href="#9-empfaenger-ihrer-daten">9. Empfänger Ihrer Daten</a></li><li><a href="#10-ihre-rechte">10. Ihre Rechte</a></li><li><a href="#11-widerspruchsrecht-art-21-dsgvo">11. Widerspruchsrecht (Art. 21 DSGVO)</a></li><li><a href="#12-beschwerderecht">12. Beschwerderecht</a></li><li><a href="#13-automatisierte-entscheidungen">13. Automatisierte Entscheidungen</a></li></ol></nav>
+        </details>
         <div class="legal">
-          <div class="lsec">
-            <div class="lsec-h"><h2>1. Verantwortlicher</h2></div>
-            <div class="lsec-b">
+          <section class="lsec" aria-labelledby="1-verantwortlicher">
+            <h2 id="1-verantwortlicher">1. Verantwortlicher</h2>
           <p>Tessaro, Inhaber Felix Docter, Haidstraße 5, 63856 Bessenbach, Deutschland<br>
           Telefon: <a href="tel:+491605006190">+49 160 5006190</a><br>
           E-Mail: <a href="mailto:felixdocter@icloud.com">felixdocter@icloud.com</a></p>
           <p>Ein Datenschutzbeauftragter ist nicht benannt, da die gesetzlichen Voraussetzungen (§ 38 BDSG) nicht vorliegen.</p>
-            </div>
-          </div>
-          <div class="lsec">
-            <div class="lsec-h"><h2>2. Hosting und Server-Logfiles</h2></div>
-            <div class="lsec-b">
+          </section>
+          <section class="lsec" aria-labelledby="2-hosting-und-server-logfiles">
+            <h2 id="2-hosting-und-server-logfiles">2. Hosting und Server-Logfiles</h2>
           <p>Diese Website wird bei ALL-INKL.COM – Neue Medien Münnich, Inhaber René Münnich, Hauptstraße 68, 02742 Friedersdorf, Deutschland, betrieben. Die Server stehen in Deutschland. Mit dem Hoster besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.</p>
           <p>Beim Aufruf verarbeitet der Hoster automatisch IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, übertragene Datenmenge, Referrer-URL, Browsertyp und Betriebssystem. Das ist technisch nötig, um die Website auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse am sicheren Betrieb). Die Logfiles werden gelöscht, sobald sie für diese Zwecke nicht mehr erforderlich sind, sofern sie nicht zur Aufklärung eines Sicherheitsvorfalls benötigt werden.</p>
           <!-- Speicherdauer der Logfiles beim Hoster erfragen und hier konkret nennen (z. B. „nach 7 Tagen“). -->
@@ -105,65 +108,48 @@
             <p><strong>Vorab-Version auf GitHub Pages:</strong> Abweichend von den Angaben oben wird die Vorab-Version dieser Website, die Sie gerade unter feldoc.github.io aufrufen, bei GitHub Pages gehostet, einem Dienst der GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf verarbeitet GitHub technische Daten wie Ihre IP-Adresse, Datum und Uhrzeit sowie die aufgerufene Seite in Server-Logfiles, um die Seiten auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt darin, die Website schon vor dem Umzug zu unserem Hoster in Deutschland zeigen zu können. Dabei können Daten in die USA übermittelt werden. GitHub ist nach dem EU-US Data Privacy Framework zertifiziert; die Übermittlung stützt sich auf den Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO). Die Vorab-Version enthält keine Besucherstatistik, keine Terminbuchung mit Speicherung und kein sendendes Formular. Näheres finden Sie in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
           </div>
           <!-- pages-only:end -->
-            </div>
-          </div>
-          <div class="lsec">
-            <div class="lsec-h"><h2>3. SSL-/TLS-Verschlüsselung</h2></div>
-            <div class="lsec-b">
+          </section>
+          <section class="lsec" aria-labelledby="3-ssl-tls-verschluesselung">
+            <h2 id="3-ssl-tls-verschluesselung">3. SSL-/TLS-Verschlüsselung</h2>
           <p>Diese Website nutzt eine SSL-/TLS-Verschlüsselung. Sie erkennen sie an „https://“ in der Adresszeile Ihres Browsers.</p>
-            </div>
-          </div>
-          <div class="lsec">
-            <div class="lsec-h"><h2>4. Kontaktformular und E-Mail</h2></div>
-            <div class="lsec-b">
+          </section>
+          <section class="lsec" aria-labelledby="4-kontaktformular-und-e-mail">
+            <h2 id="4-kontaktformular-und-e-mail">4. Kontaktformular und E-Mail</h2>
           <p>Wenn Sie uns über das Formular schreiben, verarbeiten wir Name, Unternehmen, E-Mail-Adresse und Ihre Nachricht sowie freiwillig Ihre Telefonnummer und das gewünschte Paket. Bei Kontakt per E-Mail oder Telefon verarbeiten wir die Angaben, die Sie uns mitteilen.</p>
           <p>Zweck ist die Bearbeitung Ihrer Anfrage und gegebenenfalls die Erstellung eines Angebots. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn Ihre Anfrage auf einen Vertrag zielt, sonst Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Beantwortung von Anfragen).</p>
           <p>Mit einem Häkchen bestätigen Sie, dass Sie als Unternehmer handeln; diese Angabe senden wir mit Ihrer Anfrage, weil sich unser Angebot nur an Unternehmer richtet. Die Angabe zum Unternehmen ist freiwillig. Das Formular wird von einem Skript auf dem Server unseres Hosters verarbeitet und per E-Mail an unser Postfach gesendet. Sie erhalten eine automatische Eingangsbestätigung an die angegebene Adresse. Unser Postfach liegt bei Apple iCloud Mail (Apple Distribution International Ltd., Hollyhill Industrial Estate, Hollyhill, Cork, Irland). Dabei kann eine Übermittlung in die USA nicht ausgeschlossen werden; diese erfolgt auf Grundlage des Angemessenheitsbeschlusses der EU-Kommission (EU-US Data Privacy Framework, Art. 45 DSGVO) bzw. der EU-Standardvertragsklauseln (Art. 46 DSGVO). Zum Schutz vor Spam speichern wir für höchstens eine Stunde einen nicht rückrechenbaren Hashwert Ihrer IP-Adresse, um die Zahl der Anfragen pro Verbindung zu begrenzen (Art. 6 Abs. 1 lit. f DSGVO).</p>
           <p>Wir löschen die Daten, sobald die Anfrage abschließend bearbeitet ist, spätestens nach 6 Monaten, sofern kein Vertrag zustande kommt und keine Aufbewahrungspflichten bestehen.</p>
-            </div>
-          </div>
-          <div class="lsec">
-            <div class="lsec-h"><h2>5. Cookies, lokaler Speicher und Besucherstatistik</h2></div>
-            <div class="lsec-b">
+          </section>
+          <section class="lsec" aria-labelledby="5-cookies-lokaler-speicher-und-besucherstatistik">
+            <h2 id="5-cookies-lokaler-speicher-und-besucherstatistik">5. Cookies, lokaler Speicher und Besucherstatistik</h2>
           <p>Wir setzen keine Cookies, keine Marketing-Tools und keine Dienste von Drittanbietern ein. Es werden keine Inhalte oder Skripte von Servern Dritter geladen. Für die Reichweitenmessung nutzen wir eine eigene Statistik ohne Cookies (siehe unten). Ein Einwilligungsbanner verwenden wir deshalb nicht. Eine Übersicht aller Einträge, die diese Website auf Ihrem Gerät ablegt, finden Sie unter <a href="../cookies/">Cookies und Speicher</a>.</p>
           <p>Wenn Sie in der Kopfzeile zwischen hellem und dunklem Design umschalten, speichert Ihr Browser diese Auswahl im lokalen Speicher (localStorage) Ihres Geräts. Die Angabe wird nicht an uns übertragen und dient nur dazu, Ihre Auswahl beim nächsten Besuch beizubehalten. Das ist für den von Ihnen gewünschten Dienst unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Sie können den Eintrag jederzeit über die Einstellungen Ihres Browsers löschen.</p>
           <p>Zusätzlich merkt sich der Browser die Auswahl für die Dauer des geöffneten Fensters im Fensternamen (window.name), damit sie auch beim Wechsel zwischen den Seiten erhalten bleibt, wenn der lokale Speicher gesperrt ist. Auch diese Angabe verlässt Ihr Gerät nicht.</p>
           <p>Damit die Website als App installiert und ohne Internet genutzt werden kann, legt Ihr Browser beim Besuch eine Kopie der Seiten, Schriften und Bilder dieser Website im Speicher Ihres Geräts ab (Service Worker und Cache-Speicher). Dabei werden keine personenbezogenen Daten gespeichert; Formular- und Buchungsangaben sind ausgenommen und werden immer direkt übertragen. Auch dieser Zugriff ist für den von Ihnen gewünschten Dienst unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Sie können den Speicher in den Einstellungen Ihres Browsers löschen oder die App wie jede andere App entfernen.</p>
-          <p>Beim ersten Aufruf der Startseite in einer Browsersitzung zeigt die Website eine kurze Animation. Damit sie nicht bei jedem Seitenwechsel erneut abläuft, merkt sich Ihr Browser für die Dauer der Sitzung, dass sie bereits gezeigt wurde (Eintrag „tessaro-intro“ im Sitzungsspeicher). Der Eintrag verlässt Ihr Gerät nicht und wird beim Schließen des Fensters gelöscht. Auch dieser Zugriff dient nur der von Ihnen aufgerufenen Darstellung (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
           <h3 id="statistik">Eigene Besucherstatistik</h3>
           <p>Um zu erfahren, welche Seiten wie oft aufgerufen werden, zählen wir Seitenaufrufe mit einem eigenen Skript auf dem Server unseres Hosters. Dabei übermittelt Ihr Browser die aufgerufene Seite und, wenn Sie über einen Link auf einer anderen Website zu uns kommen, deren Domainnamen (zum Beispiel „google.de“). Aus der Browserkennung wird nur abgeleitet, ob es sich um ein Mobilgerät handelt; sie wird nicht gespeichert.</p>
           <p>Gespeichert werden ausschließlich Summen je Tag: die Zahl der Aufrufe je Seite, je Herkunfts-Domain und je Gerätetyp. Wir speichern keine IP-Adressen, setzen keine Cookies, vergeben keine Kennung und legen dafür nichts auf Ihrem Gerät ab. Einzelne Besucher lassen sich weder unterscheiden noch wiedererkennen. Die kurzzeitige Verarbeitung Ihrer IP-Adresse beim Abruf übernimmt wie bei jedem Seitenabruf der Hoster (Abschnitt 2); Drittanbieter sind nicht beteiligt.</p>
           <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt darin, das Angebot bedarfsgerecht zu gestalten. Die Zahlen werden nach 14 Monaten gelöscht. Sendet Ihr Browser „Do Not Track“ oder „Global Privacy Control“, wird nicht gezählt. Sie können der Zählung außerdem jederzeit widersprechen, indem Sie sie unter <a href="../cookies/#statistik">Cookies und Speicher</a> für Ihren Browser abschalten (Art. 21 DSGVO). Diese Entscheidung speichert Ihr Browser im lokalen Speicher (Eintrag „tessaro-stats-off“). In unseren Apps für iOS und Android ist die Statistik nicht enthalten.</p>
           <p><strong>Apps für iOS und Android:</strong> Wenn Sie unsere App aus dem App Store oder von Google Play nutzen, gelten diese Hinweise entsprechend. Die App enthält die Inhalte dieser Website und lädt sie direkt von Ihrem Gerät. Mit unserem Server verbindet sie sich nur, wenn Sie eine Anfrage senden; dabei werden die gleichen Daten verarbeitet wie auf der Website. Die App enthält keine Werbung, kein Tracking und keine Analyse-Tools und fragt keine Berechtigungen wie Standort, Kamera oder Kontakte ab. Beim Herunterladen und Aktualisieren der App verarbeiten Apple (Apple Distribution International Ltd., Irland) bzw. Google (Google Ireland Limited, Irland) Daten in eigener Verantwortung nach ihren Datenschutzbestimmungen.</p>
-            </div>
-          </div>
-          <div class="lsec">
-            <div class="lsec-h"><h2>6. Schriftarten</h2></div>
-            <div class="lsec-b">
+          </section>
+          <section class="lsec" aria-labelledby="6-schriftarten">
+            <h2 id="6-schriftarten">6. Schriftarten</h2>
           <p>Die verwendeten Schriftarten werden von unserem eigenen Server geladen. Es findet keine Verbindung zu Servern von Google oder anderen Drittanbietern statt.</p>
-            </div>
-          </div>
-          <div class="lsec">
-            <div class="lsec-h"><h2>7. Kunden- und Vertragsdaten</h2></div>
-            <div class="lsec-b">
+          </section>
+          <section class="lsec" aria-labelledby="7-kunden-und-vertragsdaten">
+            <h2 id="7-kunden-und-vertragsdaten">7. Kunden- und Vertragsdaten</h2>
           <p>Wenn Sie Kunde werden, verarbeiten wir die zur Vertragsdurchführung erforderlichen Daten (z. B. Firma, Ansprechpartner, Anschrift, Kontakt-, Rechnungs- und Zahlungsdaten) nach Art. 6 Abs. 1 lit. b DSGVO. Rechnungs- und Buchungsbelege bewahren wir nach § 257 HGB und § 147 AO bis zu acht bzw. zehn Jahre auf (Art. 6 Abs. 1 lit. c DSGVO).</p>
-            </div>
-          </div>
-          <div class="lsec">
-            <div class="lsec-h"><h2>8. Hosting und Pflege für Kunden</h2></div>
-            <div class="lsec-b">
+          </section>
+          <section class="lsec" aria-labelledby="8-hosting-und-pflege-fuer-kunden">
+            <h2 id="8-hosting-und-pflege-fuer-kunden">8. Hosting und Pflege für Kunden</h2>
           <p>Betreiben wir im Rahmen unseres Pflege-Pakets die Website eines Kunden, verarbeiten wir die Daten von deren Besuchern ausschließlich im Auftrag und nach Weisung des Kunden. Verantwortlicher ist dann der Kunde; wir handeln als Auftragsverarbeiter auf Grundlage eines Vertrags nach Art. 28 DSGVO.</p>
-            </div>
-          </div>
-          <div class="lsec">
-            <div class="lsec-h"><h2>9. Empfänger Ihrer Daten</h2></div>
-            <div class="lsec-b">
+          </section>
+          <section class="lsec" aria-labelledby="9-empfaenger-ihrer-daten">
+            <h2 id="9-empfaenger-ihrer-daten">9. Empfänger Ihrer Daten</h2>
           <p>Wir geben Ihre Daten nur weiter, soweit es für die genannten Zwecke erforderlich ist: an unseren Hoster, unseren E-Mail-Anbieter, gegebenenfalls an unseren Steuerberater sowie an Behörden, wenn wir gesetzlich dazu verpflichtet sind. Ein Verkauf von Daten findet nicht statt. Eine Übermittlung in Länder außerhalb der EU findet nur statt, wenn ein Angemessenheitsbeschluss der EU-Kommission oder geeignete Garantien (z. B. EU-Standardvertragsklauseln) vorliegen.</p>
-            </div>
-          </div>
-          <div class="lsec">
-            <div class="lsec-h"><h2>10. Ihre Rechte</h2></div>
-            <div class="lsec-b">
+          </section>
+          <section class="lsec" aria-labelledby="10-ihre-rechte">
+            <h2 id="10-ihre-rechte">10. Ihre Rechte</h2>
           <p>Sie haben das Recht auf:</p>
           <ul>
             <li>Auskunft (Art. 15 DSGVO)</li>
@@ -173,27 +159,20 @@
             <li>Datenübertragbarkeit (Art. 20 DSGVO)</li>
             <li>Widerruf erteilter Einwilligungen mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO)</li>
           </ul>
-            </div>
-          </div>
-          <div class="lsec">
-            <div class="lsec-h"><h2>11. Widerspruchsrecht (Art. 21 DSGVO)</h2></div>
-            <div class="lsec-b">
+          </section>
+          <section class="lsec" aria-labelledby="11-widerspruchsrecht-art-21-dsgvo">
+            <h2 id="11-widerspruchsrecht-art-21-dsgvo">11. Widerspruchsrecht (Art. 21 DSGVO)</h2>
           <p>Soweit wir Daten auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO verarbeiten, können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen. Wir verarbeiten die Daten dann nicht mehr, es sei denn, wir können zwingende schutzwürdige Gründe nachweisen. Eine formlose Nachricht an die oben genannten Kontaktdaten genügt.</p>
-            </div>
-          </div>
-          <div class="lsec">
-            <div class="lsec-h"><h2>12. Beschwerderecht</h2></div>
-            <div class="lsec-b">
+          </section>
+          <section class="lsec" aria-labelledby="12-beschwerderecht">
+            <h2 id="12-beschwerderecht">12. Beschwerderecht</h2>
           <p>Sie können sich bei einer Datenschutz-Aufsichtsbehörde beschweren. Für uns zuständig ist das Bayerische Landesamt für Datenschutzaufsicht (BayLDA), Promenade 18, 91522 Ansbach, www.lda.bayern.de.</p>
-            </div>
-          </div>
-          <div class="lsec">
-            <div class="lsec-h"><h2>13. Automatisierte Entscheidungen</h2></div>
-            <div class="lsec-b">
+          </section>
+          <section class="lsec" aria-labelledby="13-automatisierte-entscheidungen">
+            <h2 id="13-automatisierte-entscheidungen">13. Automatisierte Entscheidungen</h2>
           <p>Eine automatisierte Entscheidungsfindung einschließlich Profiling im Sinne von Art. 22 DSGVO findet nicht statt.</p>
-            </div>
-          </div>
-          <div class="lsec lsec-end"><div class="lsec-b"><p class="stand">Stand: Dezember 2026</p></div></div>
+          </section>
+          <div class="lsec lsec-end"><p class="stand">Stand: Dezember 2026</p></div>
         </div>
       </div>
     </section>

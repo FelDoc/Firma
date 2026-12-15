@@ -29,6 +29,7 @@
   <link rel="preload" href="../assets/fonts/funnel-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js');(function(){var t=null;try{t=localStorage.getItem('tessaro-theme');}catch(e){}if(!t){var m=/(?:^|;)tessaro-theme=(dark|light)/.exec(window.name||'');if(m)t=m[1];}if(t==='dark'||t==='light')document.documentElement.setAttribute('data-mode',t);})();</script>
   <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/pages.css">
   <script src="../assets/main.js" defer></script>
   <script src="../assets/vendor/lenis.min.js" defer></script>
   <script src="../assets/vendor/gsap.min.js" defer></script>
@@ -76,7 +77,8 @@
   </div>
 
   <main id="inhalt" tabindex="-1">
-    <section class="page-hero" aria-labelledby="t">
+    <section class="page-hero app-head" aria-labelledby="t">
+      <div class="phead-media" aria-hidden="true"><picture class="phead-img"><source type="image/webp" srcset="../assets/img/textur-karton-512.webp 512w" sizes="100vw"><img src="../assets/img/textur-karton-512.webp" alt="" width="512" height="512" fetchpriority="high" loading="eager" decoding="async"></picture></div>
       <div class="wrap pwa-hero">
         <div>
           

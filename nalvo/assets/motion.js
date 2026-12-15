@@ -62,7 +62,39 @@
   gsap.utils.toArray('.xp-photo picture, .faq-img, .ln-media').forEach(function (el) {
     gsap.fromTo(el, { clipPath: 'inset(12% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%' } });
   });
+  /* Unterseiten: Fotos decken sich auf, Seitenkopf zieht beim Wegscrollen zurück, Zeitleiste zeichnet ihre Route */
+  gsap.utils.toArray('.lv-media > picture, .crm-stage > picture').forEach(function (el) {
+    gsap.fromTo(el, { clipPath: 'inset(12% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%' } });
+  });
+  gsap.utils.toArray('.lv-card').forEach(function (el) {
+    gsap.from(el, { y: 32, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%' } });
+  });
+  var shImg = document.querySelector('.sh-photo picture');
+  if (shImg) gsap.to(shImg, { yPercent: 8, scale: 1.04, ease: 'none', scrollTrigger: { trigger: '.sh', start: 'top top', end: 'bottom top', scrub: true } });
+  var tlRoute = document.querySelector('.tl-route');
+  if (tlRoute) {
+    gsap.fromTo(tlRoute, { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '[data-tl]', start: 'top 70%', end: 'bottom 70%', scrub: 0.6 } });
+    gsap.utils.toArray('.tl-pin').forEach(function (pin) {
+      gsap.from(pin, { scale: 0.4, opacity: 0, duration: 0.5, ease: 'back.out(2)', scrollTrigger: { trigger: pin, start: 'top 72%' } });
+    });
+  }
+
   /* Hero-Bild zieht beim Wegscrollen leicht zurück */
   var heroImg = document.querySelector('.hn-media');
   if (heroImg) gsap.to(heroImg, { yPercent: 12, scale: 1.04, ease: 'none', scrollTrigger: { trigger: '.hero-night', start: 'top top', end: 'bottom top', scrub: true } });
+})();
+
+/* Rechtsseiten: das Inhaltsverzeichnis zeigt den Abschnitt, der gerade gelesen wird (ohne Bewegung, daher immer aktiv) */
+(function () {
+  'use strict';
+  var toc = document.querySelector('.legal-toc');
+  if (!toc || !('IntersectionObserver' in window)) return;
+  var links = {};
+  toc.querySelectorAll('a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var heads = Object.keys(links).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  var set = function (id) { Object.keys(links).forEach(function (k) { links[k].classList.toggle('is-current', k === id); }); };
+  var io = new IntersectionObserver(function (en) {
+    en.forEach(function (e) { if (e.isIntersecting) set(e.target.id); });
+  }, { rootMargin: '-15% 0px -70% 0px' });
+  heads.forEach(function (h) { io.observe(h); });
 })();

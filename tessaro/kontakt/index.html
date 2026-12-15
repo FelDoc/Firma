@@ -29,6 +29,7 @@
   <link rel="preload" href="../assets/fonts/funnel-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js');(function(){var t=null;try{t=localStorage.getItem('tessaro-theme');}catch(e){}if(!t){var m=/(?:^|;)tessaro-theme=(dark|light)/.exec(window.name||'');if(m)t=m[1];}if(t==='dark'||t==='light')document.documentElement.setAttribute('data-mode',t);})();</script>
   <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/pages.css">
   <script src="../assets/main.js" defer></script>
   <script src="../assets/vendor/lenis.min.js" defer></script>
   <script src="../assets/vendor/gsap.min.js" defer></script>
@@ -76,14 +77,15 @@
   </div>
 
   <main id="inhalt" tabindex="-1">
-    <section class="page-hero" aria-labelledby="t">
-      <div class="wrap ph-grid">
-        <h1 id="t" data-enter style="--e:1">Worum geht es bei Ihnen?</h1>
-        <p class="lead" data-enter style="--e:2">Das Erstgespräch ist kostenlos und unverbindlich. Ich melde mich werktags innerhalb von 24 Stunden.</p>
+    <section class="phead phead--stage" aria-labelledby="t">
+      <div class="phead-media"><picture class="phead-img"><source type="image/avif" srcset="../assets/img/buehne-hero-640.avif 640w, ../assets/img/buehne-hero-1024.avif 1024w, ../assets/img/buehne-hero-1600.avif 1600w, ../assets/img/buehne-hero-2048.avif 2048w" sizes="100vw"><source type="image/webp" srcset="../assets/img/buehne-hero-640.webp 640w, ../assets/img/buehne-hero-1024.webp 1024w, ../assets/img/buehne-hero-1600.webp 1600w, ../assets/img/buehne-hero-2048.webp 2048w" sizes="100vw"><img src="../assets/img/buehne-hero-1024.webp" alt="Die neun Tessaro-Steine liegen auf einer weißen Platte im einzigen Lichtkegel einer sonst dunklen Bühne." width="2048" height="1152" fetchpriority="high" loading="eager" decoding="async"></picture></div>
+      <div class="wrap phead-grid">
+        <h1 id="t"><span class="phead-word" data-enter style="--e:1">Kontakt</span><span class="sr-only">: </span><span class="phead-claim" data-enter style="--e:2">Worum geht es bei Ihnen?</span></h1>
+        <p class="lead" data-enter style="--e:3">Das Erstgespräch ist kostenlos und unverbindlich. Ich melde mich werktags innerhalb von 24 Stunden.</p>
       </div>
     </section>
 
-    <section class="section flush" aria-label="Anfrage">
+    <section class="section contact-section" aria-label="Anfrage">
       <div class="wrap contact">
         <div class="form-panel">
           <form id="contact-form" action="../kontakt.php" method="post" novalidate>

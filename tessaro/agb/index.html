@@ -29,6 +29,7 @@
   <link rel="preload" href="../assets/fonts/funnel-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js');(function(){var t=null;try{t=localStorage.getItem('tessaro-theme');}catch(e){}if(!t){var m=/(?:^|;)tessaro-theme=(dark|light)/.exec(window.name||'');if(m)t=m[1];}if(t==='dark'||t==='light')document.documentElement.setAttribute('data-mode',t);})();</script>
   <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/pages.css">
   <script src="../assets/main.js" defer></script>
   <script src="../assets/vendor/lenis.min.js" defer></script>
   <script src="../assets/vendor/gsap.min.js" defer></script>
@@ -76,114 +77,95 @@
   </div>
 
   <main id="inhalt" tabindex="-1">
-    <section class="page-hero" aria-labelledby="t">
-      <div class="wrap ph-grid">
-        <h1 id="t" data-enter style="--e:1">Allgemeine Geschäftsbedingungen<span class="stone" aria-hidden="true"></span></h1>
+    <section class="phead phead--paper" aria-labelledby="t">
+      <div class="phead-media" aria-hidden="true"><picture class="phead-img"><source type="image/webp" srcset="../assets/img/textur-karton-512.webp 512w" sizes="100vw"><img src="../assets/img/textur-karton-512.webp" alt="" width="512" height="512" fetchpriority="high" loading="eager" decoding="async"></picture></div>
+      <div class="wrap phead-grid">
+        <h1 id="t"><span class="phead-word" data-enter style="--e:1">Allgemeine Geschäftsbedingungen<span class="stone" aria-hidden="true"></span></span></h1>
         <p class="lead" data-enter style="--e:2">Für Verträge mit Unternehmern über Websites, Hosting und Pflege.</p>
       </div>
     </section>
-    <section class="section flush">
-      <div class="wrap">
+    <section class="section legal-section">
+      <div class="wrap legal-layout">
+        <details class="toc" open data-toc>
+          <summary>Inhalt dieser Seite</summary>
+          <nav aria-label="Inhalt dieser Seite"><ol><li><a href="#p-1-geltungsbereich">§ 1 Geltungsbereich</a></li><li><a href="#p-2-vertragsschluss">§ 2 Vertragsschluss</a></li><li><a href="#p-3-leistungsumfang">§ 3 Leistungsumfang</a></li><li><a href="#p-4-mitwirkung-des-kunden">§ 4 Mitwirkung des Kunden</a></li><li><a href="#p-5-abnahme">§ 5 Abnahme</a></li><li><a href="#p-6-verguetung-und-zahlung">§ 6 Vergütung und Zahlung</a></li><li><a href="#p-7-nutzungsrechte">§ 7 Nutzungsrechte</a></li><li><a href="#p-8-hosting-und-pflege">§ 8 Hosting und Pflege</a></li><li><a href="#p-9-gewaehrleistung">§ 9 Gewährleistung</a></li><li><a href="#p-10-haftung">§ 10 Haftung</a></li><li><a href="#p-11-referenzen">§ 11 Referenzen</a></li><li><a href="#p-12-schlussbestimmungen">§ 12 Schlussbestimmungen</a></li></ol></nav>
+        </details>
         <div class="legal">
-          <div class="lsec">
-            <div class="lsec-h"><h2>§ 1 Geltungsbereich</h2></div>
-            <div class="lsec-b">
+          <section class="lsec" aria-labelledby="p-1-geltungsbereich">
+            <h2 id="p-1-geltungsbereich">§ 1 Geltungsbereich</h2>
           <p>(1) Diese AGB gelten für alle Verträge zwischen Tessaro, Inhaber Felix Docter, Haidstraße 5, 63856 Bessenbach („Tessaro“), und seinen Kunden über die Konzeption, Gestaltung und Umsetzung von Websites sowie über Hosting und Pflege.</p>
           <p>(2) Tessaro schließt Verträge ausschließlich mit Unternehmern im Sinne von § 14 BGB, juristischen Personen des öffentlichen Rechts und öffentlich-rechtlichen Sondervermögen.</p>
           <p>(3) Abweichende Bedingungen des Kunden gelten nicht, auch wenn Tessaro ihnen nicht widerspricht. Individuelle Vereinbarungen im Angebot haben Vorrang.</p>
-            </div>
-          </div>
-          <div class="lsec">
-            <div class="lsec-h"><h2>§ 2 Vertragsschluss</h2></div>
-            <div class="lsec-b">
+          </section>
+          <section class="lsec" aria-labelledby="p-2-vertragsschluss">
+            <h2 id="p-2-vertragsschluss">§ 2 Vertragsschluss</h2>
           <p>(1) Die Darstellung der Pakete auf der Website ist kein bindendes Angebot. Eine Anfrage über das Kontaktformular ist unverbindlich.</p>
           <p>(2) Der Vertrag kommt zustande, wenn der Kunde ein Angebot von Tessaro in Textform (z. B. per E-Mail) annimmt.</p>
           <p>(3) Ein gesetzliches Widerrufsrecht besteht nicht, da sich das Angebot ausschließlich an Unternehmer richtet. Bei einer Anfrage über das Kontaktformular bestätigt der Kunde, als Unternehmer zu handeln.</p>
-            </div>
-          </div>
-          <div class="lsec">
-            <div class="lsec-h"><h2>§ 3 Leistungsumfang</h2></div>
-            <div class="lsec-b">
+          </section>
+          <section class="lsec" aria-labelledby="p-3-leistungsumfang">
+            <h2 id="p-3-leistungsumfang">§ 3 Leistungsumfang</h2>
           <p>(1) Der Leistungsumfang ergibt sich aus dem Angebot und der dort genannten Paketbeschreibung.</p>
           <p>(2) Die Anzahl der im Preis enthaltenen Korrekturschleifen zum Entwurf ist im Angebot festgelegt. Weitere Änderungen und Leistungen außerhalb des Angebots werden nach vorheriger Abstimmung nach Aufwand zu dem im Angebot genannten Stundensatz berechnet.</p>
           <!-- Optional konkret festlegen, z. B.: „Im Preis enthalten sind zwei Korrekturschleifen. Weitere Änderungen werden mit 80 € netto pro Stunde berechnet.“ -->
           <p>(3) Tessaro richtet Impressum und Datenschutzseite technisch ein. Die rechtliche Prüfung dieser und anderer Inhalte ist nicht geschuldet; Tessaro erbringt keine Rechtsberatung. Für die Rechtmäßigkeit der Inhalte und Rechtstexte seiner Website ist der Kunde verantwortlich.</p>
-            </div>
-          </div>
-          <div class="lsec">
-            <div class="lsec-h"><h2>§ 4 Mitwirkung des Kunden</h2></div>
-            <div class="lsec-b">
+          </section>
+          <section class="lsec" aria-labelledby="p-4-mitwirkung-des-kunden">
+            <h2 id="p-4-mitwirkung-des-kunden">§ 4 Mitwirkung des Kunden</h2>
           <p>(1) Der Kunde liefert die benötigten Inhalte (Texte, Bilder, Logo, Zugangsdaten) rechtzeitig und in geeigneter Form.</p>
           <p>(2) Der Kunde versichert, dass er die Rechte an allen gelieferten Inhalten besitzt und deren Nutzung keine Rechte Dritter verletzt. Er stellt Tessaro von Ansprüchen Dritter wegen solcher Rechtsverletzungen frei, einschließlich angemessener Kosten der Rechtsverteidigung, soweit er die Verletzung zu vertreten hat.</p>
           <p>(3) Verzögert sich die Mitwirkung, verschieben sich vereinbarte Termine angemessen. Ruht ein Projekt aus Gründen, die der Kunde zu vertreten hat, länger als 8 Wochen, darf Tessaro die bis dahin erbrachten Leistungen abrechnen.</p>
-            </div>
-          </div>
-          <div class="lsec">
-            <div class="lsec-h"><h2>§ 5 Abnahme</h2></div>
-            <div class="lsec-b">
+          </section>
+          <section class="lsec" aria-labelledby="p-5-abnahme">
+            <h2 id="p-5-abnahme">§ 5 Abnahme</h2>
           <p>(1) Nach Fertigstellung stellt Tessaro die Website zur Abnahme bereit. Der Kunde prüft sie innerhalb von 14 Tagen und erklärt die Abnahme oder teilt wesentliche Mängel in Textform mit.</p>
           <p>(2) Die Website gilt als abgenommen, wenn der Kunde sie nicht innerhalb dieser Frist unter Angabe mindestens eines Mangels verweigert (§ 640 Abs. 2 BGB) oder wenn er sie ohne Vorbehalt veröffentlicht.</p>
-            </div>
-          </div>
-          <div class="lsec">
-            <div class="lsec-h"><h2>§ 6 Vergütung und Zahlung</h2></div>
-            <div class="lsec-b">
+          </section>
+          <section class="lsec" aria-labelledby="p-6-verguetung-und-zahlung">
+            <h2 id="p-6-verguetung-und-zahlung">§ 6 Vergütung und Zahlung</h2>
           <p>(1) Es gelten die im Angebot genannten Preise. Alle Preise verstehen sich netto zuzüglich der gesetzlichen Umsatzsteuer.</p>
           <p>(2) 50 % der Vergütung sind bei Auftragserteilung fällig, 50 % nach Abnahme. Rechnungen sind innerhalb von 14 Tagen ohne Abzug zu zahlen.</p>
           <p>(3) Das Entgelt für Hosting und Pflege ist monatlich im Voraus fällig.</p>
           <p>(4) Der Kunde kann den Vertrag über die Erstellung der Website bis zur Abnahme jederzeit kündigen (§ 648 BGB). Tessaro berechnet dann die bis zur Kündigung erbrachten Leistungen anteilig nach der vereinbarten Vergütung; eine Vergütung für noch nicht erbrachte Leistungen verlangt Tessaro nicht.</p>
           <p>(5) Übersteigt eine bereits gezahlte Anzahlung den Wert der erbrachten Leistungen, erstattet Tessaro den Unterschied innerhalb von 14 Tagen nach Zugang der Abrechnung.</p>
           <p>(6) Das Recht beider Seiten zur Kündigung aus wichtigem Grund bleibt unberührt. Kündigungen bedürfen der Textform.</p>
-            </div>
-          </div>
-          <div class="lsec">
-            <div class="lsec-h"><h2>§ 7 Nutzungsrechte</h2></div>
-            <div class="lsec-b">
+          </section>
+          <section class="lsec" aria-labelledby="p-7-nutzungsrechte">
+            <h2 id="p-7-nutzungsrechte">§ 7 Nutzungsrechte</h2>
           <p>(1) Mit vollständiger Zahlung erhält der Kunde an der für ihn erstellten Website das einfache, zeitlich und räumlich unbeschränkte Recht, sie für eigene Zwecke zu nutzen und zu ändern. Bis dahin ist die Nutzung nur widerruflich gestattet.</p>
           <p>(2) Für eingesetzte Fremdbestandteile (z. B. Open-Source-Software, Schriften, lizenzierte Bilder) gelten die jeweiligen Lizenzbedingungen. Tessaro weist den Kunden auf wesentliche Einschränkungen hin.</p>
           <p>(3) Entwürfe, die nicht umgesetzt werden, sowie allgemeine Vorlagen und Werkzeuge von Tessaro verbleiben bei Tessaro.</p>
-            </div>
-          </div>
-          <div class="lsec">
-            <div class="lsec-h"><h2>§ 8 Hosting und Pflege</h2></div>
-            <div class="lsec-b">
+          </section>
+          <section class="lsec" aria-labelledby="p-8-hosting-und-pflege">
+            <h2 id="p-8-hosting-und-pflege">§ 8 Hosting und Pflege</h2>
           <p>(1) Das Pflege-Paket umfasst die im Angebot beschriebenen Leistungen, insbesondere Hosting, technische Updates, Backups, SSL-Zertifikat und kleinere Änderungen im vereinbarten Umfang.</p>
           <p>(2) Es kann von beiden Seiten mit einer Frist von einem Monat zum Monatsende in Textform gekündigt werden. Auf Wunsch übergibt Tessaro nach Vertragsende die Website-Dateien.</p>
           <p>(3) Im Voraus gezahlte Entgelte für Zeiträume nach Vertragsende erstattet Tessaro anteilig innerhalb von 14 Tagen nach Vertragsende.</p>
           <p>(3) Für die Verarbeitung personenbezogener Daten im Auftrag des Kunden schließen die Parteien einen Vertrag nach Art. 28 DSGVO.</p>
-            </div>
-          </div>
-          <div class="lsec">
-            <div class="lsec-h"><h2>§ 9 Gewährleistung</h2></div>
-            <div class="lsec-b">
+          </section>
+          <section class="lsec" aria-labelledby="p-9-gewaehrleistung">
+            <h2 id="p-9-gewaehrleistung">§ 9 Gewährleistung</h2>
           <p>(1) Tessaro gewährleistet, dass die Website zum Zeitpunkt der Abnahme in den aktuellen Versionen der gängigen Browser (Chrome, Safari, Firefox, Edge) und auf gängigen Mobilgeräten funktioniert. Spätere Änderungen von Browsern oder Drittdiensten sind nicht erfasst.</p>
           <p>(2) Bei Mängeln hat Tessaro zunächst das Recht zur Nacherfüllung. Schlägt diese fehl, kann der Kunde nach den gesetzlichen Vorschriften mindern oder zurücktreten.</p>
           <p>(3) Mängelansprüche verjähren in einem Jahr ab Abnahme. Dies gilt nicht bei Vorsatz, Arglist und für Ansprüche nach § 10 Abs. 1.</p>
-            </div>
-          </div>
-          <div class="lsec">
-            <div class="lsec-h"><h2>§ 10 Haftung</h2></div>
-            <div class="lsec-b">
+          </section>
+          <section class="lsec" aria-labelledby="p-10-haftung">
+            <h2 id="p-10-haftung">§ 10 Haftung</h2>
           <p>(1) Tessaro haftet unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung des Lebens, des Körpers oder der Gesundheit, nach dem Produkthaftungsgesetz sowie im Umfang einer übernommenen Garantie.</p>
           <p>(2) Bei leicht fahrlässiger Verletzung einer wesentlichen Vertragspflicht ist die Haftung auf den vertragstypischen, vorhersehbaren Schaden begrenzt. Im Übrigen ist die Haftung für leichte Fahrlässigkeit ausgeschlossen.</p>
           <p>(3) Für Datenverlust haftet Tessaro nur in dem Umfang, der bei ordnungsgemäßer Datensicherung entstanden wäre.</p>
-            </div>
-          </div>
-          <div class="lsec">
-            <div class="lsec-h"><h2>§ 11 Referenzen</h2></div>
-            <div class="lsec-b">
+          </section>
+          <section class="lsec" aria-labelledby="p-11-referenzen">
+            <h2 id="p-11-referenzen">§ 11 Referenzen</h2>
           <p>Tessaro darf die erstellte Website mit Namen und Logo des Kunden im eigenen Portfolio zeigen und im Footer einen unauffälligen Hinweis „Website von Tessaro“ setzen. Der Kunde kann beidem jederzeit in Textform widersprechen.</p>
-            </div>
-          </div>
-          <div class="lsec">
-            <div class="lsec-h"><h2>§ 12 Schlussbestimmungen</h2></div>
-            <div class="lsec-b">
+          </section>
+          <section class="lsec" aria-labelledby="p-12-schlussbestimmungen">
+            <h2 id="p-12-schlussbestimmungen">§ 12 Schlussbestimmungen</h2>
           <p>(1) Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts.</p>
           <p>(2) Ist der Kunde Kaufmann, juristische Person des öffentlichen Rechts oder öffentlich-rechtliches Sondervermögen, ist ausschließlicher Gerichtsstand der Sitz von Tessaro.</p>
           <p>(3) Sollte eine Bestimmung unwirksam sein, bleibt die Wirksamkeit der übrigen unberührt. Es gilt dann die gesetzliche Regelung.</p>
-            </div>
-          </div>
-          <div class="lsec lsec-end"><div class="lsec-b"><p class="stand">Stand: Dezember 2026</p></div></div>
+          </section>
+          <div class="lsec lsec-end"><p class="stand">Stand: Dezember 2026</p></div>
         </div>
       </div>
     </section>

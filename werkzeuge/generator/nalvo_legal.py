@@ -1,5 +1,6 @@
 import re
 from nalvo_shell import page
+from nalvo_pages import sub_hero, datasheet, HEAD_CSS
 
 
 def _slug(text):
@@ -40,16 +41,18 @@ def _toc(body):
     return body, '\n'.join('              ' + i for i in items)
 
 
+# Seitenkopf je Rechtsseite: ruhiges Motiv (dekorativ), Datenblatt mit Stand und Zahl der Abschnitte
+PHOTOS = {'impressum': 'raum-hauseingang', 'datenschutz': 'detail-tuerklinke', 'agb': 'raum-schlafzimmer',
+          'cookies': 'raum-fensterbank-hof', 'barrierefreiheit': 'raum-flur'}
+
+
 def legal(slug, title, desc, h1, body):
     body, toc = _toc(body)
-    main = f'''    <section class="page-hero legal-hero" aria-labelledby="t">
-      <div class="wrap">
-        <h1 id="t">{h1}</h1>
-      </div>
-    </section>
-    <section class="section flush legal-section">
-      <div class="wrap">
-      <div class="legal-grid">
+    n = toc.count('<li>')
+    sheet = datasheet([('Stand', 'Dezember 2026'), ('Abschnitte', str(n))])
+    main = sub_hero(h1, '', PHOTOS[slug], '', sheet, variant='calm') + f'''
+    <section class="legal-section" aria-label="{h1}">
+      <div class="wrap legal-grid">
         <nav class="legal-toc" aria-label="Inhalt dieser Seite">
           <p class="toc-title">Inhalt</p>
           <ol>
@@ -60,9 +63,8 @@ def legal(slug, title, desc, h1, body):
 {body}
         </div>
       </div>
-      </div>
     </section>'''
-    page(slug, title, desc, main)
+    page(slug, title, desc, main, extra_head=HEAD_CSS)
 
 
 legal('impressum', 'Impressum', 'Impressum von Nalvo, Inhaber Felix Docter, Bessenbach: Angaben nach § 5 DDG.', 'Impressum', '''
@@ -96,8 +98,10 @@ legal('impressum', 'Impressum', 'Impressum von Nalvo, Inhaber Felix Docter, Bess
           <h2>Haftung für Links</h2>
           <p>Unsere Website enthält gegebenenfalls Links zu Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Für diese Inhalte ist der jeweilige Anbieter verantwortlich. Werden uns Rechtsverletzungen bekannt, entfernen wir solche Links umgehend.</p>
 
-          <h2>Schriftarten und Grafiken</h2>
-          <p>Newsreader, Geist und Geist Mono, jeweils lizenziert unter der SIL Open Font License 1.1. Alle Grafiken, Symbole und nachgebauten Programmansichten auf dieser Website sind eigene Gestaltungen von Nalvo; es werden keine fremden Fotos oder Bilder verwendet.</p>
+          <h2>Schriftarten, Bilder und Bibliotheken</h2>
+          <p>Schriftarten: Archivo und Geist Mono, jeweils lizenziert unter der SIL Open Font License 1.1.</p>
+          <p>Bilder: Die Fotos auf dieser Website sind mit künstlicher Intelligenz erzeugt (Figma, Werkzeug „generate_image“) und zeigen keine Personen. Herkunft und Werkzeug jedes Bildes halten wir in einem Bildnachweis fest. Alle Grafiken, Symbole und nachgebauten Programmansichten sind eigene Gestaltungen von Nalvo.</p>
+          <p>Bibliotheken: Für Bewegungen und weiches Scrollen nutzen wir GSAP (Standard „No Charge“ License) und Lenis (MIT-Lizenz). Beide liegen auf unserem eigenen Server.</p>
 
           <p class="stand">Stand: Dezember 2026</p>''')
 
@@ -158,6 +162,7 @@ legal('datenschutz', 'Datenschutzerklärung', 'Datenschutzerklärung von Nalvo: 
 
           <h2>10. Schriftarten</h2>
           <p>Die verwendeten Schriftarten werden von unserem eigenen Server geladen. Es findet keine Verbindung zu Servern von Google oder anderen Drittanbietern statt.</p>
+          <p>Auch die Skripte für Bewegungen (GSAP, Lenis) und alle Bilder laden wir von unserem eigenen Server. Dabei werden keine Daten an Dritte übermittelt.</p>
 
           <h2>11. Empfänger Ihrer Daten</h2>
           <p>Wir geben Ihre Daten nur weiter, soweit dies für die genannten Zwecke erforderlich ist: an unseren Hoster, unseren E-Mail- und Kalenderanbieter, gegebenenfalls an unseren Steuerberater sowie an Behörden, wenn wir gesetzlich dazu verpflichtet sind. Ein Verkauf von Daten findet nicht statt.</p>

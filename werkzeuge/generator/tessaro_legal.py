@@ -1,10 +1,26 @@
 import re
-from tessaro_shell import page
+from tessaro_shell import page, pic, I
+
+PAGES_CSS = '\n  <link rel="stylesheet" href="../assets/pages.css">'
+
+
+def _slug(text, used):
+    """Sprungmarke aus der Überschrift: „§ 6 Vergütung und Zahlung“ -> „p6-verguetung-und-zahlung“."""
+    t = re.sub(r'<[^>]+>', '', text).lower()
+    for a, b in (('ä', 'ae'), ('ö', 'oe'), ('ü', 'ue'), ('ß', 'ss'), ('§', 'p')):
+        t = t.replace(a, b)
+    t = re.sub(r'[^a-z0-9]+', '-', t).strip('-')[:48].strip('-') or 'abschnitt'
+    s, n = t, 2
+    while s in used:
+        s, n = f'{t}-{n}', n + 1
+    used.add(s)
+    return s
 
 
 def sections(body):
-    """Nur Layout: teilt den Rechtstext an jeder Überschrift h2 in Zeilen (Überschrift links, Text rechts).
-    Der Text selbst bleibt unverändert; HTML-Kommentare werden vorher geschützt, weil sie Beispiel-Überschriften enthalten."""
+    """Nur Layout: teilt den Rechtstext an jeder Überschrift h2 in Abschnitte und baut daraus das Inhaltsverzeichnis.
+    Der Text selbst bleibt unverändert; HTML-Kommentare werden vorher geschützt, weil sie Beispiel-Überschriften enthalten.
+    Überschriften ohne id bekommen eine Sprungmarke; vorhandene ids (z. B. #statistik) bleiben."""
     keep = []
     def protect(m):
         keep.append(m.group(0))
@@ -14,41 +30,48 @@ def sections(body):
     m = re.search(r'\n\s*(<p class="stand">.*?</p>)\s*$', body, flags=re.S)
     if m:
         stand, body = m.group(1), body[:m.start()]
-    out = []
+    used = set(re.findall(r'\bid="([^"]+)"', body))
+    out, toc = [], []
     for chunk in re.split(r'\n(?=[ \t]*<h2[ >])', body):
         if not chunk.strip():
             continue
-        h = re.match(r'\s*(<h2[ >].*?</h2>)(.*)$', chunk, flags=re.S)
+        h = re.match(r'\s*<h2( id="([^"]+)")?>(.*?)</h2>(.*)$', chunk, flags=re.S)
         if h:
-            out.append(f'''          <div class="lsec">
-            <div class="lsec-h">{h.group(1)}</div>
-            <div class="lsec-b">{h.group(2).rstrip()}
-            </div>
-          </div>''')
+            hid = h.group(2) or _slug(h.group(3), used)
+            toc.append((hid, h.group(3)))
+            out.append(f'''          <section class="lsec" aria-labelledby="{hid}">
+            <h2 id="{hid}">{h.group(3)}</h2>{h.group(4).rstrip()}
+          </section>''')
         else:
-            out.append(f'''          <div class="lsec lsec-intro">
-            <div class="lsec-b">{chunk.rstrip()}
-            </div>
+            out.append(f'''          <div class="lsec lsec-intro">{chunk.rstrip()}
           </div>''')
-    html = '\n'.join(out) + (f'\n          <div class="lsec lsec-end"><div class="lsec-b">{stand}</div></div>' if stand else '')
-    return re.sub('\x00(\\d+)\x00', lambda m: keep[int(m.group(1))], html)
+    html = '\n'.join(out) + (f'\n          <div class="lsec lsec-end">{stand}</div>' if stand else '')
+    html = re.sub('\x00(\\d+)\x00', lambda m: keep[int(m.group(1))], html)
+    return html, toc
 
 
 def legal(slug, title, desc, h1, lead, body):
-    main = f'''    <section class="page-hero" aria-labelledby="t">
-      <div class="wrap ph-grid">
-        <h1 id="t" data-enter style="--e:1">{h1}<span class="stone" aria-hidden="true"></span></h1>
+    text, toc = sections(body)
+    items = ''.join(f'<li><a href="#{a}">{t}</a></li>' for a, t in toc)
+    main = f'''    <section class="phead phead--paper" aria-labelledby="t">
+      <div class="phead-media" aria-hidden="true">{pic('textur-karton', '', '100vw', 'phead-img', eager=True)}</div>
+      <div class="wrap phead-grid">
+        <h1 id="t"><span class="phead-word" data-enter style="--e:1">{h1}<span class="stone" aria-hidden="true"></span></span></h1>
         <p class="lead" data-enter style="--e:2">{lead}</p>
       </div>
     </section>
-    <section class="section flush">
-      <div class="wrap">
+    <section class="section legal-section">
+      <div class="wrap legal-layout">
+        <details class="toc" open data-toc>
+          <summary>Inhalt dieser Seite</summary>
+          <nav aria-label="Inhalt dieser Seite"><ol>{items}</ol></nav>
+        </details>
         <div class="legal">
-{sections(body)}
+{text}
         </div>
       </div>
     </section>'''
-    page(slug, title, desc, main)
+    page(slug, title, desc, main, extra_head=PAGES_CSS)
 
 
 legal('impressum', 'Impressum', 'Impressum von Tessaro, Inhaber Felix Docter, Bessenbach: Angaben nach § 5 DDG.', 'Impressum',
@@ -83,9 +106,12 @@ legal('impressum', 'Impressum', 'Impressum von Tessaro, Inhaber Felix Docter, Be
           <h2>Haftung für Links</h2>
           <p>Unsere Website enthält gegebenenfalls Links zu Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Für diese Inhalte ist der jeweilige Anbieter verantwortlich. Werden uns Rechtsverletzungen bekannt, entfernen wir solche Links umgehend.</p>
 
-          <h2>Schriftarten und Grafiken</h2>
-          <p>Bricolage Grotesque, Instrument Sans und Fraunces, jeweils lizenziert unter der SIL Open Font License 1.1. Alle Grafiken und Website-Vorschauen auf dieser Website sind eigene Gestaltungen von Tessaro; es werden keine fremden Fotos oder Bilder verwendet.</p>
-          <!-- Bildnachweise: Werden später fremde Fotos verwendet (z. B. Unsplash), hier Quelle und Urheber nennen. -->
+          <h2>Schriftarten, Bilder und Programmbibliotheken</h2>
+          <p>Schriftarten: Funnel Display und Funnel Sans, jeweils lizenziert unter der SIL Open Font License 1.1. In den Vorschauen der Design-Stile zusätzlich Bricolage Grotesque, Instrument Sans und Fraunces, ebenfalls unter der SIL Open Font License 1.1.</p>
+          <p>Bilder: Die Fotos von Modellen, Steinen und Materialien auf dieser Website sind mit künstlicher Intelligenz erzeugt (Figma, Funktion „generate_image“). Sie zeigen keine Personen. Grafiken und Website-Vorschauen sind eigene Gestaltungen von Tessaro; es werden keine fremden Fotos verwendet.</p>
+          <p>Programmbibliotheken: three.js (MIT-Lizenz), GSAP (Standard „No Charge“ License) und Lenis (MIT-Lizenz). Schriften, Bibliotheken und Bilder werden von unserem eigenen Server geladen.</p>
+          <!-- Bildnachweis: vollständige Liste aller Bilder mit Werkzeug, Modell und Lizenzhinweis in BILDNACHWEIS.md (Projektordner).
+               Werden später fremde Fotos verwendet (z. B. Unsplash), hier Quelle und Urheber nennen. -->
 
           <p class="stand">Stand: Dezember 2026</p>''')
 
@@ -122,7 +148,6 @@ legal('datenschutz', 'Datenschutzerklärung', 'Datenschutzerklärung von Tessaro
           <p>Wenn Sie in der Kopfzeile zwischen hellem und dunklem Design umschalten, speichert Ihr Browser diese Auswahl im lokalen Speicher (localStorage) Ihres Geräts. Die Angabe wird nicht an uns übertragen und dient nur dazu, Ihre Auswahl beim nächsten Besuch beizubehalten. Das ist für den von Ihnen gewünschten Dienst unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Sie können den Eintrag jederzeit über die Einstellungen Ihres Browsers löschen.</p>
           <p>Zusätzlich merkt sich der Browser die Auswahl für die Dauer des geöffneten Fensters im Fensternamen (window.name), damit sie auch beim Wechsel zwischen den Seiten erhalten bleibt, wenn der lokale Speicher gesperrt ist. Auch diese Angabe verlässt Ihr Gerät nicht.</p>
           <p>Damit die Website als App installiert und ohne Internet genutzt werden kann, legt Ihr Browser beim Besuch eine Kopie der Seiten, Schriften und Bilder dieser Website im Speicher Ihres Geräts ab (Service Worker und Cache-Speicher). Dabei werden keine personenbezogenen Daten gespeichert; Formular- und Buchungsangaben sind ausgenommen und werden immer direkt übertragen. Auch dieser Zugriff ist für den von Ihnen gewünschten Dienst unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Sie können den Speicher in den Einstellungen Ihres Browsers löschen oder die App wie jede andere App entfernen.</p>
-          <p>Beim ersten Aufruf der Startseite in einer Browsersitzung zeigt die Website eine kurze Animation. Damit sie nicht bei jedem Seitenwechsel erneut abläuft, merkt sich Ihr Browser für die Dauer der Sitzung, dass sie bereits gezeigt wurde (Eintrag „tessaro-intro“ im Sitzungsspeicher). Der Eintrag verlässt Ihr Gerät nicht und wird beim Schließen des Fensters gelöscht. Auch dieser Zugriff dient nur der von Ihnen aufgerufenen Darstellung (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
           <h3 id="statistik">Eigene Besucherstatistik</h3>
           <p>Um zu erfahren, welche Seiten wie oft aufgerufen werden, zählen wir Seitenaufrufe mit einem eigenen Skript auf dem Server unseres Hosters. Dabei übermittelt Ihr Browser die aufgerufene Seite und, wenn Sie über einen Link auf einer anderen Website zu uns kommen, deren Domainnamen (zum Beispiel „google.de“). Aus der Browserkennung wird nur abgeleitet, ob es sich um ein Mobilgerät handelt; sie wird nicht gespeichert.</p>
           <p>Gespeichert werden ausschließlich Summen je Tag: die Zahl der Aufrufe je Seite, je Herkunfts-Domain und je Gerätetyp. Wir speichern keine IP-Adressen, setzen keine Cookies, vergeben keine Kennung und legen dafür nichts auf Ihrem Gerät ab. Einzelne Besucher lassen sich weder unterscheiden noch wiedererkennen. Die kurzzeitige Verarbeitung Ihrer IP-Adresse beim Abruf übernimmt wie bei jedem Seitenabruf der Hoster (Abschnitt 2); Drittanbieter sind nicht beteiligt.</p>
@@ -254,10 +279,6 @@ legal('cookies', 'Cookies und Speicher', 'Welche Einträge die Website von Tessa
               <dl><div><dt>Speicherort</dt><dd>Fenstername (window.name)</dd></div><div><dt>Zweck</dt><dd>Wie oben, damit die Wahl beim Seitenwechsel erhalten bleibt, falls der lokale Speicher gesperrt ist.</dd></div><div><dt>Dauer</dt><dd>Bis Sie das Fenster schließen</dd></div></dl>
             </div>
             <div class="store-item">
-              <h3>tessaro-intro</h3>
-              <dl><div><dt>Speicherort</dt><dd>Sitzungsspeicher (sessionStorage)</dd></div><div><dt>Zweck</dt><dd>Merkt sich, dass die kurze Animation auf der Startseite schon gezeigt wurde, damit sie nicht bei jedem Seitenwechsel erneut abläuft.</dd></div><div><dt>Dauer</dt><dd>Bis Sie das Fenster schließen</dd></div></dl>
-            </div>
-            <div class="store-item">
               <h3>tessaro-stats-off</h3>
               <dl><div><dt>Speicherort</dt><dd>Lokaler Speicher (localStorage)</dd></div><div><dt>Zweck</dt><dd>Nur wenn Sie die Besucherstatistik unten abschalten: merkt sich diese Entscheidung.</dd></div><div><dt>Dauer</dt><dd>Bis Sie die Statistik wieder einschalten oder den Eintrag löschen</dd></div></dl>
             </div>
@@ -290,7 +311,7 @@ legal('barrierefreiheit', 'Barrierefreiheit', 'Erklärung zur Barrierefreiheit d
           <ul><li>Alle Funktionen lassen sich mit der Tastatur bedienen; der Fokus ist immer sichtbar.</li><li>Ein Link „Zum Inhalt springen“ am Seitenanfang überspringt die Navigation.</li><li>Texte haben einen Kontrast von mindestens 4,5 : 1, in hellem und dunklem Design.</li><li>Bilder und Grafiken haben Textalternativen; rein dekorative Elemente werden von Screenreadern übergangen.</li><li>Formularfelder haben sichtbare Beschriftungen; Fehler werden direkt am Feld beschrieben und vorgelesen.</li><li>Knöpfe und Links sind mindestens 44 × 44 Pixel groß und klar beschriftet.</li><li>Die Seiten funktionieren ab 320 Pixel Breite und bei 200 % Vergrößerung ohne seitliches Scrollen.</li><li>Bewegungen und Animationen entfallen, wenn Ihr Gerät „Bewegung reduzieren“ eingestellt hat.</li></ul>
 
           <h2>Bekannte Einschränkungen</h2>
-          <ul><li>Das Partikel-Logo auf der Startseite und die Website-Vorschauen sind Grafiken. Sie haben eine Textbeschreibung; ihr Inhalt ist für die Nutzung der Website nicht nötig.</li><li>Die Animation beim ersten Besuch lässt sich mit dem Knopf „Intro überspringen“, mit der Escape-Taste oder per Klick beenden und entfällt bei „Bewegung reduzieren“.</li></ul>
+          <ul><li>Die 3D-Szene mit den neun Steinen auf der Startseite und die Website-Vorschauen sind Grafiken. Sie haben eine Textbeschreibung; ihr Inhalt ist für die Nutzung der Website nicht nötig.</li><li>Die 3D-Szene entfällt bei „Bewegung reduzieren“; dann zeigt die Startseite stattdessen ein Foto.</li></ul>
 
           <h2>Wie geprüft wurde</h2>
           <p>Selbstbewertung im Dezember 2026: automatisierte Prüfung aller Seiten mit dem Werkzeug axe-core in hellem und dunklem Design, ergänzt um Tests mit der Tastatur, bei 320 bis 1440 Pixel Breite und mit der Einstellung „Bewegung reduzieren“. Eine Prüfung durch eine externe Stelle hat nicht stattgefunden.</p>

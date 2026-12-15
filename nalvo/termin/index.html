@@ -30,6 +30,8 @@
   <script>document.documentElement.classList.add('js');(function(){var t=null;try{t=localStorage.getItem('nalvo-theme');}catch(e){}if(!t){var m=/(?:^|;)nalvo-theme=(dark|light)/.exec(window.name||'');if(m)t=m[1];}if(t==='dark'||t==='light')document.documentElement.setAttribute('data-mode',t);})();</script>
   <link rel="stylesheet" href="../assets/style.css">
   <script src="../assets/config.js"></script>
+  <link rel="stylesheet" href="../assets/home.css">
+  <link rel="stylesheet" href="../assets/pages.css">
   <script src="../assets/main.js" defer></script>
   <script src="../assets/vendor/lenis.min.js" defer></script>
   <script src="../assets/vendor/gsap.min.js" defer></script>
@@ -81,21 +83,20 @@
   </div>
 
   <main id="inhalt" tabindex="-1">
-    <section class="page-hero" aria-labelledby="t">
-      <div class="wrap ph-grid">
-        <h1 id="t" data-enter style="--e:1">Beratungstermin buchen</h1>
-        <div class="ph-side" data-enter style="--e:2">
-          <p class="lead">Wählen Sie Tag und Uhrzeit und tragen Sie Ihre Daten ein. Das Gespräch ist kostenlos und unverbindlich.</p>
-          <ul class="meta-list">
-            <li>45 Minuten</li>
-            <li>Per Telefon oder Video, wie Sie möchten</li>
-            <li>Mit Felix Docter</li>
-          </ul>
+    <section class="sh sh-day" aria-labelledby="t">
+      <figure class="sh-photo">
+        <picture class="sh-img"><source type="image/avif" srcset="../assets/img/raum-loggia-640.avif 640w, ../assets/img/raum-loggia-1024.avif 1024w, ../assets/img/raum-loggia-1536.avif 1536w" sizes="(min-width: 1024px) 46vw, 100vw"><source type="image/webp" srcset="../assets/img/raum-loggia-640.webp 640w, ../assets/img/raum-loggia-1024.webp 1024w, ../assets/img/raum-loggia-1536.webp 1536w" sizes="(min-width: 1024px) 46vw, 100vw"><img src="../assets/img/raum-loggia-1024.webp" alt="Leere Loggia mit Holzdielen, Betonbrüstung und Geländer, Blick über Baumkronen und Dächer einer Stadt." width="1536" height="1024" fetchpriority="high" loading="eager" decoding="async"></picture><svg class="plan-corner" viewBox="0 0 220 140" aria-hidden="true" focusable="false"><path class="pc-wall" d="M4 4 V136 H216"/><path class="pc-door" d="M4 52 A44 44 0 0 1 48 96 M4 96 H48"/><path class="pc-win" d="M120 136 H184 M120 130 H184"/></svg>
+      </figure>
+      <div class="wrap sh-grid">
+        <div class="sh-text">
+          <h1 id="t" data-enter style="--e:1">Beratungstermin buchen</h1>
+          <p class="lead" data-enter style="--e:2">Wählen Sie Tag und Uhrzeit und tragen Sie Ihre Daten ein. Das Gespräch ist kostenlos und unverbindlich.</p>
         </div>
+        <div class="sh-sheet" data-enter style="--e:3"><div class="ds "><dl><div><dt>Dauer</dt><dd>45 Minuten</dd></div><div><dt>Form</dt><dd>Per Telefon oder Video, wie Sie möchten</dd></div><div><dt>Gespräch</dt><dd>Mit Felix Docter</dd></div><div><dt>Kosten</dt><dd>kostenlos und unverbindlich</dd></div></dl></div></div>
       </div>
     </section>
 
-    <section class="section flush book-section" aria-label="Terminbuchung">
+    <section class="book-section" aria-label="Terminbuchung">
       <div class="wrap">
         <p class="demo-note" id="demo-note" hidden><strong>Vorschau:</strong><span>Die Termine sind Beispiele. Buchungen werden nicht gespeichert und es werden keine E-Mails verschickt.</span></p>
         <script>if (window.NALVO_CONFIG && window.NALVO_CONFIG.demo) document.getElementById('demo-note').hidden = false;</script>

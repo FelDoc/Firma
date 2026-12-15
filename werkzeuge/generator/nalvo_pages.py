@@ -1,9 +1,41 @@
-from nalvo_shell import I, page, CTA
+# Nalvo-Unterseiten (Leistungen, Ablauf, Sprechtest, Termin), Welt „Abendbüro mit Exposé“ (DESIGN.md, Abschnitt 2).
+# Gestaltung in assets/pages.css; Abschluss am Abend (closing-night) und Rechtsband (law-night) kommen aus assets/home.css.
+from nalvo_shell import I, page, CTA, pic
 from nalvo_home import CLOSING
+
+# Seiten-CSS: home.css liefert die gemeinsamen Abend-Bausteine, pages.css die Unterseiten
+HEAD_CSS = '\n  <link rel="stylesheet" href="../assets/home.css">\n  <link rel="stylesheet" href="../assets/pages.css">'
+
+# Grundriss-Ecke als Ornament über Fotos (Wand, Tür mit Schwenkbogen, Fenster), ohne Maße
+PLAN_CORNER = '''<svg class="plan-corner" viewBox="0 0 220 140" aria-hidden="true" focusable="false"><path class="pc-wall" d="M4 4 V136 H216"/><path class="pc-door" d="M4 52 A44 44 0 0 1 48 96 M4 96 H48"/><path class="pc-win" d="M120 136 H184 M120 130 H184"/></svg>'''
 
 
 def checks(items):
     return '<ul class="checks">' + ''.join(f'<li>{I["check"]}<span>{t}</span></li>' for t in items) + '</ul>'
+
+
+def datasheet(rows, cls='', title=''):
+    """Exposé-Datenblatt: Schlüssel in Mono links, Wert rechts, Haarlinien, 2-px-Linie oben."""
+    head = f'<p class="ds-title">{title}</p>' if title else ''
+    body = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in rows)
+    return f'<div class="ds {cls}">{head}<dl>{body}</dl></div>'
+
+
+def sub_hero(h1, lead, img, alt, sheet='', variant='day', extra=''):
+    """Seitenkopf mit eigenem Foto. day: Exposé-Tag (Foto rechts randabfallend), calm: Rechtsseiten (ruhiger, niedriger)."""
+    plan = PLAN_CORNER if variant == 'day' else ''
+    lead = f'\n          <p class="lead" data-enter style="--e:2">{lead}</p>' if lead else ''
+    return f'''    <section class="sh sh-{variant}" aria-labelledby="t">
+      <figure class="sh-photo">
+        {pic(img, alt, '(min-width: 1024px) 46vw, 100vw', 'sh-img', eager=True)}{plan}
+      </figure>
+      <div class="wrap sh-grid">
+        <div class="sh-text">
+          <h1 id="t" data-enter style="--e:1">{h1}</h1>{lead}{extra}
+        </div>
+        <div class="sh-sheet" data-enter style="--e:3">{sheet}</div>
+      </div>
+    </section>'''
 
 
 # ---------------- Leistungen ----------------
@@ -12,89 +44,101 @@ def spec(items):
     return '<ul class="spec">' + ''.join(f'<li>{I["check"]}<span>{t}</span></li>' for t in items) + '</ul>'
 
 
-def module(anchor, title, text, items, visual, extra=''):
-    return f'''        <article class="module" id="{anchor}" aria-labelledby="{anchor}-t">
-          <h2 id="{anchor}-t">{title}</h2>
-          <div class="module-text">
-            <p>{text}</p>
-            {spec(items)}{extra}
-          </div>
-          <figure class="module-visual">
-            <div aria-hidden="true">{visual}</div>
-            <figcaption>Beispiel mit Musterdaten</figcaption>
-          </figure>
-        </article>'''
-
-
-MOD_TEL = module('telefonie', 'KI-Telefonie',
-    'Nalvo beantwortet eingehende Anrufe rund um die Uhr. Es erfasst Name, Anliegen und Rückrufnummer, beantwortet Standardfragen und trägt Termine ein. Dringende Anliegen gehen direkt an einen Mitarbeiter.',
-    ["Begrüßung mit Ihrem Firmennamen und offenem KI-Hinweis", "Name, Objekt oder Thema und Rückrufnummer als strukturierte Notiz", "Antworten auf Standardfragen aus Ihrer Wissensbasis", "Besichtigungen und Rückrufe direkt im Kalender", "Durchstellen nach Ihren Regeln, wenn es dringend ist"],
-    f'''<div class="mini">
+MINI_TEL = f'''<div class="mini">
               <div class="mini-row"><span class="mini-icon ring">{I['phone']}</span><span><b>Eingehender Anruf</b><small>Nalvo nimmt an · 00:38</small></span><span class="tag teal">Live</span></div>
               <div class="field-line"><span>Name</span>Jonas Weber</div>
               <div class="field-line"><span>Anliegen</span>Gewerbefläche, Bürohaus am Markt</div>
               <div class="field-line"><span>Rückruf</span>Morgen zwischen 9 und 11 Uhr</div>
               <div class="field-line"><span>Nächster Schritt</span>Rückruf im Kalender eingetragen</div>
-            </div>''',
-    f'''
-            <p class="module-link"><a class="text-link" href="#anrufe"><span>Ein Tag am Telefon im Beispiel</span>{I['arrow']}</a></p>''')
+            </div>'''
 
-MOD_MAIL = module('e-mail', 'E-Mail-Automatisierung',
-    'Eingehende E-Mails werden erkannt, nach Thema sortiert und mit einem Antwortentwurf versehen. Routinefälle lassen sich automatisch beantworten, alles Wichtige bleibt bei Ihnen zur Freigabe.',
-    ["Sortierung nach Thema, zum Beispiel Exposé, Besichtigung, Mieteranliegen", "Antwortentwurf zu jeder Mail, in Ihrem Ton", "Automatische Antwort nur für Fälle, die Sie freigeben", "Wichtiges bleibt markiert, bis Sie es abschicken"],
-    f'''<div class="mini">
+MINI_MAIL = f'''<div class="mini">
               <div class="crm-head"><span class="mini-icon">{I['mail']}</span>Posteingang<span class="tag">Heute</span></div>
               <div class="inbox-row"><b>Exposé-Anfrage Gartenstraße</b><small>Automatisch beantwortet, Exposé angehängt</small><span class="tag teal">Erledigt</span></div>
               <div class="inbox-row"><b>Frage zur Nebenkostenabrechnung</b><small>Antwortentwurf liegt bereit</small><span class="tag warn">Freigabe</span></div>
               <div class="inbox-row"><b>Besichtigung verschieben</b><small>Zwei neue Termine vorgeschlagen</small><span class="tag">Termin</span></div>
               <div class="inbox-row"><b>Kaufpreisangebot Einfamilienhaus</b><small>Wichtig, wartet auf Sie</small><span class="tag warn">Freigabe</span></div>
-            </div>''',
-    f'''
-            <p class="module-link"><a class="text-link" href="../#postfach"><span>Postfach-Vorschau auf der Startseite ansehen</span>{I['arrow']}</a></p>''')
+            </div>'''
 
-MOD_CRM = module('crm', 'Anbindung an Ihr CRM',
-    'Gesprächsnotizen, Kontakte und Termine landen direkt in Ihrem Kundenverwaltungssystem. Mit der geplanten Anbindung entfällt das Abtippen, und im CRM steht, wer angerufen hat und warum.',
-    ["Neue Kontakte mit Telefonnummer und Anliegen", "Gesprächsnotiz am richtigen Objekt", "Termine im Kalender Ihres Systems", "Zusätzlich jede Notiz per E-Mail an Sie"],
-    f'''<div class="mini">
+MINI_CRM = f'''<div class="mini">
               <div class="crm-head"><span class="mini-icon">{I['db']}</span>Neuer Eintrag<span class="tag">CRM</span></div>
               <div class="field-line"><span>Kontakt</span>Anna Berger, Mobil</div>
               <div class="field-line"><span>Objekt</span>3-Zimmer-Wohnung, Gartenstraße</div>
               <div class="field-line"><span>Notiz</span>Möchte die Wohnung diese Woche ansehen.</div>
               <div class="field-line"><span>Termin</span>Donnerstag, 17:30 Uhr</div>
               <div class="field-line"><span>Quelle</span>Anruf, angenommen von Nalvo</div>
-            </div>''',
-    '''
-            <p class="badge-planned"><i aria-hidden="true"></i>Erster Anschluss geplant: onOffice enterprise</p>''')
+            </div>'''
 
-INDEX = [('telefonie', 'KI-Telefonie'), ('anrufe', 'Ein Tag am Telefon'), ('e-mail', 'E-Mail-Automatisierung'), ('crm', 'CRM-Anbindung')]
-index_links = '\n'.join(f'          <li><a href="#{a}">{t}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></li>' for a, t in INDEX)
 
-LEISTUNGEN = f'''    <section class="page-hero" aria-labelledby="t">
-      <div class="wrap ph-grid">
-        <h1 id="t" data-enter style="--e:1">Telefon, Postfach und CRM: was Nalvo übernimmt</h1>
-        <div class="ph-side" data-enter style="--e:2">
-          <p class="lead">Drei Bausteine für Telefon, Postfach und CRM. Wir richten sie gemeinsam mit Ihnen ein: Begrüßung, Wissen über Ihre Objekte, Gesprächsabläufe und Weiterleitungsregeln.</p>
+def card(mini):
+    """Programmausschnitt, der wie ein Zettel auf dem Foto liegt."""
+    return f'''<figure class="lv-card">
+            <div aria-hidden="true">{mini}</div>
+            <figcaption>Beispiel mit Musterdaten</figcaption>
+          </figure>'''
+
+
+TEL_TEXT = 'Nalvo beantwortet eingehende Anrufe rund um die Uhr. Es erfasst Name, Anliegen und Rückrufnummer, beantwortet Standardfragen und trägt Termine ein. Dringende Anliegen gehen direkt an einen Mitarbeiter.'
+TEL_ITEMS = ["Begrüßung mit Ihrem Firmennamen und offenem KI-Hinweis", "Name, Objekt oder Thema und Rückrufnummer als strukturierte Notiz", "Antworten auf Standardfragen aus Ihrer Wissensbasis", "Besichtigungen und Rückrufe direkt im Kalender", "Durchstellen nach Ihren Regeln, wenn es dringend ist"]
+MAIL_TEXT = 'Eingehende E-Mails werden erkannt, nach Thema sortiert und mit einem Antwortentwurf versehen. Routinefälle lassen sich automatisch beantworten, alles Wichtige bleibt bei Ihnen zur Freigabe.'
+MAIL_ITEMS = ["Sortierung nach Thema, zum Beispiel Exposé, Besichtigung, Mieteranliegen", "Antwortentwurf zu jeder Mail, in Ihrem Ton", "Automatische Antwort nur für Fälle, die Sie freigeben", "Wichtiges bleibt markiert, bis Sie es abschicken"]
+CRM_TEXT = 'Gesprächsnotizen, Kontakte und Termine landen direkt in Ihrem Kundenverwaltungssystem. Mit der geplanten Anbindung entfällt das Abtippen, und im CRM steht, wer angerufen hat und warum.'
+CRM_ITEMS = ["Neue Kontakte mit Telefonnummer und Anliegen", "Gesprächsnotiz am richtigen Objekt", "Termine im Kalender Ihres Systems", "Zusätzlich jede Notiz per E-Mail an Sie"]
+
+INDEX = [('telefonie', '01', 'KI-Telefonie'), ('anrufe', '02', 'Ein Tag am Telefon'), ('e-mail', '03', 'E-Mail-Automatisierung'), ('crm', '04', 'CRM-Anbindung')]
+DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>'
+index_rows = ''.join(f'<li><a href="#{a}"><span class="ds-key">{n}</span><span class="ds-val">{t}</span>{DOWN}</a></li>' for a, n, t in INDEX)
+LV_INDEX = f'''<nav class="ds ds-index" aria-label="Auf dieser Seite"><ol>{index_rows}</ol></nav>'''
+
+LEISTUNGEN = f'''{sub_hero('Telefon, Postfach und CRM: was Nalvo übernimmt',
+    'Drei Bausteine für Telefon, Postfach und CRM. Wir richten sie gemeinsam mit Ihnen ein: Begrüßung, Wissen über Ihre Objekte, Gesprächsabläufe und Weiterleitungsregeln.',
+    'raum-neubau-wohnraum', 'Leerer Neubau-Wohnraum mit bodentiefer Fensterfront zu Baumkronen, hellem Eichendielenboden und Sichtbetondecke.',
+    LV_INDEX)}
+
+    <section class="lv lv-tel" id="telefonie" aria-labelledby="telefonie-t">
+      <div class="wrap lv-grid">
+        <div class="lv-media">
+          {pic('buero-schreibtisch-abend', '', '(min-width: 1024px) 50vw, 100vw', 'lv-img')}
+          {card(MINI_TEL)}
         </div>
-        <nav class="ph-index" aria-label="Auf dieser Seite" data-enter style="--e:3">
-          <ul>
-{index_links}
-          </ul>
-        </nav>
-      </div>
-    </section>
-
-    <section class="section flush" aria-label="KI-Telefonie">
-      <div class="wrap">
-{MOD_TEL}
+        <div class="lv-text">
+          <h2 id="telefonie-t">KI-Telefonie</h2>
+          <p>{TEL_TEXT}</p>
+          {spec(TEL_ITEMS)}
+          <p class="module-link"><a class="text-link" href="#anrufe"><span>Ein Tag am Telefon im Beispiel</span>{I['arrow']}</a></p>
+        </div>
       </div>
     </section>
 
 {{CALLS}}
 
-    <section class="section" aria-label="E-Mail und CRM">
-      <div class="wrap modules">
-{MOD_MAIL}
-{MOD_CRM}
+    <section class="lv lv-mail" id="e-mail" aria-labelledby="e-mail-t">
+      <div class="wrap lv-grid">
+        <div class="lv-text">
+          <h2 id="e-mail-t">E-Mail-Automatisierung</h2>
+          <p>{MAIL_TEXT}</p>
+          {spec(MAIL_ITEMS)}
+          <p class="module-link"><a class="text-link" href="../#postfach"><span>Postfach-Vorschau auf der Startseite ansehen</span>{I['arrow']}</a></p>
+        </div>
+        <div class="lv-media">
+          {pic('expose-mappe', '', '(min-width: 1024px) 50vw, 100vw', 'lv-img')}
+          {card(MINI_MAIL)}
+        </div>
+      </div>
+    </section>
+
+    <section class="lv-crm" id="crm" aria-labelledby="crm-t">
+      <div class="crm-stage">
+        {pic('raum-kueche', '', '100vw', 'crm-img')}
+        <div class="wrap crm-pin">{card(MINI_CRM)}</div>
+      </div>
+      <div class="wrap crm-grid">
+        <h2 id="crm-t">Anbindung an Ihr CRM</h2>
+        <div class="crm-text">
+          <p>{CRM_TEXT}</p>
+          {spec(CRM_ITEMS)}
+          <p class="badge-planned"><i aria-hidden="true"></i>Erster Anschluss geplant: onOffice enterprise</p>
+        </div>
       </div>
     </section>
 
@@ -106,12 +150,12 @@ assert 'id="call-app"' in LEISTUNGEN
 
 page('leistungen', 'Leistungen: KI-Telefonie, E-Mail und CRM',
      'KI-Telefonie, E-Mail-Automatisierung und CRM-Anbindung im Detail: was Nalvo bei Anrufen und E-Mails übernimmt und was bei Ihnen zur Freigabe bleibt.',
-     LEISTUNGEN, active='leistungen')
+     LEISTUNGEN, active='leistungen', extra_head=HEAD_CSS)
 
 
 # ---------------- Ablauf ----------------
 def ex_line(t, kind, text):
-    """Zeile im Gesprächsausschnitt: Zeit, Sprecher in Mono, gesprochener Satz in der Serife."""
+    """Zeile im Gesprächsausschnitt: Zeit, Sprecher in Mono, gesprochener Satz."""
     who = {'ai': 'Nalvo', 'caller': 'Anruferin'}[kind]
     return f'<div class="ex-row {kind}"><time>{t}</time><span class="who">{who}</span><p>{text}</p></div>'
 
@@ -161,9 +205,9 @@ STEPS = [
                   <div class="field-line"><span>Notiz</span>Im Anhang dieser E-Mail</div>
                 </div>''')),
 ]
-steps_html = '\n'.join(f'''          <li class="tl-step">
+steps_html = '\n'.join(f'''          <li class="tl-step" data-tl-step>
+            <span class="tl-pin" aria-hidden="true">{n}</span>
             <div class="tl-text">
-              <span class="tl-no" aria-hidden="true">{n}</span>
               <h3>{t}</h3>
               <p>{d}</p>
             </div>
@@ -172,30 +216,32 @@ steps_html = '\n'.join(f'''          <li class="tl-step">
             </div>
           </li>''' for n, (t, d, ex) in enumerate(STEPS, 1))
 
-ABLAUF = f'''    <section class="page-hero" aria-labelledby="t">
-      <div class="wrap ph-grid">
-        <h1 id="t" data-enter style="--e:1">Was bei einem Anruf passiert</h1>
-        <div class="ph-side" data-enter style="--e:2">
-          <p class="lead">Vom Klingeln bis zur Notiz in Ihrem System, Schritt für Schritt am Beispiel einer Besichtigungsanfrage.</p>
-        </div>
-      </div>
-    </section>
+AB_SHEET = datasheet([('Beispiel', 'Besichtigungsanfrage'), ('Anruferin', 'Anna Berger, Musterdaten'), ('Gesprächsdauer', '2:18 min'), ('Schritte', '4, vom Klingeln bis zur Notiz')])
 
-    <section class="section flush" aria-labelledby="schritte-t">
+ABLAUF = f'''{sub_hero('Was bei einem Anruf passiert',
+    'Vom Klingeln bis zur Notiz in Ihrem System, Schritt für Schritt am Beispiel einer Besichtigungsanfrage.',
+    'raum-treppenhaus', 'Altbautreppenhaus mit Eichenstufen, gedrechseltem Holzgeländer und hohem Fenster im Tageslicht.',
+    AB_SHEET)}
+
+    <section class="tl-section" aria-labelledby="schritte-t">
       <div class="wrap">
         <h2 id="schritte-t" class="sr-only">Die vier Schritte</h2>
         <div class="tl-head">
           <p class="tl-caller"><b>Anna Berger</b><span>Mobil · Besichtigung</span></p>
           <p class="tl-note">Beispiel mit Musterdaten</p>
         </div>
-        <ol class="tl">
+        <div class="tl-wrap" data-tl>
+          <span class="tl-route" aria-hidden="true"></span>
+          <ol class="tl">
 {steps_html}
-        </ol>
+          </ol>
+        </div>
       </div>
     </section>
 
-    <section class="section band" aria-labelledby="recht-title">
-      <div class="wrap law">
+    <section class="law-night law-sub" aria-labelledby="recht-title">
+      <div class="ln-media">{pic('abend-treppenhaus', '', '(min-width: 1024px) 45vw, 100vw', 'ln-img')}</div>
+      <div class="wrap ln-grid">
         <div class="law-head">
           <h2 id="recht-title">Gesetzliche Vorgaben im Gespräch</h2>
           <p>Diese Regeln sind fest eingebaut und gelten bei jedem Gespräch.</p>
@@ -213,22 +259,32 @@ ABLAUF = f'''    <section class="page-hero" aria-labelledby="t">
 
 page('ablauf', 'Ablauf: was bei einem Anruf passiert',
      'Schritt für Schritt: wie Nalvo einen Anruf annimmt, das Anliegen erfasst, Termine einträgt oder durchstellt, und welche Rechtsregeln dabei gelten.',
-     ABLAUF, active='ablauf')
+     ABLAUF, active='ablauf', extra_head=HEAD_CSS)
 
 
 # ---------------- Sprechtest ----------------
-SPRECHTEST = f'''    <section class="page-hero" aria-labelledby="t">
-      <div class="wrap ph-grid">
-        <h1 id="t" data-enter style="--e:1">Sprechtest: typische Sätze anhören</h1>
-        <div class="ph-side" data-enter style="--e:2">
-          <p class="lead">Schreiben Sie einen Satz oder wählen Sie eine Vorlage. Vorgelesen wird mit einer Stimme Ihres Geräts, nicht mit der Stimme von Nalvo.</p>
+# Pegel als Schallbögen des Logos: Haus und drei Bögen, die Bögen leuchten beim Vorlesen nacheinander auf
+WAVES = '''<svg class="meter" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="mt-house" d="M10 34 L21 24 L32 34 V47 H10 Z"/><path class="mt-arc mt-1" d="M38.5 26.6 A7 7 0 0 1 38.5 37.4"/><path class="mt-arc mt-2" d="M43 21.3 A14 14 0 0 1 43 42.7"/><path class="mt-arc mt-3" d="M47.5 15.9 A21 21 0 0 1 47.5 48.1"/></svg>'''
+
+ST_SHEET = datasheet([('Vorlagen', 'Begrüßung, Terminbestätigung, Exposé-Anfrage'), ('Stimme', 'vom Gerät, nicht die Nalvo-Stimme'), ('Länge', 'bis 400 Zeichen'), ('Ihr Text', 'wird von uns nicht gespeichert')], 'ds-night')
+
+SPRECHTEST = f'''    <div class="pult-band">
+    <section class="sh sh-night" aria-labelledby="t">
+      <figure class="sh-photo">
+        {pic('abend-fenster-innen', 'Tischtelefon mit türkisfarbenem Licht auf einem Schreibtisch, dahinter das Schaufenster mit leeren Aushängen und eine Straße in der Abenddämmerung.', '100vw', 'sh-img', eager=True)}
+      </figure>
+      <div class="wrap sh-grid">
+        <div class="sh-text">
+          <h1 id="t" data-enter style="--e:1">Sprechtest: typische Sätze anhören</h1>
+          <p class="lead" data-enter style="--e:2">Schreiben Sie einen Satz oder wählen Sie eine Vorlage. Vorgelesen wird mit einer Stimme Ihres Geräts, nicht mit der Stimme von Nalvo.</p>
         </div>
+        <div class="sh-sheet" data-enter style="--e:3">{ST_SHEET}</div>
       </div>
     </section>
 
-    <section class="section flush" aria-label="Sprechtest">
+    <section class="pult-section" aria-label="Sprechtest">
       <div class="wrap">
-        <div class="console" id="speech-box" data-enter style="--e:3">
+        <div class="console" id="speech-box" data-enter style="--e:4">
           <div class="console-bar">
             <span class="console-label" id="tpl-label">Vorlagen</span>
             <div class="chips" role="group" aria-labelledby="tpl-label">
@@ -247,28 +303,31 @@ SPRECHTEST = f'''    <section class="page-hero" aria-labelledby="t">
               <select id="voice-select"><option value="">Standardstimme des Browsers</option></select>
             </div>
             <div class="speech-controls">
+              {WAVES}
               <button class="btn" id="speak-btn" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Text vorlesen</button>
               <button class="btn ghost" id="stop-btn" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Vorlesen stoppen</button>
-              <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             </div>
           </div>
           <p class="status-line" id="speech-msg" role="status" aria-live="polite"></p>
         </div>
+      </div>
+    </section>
+    </div>
 
-        <div class="notes">
-          <div class="note-col">
-            <h2>Was Sie hier hören</h2>
-            <p>Der Sprechtest zeigt, wie typische Sätze aus einem Telefonat klingen. Wie Nalvo selbst am Telefon klingt, hören Sie im Beratungstermin mit dem Thema „Demo der KI-Telefonie“.</p>
-            <p>In der echten Anwendung meldet sich Nalvo mit dem Namen Ihrer Firma, führt ein vollständiges Gespräch und übergibt bei Bedarf an einen Mitarbeiter.</p>
-          </div>
-          <div class="note-col">
-            <h2>Welche Stimme am besten klingt</h2>
-            <p>Das hängt vom Browser ab. Am natürlichsten klingen Stimmen mit „Natural“ oder „Online“ im Namen (Microsoft Edge) und „Google Deutsch“ (Chrome). Auf Apple-Geräten lassen sich in den Systemeinstellungen unter Bedienungshilfen „Premium“-Stimmen laden. Die beste verfügbare deutsche Stimme ist automatisch vorgewählt.</p>
-          </div>
-          <div class="note-col">
-            <h2>Ihr Text</h2>
-            <p>Ihr Text wird von uns nicht gespeichert. Bei Online-Stimmen kann der Browser-Hersteller den Text zur Sprachausgabe erhalten, siehe <a href="../datenschutz/#sprechtest">Datenschutz</a>.</p>
-          </div>
+    <section class="notes-section" aria-label="Hinweise zum Sprechtest">
+      <div class="wrap notes">
+        <div class="note-col">
+          <h2>Was Sie hier hören</h2>
+          <p>Der Sprechtest zeigt, wie typische Sätze aus einem Telefonat klingen. Wie Nalvo selbst am Telefon klingt, hören Sie im Beratungstermin mit dem Thema „Demo der KI-Telefonie“.</p>
+          <p>In der echten Anwendung meldet sich Nalvo mit dem Namen Ihrer Firma, führt ein vollständiges Gespräch und übergibt bei Bedarf an einen Mitarbeiter.</p>
+        </div>
+        <div class="note-col">
+          <h2>Welche Stimme am besten klingt</h2>
+          <p>Das hängt vom Browser ab. Am natürlichsten klingen Stimmen mit „Natural“ oder „Online“ im Namen (Microsoft Edge) und „Google Deutsch“ (Chrome). Auf Apple-Geräten lassen sich in den Systemeinstellungen unter Bedienungshilfen „Premium“-Stimmen laden. Die beste verfügbare deutsche Stimme ist automatisch vorgewählt.</p>
+        </div>
+        <div class="note-col">
+          <h2>Ihr Text</h2>
+          <p>Ihr Text wird von uns nicht gespeichert. Bei Online-Stimmen kann der Browser-Hersteller den Text zur Sprachausgabe erhalten, siehe <a href="../datenschutz/#sprechtest">Datenschutz</a>.</p>
         </div>
       </div>
     </section>
@@ -277,25 +336,18 @@ SPRECHTEST = f'''    <section class="page-hero" aria-labelledby="t">
 
 page('sprechtest', 'Sprechtest: typische Sätze anhören',
      'Typische Sätze aus einem Telefonat mit Nalvo anhören: Text eingeben oder Vorlage wählen, Stimme Ihres Geräts aussuchen und vorlesen lassen.',
-     SPRECHTEST, active='sprechtest')
+     SPRECHTEST, active='sprechtest', extra_head=HEAD_CSS, body_class='sub-night')
 
 
 # ---------------- Termin ----------------
-TERMIN = f'''    <section class="page-hero" aria-labelledby="t">
-      <div class="wrap ph-grid">
-        <h1 id="t" data-enter style="--e:1">Beratungstermin buchen</h1>
-        <div class="ph-side" data-enter style="--e:2">
-          <p class="lead">Wählen Sie Tag und Uhrzeit und tragen Sie Ihre Daten ein. Das Gespräch ist kostenlos und unverbindlich.</p>
-          <ul class="meta-list">
-            <li>45 Minuten</li>
-            <li>Per Telefon oder Video, wie Sie möchten</li>
-            <li>Mit Felix Docter</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+TE_SHEET = datasheet([('Dauer', '45 Minuten'), ('Form', 'Per Telefon oder Video, wie Sie möchten'), ('Gespräch', 'Mit Felix Docter'), ('Kosten', 'kostenlos und unverbindlich')])
 
-    <section class="section flush book-section" aria-label="Terminbuchung">
+TERMIN = f'''{sub_hero('Beratungstermin buchen',
+    'Wählen Sie Tag und Uhrzeit und tragen Sie Ihre Daten ein. Das Gespräch ist kostenlos und unverbindlich.',
+    'raum-loggia', 'Leere Loggia mit Holzdielen, Betonbrüstung und Geländer, Blick über Baumkronen und Dächer einer Stadt.',
+    TE_SHEET)}
+
+    <section class="book-section" aria-label="Terminbuchung">
       <div class="wrap">
         <p class="demo-note" id="demo-note" hidden><strong>Vorschau:</strong><span>Die Termine sind Beispiele. Buchungen werden nicht gespeichert und es werden keine E-Mails verschickt.</span></p>
         <script>if (window.NALVO_CONFIG && window.NALVO_CONFIG.demo) document.getElementById('demo-note').hidden = false;</script>
@@ -387,4 +439,4 @@ TERMIN = f'''    <section class="page-hero" aria-labelledby="t">
 
 page('termin', 'Beratungstermin buchen',
      'Buchen Sie einen kostenlosen Beratungstermin zu Nalvo: freien Termin wählen, Daten eintragen, Bestätigung mit Kalendereintrag per E-Mail erhalten.',
-     TERMIN, extra_head='\n  <script src="../assets/config.js"></script>')
+     TERMIN, extra_head='\n  <script src="../assets/config.js"></script>' + HEAD_CSS)

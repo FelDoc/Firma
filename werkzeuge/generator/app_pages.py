@@ -142,9 +142,22 @@ def build(site):
     c = SITES[site]
     shell = importlib.import_module(f'{site}_shell')
     pages = importlib.import_module(f'{site}_pages')
+    main, extra_head = app_main(site, c, pages.checks), ''
+    if site == 'nalvo':
+        # Nalvo: Seitenkopf mit eigenem Foto (Exposé-Tag), das Handy steht davor; Gestaltung in assets/pages.css
+        photo = shell.pic('schluesselbrett', '', '(min-width: 1024px) 46vw, 100vw', 'sh-img', eager=True)
+        main = main.replace('<section class="page-hero" aria-labelledby="t">',
+                            f'<section class="sh sh-day sh-app" aria-labelledby="t">\n      <figure class="sh-photo">{photo}</figure>', 1)
+        extra_head = pages.HEAD_CSS
+    elif site == 'tessaro':
+        # Tessaro: Seitenkopf und Anleitung im Stil der übrigen Unterseiten (assets/pages.css)
+        paper = shell.pic('textur-karton', '', '100vw', 'phead-img', eager=True)
+        main = main.replace('<section class="page-hero" aria-labelledby="t">',
+                            f'<section class="page-hero app-head" aria-labelledby="t">\n      <div class="phead-media" aria-hidden="true">{paper}</div>', 1)
+        extra_head = pages.PAGES_CSS
     shell.page('app', f'{c["short"]} als App installieren',
                f'{c["short"]} auf dem Home-Bildschirm von iPhone und Android: so installieren Sie die Website als App, auch offline nutzbar.',
-               app_main(site, c, pages.checks))
+               main, extra_head=extra_head)
     out = shell.OUT
     manifest = {
         'id': './', 'name': c['name'], 'short_name': c['short'], 'description': c['desc'],

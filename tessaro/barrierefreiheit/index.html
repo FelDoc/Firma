@@ -29,6 +29,7 @@
   <link rel="preload" href="../assets/fonts/funnel-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js');(function(){var t=null;try{t=localStorage.getItem('tessaro-theme');}catch(e){}if(!t){var m=/(?:^|;)tessaro-theme=(dark|light)/.exec(window.name||'');if(m)t=m[1];}if(t==='dark'||t==='light')document.documentElement.setAttribute('data-mode',t);})();</script>
   <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/pages.css">
   <script src="../assets/main.js" defer></script>
   <script src="../assets/vendor/lenis.min.js" defer></script>
   <script src="../assets/vendor/gsap.min.js" defer></script>
@@ -76,51 +77,44 @@
   </div>
 
   <main id="inhalt" tabindex="-1">
-    <section class="page-hero" aria-labelledby="t">
-      <div class="wrap ph-grid">
-        <h1 id="t" data-enter style="--e:1">Barrierefreiheit<span class="stone" aria-hidden="true"></span></h1>
+    <section class="phead phead--paper" aria-labelledby="t">
+      <div class="phead-media" aria-hidden="true"><picture class="phead-img"><source type="image/webp" srcset="../assets/img/textur-karton-512.webp 512w" sizes="100vw"><img src="../assets/img/textur-karton-512.webp" alt="" width="512" height="512" fetchpriority="high" loading="eager" decoding="async"></picture></div>
+      <div class="wrap phead-grid">
+        <h1 id="t"><span class="phead-word" data-enter style="--e:1">Barrierefreiheit<span class="stone" aria-hidden="true"></span></span></h1>
         <p class="lead" data-enter style="--e:2">Was auf dieser Website für die Barrierefreiheit getan wurde, wo es Einschränkungen gibt und wie Sie eine Barriere melden.</p>
       </div>
     </section>
-    <section class="section flush">
-      <div class="wrap">
+    <section class="section legal-section">
+      <div class="wrap legal-layout">
+        <details class="toc" open data-toc>
+          <summary>Inhalt dieser Seite</summary>
+          <nav aria-label="Inhalt dieser Seite"><ol><li><a href="#was-umgesetzt-ist">Was umgesetzt ist</a></li><li><a href="#bekannte-einschraenkungen">Bekannte Einschränkungen</a></li><li><a href="#wie-geprueft-wurde">Wie geprüft wurde</a></li><li><a href="#rechtlicher-rahmen">Rechtlicher Rahmen</a></li><li><a href="#barriere-melden">Barriere melden</a></li></ol></nav>
+        </details>
         <div class="legal">
           <div class="lsec lsec-intro">
-            <div class="lsec-b">
           <p>Wir möchten, dass alle Menschen diese Website nutzen können. Sie wurde nach den Web Content Accessibility Guidelines (WCAG) 2.2, Stufe AA, gestaltet und auf dieser Grundlage geprüft.</p>
-            </div>
           </div>
-          <div class="lsec">
-            <div class="lsec-h"><h2>Was umgesetzt ist</h2></div>
-            <div class="lsec-b">
+          <section class="lsec" aria-labelledby="was-umgesetzt-ist">
+            <h2 id="was-umgesetzt-ist">Was umgesetzt ist</h2>
           <ul><li>Alle Funktionen lassen sich mit der Tastatur bedienen; der Fokus ist immer sichtbar.</li><li>Ein Link „Zum Inhalt springen“ am Seitenanfang überspringt die Navigation.</li><li>Texte haben einen Kontrast von mindestens 4,5 : 1, in hellem und dunklem Design.</li><li>Bilder und Grafiken haben Textalternativen; rein dekorative Elemente werden von Screenreadern übergangen.</li><li>Formularfelder haben sichtbare Beschriftungen; Fehler werden direkt am Feld beschrieben und vorgelesen.</li><li>Knöpfe und Links sind mindestens 44 × 44 Pixel groß und klar beschriftet.</li><li>Die Seiten funktionieren ab 320 Pixel Breite und bei 200 % Vergrößerung ohne seitliches Scrollen.</li><li>Bewegungen und Animationen entfallen, wenn Ihr Gerät „Bewegung reduzieren“ eingestellt hat.</li></ul>
-            </div>
-          </div>
-          <div class="lsec">
-            <div class="lsec-h"><h2>Bekannte Einschränkungen</h2></div>
-            <div class="lsec-b">
-          <ul><li>Das Partikel-Logo auf der Startseite und die Website-Vorschauen sind Grafiken. Sie haben eine Textbeschreibung; ihr Inhalt ist für die Nutzung der Website nicht nötig.</li><li>Die Animation beim ersten Besuch lässt sich mit dem Knopf „Intro überspringen“, mit der Escape-Taste oder per Klick beenden und entfällt bei „Bewegung reduzieren“.</li></ul>
-            </div>
-          </div>
-          <div class="lsec">
-            <div class="lsec-h"><h2>Wie geprüft wurde</h2></div>
-            <div class="lsec-b">
+          </section>
+          <section class="lsec" aria-labelledby="bekannte-einschraenkungen">
+            <h2 id="bekannte-einschraenkungen">Bekannte Einschränkungen</h2>
+          <ul><li>Die 3D-Szene mit den neun Steinen auf der Startseite und die Website-Vorschauen sind Grafiken. Sie haben eine Textbeschreibung; ihr Inhalt ist für die Nutzung der Website nicht nötig.</li><li>Die 3D-Szene entfällt bei „Bewegung reduzieren“; dann zeigt die Startseite stattdessen ein Foto.</li></ul>
+          </section>
+          <section class="lsec" aria-labelledby="wie-geprueft-wurde">
+            <h2 id="wie-geprueft-wurde">Wie geprüft wurde</h2>
           <p>Selbstbewertung im Dezember 2026: automatisierte Prüfung aller Seiten mit dem Werkzeug axe-core in hellem und dunklem Design, ergänzt um Tests mit der Tastatur, bei 320 bis 1440 Pixel Breite und mit der Einstellung „Bewegung reduzieren“. Eine Prüfung durch eine externe Stelle hat nicht stattgefunden.</p>
-            </div>
-          </div>
-          <div class="lsec">
-            <div class="lsec-h"><h2>Rechtlicher Rahmen</h2></div>
-            <div class="lsec-b">
+          </section>
+          <section class="lsec" aria-labelledby="rechtlicher-rahmen">
+            <h2 id="rechtlicher-rahmen">Rechtlicher Rahmen</h2>
           <p>Das Barrierefreiheitsstärkungsgesetz (BFSG) gilt für bestimmte Produkte und Dienstleistungen für Verbraucher. Unser Angebot richtet sich ausschließlich an Unternehmer. Diese Erklärung geben wir freiwillig ab.</p>
-            </div>
-          </div>
-          <div class="lsec">
-            <div class="lsec-h"><h2>Barriere melden</h2></div>
-            <div class="lsec-b">
+          </section>
+          <section class="lsec" aria-labelledby="barriere-melden">
+            <h2 id="barriere-melden">Barriere melden</h2>
           <p>Ist Ihnen eine Barriere aufgefallen oder brauchen Sie Informationen in einer anderen Form? Schreiben Sie an <a href="mailto:felixdocter@icloud.com">felixdocter@icloud.com</a> oder rufen Sie an: <a href="tel:+491605006190">+49 160 5006190</a>. Wir antworten so schnell wie möglich und beheben die Barriere, wenn es uns möglich ist.</p>
-            </div>
-          </div>
-          <div class="lsec lsec-end"><div class="lsec-b"><p class="stand">Stand: Dezember 2026</p></div></div>
+          </section>
+          <div class="lsec lsec-end"><p class="stand">Stand: Dezember 2026</p></div>
         </div>
       </div>
     </section>

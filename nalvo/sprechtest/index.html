@@ -29,13 +29,15 @@
   <link rel="preload" href="../assets/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js');(function(){var t=null;try{t=localStorage.getItem('nalvo-theme');}catch(e){}if(!t){var m=/(?:^|;)nalvo-theme=(dark|light)/.exec(window.name||'');if(m)t=m[1];}if(t==='dark'||t==='light')document.documentElement.setAttribute('data-mode',t);})();</script>
   <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/home.css">
+  <link rel="stylesheet" href="../assets/pages.css">
   <script src="../assets/main.js" defer></script>
   <script src="../assets/vendor/lenis.min.js" defer></script>
   <script src="../assets/vendor/gsap.min.js" defer></script>
   <script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="../assets/motion.js" defer></script>
 </head>
-<body>
+<body class="sub-night">
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
   <header class="site-header">
     <div class="wrap header-inner">
@@ -80,18 +82,23 @@
   </div>
 
   <main id="inhalt" tabindex="-1">
-    <section class="page-hero" aria-labelledby="t">
-      <div class="wrap ph-grid">
-        <h1 id="t" data-enter style="--e:1">Sprechtest: typische Sätze anhören</h1>
-        <div class="ph-side" data-enter style="--e:2">
-          <p class="lead">Schreiben Sie einen Satz oder wählen Sie eine Vorlage. Vorgelesen wird mit einer Stimme Ihres Geräts, nicht mit der Stimme von Nalvo.</p>
+    <div class="pult-band">
+    <section class="sh sh-night" aria-labelledby="t">
+      <figure class="sh-photo">
+        <picture class="sh-img"><source type="image/avif" srcset="../assets/img/abend-fenster-innen-640.avif 640w, ../assets/img/abend-fenster-innen-1024.avif 1024w, ../assets/img/abend-fenster-innen-1536.avif 1536w" sizes="100vw"><source type="image/webp" srcset="../assets/img/abend-fenster-innen-640.webp 640w, ../assets/img/abend-fenster-innen-1024.webp 1024w, ../assets/img/abend-fenster-innen-1536.webp 1536w" sizes="100vw"><img src="../assets/img/abend-fenster-innen-1024.webp" alt="Tischtelefon mit türkisfarbenem Licht auf einem Schreibtisch, dahinter das Schaufenster mit leeren Aushängen und eine Straße in der Abenddämmerung." width="1536" height="1024" fetchpriority="high" loading="eager" decoding="async"></picture>
+      </figure>
+      <div class="wrap sh-grid">
+        <div class="sh-text">
+          <h1 id="t" data-enter style="--e:1">Sprechtest: typische Sätze anhören</h1>
+          <p class="lead" data-enter style="--e:2">Schreiben Sie einen Satz oder wählen Sie eine Vorlage. Vorgelesen wird mit einer Stimme Ihres Geräts, nicht mit der Stimme von Nalvo.</p>
         </div>
+        <div class="sh-sheet" data-enter style="--e:3"><div class="ds ds-night"><dl><div><dt>Vorlagen</dt><dd>Begrüßung, Terminbestätigung, Exposé-Anfrage</dd></div><div><dt>Stimme</dt><dd>vom Gerät, nicht die Nalvo-Stimme</dd></div><div><dt>Länge</dt><dd>bis 400 Zeichen</dd></div><div><dt>Ihr Text</dt><dd>wird von uns nicht gespeichert</dd></div></dl></div></div>
       </div>
     </section>
 
-    <section class="section flush" aria-label="Sprechtest">
+    <section class="pult-section" aria-label="Sprechtest">
       <div class="wrap">
-        <div class="console" id="speech-box" data-enter style="--e:3">
+        <div class="console" id="speech-box" data-enter style="--e:4">
           <div class="console-bar">
             <span class="console-label" id="tpl-label">Vorlagen</span>
             <div class="chips" role="group" aria-labelledby="tpl-label">
@@ -110,28 +117,31 @@
               <select id="voice-select"><option value="">Standardstimme des Browsers</option></select>
             </div>
             <div class="speech-controls">
+              <svg class="meter" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="mt-house" d="M10 34 L21 24 L32 34 V47 H10 Z"/><path class="mt-arc mt-1" d="M38.5 26.6 A7 7 0 0 1 38.5 37.4"/><path class="mt-arc mt-2" d="M43 21.3 A14 14 0 0 1 43 42.7"/><path class="mt-arc mt-3" d="M47.5 15.9 A21 21 0 0 1 47.5 48.1"/></svg>
               <button class="btn" id="speak-btn" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Text vorlesen</button>
               <button class="btn ghost" id="stop-btn" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Vorlesen stoppen</button>
-              <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             </div>
           </div>
           <p class="status-line" id="speech-msg" role="status" aria-live="polite"></p>
         </div>
+      </div>
+    </section>
+    </div>
 
-        <div class="notes">
-          <div class="note-col">
-            <h2>Was Sie hier hören</h2>
-            <p>Der Sprechtest zeigt, wie typische Sätze aus einem Telefonat klingen. Wie Nalvo selbst am Telefon klingt, hören Sie im Beratungstermin mit dem Thema „Demo der KI-Telefonie“.</p>
-            <p>In der echten Anwendung meldet sich Nalvo mit dem Namen Ihrer Firma, führt ein vollständiges Gespräch und übergibt bei Bedarf an einen Mitarbeiter.</p>
-          </div>
-          <div class="note-col">
-            <h2>Welche Stimme am besten klingt</h2>
-            <p>Das hängt vom Browser ab. Am natürlichsten klingen Stimmen mit „Natural“ oder „Online“ im Namen (Microsoft Edge) und „Google Deutsch“ (Chrome). Auf Apple-Geräten lassen sich in den Systemeinstellungen unter Bedienungshilfen „Premium“-Stimmen laden. Die beste verfügbare deutsche Stimme ist automatisch vorgewählt.</p>
-          </div>
-          <div class="note-col">
-            <h2>Ihr Text</h2>
-            <p>Ihr Text wird von uns nicht gespeichert. Bei Online-Stimmen kann der Browser-Hersteller den Text zur Sprachausgabe erhalten, siehe <a href="../datenschutz/#sprechtest">Datenschutz</a>.</p>
-          </div>
+    <section class="notes-section" aria-label="Hinweise zum Sprechtest">
+      <div class="wrap notes">
+        <div class="note-col">
+          <h2>Was Sie hier hören</h2>
+          <p>Der Sprechtest zeigt, wie typische Sätze aus einem Telefonat klingen. Wie Nalvo selbst am Telefon klingt, hören Sie im Beratungstermin mit dem Thema „Demo der KI-Telefonie“.</p>
+          <p>In der echten Anwendung meldet sich Nalvo mit dem Namen Ihrer Firma, führt ein vollständiges Gespräch und übergibt bei Bedarf an einen Mitarbeiter.</p>
+        </div>
+        <div class="note-col">
+          <h2>Welche Stimme am besten klingt</h2>
+          <p>Das hängt vom Browser ab. Am natürlichsten klingen Stimmen mit „Natural“ oder „Online“ im Namen (Microsoft Edge) und „Google Deutsch“ (Chrome). Auf Apple-Geräten lassen sich in den Systemeinstellungen unter Bedienungshilfen „Premium“-Stimmen laden. Die beste verfügbare deutsche Stimme ist automatisch vorgewählt.</p>
+        </div>
+        <div class="note-col">
+          <h2>Ihr Text</h2>
+          <p>Ihr Text wird von uns nicht gespeichert. Bei Online-Stimmen kann der Browser-Hersteller den Text zur Sprachausgabe erhalten, siehe <a href="../datenschutz/#sprechtest">Datenschutz</a>.</p>
         </div>
       </div>
     </section>

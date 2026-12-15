@@ -29,6 +29,7 @@
   <link rel="preload" href="../assets/fonts/funnel-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js');(function(){var t=null;try{t=localStorage.getItem('tessaro-theme');}catch(e){}if(!t){var m=/(?:^|;)tessaro-theme=(dark|light)/.exec(window.name||'');if(m)t=m[1];}if(t==='dark'||t==='light')document.documentElement.setAttribute('data-mode',t);})();</script>
   <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/pages.css">
   <script src="../assets/main.js" defer></script>
   <script src="../assets/vendor/lenis.min.js" defer></script>
   <script src="../assets/vendor/gsap.min.js" defer></script>
@@ -76,21 +77,22 @@
   </div>
 
   <main id="inhalt" tabindex="-1">
-    <section class="page-hero" aria-labelledby="t">
-      <div class="wrap ph-grid">
-        <h1 id="t" data-enter style="--e:1">Ein Ansprechpartner, vom ersten Gespräch bis nach dem Livegang</h1>
-        <p class="lead" data-enter style="--e:2">Hinter Tessaro stehe ich, Felix Docter, mit Sitz in Bessenbach. Sie bekommen eine klare Beratung und feste Preise.</p>
+    <section class="phead phead--table" aria-labelledby="t">
+      <div class="phead-media"><picture class="phead-img"><source type="image/avif" srcset="../assets/img/paket-start-480.avif 480w, ../assets/img/paket-start-800.avif 800w, ../assets/img/paket-start-1200.avif 1200w" sizes="(min-width: 1024px) 52vw, 100vw"><source type="image/webp" srcset="../assets/img/paket-start-480.webp 480w, ../assets/img/paket-start-800.webp 800w, ../assets/img/paket-start-1200.webp 1200w" sizes="(min-width: 1024px) 52vw, 100vw"><img src="../assets/img/paket-start-800.webp" alt="Ein einzelner blauer Schaumstoff-Klotz auf einer großen weißen Kartonplatte." width="1200" height="900" fetchpriority="high" loading="eager" decoding="async"></picture></div>
+      <div class="wrap phead-grid">
+        <h1 id="t"><span class="phead-word" data-enter style="--e:1">Über mich</span><span class="sr-only">: </span><span class="phead-claim" data-enter style="--e:2">Ein Ansprechpartner, vom ersten Gespräch bis nach dem Livegang</span></h1>
+        <p class="lead" data-enter style="--e:3">Hinter Tessaro stehe ich, Felix Docter, mit Sitz in Bessenbach. Sie bekommen eine klare Beratung und feste Preise.</p>
       </div>
     </section>
 
-    <section class="section flush" aria-labelledby="founder-title">
+    <section class="section founder-section" aria-labelledby="founder-title">
       <div class="wrap founder">
         <div class="portrait">
           <!-- Gründerfoto: Datei als assets/felix-docter.webp (Hochformat 4:5, mind. 800 × 1000 px) ablegen
-               und die folgende Zeile einkommentieren. Das Mosaik darunter wird dann verdeckt.
+               und die folgende Zeile einkommentieren. Das Werkzeugfoto darunter wird dann verdeckt.
           <img src="../assets/felix-docter.webp" alt="Felix Docter, Gründer von Tessaro" width="800" height="1000" loading="lazy">
           -->
-          <div class="grid9" aria-hidden="true"><i class="b"></i><i class="b"></i><i class="o"></i><i></i><i class="b"></i><i></i><i></i><i class="b"></i><i></i></div>
+          <picture class="portrait-img"><source type="image/avif" srcset="../assets/img/detail-werkzeug-480.avif 480w, ../assets/img/detail-werkzeug-800.avif 800w, ../assets/img/detail-werkzeug-1200.avif 1200w" sizes="(min-width: 1024px) 34vw, 100vw"><source type="image/webp" srcset="../assets/img/detail-werkzeug-480.webp 480w, ../assets/img/detail-werkzeug-800.webp 800w, ../assets/img/detail-werkzeug-1200.webp 1200w" sizes="(min-width: 1024px) 34vw, 100vw"><img src="../assets/img/detail-werkzeug-800.webp" alt="Stahllineal, Skalpell und frisch geschnittene weiße Kartonstreifen auf einer Schneidematte." width="1200" height="900" loading="lazy" decoding="async"></picture>
         </div>
         <div class="founder-text">
           <h2 id="founder-title">Felix Docter</h2>
@@ -106,10 +108,10 @@
       </div>
     </section>
 
-    <section class="section alt" aria-labelledby="name-title">
+    <section class="section stage-dark name-section" aria-labelledby="name-title">
       <div class="wrap name-story">
         <p class="word" aria-hidden="true"><span class="same">t</span><span class="same">e</span><span class="same">s</span><span class="same">s</span><span>e</span><span>r</span><span>a</span></p>
-        <h2 id="name-title">Woher der Name kommt</h2>
+        <h2 id="name-title" class="mega-2">Woher der Name kommt</h2>
         <div class="name-text">
           <p>Der Name Tessaro kommt von „tessera“, dem lateinischen Wort für Mosaikstein.</p>
           <p>Ich arbeite Detail für Detail: Schrift, Text, Foto und Ladezeit sind einzelne Steine, die zusammen Ihre Website ergeben. Deshalb besteht auch das Zeichen von Tessaro aus neun Steinen, fünf davon bilden ein T.</p>
@@ -117,16 +119,16 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="werte-title">
+    <section class="section values-section" aria-labelledby="werte-title">
       <div class="wrap">
         <div class="sec-head">
           <h2 id="werte-title">Wofür Tessaro steht</h2>
         </div>
-        <ul class="values">
-          <li><svg class="glyph" viewBox="0 0 30 30" aria-hidden="true"><rect class="st" x="0" y="0" width="8" height="8" rx="1.6"/><rect class="st" x="11" y="0" width="8" height="8" rx="1.6"/><rect class="st" x="22" y="0" width="8" height="8" rx="1.6"/><rect class="st" x="0" y="11" width="8" height="8" rx="1.6"/><rect class="on" x="11" y="11" width="8" height="8" rx="1.6"/><rect class="st" x="22" y="11" width="8" height="8" rx="1.6"/><rect class="st" x="0" y="22" width="8" height="8" rx="1.6"/><rect class="st" x="11" y="22" width="8" height="8" rx="1.6"/><rect class="st" x="22" y="22" width="8" height="8" rx="1.6"/></svg><h3>Persönlich</h3><p>Ein fester Ansprechpartner statt Ticketsystem.</p></li>
-          <li><svg class="glyph" viewBox="0 0 30 30" aria-hidden="true"><rect class="st" x="0" y="0" width="8" height="8" rx="1.6"/><rect class="on" x="11" y="0" width="8" height="8" rx="1.6"/><rect class="st" x="22" y="0" width="8" height="8" rx="1.6"/><rect class="st" x="0" y="11" width="8" height="8" rx="1.6"/><rect class="on" x="11" y="11" width="8" height="8" rx="1.6"/><rect class="st" x="22" y="11" width="8" height="8" rx="1.6"/><rect class="st" x="0" y="22" width="8" height="8" rx="1.6"/><rect class="st" x="11" y="22" width="8" height="8" rx="1.6"/><rect class="st" x="22" y="22" width="8" height="8" rx="1.6"/></svg><h3>Ehrlich</h3><p>Feste Preise und klare Empfehlungen, auch wenn eine davon „weniger“ lautet.</p></li>
-          <li><svg class="glyph" viewBox="0 0 30 30" aria-hidden="true"><rect class="st" x="0" y="0" width="8" height="8" rx="1.6"/><rect class="on" x="11" y="0" width="8" height="8" rx="1.6"/><rect class="st" x="22" y="0" width="8" height="8" rx="1.6"/><rect class="st" x="0" y="11" width="8" height="8" rx="1.6"/><rect class="on" x="11" y="11" width="8" height="8" rx="1.6"/><rect class="st" x="22" y="11" width="8" height="8" rx="1.6"/><rect class="st" x="0" y="22" width="8" height="8" rx="1.6"/><rect class="on" x="11" y="22" width="8" height="8" rx="1.6"/><rect class="st" x="22" y="22" width="8" height="8" rx="1.6"/></svg><h3>Modern</h3><p>Aktuelles Design und Technik nach heutigem Stand, auf kurze Ladezeiten ausgelegt.</p></li>
-          <li><svg class="glyph" viewBox="0 0 30 30" aria-hidden="true"><rect class="on" x="0" y="0" width="8" height="8" rx="1.6"/><rect class="on" x="11" y="0" width="8" height="8" rx="1.6"/><rect class="on" x="22" y="0" width="8" height="8" rx="1.6"/><rect class="st" x="0" y="11" width="8" height="8" rx="1.6"/><rect class="on" x="11" y="11" width="8" height="8" rx="1.6"/><rect class="st" x="22" y="11" width="8" height="8" rx="1.6"/><rect class="st" x="0" y="22" width="8" height="8" rx="1.6"/><rect class="on" x="11" y="22" width="8" height="8" rx="1.6"/><rect class="st" x="22" y="22" width="8" height="8" rx="1.6"/></svg><h3>Durchdacht</h3><p>Jedes Element auf der Seite hat eine Aufgabe, keines steht nur zur Zierde.</p></li>
+        <ul class="value-stones">
+          <li class="value-stone"><svg class="vs-glyph" viewBox="0 0 30 30" aria-hidden="true"><rect class="st" x="0" y="0" width="8" height="8" rx="1.6"/><rect class="st" x="11" y="0" width="8" height="8" rx="1.6"/><rect class="st" x="22" y="0" width="8" height="8" rx="1.6"/><rect class="st" x="0" y="11" width="8" height="8" rx="1.6"/><rect class="on" x="11" y="11" width="8" height="8" rx="1.6"/><rect class="st" x="22" y="11" width="8" height="8" rx="1.6"/><rect class="st" x="0" y="22" width="8" height="8" rx="1.6"/><rect class="st" x="11" y="22" width="8" height="8" rx="1.6"/><rect class="st" x="22" y="22" width="8" height="8" rx="1.6"/></svg><h3>Persönlich</h3><p>Ein fester Ansprechpartner statt Ticketsystem.</p></li>
+          <li class="value-stone"><svg class="vs-glyph" viewBox="0 0 30 30" aria-hidden="true"><rect class="st" x="0" y="0" width="8" height="8" rx="1.6"/><rect class="on" x="11" y="0" width="8" height="8" rx="1.6"/><rect class="st" x="22" y="0" width="8" height="8" rx="1.6"/><rect class="st" x="0" y="11" width="8" height="8" rx="1.6"/><rect class="on" x="11" y="11" width="8" height="8" rx="1.6"/><rect class="st" x="22" y="11" width="8" height="8" rx="1.6"/><rect class="st" x="0" y="22" width="8" height="8" rx="1.6"/><rect class="st" x="11" y="22" width="8" height="8" rx="1.6"/><rect class="st" x="22" y="22" width="8" height="8" rx="1.6"/></svg><h3>Ehrlich</h3><p>Feste Preise und klare Empfehlungen, auch wenn eine davon „weniger“ lautet.</p></li>
+          <li class="value-stone"><svg class="vs-glyph" viewBox="0 0 30 30" aria-hidden="true"><rect class="st" x="0" y="0" width="8" height="8" rx="1.6"/><rect class="on" x="11" y="0" width="8" height="8" rx="1.6"/><rect class="st" x="22" y="0" width="8" height="8" rx="1.6"/><rect class="st" x="0" y="11" width="8" height="8" rx="1.6"/><rect class="on" x="11" y="11" width="8" height="8" rx="1.6"/><rect class="st" x="22" y="11" width="8" height="8" rx="1.6"/><rect class="st" x="0" y="22" width="8" height="8" rx="1.6"/><rect class="on" x="11" y="22" width="8" height="8" rx="1.6"/><rect class="st" x="22" y="22" width="8" height="8" rx="1.6"/></svg><h3>Modern</h3><p>Aktuelles Design und Technik nach heutigem Stand, auf kurze Ladezeiten ausgelegt.</p></li>
+          <li class="value-stone"><svg class="vs-glyph" viewBox="0 0 30 30" aria-hidden="true"><rect class="on" x="0" y="0" width="8" height="8" rx="1.6"/><rect class="on" x="11" y="0" width="8" height="8" rx="1.6"/><rect class="on" x="22" y="0" width="8" height="8" rx="1.6"/><rect class="st" x="0" y="11" width="8" height="8" rx="1.6"/><rect class="on" x="11" y="11" width="8" height="8" rx="1.6"/><rect class="st" x="22" y="11" width="8" height="8" rx="1.6"/><rect class="st" x="0" y="22" width="8" height="8" rx="1.6"/><rect class="on" x="11" y="22" width="8" height="8" rx="1.6"/><rect class="st" x="22" y="22" width="8" height="8" rx="1.6"/></svg><h3>Durchdacht</h3><p>Jedes Element auf der Seite hat eine Aufgabe, keines steht nur zur Zierde.</p></li>
         </ul>
       </div>
     </section>

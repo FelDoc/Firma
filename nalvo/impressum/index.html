@@ -29,6 +29,8 @@
   <link rel="preload" href="../assets/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js');(function(){var t=null;try{t=localStorage.getItem('nalvo-theme');}catch(e){}if(!t){var m=/(?:^|;)nalvo-theme=(dark|light)/.exec(window.name||'');if(m)t=m[1];}if(t==='dark'||t==='light')document.documentElement.setAttribute('data-mode',t);})();</script>
   <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/home.css">
+  <link rel="stylesheet" href="../assets/pages.css">
   <script src="../assets/main.js" defer></script>
   <script src="../assets/vendor/lenis.min.js" defer></script>
   <script src="../assets/vendor/gsap.min.js" defer></script>
@@ -80,14 +82,19 @@
   </div>
 
   <main id="inhalt" tabindex="-1">
-    <section class="page-hero legal-hero" aria-labelledby="t">
-      <div class="wrap">
-        <h1 id="t">Impressum</h1>
+    <section class="sh sh-calm" aria-labelledby="t">
+      <figure class="sh-photo">
+        <picture class="sh-img"><source type="image/avif" srcset="../assets/img/raum-hauseingang-480.avif 480w, ../assets/img/raum-hauseingang-800.avif 800w, ../assets/img/raum-hauseingang-1024.avif 1024w" sizes="(min-width: 1024px) 46vw, 100vw"><source type="image/webp" srcset="../assets/img/raum-hauseingang-480.webp 480w, ../assets/img/raum-hauseingang-800.webp 800w, ../assets/img/raum-hauseingang-1024.webp 1024w" sizes="(min-width: 1024px) 46vw, 100vw"><img src="../assets/img/raum-hauseingang-800.webp" alt="" width="1024" height="1536" fetchpriority="high" loading="eager" decoding="async"></picture>
+      </figure>
+      <div class="wrap sh-grid">
+        <div class="sh-text">
+          <h1 id="t" data-enter style="--e:1">Impressum</h1>
+        </div>
+        <div class="sh-sheet" data-enter style="--e:3"><div class="ds "><dl><div><dt>Stand</dt><dd>Dezember 2026</dd></div><div><dt>Abschnitte</dt><dd>7</dd></div></dl></div></div>
       </div>
     </section>
-    <section class="section flush legal-section">
-      <div class="wrap">
-      <div class="legal-grid">
+    <section class="legal-section" aria-label="Impressum">
+      <div class="wrap legal-grid">
         <nav class="legal-toc" aria-label="Inhalt dieser Seite">
           <p class="toc-title">Inhalt</p>
           <ol>
@@ -97,7 +104,7 @@
               <li><a href="#zielgruppe">Zielgruppe</a></li>
               <li><a href="#verbraucherstreitbeilegung">Verbraucherstreitbeilegung</a></li>
               <li><a href="#haftung-fuer-links">Haftung für Links</a></li>
-              <li><a href="#schriftarten-und-grafiken">Schriftarten und Grafiken</a></li>
+              <li><a href="#schriftarten-bilder-und-bibliotheken">Schriftarten, Bilder und Bibliotheken</a></li>
           </ol>
         </nav>
         <div class="legal">
@@ -132,12 +139,13 @@
           <h2 id="haftung-fuer-links">Haftung für Links</h2>
           <p>Unsere Website enthält gegebenenfalls Links zu Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Für diese Inhalte ist der jeweilige Anbieter verantwortlich. Werden uns Rechtsverletzungen bekannt, entfernen wir solche Links umgehend.</p>
 
-          <h2 id="schriftarten-und-grafiken">Schriftarten und Grafiken</h2>
-          <p>Newsreader, Geist und Geist Mono, jeweils lizenziert unter der SIL Open Font License 1.1. Alle Grafiken, Symbole und nachgebauten Programmansichten auf dieser Website sind eigene Gestaltungen von Nalvo; es werden keine fremden Fotos oder Bilder verwendet.</p>
+          <h2 id="schriftarten-bilder-und-bibliotheken">Schriftarten, Bilder und Bibliotheken</h2>
+          <p>Schriftarten: Archivo und Geist Mono, jeweils lizenziert unter der SIL Open Font License 1.1.</p>
+          <p>Bilder: Die Fotos auf dieser Website sind mit künstlicher Intelligenz erzeugt (Figma, Werkzeug „generate_image“) und zeigen keine Personen. Herkunft und Werkzeug jedes Bildes halten wir in einem Bildnachweis fest. Alle Grafiken, Symbole und nachgebauten Programmansichten sind eigene Gestaltungen von Nalvo.</p>
+          <p>Bibliotheken: Für Bewegungen und weiches Scrollen nutzen wir GSAP (Standard „No Charge“ License) und Lenis (MIT-Lizenz). Beide liegen auf unserem eigenen Server.</p>
 
           <p class="stand">Stand: Dezember 2026</p>
         </div>
-      </div>
       </div>
     </section>
   </main>
