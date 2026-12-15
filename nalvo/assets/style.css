@@ -16,7 +16,7 @@
 
   /* Flächen und Text (hell) */
   --paper: #F3F4F1; --paper-2: #E8EAE5; --surface: #FFFFFF; --surface-2: #F9FAF7;
-  --ink: #0F2A44; --muted: #4F5F6F; --line: rgba(15, 42, 68, .13); --line-strong: rgba(15, 42, 68, .26);
+  --ink: #0F2A44; --muted: #3E4E5F; --line: rgba(15, 42, 68, .13); --line-strong: rgba(15, 42, 68, .26);
   --primary: #14B8A6; --primary-hover: #2DD4BF; --on-primary: #0F2A44;
   --link: #0F766E; --link-hover: #0A5B54; --signal: #14B8A6; --signal-soft: rgba(20, 184, 166, .14);
   --warn-soft: rgba(217, 119, 6, .13); --warn-ink: #8A3B0A; --danger: #B42318; --danger-soft: rgba(220, 38, 38, .1);
@@ -498,8 +498,7 @@ a[href^="tel:"] { white-space: nowrap; }
   .mi-top { align-items: flex-start; }
   .mi-top b { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
 }
-[data-view]:focus { outline: none; }
-[data-view]:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+[data-view]:focus { outline: 2px solid var(--focus); outline-offset: -2px; }
 
 /* Lange Wörter auf schmalen Bildschirmen */
 @media (max-width: 520px) { h1, h2, h3 { overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; -webkit-hyphenate-limit-before: 5; -webkit-hyphenate-limit-after: 5; hyphenate-limit-chars: 12 5 5; } }
@@ -560,7 +559,7 @@ a[href^="tel:"] { white-space: nowrap; }
 .cn-media picture, .cn-media img { width: 100%; height: 100%; object-fit: cover; }
 .cn-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 26, 43, .95) 0%, rgba(10, 26, 43, .6) 45%, rgba(10, 26, 43, .25) 100%); }
 .cn-grid { display: grid; gap: 32px; padding-top: 160px; padding-bottom: clamp(64px, 9vw, 120px); }
-.closing-night h2 { font-size: var(--fs-display); line-height: .94; letter-spacing: -.034em; word-spacing: .08em; font-stretch: 72%; color: #FFFFFF; max-width: 8em; }
+.closing-night h2 { font-size: var(--fs-h1); line-height: .94; letter-spacing: -.034em; word-spacing: .08em; font-stretch: 72%; color: #FFFFFF; max-width: 8em; }
 .cn-side { display: grid; gap: 22px; justify-items: start; max-width: 30em; }
 .cn-side p { color: var(--night-ink); opacity: .9; }
 .closing-night .meta-list { color: var(--night-muted); }

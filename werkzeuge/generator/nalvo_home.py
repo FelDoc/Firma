@@ -176,7 +176,7 @@ MAIN = f'''    <section class="hero-night" aria-labelledby="hero-title" data-her
     <section class="expose" aria-labelledby="leistungen-title">
       <div class="wrap xp-grid">
         <figure class="xp-photo">
-          {pic('raum-altbau-wohnzimmer', 'Leeres Altbau-Wohnzimmer mit Fischgrätparkett und hohem Fenster im Nachmittagslicht.', '(min-width: 1024px) 35vw, 100vw', 'xp-img')}
+          {pic('raum-altbau-wohnzimmer', 'Leeres Altbau-Wohnzimmer mit Fischgrätparkett und hohem Fenster im Nachmittagslicht.', '(min-width: 1024px) 55vw, 170vw', 'xp-img')}
           <figcaption>Telefon und Postfach laufen weiter, während Sie im Termin sind.</figcaption>
         </figure>
         <div class="xp-body">
@@ -207,7 +207,7 @@ MAIN = f'''    <section class="hero-night" aria-labelledby="hero-title" data-her
     </section>
 
     <section class="law-night" aria-labelledby="recht-title">
-      <div class="ln-media">{pic('buero-telefon-nah', '', '(min-width: 1024px) 45vw, 100vw', 'ln-img')}</div>
+      <div class="ln-media">{pic('buero-telefon-nah', '', '(min-width: 1024px) 70vw, 100vw', 'ln-img')}</div>
       <div class="wrap ln-grid">
         <div class="law-head">
           <h2 id="recht-title">So setzt Nalvo die gesetzlichen Vorgaben um</h2>

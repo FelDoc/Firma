@@ -37,7 +37,7 @@
 .hero-night .text-link:hover { color: #FFFFFF; }
 .hero-night :focus-visible { outline-color: var(--lamp); }
 .hero-night .hero-facts { border-top-color: var(--night-line); color: var(--night-muted); max-width: 40em; padding-top: 16px; margin-top: 8px; }
-.hn-scroll { position: absolute; right: var(--gutter); bottom: 28px; display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-family: var(--mono); font-size: var(--fs-micro); color: var(--night-muted); text-decoration: none; }
+.hn-scroll { position: absolute; right: max(var(--gutter), calc((100% - var(--wrap)) / 2)); bottom: 28px; display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-family: var(--mono); font-size: var(--fs-micro); color: var(--night-muted); text-decoration: none; }
 .hn-scroll svg { width: 16px; height: 16px; transform: rotate(90deg); }
 .hn-scroll:hover { color: #FFFFFF; }
 @media (max-width: 720px) {
