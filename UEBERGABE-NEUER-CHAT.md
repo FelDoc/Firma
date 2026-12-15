@@ -1,0 +1,85 @@
+# Übergabe an einen neuen Chat (Stand 15.12.2026, nach der Neugestaltung 2)
+
+Dieses Dokument ist der Einstieg. Danach in dieser Reihenfolge lesen: `UEBERGABE.md` (Arbeitsweise, Abschnitte 3–9, Verlauf Punkt 23),
+`DESIGN.md` (gültiges Designsystem), `PROJEKT-BRIEF.md` (Fakten, Textregeln, TODO-Liste), `RECHTLICHE-PRUEFLISTE.md`,
+`werkzeuge/AUFTRAG-ORIGINAL.md` (Grundregeln), bei Bedarf `audits/` und `BILDNACHWEIS.md`.
+
+## 1. Stand in fünf Sätzen
+
+Zwei statische Firmen-Websites von Felix Docter, Nalvo (KI-Telefonie für Makler) und Tessaro (Webdesign-Studio), sind am 15.12.2026
+vollständig neu gestaltet: Nalvo in der Welt „Abendbüro mit Exposé“, Tessaro in der Welt „Modellbau auf der Studio-Bühne“ (Wahl des Inhabers aus je drei Entwürfen).
+Alle Phasen des Auftrags `werkzeuge/PROMPT-NEUGESTALTUNG-2.md` sind abgearbeitet: Recherche, Entwürfe, Bildwelt (41 KI-Fotos), Designsystem, Bau, Audits, Tests, Apps, Vorschauen.
+Die Vorab-Version ist öffentlich auf GitHub Pages, die echten Domains (nalvo.de, tessaro.de bei ALL-INKL) sind noch nicht eingerichtet.
+Hell ist der Standard, Dunkel nur nach eigener Wahl über den Schalter (Wunsch des Inhabers).
+Der Demo-Modus bei Nalvo ist an; `werkzeuge/live-schalten.py` wurde nicht ausgeführt.
+
+## 2. Adressen
+
+| Was | Wo |
+|---|---|
+| Repository (öffentlich) | https://github.com/FelDoc/Firma, Zweig `main` (Pages) und `claude/determined-goodall-3obmkz` |
+| Vorab-Version Nalvo | https://feldoc.github.io/Firma/nalvo/ |
+| Vorab-Version Tessaro | https://feldoc.github.io/Firma/tessaro/ |
+| claude.ai-Vorschau Nalvo | https://claude.ai/artifact/45jZ8FDUp8v8wCkoiTbAwR (Slug 18f49da6-4ff7-416f-8dfa-ccfe721e6428, Version 1797366683-6cec) |
+| claude.ai-Vorschau Tessaro | https://claude.ai/artifact/GRNV3HogNP7onj6iSLyMrm (Slug 7ce02b86-6949-42fd-a124-2a1b9b92d866, Version 1797366730-0d15) |
+| claude.ai App-Vorschau | https://claude.ai/artifact/QRnDXsam2X4Rbp4xtWhK1q (Slug bdb7e7b1-b3d1-4a9c-916b-9558bacd1ee8, Version 1797366826-7614) |
+| Figma | https://www.figma.com/design/uZRZZAjIWWbFd1bRjuKnSI („Nalvo & Tessaro – Neugestaltung“: Entwürfe, Bilder, Variablen, Textstile, Komponenten) |
+
+Die claude.ai-Vorschauen gehören dem Inhaber. Nach Änderungen nur geänderte Dateien hochladen (`python3 werkzeuge/vorschau-bauen.py`,
+dann `list_files` + `publish_files` mit aktueller Version; Versionen vorher mit `get_artifact` prüfen, die Zahlen oben können veraltet sein).
+
+## 3. Arbeitsweise (Kurzfassung, Details in UEBERGABE.md Abschnitt 3)
+
+- HTML nur über `werkzeuge/generator/*.py`, danach `cd werkzeuge/generator && PYTHONDONTWRITEBYTECODE=1 python3 erzeugen.py`. CSS/JS in `*/assets/` direkt.
+- CSS je Website: `style.css` (System, Kopf, Fuß, Bausteine), `home.css` (nur Startseite), `pages.css` (Unterseiten). JS: `main.js` (Funktionen), `motion.js` (lädt Lenis/GSAP aus `assets/vendor/` nur bei Bedarf).
+- Bilder: `pic(name, alt, sizes, cls, eager, mobile)` aus `werkzeuge/generator/bilder.py`; Dateien `*/assets/img/<name>-<breite>.avif/.webp`; Quellen, Alt-Texte, Prompts in `werkzeuge/bilder-quelle/<marke>/BILDER.json`. Neue Bilder in `BILDNACHWEIS.md` eintragen.
+- Tessaro-3D: Quelle `werkzeuge/stage/stage-src.js`, bauen mit `NODE_MODULES=<pfad zu node_modules mit three und esbuild> sh werkzeuge/stage/build.sh` → `tessaro/assets/stage.js`.
+- Nalvo-WebGL: `nalvo/assets/hero-gl.js` (Telefonposition über `data-phone` am Hero).
+- WebGL läuft nur mit Grafikbeschleunigung; in Test-Browsern (Software-Renderer) erscheint das Ersatzfoto. Für Screenshots mit Szene `?gl=1` an die Startseiten-Adresse hängen.
+- Nach jedem Arbeitsschritt committen; Push auf `main` veröffentlicht automatisch die Vorab-Version (`.github/workflows/pages.yml`, Build `werkzeuge/pages-bauen.py`).
+- Commits mit expliziten Pfaden; `*/stats/config.php`, `*/stats/data/`, `nalvo/api/data/bookings.php`, `upload/`, `vorschau*/` sind ignoriert und dürfen nie ins Repository (es ist öffentlich).
+
+## 4. Verbindliche Grenzen
+
+- `werkzeuge/live-schalten.py` nie ausführen (erst nach Anlage der vier Postfächer und auf ausdrücklichen Wunsch).
+- `*/stats/config.php` nie öffnen, ausgeben, ändern oder committen.
+- Nichts erfinden (keine Kunden, Zahlen, Preise außer den genannten, keine Bewertungen); Beispielansichten sichtbar „Beispiel mit Musterdaten“.
+- Rechtsseiten inhaltlich nicht ändern; nötige Änderungen in `RECHTLICHE-PRUEFLISTE.md` für den Anwalt vermerken.
+- Zur Laufzeit nichts von fremden Servern laden; Sie-Form, keine Ausrufezeichen, Nalvo „wir“, Tessaro „ich“, Rechtstexte „wir“.
+- KI-Bilder nie als Team, Kunden oder Felix ausgeben.
+
+## 5. Prüfstand am Ende (Details in `audits/`)
+
+| Prüfung | Ergebnis |
+|---|---|
+| axe-core | 0 Verstöße auf allen 23 Seiten (1440/390, hell/dunkel, mit/ohne reduzierte Bewegung) |
+| Lighthouse | mobil 97–100, Desktop 100; Barrierefreiheit, Best Practices, SEO überall 100 (`audits/lighthouse.md`) |
+| Funktionen | Terminbuchung (Demo und live in Kopie), 409 bei Doppelbuchung, Postfach, Anrufprotokoll, Sprechtest, Stil-Wähler, Kontaktformular, Unternehmer-Häkchen (Browser und Server), Statistik-Schalter, Hell/Dunkel, Menü, Skip-Link, 1.051 Links – alles bestanden |
+| GitHub Pages | alle 23 Seiten ohne 404 und ohne Konsolenfehler, noindex, robots Disallow |
+| Gate design-taste-frontend | nicht bestanden: 53 offene Befunde je Website nach 2 Runden; Begründung und Gruppen in `audits/gate.md` |
+| Nicht testbar hier | echte Geräte, Safari, Android-Build (dl.google.com gesperrt), iOS-Build (Mac nötig) |
+
+## 6. Offene Punkte
+
+**Vom Inhaber zu liefern oder zu entscheiden** (vollständig: `PROJEKT-BRIEF.md` „Fehlende Inhalte“, `RECHTLICHE-PRUEFLISTE.md`):
+- Domains nalvo.de/tessaro.de bestellen, ALL-INKL einrichten, vier Postfächer anlegen, dann erst `live-schalten.py`.
+- Anwaltliche Prüfung (neu: Punkte 20–22 ff. der Prüfliste: GitHub Pages/DPF, Impressum „Schriftarten, Bilder und Bibliotheken“, entfallener Intro-Eintrag, Präzisierung Barrierefreiheit, ob der Bildnachweis verlinkt sein muss).
+- Echte Fotos statt KI-Platzhalter: vor allem ein Porträt von Felix (Tessaro „Über mich“), das eigene Büro (Nalvo-Hero), echte Kundenprojekte.
+- Markenrecherche, AVVs, Gewerbe/USt-IdNr., Versicherung, Nalvo-Preise, onOffice-Status, Bundle-IDs und Store-Konten.
+
+**Technisch möglich, noch nicht gemacht:**
+- CSS/JS nicht minifiziert (Technik-Audit M5); `stage.js` ist 532 KB (134 KB gzip) und wird nur auf Geräten mit Grafikbeschleunigung im Leerlauf geladen.
+- Kaufschriften als Option (Vorschläge mit Preisen in `DESIGN.md` Abschnitt 4).
+- Figma: Dunkelmodus nur als Variablengruppe, weil der Tarif einen Modus erlaubt.
+- Higgsfield ist nur lesend verbunden (für Videos den vollen Konnektor einrichten: https://higgsfield.ai/mcp?tab=claude).
+- Gate-Befunde der Gruppe „Hausregeln“ nur auf ausdrücklichen Wunsch angehen (würde die gewählten Entwürfe verändern).
+
+## 7. Umgebung (für Claude Code in der Cloud)
+
+- Websites starten: `cd nalvo && php -S 127.0.0.1:8803` und `cd tessaro && php -d sendmail_path=$PWD/../werkzeuge/tests/fakesendmail.sh -S 127.0.0.1:8804`. Nach einem Neustart der Umgebung laufen sie nicht mehr, dann neu starten.
+- Live-Test der Terminbuchung nur in einer Kopie mit `demo: false` (Port 8805), nie im echten `nalvo/api/data/`. Das Tessaro-Formular sperrt nach 5 Anfragen pro Stunde (Sperrdatei `/tmp/tessaro-kontakt-*.json`).
+- Testreste danach löschen: `werkzeuge/tests/mails.log`, `*/stats/data/2026-*.php` (nicht die `.htaccess`, nie `config.php`).
+- Node 24 für die Apps als Tarball von nodejs.org in den Scratchpad laden und per PATH voranstellen; Bibliotheken (three, esbuild, Lighthouse, axe-core) per npm im Scratchpad.
+- Lighthouse: `CHROME_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`, `--chrome-flags="--headless=new --no-sandbox"`; nicht parallel zu anderen schweren Läufen messen.
+- GitHub: Pages-Einstellungen sind über den Proxy gesperrt (nur der Inhaber kann sie ändern); Workflow-Läufe mit `gh api repos/FelDoc/Firma/actions/runs` prüfen.
+- Das Übergabe-ZIP enthält keinen `.git`-Ordner; der Verlauf liegt auf GitHub. Für einen neuen Chat am einfachsten das Repository klonen und den lokalen Ordner `recherche-2/*/` (Screenshots fremder Seiten, nur lokal) aus dem ZIP ergänzen.

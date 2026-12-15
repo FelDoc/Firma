@@ -1,7 +1,7 @@
 # Übergabe: Nalvo und Tessaro (Websites, Web-Apps, Store-Apps)
 
 Stand: 15.12.2026 (Neugestaltung 2). Dieses Dokument enthält alles, was ein neuer Chat zum Weiterarbeiten braucht.
-Lies danach `werkzeuge/AUFTRAG-ORIGINAL.md` (verbindliche Regeln), `DESIGN.md` (Designsystem seit der Neugestaltung), `PROJEKT-BRIEF.md` (Fakten) und die LIESMICH-Dateien.
+Für einen neuen Chat zuerst `UEBERGABE-NEUER-CHAT.md` lesen. Lies danach `werkzeuge/AUFTRAG-ORIGINAL.md` (verbindliche Regeln), `DESIGN.md` (Designsystem seit der Neugestaltung), `PROJEKT-BRIEF.md` (Fakten) und die LIESMICH-Dateien.
 
 ## 1. Kurzfassung
 

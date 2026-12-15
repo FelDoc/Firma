@@ -1,14 +1,16 @@
-Ich setze ein Projekt aus einem früheren Chat fort. Im Anhang ist projekt-uebergabe.zip.
+Ich setze ein Projekt aus einem früheren Chat fort: zwei Firmen-Websites (Nalvo und Tessaro) von Felix Docter, gerade neu gestaltet.
 
-1. Entpacke das ZIP in den Arbeitsordner (es enthält den Ordner "projekt/" mit lokalem git-Repository).
-2. Lies zuerst projekt/werkzeuge/PROMPT-NEUGESTALTUNG-2.md vollständig. Das ist dein Auftrag, führe ihn genau so aus.
-3. Lies danach die dort in Abschnitt 0 genannten Dateien (UEBERGABE.md, PROJEKT-BRIEF.md, DESIGN.md, RECHERCHE.md,
-   werkzeuge/AUFTRAG-ORIGINAL.md, RECHTLICHE-PRUEFLISTE.md, HOSTING-ALL-INKL.md und die LIESMICH-Dateien).
-4. Arbeite selbstständig, teile die Arbeit auf Subagents auf und nutze alle verfügbaren Konnektoren und Skills
-   (besonders Figma, impeccable, design-taste-frontend, web-animation-design, unslop, audit-suite).
-5. Halte nur in Phase B an: Zeig mir je Marke drei Entwürfe als Bilder und lass mich wählen.
-6. Die claude.ai-Vorschauen gehören mir (Slugs in UEBERGABE.md, Abschnitt 5); nach Änderungen nur geänderte Dateien hochladen.
-7. Du darfst das GitHub-Repository "firma" anlegen (offer_new_repository), das Projekt dorthin pushen und beide Websites
-   vorzeitig über GitHub Pages aus diesem Repository öffentlich live schalten, genau wie in Abschnitt 3a des Auftrags beschrieben.
-8. werkzeuge/live-schalten.py nicht ausführen (Demo-Modus bleibt an) und */stats/config.php nicht öffnen, ausgeben, ändern
-   oder committen, außer ich bitte darum.
+1. Das Projekt liegt im öffentlichen GitHub-Repository FelDoc/Firma (Zweig main) und zusätzlich im angehängten projekt-uebergabe.zip
+   (Ordner "projekt/", ohne .git). Arbeite im Repository; aus dem ZIP brauchst du nur, was dort fehlt (z. B. recherche-2/*/ und die
+   Statistik-Passwortdateien */stats/config.php, die nie ins Repository dürfen).
+2. Lies zuerst projekt/UEBERGABE-NEUER-CHAT.md vollständig, danach die dort genannten Dateien (UEBERGABE.md, DESIGN.md, PROJEKT-BRIEF.md,
+   RECHTLICHE-PRUEFLISTE.md, werkzeuge/AUFTRAG-ORIGINAL.md, audits/).
+3. Antworte und schreibe auf Deutsch. Arbeite selbstständig, nutze Subagents und die verfügbaren Skills und Konnektoren
+   (Figma, impeccable, design-taste-frontend, web-animation-design, unslop, audit-suite).
+4. Die claude.ai-Vorschauen gehören mir (Slugs in UEBERGABE-NEUER-CHAT.md, Abschnitt 2); nach Änderungen nur geänderte Dateien hochladen.
+5. Pushe nach jedem Arbeitsschritt auf main; das veröffentlicht die Vorab-Version auf GitHub Pages (https://feldoc.github.io/Firma/).
+6. werkzeuge/live-schalten.py nicht ausführen (Demo-Modus bleibt an) und */stats/config.php nicht öffnen, ausgeben, ändern oder committen,
+   außer ich bitte ausdrücklich darum.
+7. Nichts erfinden, Rechtsseiten inhaltlich nicht ändern (nötige Änderungen in RECHTLICHE-PRUEFLISTE.md vermerken).
+
+Meine Aufgabe für diesen Chat: [hier eintragen, z. B. „echte Fotos einbauen“, „Livegang bei ALL-INKL vorbereiten“ oder „Kaufschrift einbauen“]
