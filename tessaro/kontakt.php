@@ -26,6 +26,8 @@ $CFG = [
     // höchstens so viele Anfragen pro Stunde von derselben Verbindung
     'min_elapsed_ms' => 3000,
     'max_per_hour'   => 5,
+    // und höchstens so viele Anfragen pro Stunde insgesamt (Schutz vor Massen-Missbrauch über viele Verbindungen)
+    'max_total_per_hour' => 20,
 
     'packages' => ['Noch unsicher', 'Start', 'Business', 'Premium'],
 
@@ -35,6 +37,7 @@ $CFG = [
 // ---------- Ende der Einstellungen ----------
 
 date_default_timezone_set('Europe/Berlin');
+header_remove('X-Powered-By');
 
 // Zugriff aus den Apps erlauben
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
@@ -66,6 +69,13 @@ function respond(bool $ok, string $message = '', int $status = 200): void {
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Location: kontakt/', true, 303);
     exit;
+}
+
+// Nur Absendungen von dieser Website oder aus den Apps annehmen: Browser schicken bei POST immer ihre Herkunft (Origin) mit.
+// So kann ein Formular auf einer fremden Seite die Besucher dieser Seite nicht als Absender benutzen (CSRF).
+if ($origin !== '' && !in_array($origin, $CFG['app_origins'], true)
+    && strtolower(preg_replace('#^https?://#i', '', $origin)) !== strtolower($_SERVER['HTTP_HOST'] ?? '')) {
+    respond(false, 'Die Anfrage kam nicht von dieser Website.', 403);
 }
 
 $clean = function ($v, int $max): string {
@@ -100,26 +110,42 @@ if (($_POST['business'] ?? '') !== '1') respond(false, 'Mein Angebot richtet sic
 if (($_POST['consent'] ?? '') !== '1') respond(false, 'Bitte setzen Sie das Häkchen bei den Datenschutzhinweisen.', 400);
 if (!in_array($in['package'], $CFG['packages'], true)) $in['package'] = 'Noch unsicher';
 
-// Limit pro Stunde (nur ein Hash der IP-Adresse, keine Klartext-Speicherung, Datei im Temp-Ordner)
-$rateFile = rtrim(sys_get_temp_dir(), '/\\') . '/tessaro-kontakt-' . md5(__DIR__) . '.json';
-$ipHash = hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . date('Y-m-d'));
-$fh = @fopen($rateFile, 'c+');
-if ($fh && flock($fh, LOCK_EX)) {
-    $list = json_decode(stream_get_contents($fh) ?: '[]', true);
-    if (!is_array($list)) $list = [];
-    $hourAgo = time() - 3600;
-    $list = array_values(array_filter($list, function ($r) use ($hourAgo) { return ($r['t'] ?? 0) > $hourAgo; }));
-    $count = 0;
-    foreach ($list as $r) if (($r['ip'] ?? '') === $ipHash) $count++;
-    if ($count >= $CFG['max_per_hour']) {
-        flock($fh, LOCK_UN); fclose($fh);
-        respond(false, 'Zu viele Anfragen in kurzer Zeit. Bitte schreiben Sie mir direkt eine E-Mail.', 429);
-    }
-    $list[] = ['ip' => $ipHash, 't' => time()];
-    ftruncate($fh, 0); rewind($fh); fwrite($fh, json_encode($list));
-    flock($fh, LOCK_UN);
+// Spam-Limit: höchstens max_per_hour Anfragen pro Verbindung und max_total_per_hour insgesamt.
+// Gespeichert wird nur ein Hash (HMAC mit zufälligem Geheimwert) der IP-Adresse bzw. bei IPv6 ihres /64-Netzes, für eine Stunde,
+// in kontakt-daten/limit.php (über den Browser nicht abrufbar). Lässt sich die Datei nicht sperren, wird nichts gesendet.
+function ip_key(string $ip): string {
+    $bin = @inet_pton($ip);
+    if ($bin === false) return 'x:' . $ip;
+    if (strlen($bin) === 16 && substr($bin, 0, 12) === str_repeat("\0", 10) . "\xff\xff") return 'v4:' . inet_ntop(substr($bin, 12));
+    if (strlen($bin) === 16) return 'v6:' . bin2hex(substr($bin, 0, 8));
+    return 'v4:' . $ip;
 }
-if ($fh) fclose($fh);
+$rateDir = __DIR__ . '/kontakt-daten';
+if (!is_dir($rateDir)) @mkdir($rateDir, 0750, true);
+$rateHead = "<?php http_response_code(404); exit; ?>\n";
+$fh = @fopen($rateDir . '/limit.php', 'c+');
+if (!$fh || !flock($fh, LOCK_EX)) {
+    if ($fh) fclose($fh);
+    respond(false, 'Das Formular ist gerade nicht erreichbar. Bitte schreiben Sie mir direkt an ' . $CFG['owner_email'] . '.', 503);
+}
+$raw = (string) stream_get_contents($fh);
+if (strpos($raw, $rateHead) === 0) $raw = substr($raw, strlen($rateHead));
+$rate = json_decode($raw, true);
+if (!is_array($rate)) $rate = [];
+if (!is_string($rate['salt'] ?? null) || strlen($rate['salt']) < 32) $rate['salt'] = bin2hex(random_bytes(32));
+$hourAgo = time() - 3600;
+$list = array_values(array_filter(is_array($rate['list'] ?? null) ? $rate['list'] : [], function ($r) use ($hourAgo) { return is_array($r) && ($r['t'] ?? 0) > $hourAgo; }));
+$ipHash = hash_hmac('sha256', ip_key($_SERVER['REMOTE_ADDR'] ?? ''), $rate['salt']);
+$count = 0;
+foreach ($list as $r) if (($r['ip'] ?? '') === $ipHash) $count++;
+$limitMsg = '';
+if ($count >= $CFG['max_per_hour']) $limitMsg = 'Zu viele Anfragen in kurzer Zeit. Bitte schreiben Sie mir direkt eine E-Mail.';
+elseif (count($list) >= $CFG['max_total_per_hour']) $limitMsg = 'Gerade kommen sehr viele Anfragen an. Bitte schreiben Sie mir direkt an ' . $CFG['owner_email'] . '.';
+else $list[] = ['ip' => $ipHash, 't' => time()];
+$rate['list'] = $list;
+ftruncate($fh, 0); rewind($fh); fwrite($fh, $rateHead . json_encode($rate)); fflush($fh);
+flock($fh, LOCK_UN); fclose($fh);
+if ($limitMsg !== '') respond(false, $limitMsg, 429);
 
 function from_email(array $cfg): string {
     if (!empty($cfg['from_email'])) return $cfg['from_email'];
@@ -156,13 +182,12 @@ $sentOwner = send_mail($CFG, $CFG['owner_email'], 'Neue Anfrage: ' . $in['name']
 if (!$sentOwner) respond(false, 'Die Anfrage konnte gerade nicht gesendet werden. Bitte schreiben Sie mir direkt an ' . $CFG['owner_email'] . '.', 500);
 
 // 2) Eingangsbestätigung an den Absender
-$textCustomer = "Guten Tag {$in['name']},\n\n"
+// Ohne Name, Unternehmen und Nachricht: Die Bestätigung geht an eine Adresse, die jeder eintragen kann, und darf daher
+// keinen fremden Text weitertragen (sonst ließe sich das Formular für Spam und Phishing an beliebige Adressen nutzen).
+$textCustomer = "Guten Tag,\n\n"
     . "vielen Dank für Ihre Anfrage bei {$CFG['brand']}. Sie ist bei mir angekommen.\n"
     . "Ich melde mich werktags innerhalb von 24 Stunden, um ein kostenloses Erstgespräch zu vereinbaren.\n\n"
-    . "Ihre Angaben:\n"
-    . "Unternehmen: {$company}\n"
-    . "Paket: {$in['package']}\n"
-    . "Nachricht:\n{$in['message']}\n\n"
+    . "Sie haben keine Anfrage gestellt? Dann hat jemand Ihre Adresse eingetragen; bitte ignorieren Sie diese E-Mail einfach.\n\n"
     . "Viele Grüße\n{$CFG['owner_name']}\n{$CFG['brand']} · Haidstraße 5 · 63856 Bessenbach\n";
 send_mail($CFG, $in['email'], 'Ihre Anfrage bei ' . $CFG['brand'], $textCustomer, $CFG['owner_email']);
 

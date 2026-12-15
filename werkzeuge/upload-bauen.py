@@ -3,7 +3,7 @@
 Aufruf aus dem Projektordner:  python3 werkzeuge/upload-bauen.py
 Inhalt: der jeweilige Website-Ordner, inklusive der versteckten .htaccess-Dateien und stats/config.php (Statistik-Passwort).
 Nicht im Paket: lesbare CSS/JS-Quellen, zu denen es eine .min-Fassung gibt (eingebunden sind nur die .min-Dateien),
-Testdaten (stats/data/*.php, api/data/bookings.php), .DS_Store, __pycache__.
+Testdaten (stats/data/*.php, api/data/bookings.php samt .lock/.tmp, kontakt-daten/limit.php), .DS_Store, __pycache__.
 Das Skript ändert nichts an den Website-Ordnern; es bricht ab, wenn die .min-Dateien veraltet sind,
 und warnt, wenn Ruftakt noch im Demo-Modus ist oder die Kontaktadresse noch nicht umgestellt wurde."""
 import os, re, subprocess, sys, zipfile
@@ -16,7 +16,7 @@ def weglassen(site, rel):
     name = os.path.basename(rel)
     if name in ('.DS_Store',) or '__pycache__' in rel:
         return True
-    if re.fullmatch(r'stats/data/[^/]+\.php', rel) or rel == 'api/data/bookings.php':
+    if re.fullmatch(r'stats/data/[^/]+\.php', rel) or re.fullmatch(r'api/data/bookings\.php(\.lock|\.tmp)?', rel) or rel == 'kontakt-daten/limit.php':
         return True
     stamm, endung = os.path.splitext(rel)
     if endung in ('.css', '.js') and not stamm.endswith('.min') and os.path.isfile(os.path.join(ROOT, site, stamm + '.min' + endung)):

@@ -57,6 +57,9 @@ return [
     'min_elapsed_ms' => 3000,
     'max_per_hour'   => 5,
 
+    // Höchstens so viele neue Buchungen pro Tag insgesamt (Schutz davor, dass jemand den Kalender zubucht)
+    'max_per_day'    => 10,
+
     // Die Apps (iOS/Android) dürfen die Termine abrufen und buchen. Nicht ändern, außer die App-Konfiguration ändert sich.
     'app_origins' => ['capacitor://localhost', 'https://localhost'],
 ];

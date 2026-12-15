@@ -27,7 +27,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(ROOT, 'werkzeuge', 'generator'))
 from domain import KONTAKT  # noqa: E402
 
-IGNORE = shutil.ignore_patterns('api', 'stats', '.htaccess', 'LIESMICH.md', 'sitemap.xml', 'robots.txt',
+IGNORE = shutil.ignore_patterns('api', 'stats', 'kontakt-daten', '.htaccess', 'LIESMICH.md', 'sitemap.xml', 'robots.txt',
                                 '*.php', 'sw.js', '.DS_Store', '__pycache__')
 
 HINWEIS_JS = r'''/* Nur in der Vorab-Version auf GitHub Pages (erzeugt von werkzeuge/pages-bauen.py). */

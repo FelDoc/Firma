@@ -6,9 +6,30 @@
 $CFG = require __DIR__ . '/config.php';
 date_default_timezone_set('Europe/Berlin');
 header('Cache-Control: no-store');
+header_remove('X-Powered-By');
 header('X-Content-Type-Options: nosniff');
 header('X-Robots-Tag: noindex, nofollow');
 header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'");
+
+/** Zeitpunkte der Fehlversuche der letzten 15 Minuten (Datei über den Browser nicht lesbar); mit $add einen hinzufügen. */
+function login_fails(string $file, bool $add): array {
+    $head = "<?php http_response_code(404); exit; ?>\n";
+    if (!is_dir(dirname($file))) @mkdir(dirname($file), 0750, true);
+    $fh = @fopen($file, 'c+');
+    if (!$fh) return $add ? [] : array_fill(0, 10, time()); // ohne Datei lieber sperren als ungebremst prüfen
+    flock($fh, LOCK_EX);
+    $raw = (string) stream_get_contents($fh);
+    $list = json_decode(substr($raw, strlen($head)), true);
+    $since = time() - 900;
+    $list = array_values(array_filter(is_array($list) ? $list : [], function ($t) use ($since) { return is_int($t) && $t > $since; }));
+    if ($add) {
+        $list[] = time();
+        ftruncate($fh, 0); rewind($fh); fwrite($fh, $head . json_encode($list)); fflush($fh);
+    }
+    flock($fh, LOCK_UN);
+    fclose($fh);
+    return $list;
+}
 
 $e = function ($s) { return htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8'); };
 $name = $CFG['site'] ?? 'Website';
@@ -18,8 +39,12 @@ $msg = '';
 if ($pass === '') {
     $msg = 'Die Auswertung ist noch gesperrt. Tragen Sie in stats/config.php ein Passwort ein (mindestens 12 Zeichen).';
 } elseif (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
-    if (strlen($pass) >= 12 && hash_equals($pass, (string) ($_POST['pw'] ?? ''))) $ok = true;
-    else { sleep(2); $msg = 'Das Passwort stimmt nicht.'; }
+    // Gegen Durchprobieren: nach 10 falschen Passwörtern in 15 Minuten wird 15 Minuten lang gar nicht mehr geprüft.
+    // (Statt einer Wartezeit pro Versuch, die bei vielen gleichzeitigen Versuchen den Server blockieren würde.)
+    $failFile = __DIR__ . '/data/login.php';
+    if (count(login_fails($failFile, false)) >= 10) $msg = 'Zu viele Fehlversuche. Bitte versuchen Sie es in 15 Minuten noch einmal.';
+    elseif (strlen($pass) >= 12 && is_string($_POST['pw'] ?? null) && hash_equals($pass, $_POST['pw'])) $ok = true;
+    else { login_fails($failFile, true); usleep(300000); $msg = 'Das Passwort stimmt nicht.'; }
 }
 
 $rows = [];

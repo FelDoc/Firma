@@ -193,7 +193,7 @@ def build(site):
     files = []
     for p in sorted(glob.glob(out + '/**/*', recursive=True)):
         rel = os.path.relpath(p, out)
-        if not os.path.isfile(p) or rel.startswith(('api', 'stats')) or rel.endswith(('.php', '.md', '.txt', '.xml', '.htaccess')) or 'screenshot' in rel or 'og-image' in rel or rel == 'sw.js':
+        if not os.path.isfile(p) or rel.startswith(('api', 'stats', 'kontakt-daten')) or rel.endswith(('.php', '.md', '.txt', '.xml', '.htaccess')) or 'screenshot' in rel or 'og-image' in rel or rel == 'sw.js':
             continue
         # Nur das Nötige vorab speichern; große Symbole, Fotos und die Schriften der Stil-Vorschauen lädt der Service Worker bei Bedarf.
         # Die Rechtstexte sind klein und gehören dazu, damit Impressum und Datenschutz auch offline erreichbar sind.

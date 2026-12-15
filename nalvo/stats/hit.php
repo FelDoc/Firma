@@ -7,6 +7,7 @@
 $CFG = require __DIR__ . '/config.php';
 date_default_timezone_set('Europe/Berlin');
 header('Cache-Control: no-store');
+header_remove('X-Powered-By');
 header('X-Content-Type-Options: nosniff');
 
 function done(int $status = 204): void { http_response_code($status); exit; }
@@ -31,13 +32,13 @@ $in = json_decode((string) file_get_contents('php://input', false, null, 0, 2048
 if (!is_array($in)) done();
 
 // Seite: Ordnername relativ zur Website, nur wenn es die Seite wirklich gibt
-$page = strtolower(trim((string) ($in['p'] ?? ''), '/'));
+$page = strtolower(trim(is_string($in['p'] ?? null) ? $in['p'] : '', '/'));
 if (!preg_match('/^[a-z0-9-]{0,40}$/', $page)) done();
 $site = dirname(__DIR__);
 if (!is_file($site . '/' . ($page === '' ? '' : $page . '/') . 'index.html')) done();
 
 // Herkunft: nur der Domainname einer fremden Website
-$ref = strtolower((string) ($in['r'] ?? ''));
+$ref = strtolower(is_string($in['r'] ?? null) ? $in['r'] : '');
 $ref = preg_replace('/^www\./', '', $ref);
 if (!preg_match('/^[a-z0-9.-]{3,80}$/', $ref) || strpos($ref, '.') === false) $ref = '';
 

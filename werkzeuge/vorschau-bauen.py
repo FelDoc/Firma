@@ -23,7 +23,7 @@ def fix(m):
 for site in ['nalvo', 'tessaro']:
     out = os.path.join(ROOT, 'vorschau', site)
     shutil.rmtree(out, ignore_errors=True)
-    shutil.copytree(os.path.join(ROOT, site), out, ignore=shutil.ignore_patterns('api', 'stats', '.htaccess', 'LIESMICH.md', 'robots.txt', '*.php', 'sw.js', 'screenshot-*', 'sitemap.xml', '*.avif'))
+    shutil.copytree(os.path.join(ROOT, site), out, ignore=shutil.ignore_patterns('api', 'stats', 'kontakt-daten', '.htaccess', 'LIESMICH.md', 'robots.txt', '*.php', 'sw.js', 'screenshot-*', 'sitemap.xml', '*.avif'))
     for f in glob.glob(out + '/**/*.html', recursive=True):
         s = open(f).read()
         s = re.sub(r'(<a [^>]*?href=")([^"]*)"', fix, s)

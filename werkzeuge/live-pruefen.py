@@ -112,7 +112,7 @@ for d in sorted(dateien):
         pruefe(h.get('Content-Type', '').startswith('image/avif'), f'{d}: Typ {h.get("Content-Type")} statt image/avif')
 
 # 3. Gesperrtes
-for pfad in ('LIESMICH.md', '.htaccess', 'stats/config.php', 'stats/data/', 'api/data/', 'api/data/bookings.php', 'assets/img/'):
+for pfad in ('LIESMICH.md', '.htaccess', 'stats/config.php', 'stats/data/', 'api/data/', 'api/data/bookings.php', 'kontakt-daten/', 'kontakt-daten/limit.php', 'assets/img/'):
     s, _, _ = hole(BASE + pfad)
     pruefe(s in (403, 404), f'{pfad} ist erreichbar (Status {s}), muss gesperrt sein')
 
