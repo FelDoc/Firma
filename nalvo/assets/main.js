@@ -16,7 +16,8 @@
   var header = document.querySelector('.site-header');
   if (header) {
     var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 8); };
-    onScroll();
+    // Erster Abgleich erst nach dem ersten Bild: scrollY sofort zu lesen erzwingt beim Laden ein Layout (forced reflow)
+    requestAnimationFrame(function () { setTimeout(onScroll, 0); });
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 

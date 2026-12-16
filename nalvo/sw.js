@@ -15,7 +15,7 @@ const PRECACHE = [
   "assets/home.min.css?v=19f02bd3",
   "assets/icon-192.png",
   "assets/logo.svg",
-  "assets/main.min.js?v=641a500d",
+  "assets/main.min.js?v=0911b75a",
   "assets/motion.min.js?v=e4397697",
   "assets/pages.min.css?v=b5319a94",
   "assets/style.min.css?v=c85441f4",

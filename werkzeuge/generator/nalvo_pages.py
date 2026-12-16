@@ -21,13 +21,28 @@ def datasheet(rows, cls='', title=''):
     return f'<div class="ds {cls}">{head}<dl>{body}</dl></div>'
 
 
+def _day_width(img):
+    """sizes-Breite des Tag-Kopffotos ab 1024 px: Rahmen 46 % breit und bis 860 px hoch, Foto füllt ihn (cover).
+    Benötigte Breite = max(Rahmenbreite, Rahmenhöhe × Seitenverhältnis); Hochformate brauchen so keine 1024er-Datei."""
+    import glob, os, re
+    from nalvo_shell import OUT
+    fs = sorted((int(m.group(1)), f) for f in glob.glob(os.path.join(OUT, 'assets', 'img', img + '-*.webp'))
+                if (m := re.match(re.escape(img) + r'-(\d+)\.webp$', os.path.basename(f))))
+    if not fs:
+        return '90vw'
+    from PIL import Image
+    with Image.open(fs[-1][1]) as im:
+        w, h = im.size
+    return f'max(46vw, {round(860 * w / h)}px)'
+
+
 def sub_hero(h1, lead, img, alt, sheet='', variant='day', extra=''):
     """Seitenkopf mit eigenem Foto. day: Exposé-Tag (Foto rechts randabfallend), calm: Rechtsseiten (ruhiger, niedriger)."""
     plan = PLAN_CORNER if variant == 'day' else ''
     lead = f'\n          <p class="lead" data-enter style="--e:2">{lead}</p>' if lead else ''
     return f'''    <section class="sh sh-{variant}" aria-labelledby="t">
       <figure class="sh-photo">
-        {pic(img, alt, '(min-width: 1024px) ' + ('90vw' if variant == 'day' else '46vw') + ', 100vw', 'sh-img', eager=True)}{plan}
+        {pic(img, alt, '(min-width: 1024px) ' + (_day_width(img) if variant == 'day' else '46vw') + ', 100vw', 'sh-img', eager=True)}{plan}
       </figure>
       <div class="wrap sh-grid">
         <div class="sh-text">
