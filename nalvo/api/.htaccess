@@ -1,5 +1,6 @@
-# Von außen erreichbar: slots.php, book.php und anruf.php (Gesprächsnotiz von Vapi, mit Geheimnis).
-<FilesMatch "^(config|lib|anruf-geheimnis)\.php$">
+# Von außen erreichbar: slots.php, book.php, anruf.php (Gesprächsnotiz von Vapi, mit Geheimnis)
+# und postfach.php (E-Mail-Automatisierung, nur mit Schlüssel).
+<FilesMatch "^(config|lib|anruf-geheimnis|postfach-config|postfach-config\.beispiel|postfach-lib)\.php$">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>

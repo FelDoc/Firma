@@ -391,19 +391,19 @@ TERMIN = f'''{sub_hero('Beratungstermin buchen',
             <div class="field-row">
               <div class="field">
                 <label for="b-name">Name</label>
-                <input id="b-name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="b-name-error">
+                <input id="b-name" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" required maxlength="80" aria-describedby="b-name-error">
                 <p class="field-error" id="b-name-error" hidden></p>
               </div>
               <div class="field">
                 <label for="b-email">E-Mail</label>
-                <input id="b-email" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="b-email-error">
+                <input id="b-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" required maxlength="120" aria-describedby="b-email-error">
                 <p class="field-error" id="b-email-error" hidden></p>
               </div>
             </div>
             <div class="field-row">
               <div class="field">
                 <label for="b-phone">Telefon <span class="optional">(optional)</span></label>
-                <input id="b-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" aria-describedby="b-phone-hint">
+                <input id="b-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" maxlength="40" aria-describedby="b-phone-hint">
                 <p class="field-hint" id="b-phone-hint">Für ein Telefonat bitte angeben.</p>
               </div>
               <div class="field">

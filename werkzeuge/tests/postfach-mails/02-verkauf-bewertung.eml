@@ -1,0 +1,32 @@
+From: Karl Testmann <karl.testmann@example.com>
+To: makler@example.com
+Subject: Bewertung unseres Hauses
+Date: Mon, 14 Dec 2026 10:30:00 +0100
+Message-ID: <test02.verkauf@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="b2-alt"
+
+--b2-alt
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Sehr geehrte Damen und Herren,
+
+(TESTMAIL, erfundene Person)
+meine Frau und ich =C3=BCberlegen, unser Einfamilienhaus Am M=C3=BChlenweg =
+4, 50667 K=C3=B6ln zu verkaufen.
+K=C3=B6nnen Sie uns sagen, was unser Haus ungef=C3=A4hr wert ist? Baujahr 1=
+985, ca. 140 m=C2=B2 Wohnfl=C3=A4che.
+
+Mit freundlichen Gr=C3=BC=C3=9Fen
+Karl Testmann
+
+--b2-alt
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<html><body><p>Sehr geehrte Damen und Herren,</p><p>(TESTMAIL, erfundene Pe=
+rson)<br>meine Frau und ich =C3=BCberlegen, unser Einfamilienhaus Am M=C3=
+=BChlenweg 4, 50667 K=C3=B6ln zu verkaufen.</p><p>Mit freundlichen Gr=C3=BC=
+=C3=9Fen<br>Karl Testmann</p></body></html>
+--b2-alt--

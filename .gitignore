@@ -13,3 +13,7 @@ recherche-2/nalvo/
 recherche-2/tessaro/
 entwuerfe/pages-check/
 nalvo/api/anruf-geheimnis.php
+nalvo/api/postfach-config.php
+nalvo/api/data/postfach-stand.php
+nalvo/api/data/postfach-stand.php.tmp
+nalvo/api/data/postfach.lock

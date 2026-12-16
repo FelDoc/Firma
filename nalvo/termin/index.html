@@ -28,11 +28,11 @@
   <link rel="preload" href="../assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <style>@view-transition{navigation:auto}</style>
-  <link rel="stylesheet" href="../assets/style.min.css?v=30a9a770">
+  <link rel="stylesheet" href="../assets/style.min.css?v=5e6d022a">
   <script src="../assets/config.js?v=6d304b03"></script>
-  <link rel="stylesheet" href="../assets/pages.min.css?v=bbadeb99">
+  <link rel="stylesheet" href="../assets/pages.min.css?v=4d08387d">
   <script>document.documentElement.classList.add('js');(function(){var t=null;try{t=localStorage.getItem('nalvo-theme');}catch(e){}if(!t){var m=/(?:^|;)nalvo-theme=(dark|light)/.exec(window.name||'');if(m)t=m[1];}document.documentElement.setAttribute('data-mode',t==='dark'?'dark':'light');})();</script>
-  <script src="../assets/main.min.js?v=b7da9a73" defer></script>
+  <script src="../assets/main.min.js?v=877b1e92" defer></script>
   <script src="../assets/motion.min.js?v=3b0fe8f3" defer></script>
 </head>
 <body>
@@ -89,7 +89,7 @@
           <h1 id="t" data-enter style="--e:1">Beratungstermin buchen</h1>
           <p class="lead" data-enter style="--e:2">Wählen Sie Tag und Uhrzeit und tragen Sie Ihre Daten ein. Das Gespräch ist kostenlos und unverbindlich.</p>
         </div>
-        <div class="sh-sheet" data-enter style="--e:3"><div class="ds "><dl><div><dt>Dauer</dt><dd>45 Minuten</dd></div><div><dt>Form</dt><dd>Per Telefon oder Video, wie Sie möchten</dd></div><div><dt>Gespräch</dt><dd>Mit Felix Docter</dd></div><div><dt>Kosten</dt><dd>kostenlos und unverbindlich</dd></div></dl></div></div>
+        <div class="sh-sheet" data-enter style="--e:3"><div class="ds "><dl><div><dt>Dauer</dt><dd>45&nbsp;Minuten</dd></div><div><dt>Form</dt><dd>Per Telefon oder Video, wie Sie möchten</dd></div><div><dt>Gespräch</dt><dd>Mit Felix Docter</dd></div><div><dt>Kosten</dt><dd>kostenlos und unverbindlich</dd></div></dl></div></div>
       </div>
     </section>
 
@@ -113,7 +113,7 @@
             </div>
             <div class="book-info">
               <p>Im Beratungstermin klären wir, welche Anrufe Ruftakt übernehmen soll und wie es in die Abläufe Ihres Büros passt. Die Bestätigung mit Kalendereintrag kommt per <span class="nowrap">E-Mail</span>.</p>
-              <p class="note note-mail">Lieber per <span class="nowrap">E-Mail</span>? Schreiben Sie an <a href="mailto:felixdocter@icloud.com" data-contact-mail>felixdocter@icloud.com</a> oder rufen Sie an: <a href="tel:+491605006190">+49 160 5006190</a>.</p>
+              <p class="note note-mail">Lieber per <span class="nowrap">E-Mail</span>? Schreiben Sie an <a href="mailto:felixdocter@icloud.com" data-contact-mail>felixdocter@icloud.com</a> oder rufen Sie an: <a href="tel:+491605006190">+49&nbsp;160&nbsp;5006190</a>.</p>
             </div>
           </div>
           <div class="book-side">
@@ -123,19 +123,19 @@
             <div class="field-row">
               <div class="field">
                 <label for="b-name">Name</label>
-                <input id="b-name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="b-name-error">
+                <input id="b-name" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" required maxlength="80" aria-describedby="b-name-error">
                 <p class="field-error" id="b-name-error" hidden></p>
               </div>
               <div class="field">
                 <label for="b-email"><span class="nowrap">E-Mail</span></label>
-                <input id="b-email" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="b-email-error">
+                <input id="b-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" required maxlength="120" aria-describedby="b-email-error">
                 <p class="field-error" id="b-email-error" hidden></p>
               </div>
             </div>
             <div class="field-row">
               <div class="field">
                 <label for="b-phone">Telefon <span class="optional">(optional)</span></label>
-                <input id="b-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" aria-describedby="b-phone-hint">
+                <input id="b-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" maxlength="40" aria-describedby="b-phone-hint">
                 <p class="field-hint" id="b-phone-hint">Für ein Telefonat bitte angeben.</p>
               </div>
               <div class="field">
@@ -158,7 +158,7 @@
             </div>
             <label class="check" for="b-business">
               <input id="b-business" name="business" type="checkbox" required aria-describedby="b-business-error">
-              <span>Ich buche als Unternehmer im Sinne von § 14 BGB (gewerblich oder freiberuflich), nicht als Verbraucher.</span>
+              <span>Ich buche als Unternehmer im Sinne von §&nbsp;14&nbsp;BGB (gewerblich oder freiberuflich), nicht als Verbraucher.</span>
             </label>
             <p class="field-error" id="b-business-error" hidden></p>
             <label class="check" for="b-consent">
@@ -204,7 +204,7 @@
           <h2>Kontakt</h2>
           <ul>
             <li><a href="../termin/">Beratungstermin buchen</a></li>
-            <li><a href="tel:+491605006190">+49 160 5006190</a></li>
+            <li><a href="tel:+491605006190">+49&nbsp;160&nbsp;5006190</a></li>
             <li><a href="mailto:felixdocter@icloud.com">felixdocter@icloud.com</a></li>
           </ul>
         </div>
@@ -221,7 +221,7 @@
       </div>
       <div class="footer-bottom">
         <p>© <span id="year">2026</span> Ruftakt · Felix Docter, Bessenbach</p>
-        <p>Angebot ausschließlich für Unternehmer (§ 14 BGB)</p>
+        <p>Angebot ausschließlich für Unternehmer (§&nbsp;14&nbsp;BGB)</p>
         <p><a href="../app/">Als App installieren</a></p>
       </div>
     </div>

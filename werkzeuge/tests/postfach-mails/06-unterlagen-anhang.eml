@@ -1,0 +1,30 @@
+From: Hans Beispielmann <hans.beispielmann@example.org>
+To: makler@example.com
+Subject: Unterlagen Energieausweis und Grundriss
+Date: Mon, 14 Dec 2026 13:15:00 +0100
+Message-ID: <test06.unterlagen@example.org>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="----=_Teil_6"
+
+This is a multi-part message in MIME format.
+
+------=_Teil_6
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Guten Tag,
+
+TESTMAIL. Anbei wie besprochen der Energieausweis und der Grundriss f=C3=BC=
+r die Wohnung (Objekt-Nr. 2024-117).
+
+Freundliche Gr=C3=BC=C3=9Fe
+Hans Beispielmann
+
+------=_Teil_6
+Content-Type: application/pdf; name="=?UTF-8?Q?Energieausweis_Gr=C3=BCnweg.pdf?="
+Content-Disposition: attachment; filename="Energieausweis.pdf"
+Content-Transfer-Encoding: base64
+
+JVBERi0xLjQgVGVzdGRhdGVpIG9obmUgSW5oYWx0
+
+------=_Teil_6--

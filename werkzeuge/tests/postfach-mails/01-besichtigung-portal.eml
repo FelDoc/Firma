@@ -1,0 +1,26 @@
+Return-Path: <anfragen@immoportal.example.com>
+From: ImmoPortal Anfragen <noreply@immoportal.example.com>
+Reply-To: Jana Beispiel <jana.beispiel@example.org>
+To: makler@example.com
+Subject: Kontaktanfrage zu Ihrem Inserat Scout-ID 98765432
+Date: Mon, 14 Dec 2026 09:12:00 +0100
+Message-ID: <test01.portal@immoportal.example.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+TESTMAIL =E2=80=93 erfundene Testperson
+
+Sie haben eine neue Kontaktanfrage =C3=BCber ImmoPortal erhalten.
+
+Objekt: 3-Zimmer-Wohnung mit Balkon, Lindenstra=C3=9Fe 12, 10115 Berlin
+Scout-ID: 98765432
+
+Nachricht von Jana Beispiel:
+Guten Tag, ich interessiere mich sehr f=C3=BCr die Wohnung und w=C3=BCrde s=
+ie gern besichtigen.
+Ist sie noch verf=C3=BCgbar? Am besten passt es mir Donnerstag ab 17 Uhr.
+Telefon: 0171 2345678
+
+Diese Nachricht wurde =C3=BCber ImmoPortal versendet. Antworten Sie direkt =
+an die Interessentin.

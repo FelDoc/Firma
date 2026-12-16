@@ -30,6 +30,10 @@ THEME_BTN = '''<button class="icon-btn theme-toggle" type="button" data-mode-tog
 
 CTA = 'Beratungstermin buchen'
 
+# Titel „Seite · Ruftakt“ und Beschreibung (120–160 Zeichen) der App-Seite
+META_APP = ('Als App installieren',
+            'Ruftakt als App auf dem Home-Bildschirm von iPhone, iPad und Android installieren: Schritt für Schritt erklärt, Leistungen und Rechtstexte auch offline.')
+
 # Strukturierte Daten (nur Startseite). Angaben wie im Impressum.
 JSONLD = '''
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Ruftakt","description":"KI-Telefonie und E-Mail-Automatisierung für Immobilienmakler und Dienstleister.","url":"https://ruftakt.de/","logo":"https://ruftakt.de/assets/icon-512.png","image":"https://ruftakt.de/assets/og-image.png","email":"felixdocter@icloud.com","telephone":"+49 160 5006190","founder":{"@type":"Person","name":"Felix Docter"},"address":{"@type":"PostalAddress","streetAddress":"Haidstraße 5","postalCode":"63856","addressLocality":"Bessenbach","addressCountry":"DE"},"areaServed":"DE","knowsLanguage":"de"}</script>'''
@@ -58,11 +62,30 @@ def keep_hyphens(html):
                     if skip: skip.pop()
                 elif not part.endswith('/>'): skip.append(m.group(2).lower())
             out.append(part)
-        elif skip or '-' not in part:
+        elif skip or not part.strip():
             out.append(part)
         else:
-            out.append(_HY.sub(r'<span class="nowrap">\1</span>', part))
+            part = typo(part)
+            out.append(_HY.sub(r'<span class="nowrap">\1</span>', part) if '-' in part else part)
     return ''.join(out)
+
+
+# Deutsche Typografie im sichtbaren Text: Zahl und Einheit, Paragraf, Artikel, Abkürzungen und Telefonnummern
+# brechen nicht um (geschütztes Leerzeichen, in Abkürzungen schmal). Nur Textknoten, Rechtsseiten bleiben unberührt.
+_TYPO = [
+    (re.compile(r'\b([zdu])\. ?([BhaÄ])\.'), r'\1.&#8239;\2.'),
+    (re.compile(r'(§|\bArt\.|\bAbs\.|\bNr\.|\bca\.) (\d)'), r'\1&nbsp;\2'),
+    (re.compile(r'(\d) (Uhr|min|Min\.|Minuten|Sekunden|Tage?n?|m²|Quadratmeter|Zeichen|€|%|BGB|DSGVO|DDG)(?![\w-])'), r'\1&nbsp;\2'),
+    (re.compile(r'(\+49) (\d+) (\d+)'), r'\1&nbsp;\2&nbsp;\3'),
+    (re.compile(r'(\d)\s?[-–]\s?(\d+(?:&nbsp;| )Uhr)'), r'\1–\2'),
+    (re.compile(r'(?<=\S) - (?=\S)'), ' – '),
+    (re.compile(r'\.\.\.'), '…'),
+]
+
+def typo(text):
+    for rx, rep in _TYPO:
+        text = rx.sub(rep, text)
+    return text
 
 def page(slug, title, desc, main, active=None, extra_head='', extra_scripts='', body_class=''):
     """slug: '' für Startseite, sonst Ordnername."""
@@ -75,7 +98,10 @@ def page(slug, title, desc, main, active=None, extra_head='', extra_scripts='', 
     nav = '\n'.join(
         f'        <a href="{href(h)}"{" aria-current=\"page\"" if active == k else ""}>{t}</a>' for h, t, k in NAV)
     mnav = '\n'.join(f'        <a href="{href(h)}">{t}</a>' for h, t, k in NAV)
-    full_title = title if slug == '' else f'{title} · Ruftakt'
+    # Die App-Seite kommt aus dem gemeinsamen Generator app_pages.py; Titel und Beschreibung hier im Ruftakt-Schema
+    if slug == 'app':
+        title, desc = META_APP
+    full_title = f'{title} · Ruftakt'
     cur_cta = ' aria-current="page"' if slug == 'termin' else ''
     body_attr = f' class="{body_class}"' if body_class else ''
     canonical = site_url('nalvo', slug)
@@ -171,7 +197,7 @@ def page(slug, title, desc, main, active=None, extra_head='', extra_scripts='', 
           <h2>Kontakt</h2>
           <ul>
             <li><a href="{p}termin/">{CTA}</a></li>
-            <li><a href="tel:+491605006190">+49 160 5006190</a></li>
+            <li><a href="tel:+491605006190">+49&nbsp;160&nbsp;5006190</a></li>
             <li><a href="mailto:felixdocter@icloud.com">felixdocter@icloud.com</a></li>
           </ul>
         </div>
@@ -188,7 +214,7 @@ def page(slug, title, desc, main, active=None, extra_head='', extra_scripts='', 
       </div>
       <div class="footer-bottom">
         <p>© <span id="year">2026</span> Ruftakt · Felix Docter, Bessenbach</p>
-        <p>Angebot ausschließlich für Unternehmer (§ 14 BGB)</p>
+        <p>Angebot ausschließlich für Unternehmer (§&nbsp;14&nbsp;BGB)</p>
         <p><a href="{p}app/">Als App installieren</a></p>
       </div>
     </div>

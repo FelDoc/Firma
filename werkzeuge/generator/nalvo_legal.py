@@ -67,7 +67,7 @@ def legal(slug, title, desc, h1, body):
     page(slug, title, desc, main, extra_head=HEAD_CSS)
 
 
-legal('impressum', 'Impressum', 'Impressum von Ruftakt, Inhaber Felix Docter, Bessenbach: Angaben nach § 5 DDG.', 'Impressum', '''
+legal('impressum', 'Impressum', 'Impressum von Ruftakt nach § 5 DDG: Inhaber Felix Docter, Anschrift in Bessenbach, Telefon und E-Mail, Verantwortlicher nach § 18 MStV und Zielgruppe.', 'Impressum', '''
           <h2>Angaben gemäß § 5 DDG</h2>
           <address>
             <p>Ruftakt<br>
