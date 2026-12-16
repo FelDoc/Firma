@@ -12,6 +12,8 @@
 declare(strict_types=1);
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
+header('X-Content-Type-Options: nosniff');
+header_remove('X-Powered-By');
 
 function antwort(int $status, array $daten): void {
     http_response_code($status);
@@ -35,19 +37,23 @@ if (($nachricht['type'] ?? '') !== 'end-of-call-report') antwort(200, ['ok' => t
 $CFG = require __DIR__ . '/config.php';
 date_default_timezone_set($CFG['timezone'] ?? 'Europe/Berlin');
 
+/** Nur Texte übernehmen (andere Datentypen würden PHP-Warnungen mit Serverpfad auslösen). */
+function text($v): string { return is_string($v) ? $v : ''; }
+
 $anruf = is_array($nachricht['call'] ?? null) ? $nachricht['call'] : [];
 $kunde = is_array($anruf['customer'] ?? null) ? $anruf['customer'] : [];
-$nummer = trim((string) ($kunde['number'] ?? '')) ?: 'unterdrückt';
-$beginn = strtotime((string) ($nachricht['startedAt'] ?? $anruf['startedAt'] ?? '')) ?: time();
-$ende = strtotime((string) ($nachricht['endedAt'] ?? $anruf['endedAt'] ?? '')) ?: $beginn;
+// Die Rufnummer kann der Anrufer fälschen: nur Ziffern, +, Leerzeichen und Bindestrich übernehmen
+$nummer = substr(trim(preg_replace('/[^0-9+ \-]/', '', text($kunde['number'] ?? '')) ?? ''), 0, 32) ?: 'unterdrückt';
+$beginn = strtotime(text($nachricht['startedAt'] ?? $anruf['startedAt'] ?? '')) ?: time();
+$ende = strtotime(text($nachricht['endedAt'] ?? $anruf['endedAt'] ?? '')) ?: $beginn;
 $dauer = max(0, $ende - $beginn);
-$grund = (string) ($nachricht['endedReason'] ?? $anruf['endedReason'] ?? '');
+$grund = text($nachricht['endedReason'] ?? $anruf['endedReason'] ?? '');
 $weitergeleitet = stripos($grund, 'forward') !== false || stripos($grund, 'transfer') !== false;
 
 $analyse = is_array($nachricht['analysis'] ?? null) ? $nachricht['analysis'] : [];
-$zusammenfassung = trim((string) ($analyse['summary'] ?? ''));
+$zusammenfassung = trim(text($analyse['summary'] ?? ''));
 $artefakt = is_array($nachricht['artifact'] ?? null) ? $nachricht['artifact'] : [];
-$verlauf = trim((string) ($artefakt['transcript'] ?? $nachricht['transcript'] ?? ''));
+$verlauf = trim(text($artefakt['transcript'] ?? $nachricht['transcript'] ?? ''));
 // Sprecher auf Deutsch benennen und Länge begrenzen
 $verlauf = preg_replace(['/^AI:/m', '/^User:/m', '/^Assistant:/m'], ['Assistent:', 'Anrufer:', 'Assistent:'], $verlauf) ?? $verlauf;
 if (mb_strlen($verlauf) > 20000) $verlauf = mb_substr($verlauf, 0, 20000) . "\n[gekürzt]";
