@@ -641,7 +641,8 @@ function pf_klassifizieren(array $kopf, string $betreff, string $text, string $a
 /** Telefonnummern im deutschen Format; Rückgabe normalisiert (Leerzeichen-Gruppen), höchstens drei. */
 function pf_telefonnummern(string $text): array {
     $gefunden = [];
-    preg_match_all('/(?<![\w\/.])(?:\+49|0049|\(0\)|0)[\s\-\/]?\(?0?\d{1,5}\)?(?:[\s\-\/]?\d){5,11}(?![\w.\/-]*\d)/', $text, $m);
+    // Vorwahl (+49, 0049 oder 0), optional „(0)“ oder Klammern, Trenner Leerzeichen, „/“ oder „-“, dann 5–11 Ziffern
+    preg_match_all('/(?<![\w\/.+])(?:\+49|0049|0)[ \t]?(?:\(0\)[ \t]?)?\(?\d{2,5}\)?(?:[ \t]?[\/\-][ \t]?|[ \t])?\d(?:[ \t\-]?\d){4,10}(?![\w.\/]*\d)/', $text, $m);
     foreach ($m[0] as $roh) {
         $ziffern = preg_replace('/\D/', '', $roh) ?? '';
         if (strncmp($ziffern, '0049', 4) === 0) $ziffern = '0' . substr($ziffern, 4);
@@ -649,6 +650,7 @@ function pf_telefonnummern(string $text): array {
         $ziffern = preg_replace('/^00?(?=[1-9])/', '0', $ziffern) ?? $ziffern;
         if (strlen($ziffern) < 9 || strlen($ziffern) > 14 || $ziffern[0] !== '0' || $ziffern[1] === '0') continue;
         $anzeige = trim(preg_replace('/\s+/', ' ', $roh) ?? $roh);
+        if (strpos($anzeige, ')') !== false && strpos($anzeige, '(') === false) $anzeige = '(' . $anzeige; // „(030) …“
         $gefunden[$ziffern] = $anzeige;
     }
     return array_slice(array_values($gefunden), 0, 3);
@@ -737,7 +739,8 @@ function pf_entwurf_text(array $info, array $cfg): string {
     if ($info['adresse'] !== '') $bezugTeile[] = $info['adresse'];
     $bezug = $bezugTeile ? ' (' . implode(', ', $bezugTeile) . ')' : '';
     $telefon = $info['telefon'][0] ?? '';
-    $wunsch = $info['termine'] ? 'Ihre Angabe „' . implode('“, „', $info['termine']) . '“ haben wir notiert. ' : '';
+    $wunsch = $info['termine'] ? (count($info['termine']) > 1 ? 'Ihre Angaben „' : 'Ihre Angabe „')
+        . implode('“ und „', $info['termine']) . '“ haben wir notiert. ' : '';
 
     switch ($info['kategorie']) {
         case 'besichtigung':
@@ -751,7 +754,7 @@ function pf_entwurf_text(array $info, array $cfg): string {
             break;
         case 'verkauf':
             $absaetze = [
-                'vielen Dank für Ihre Nachricht und Ihr Vertrauen' . ($info['adresse'] !== '' ? ' zu Ihrer Immobilie in ' . $info['adresse'] : '') . '.',
+                'vielen Dank für Ihre Nachricht' . ($info['adresse'] !== '' ? ' zu Ihrer Immobilie (' . $info['adresse'] . ')' : '') . '.',
                 'Für eine fundierte Einschätzung sehen wir uns die Immobilie gern vor Ort an. Hilfreich sind vorab Angaben zu Wohn- und '
                     . 'Grundstücksfläche, Baujahr und Zustand sowie vorhandene Unterlagen wie Grundriss oder Energieausweis.',
                 'Für ein erstes Gespräch schlagen wir vor: [Terminvorschlag]. ' . $wunsch,
@@ -773,7 +776,7 @@ function pf_entwurf_text(array $info, array $cfg): string {
         case 'rueckruf':
             $absaetze = [
                 'vielen Dank für Ihre Nachricht' . $bezug . '.',
-                'Gern rufen wir Sie zurück' . ($telefon !== '' ? ', und zwar unter ' . $telefon : '') . '. ' . $wunsch
+                'Gern rufen wir Sie' . ($telefon !== '' ? ' unter ' . $telefon : '') . ' zurück. ' . $wunsch
                     . 'Passt Ihnen [Rückrufzeit]?',
                 $telefon === '' ? 'Bitte teilen Sie uns noch mit, unter welcher Nummer wir Sie am besten erreichen.' : '',
             ];
