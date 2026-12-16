@@ -22,9 +22,9 @@ Der Demo-Modus bei Nalvo ist an; `werkzeuge/live-schalten.py` wurde nicht ausgef
 | Repository (öffentlich) | https://github.com/FelDoc/Firma, Zweig `main` (Pages) und `claude/determined-goodall-3obmkz` |
 | Vorab-Version Nalvo | https://feldoc.github.io/Firma/nalvo/ |
 | Vorab-Version Tessaro | https://feldoc.github.io/Firma/tessaro/ |
-| claude.ai-Vorschau Ruftakt (vorher Nalvo) | https://claude.ai/artifact/45jZ8FDUp8v8wCkoiTbAwR (Slug 18f49da6-4ff7-416f-8dfa-ccfe721e6428, Version 1797383449-9879) |
-| claude.ai-Vorschau Tessaro | https://claude.ai/artifact/GRNV3HogNP7onj6iSLyMrm (Slug 7ce02b86-6949-42fd-a124-2a1b9b92d866, Version 1797383452-e701) |
-| claude.ai App-Vorschau | https://claude.ai/artifact/QRnDXsam2X4Rbp4xtWhK1q (Slug bdb7e7b1-b3d1-4a9c-916b-9558bacd1ee8, Version 1797383447-63e8) |
+| claude.ai-Vorschau Ruftakt (vorher Nalvo) | https://claude.ai/artifact/45jZ8FDUp8v8wCkoiTbAwR (Slug 18f49da6-4ff7-416f-8dfa-ccfe721e6428, Version 1797402585-ad2e) |
+| claude.ai-Vorschau Tessaro | https://claude.ai/artifact/GRNV3HogNP7onj6iSLyMrm (Slug 7ce02b86-6949-42fd-a124-2a1b9b92d866, Version 1797402587-0c29) |
+| claude.ai App-Vorschau | https://claude.ai/artifact/QRnDXsam2X4Rbp4xtWhK1q (Slug bdb7e7b1-b3d1-4a9c-916b-9558bacd1ee8, Version 1797402591-a7bf) |
 | Figma | https://www.figma.com/design/uZRZZAjIWWbFd1bRjuKnSI („Nalvo & Tessaro – Neugestaltung“: Entwürfe, Bilder, Variablen, Textstile, Komponenten) |
 
 Die claude.ai-Vorschauen gehören dem Inhaber. Nach Änderungen nur geänderte Dateien hochladen (`python3 werkzeuge/vorschau-bauen.py`,
@@ -55,7 +55,7 @@ dann `list_files` + `publish_files` mit aktueller Version; Versionen vorher mit 
 - Nalvo heißt **Ruftakt** (ruftakt.de), Tessaro läuft unter **tessaro-studio.de**; beide Domains am 16.12. frei, noch nicht bestellt.
 - CSS/JS minifiziert und mit Inhalts-Stempel (`?v=`); Werkzeuge `minifizieren.py`, `generator/versionen.py`, `upload-bauen.py`, `live-pruefen.py`, `marke-umbenennen.py`.
 - Ruftakt startet hell auch im Hero (Tagesfoto); Tessaro-Bühne ruhig beim Scrollen, Überschriften nicht mehr zu eng.
-- Design-Review (25 Befunde), zwei Feinschliff-Runden, Lighthouse-Runde, Textredaktion, Abschlussprüfung (230 Aufnahmen, 2 Fehler behoben).
+- Design-Review (25 Befunde), Feinschliff-Runden 1–4 (zuletzt Bewegung, Mikrointeraktionen, App-Seiten), Lighthouse-Runde, Textredaktion, Abschlussprüfung (230 Aufnahmen).
 - Freie CC0-Fotos geprüft und verworfen (Begründung unten in Abschnitt 6).
 
 ## 5. Prüfstand am Ende (Details in `audits/`)
