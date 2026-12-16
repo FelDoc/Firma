@@ -256,8 +256,10 @@ Vollständige Liste mit Begründungen: `RECHTLICHE-PRUEFLISTE.md` (Punkte 18/19)
     Kamera); die Szene rechnet den `object-fit: cover`-Ausschnitt nach, blendet deckungsgleich darüber und beginnt dort, wo das Standbild steht
     (Hörer gehoben, Notiz draußen), legt auf und klingelt dann neu. Pause-Knopf (WCAG 2.2.2), Hell/Dunkel live. Tages-/Abendfoto im Hero und
     `hero-gl.js` entfallen (`hero-tag*` gelöscht; `hero-abend` bleibt fürs Vorschaubild, `hero-abend-hoch` für den Abschluss).
-    Offen: `app_pages.py` nimmt `nalvo/assets/stage.js` noch in den Service-Worker-Precache auf (bei Tessaro ausgenommen) – dort ebenfalls ausnehmen.
-26. **Sicherheitsprüfung** (15./16.12.2026): Red-Team-Test gegen lokale Kopien (PHP-Server und Apache mit `.htaccess`), danach behoben:
+    `stage.js` ist bei beiden Websites vom Service-Worker-Precache ausgenommen. Tessaro: „T1 Baukasten“ (`werkzeuge/stage/stage-src.js`).
+26. **Übergabe an neuen Chat** (16.12.2026 abends): `UEBERGABE-NEUER-CHAT.md` vollständig neu gefasst; neuer Chat startet mit `STARTNACHRICHT.txt`
+    und liest alles aus dem Repository (`CLAUDE.md` wird automatisch geladen).
+27. **Sicherheitsprüfung** (15./16.12.2026): Red-Team-Test gegen lokale Kopien (PHP-Server und Apache mit `.htaccess`), danach behoben:
     Host-Header gelangte als Argument an sendmail (`nalvo_from_email`); Kontaktformular verschickte Angreifertext an beliebige Adressen
     (Bestätigungsmails jetzt ohne Name/Nachricht); CSRF über fremde Seiten (`book.php` nur JSON, fremde Origins abgelehnt);
     Kalender ließ sich zubuchen (ein offener Termin pro E-Mail, `max_per_net_per_day` pro Netz – bewusst keine Grenze für alle zusammen, die ließe sich zum Aussperren missbrauchen –, IPv6 pro /64, HMAC statt Datum);
