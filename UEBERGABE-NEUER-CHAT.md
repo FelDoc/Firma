@@ -67,7 +67,12 @@ dann `list_files` + `publish_files` mit aktueller Version; Versionen vorher mit 
 - Umgestellt auf **Ruftakt** (`ruftakt.de`) und `tessaro-studio.de`. Offen: beide Domains bestellen (am 15.12.2026 frei) und Markenrecherche „Ruftakt“/„Tessaro“ (DPMA/EUIPO).
 - Danach Domains bestellen, ALL-INKL einrichten, vier Postfächer anlegen, dann erst `live-schalten.py`. Pakete: `werkzeuge/upload-bauen.py`, Prüfung nach dem Upload: `werkzeuge/live-pruefen.py https://<domain>/`.
 - Anwaltliche Prüfung (neu: Punkte 20–22 ff. der Prüfliste: GitHub Pages/DPF, Impressum „Schriftarten, Bilder und Bibliotheken“, entfallener Intro-Eintrag, Präzisierung Barrierefreiheit, ob der Bildnachweis verlinkt sein muss).
-- Echte Fotos statt KI-Platzhalter (Fotos aus dem Internet nur CC0/gemeinfrei aus geprüften Quellen, Wunsch des Inhabers vom 15.12.2026): vor allem ein Porträt von Felix (Tessaro „Über mich“), das eigene Büro (Nalvo-Hero), echte Kundenprojekte.
+- **Freie Fotos aus dem Internet geprüft und verworfen (15./16.12.2026):** Wunsch war „keine urheberrechtlich geschützten Bilder“, also nur CC0/gemeinfrei.
+  Ergebnis: Openverse (StockSnap, Wikimedia) liefert kaum Treffer; Flickr-„CC0“ enthielt Agentur-Renderings (Lizenzwäsche, rechtlich unsicher);
+  Wikimedia Commons liefert unter CC0/gemeinfrei für Innenräume fast nur historisches Material (Gemälde, alte S/W-Fotos). Unsplash/Pexels sind
+  nicht CC0. Die KI-Bilder bleiben deshalb, bis eigene Fotos kommen (dazu ein Fotograf vor Ort oder eigene Aufnahmen; Liste unten).
+  Werkzeuge der Suche (nur lokal, nicht im Repo): Openverse-API und Commons-API mit Filter haswbstatement:P275=Q6938433.
+- Echte Fotos statt KI-Platzhalter: vor allem ein Porträt von Felix (Tessaro „Über mich“), das eigene Büro (Nalvo-Hero), echte Kundenprojekte.
 - Markenrecherche, AVVs, Gewerbe/USt-IdNr., Versicherung, Nalvo-Preise, onOffice-Status, Bundle-IDs und Store-Konten.
 
 **Technisch möglich, noch nicht gemacht:**
