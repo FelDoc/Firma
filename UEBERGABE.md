@@ -255,7 +255,9 @@ Vollständige Liste mit Begründungen: `RECHTLICHE-PRUEFLISTE.md` (Punkte 18/19)
     Kamera); die Szene rechnet den `object-fit: cover`-Ausschnitt nach, blendet deckungsgleich darüber und beginnt dort, wo das Standbild steht
     (Hörer gehoben, Notiz draußen), legt auf und klingelt dann neu. Pause-Knopf (WCAG 2.2.2), Hell/Dunkel live. Tages-/Abendfoto im Hero und
     `hero-gl.js` entfallen (`hero-tag*` gelöscht; `hero-abend` bleibt fürs Vorschaubild, `hero-abend-hoch` für den Abschluss).
-    Offen: `app_pages.py` nimmt `nalvo/assets/stage.js` noch in den Service-Worker-Precache auf (bei Tessaro ausgenommen) – dort ebenfalls ausnehmen.
+    `stage.js` ist bei beiden Websites vom Service-Worker-Precache ausgenommen. Tessaro: „T1 Baukasten“ (`werkzeuge/stage/stage-src.js`).
+26. **Übergabe an neuen Chat** (16.12.2026 abends): `UEBERGABE-NEUER-CHAT.md` vollständig neu gefasst; neuer Chat startet mit `STARTNACHRICHT.txt`
+    und liest alles aus dem Repository (`CLAUDE.md` wird automatisch geladen).
 ## 8. Stil- und Textregeln in Kürze
 
 Tessaro spricht in Ich-Form (Felix), Nalvo in Wir-Form; Rechtstexte beider Seiten in Wir-Form. Keine Kicker-Zeilen über Überschriften. Keine Aussagen wie „rechtssicher“ oder „beliebt“ ohne Beleg. Sie-Form, keine Ausrufezeichen, keine Werbefloskeln („nahtlos“, „revolutionär“, „next level“ u. ä.), nichts erfinden (keine Kunden, Bewertungen, Zahlen, Preise außer den genannten). Beispieldaten in Vorschauen tragen den Hinweis „Beispiel mit Musterdaten“; Musterfirma „Muster Immobilien“. Schriften nur lokal, keine externen Skripte. Tap-Ziele mindestens 44 px, Kontrast mindestens 4,5:1, sichtbarer Fokus, Skip-Link. Kein seitliches Scrollen bis 320 px. Bewegung nur dezent und aus bei `prefers-reduced-motion`.
