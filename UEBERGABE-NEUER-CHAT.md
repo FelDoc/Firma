@@ -77,6 +77,14 @@ erkennt Dringendes (Fähnchen), zieht Telefon/Objekt/Adresse/Terminwünsche hera
 IMAP-Server folgt aus der Domain. Test: `python3 werkzeuge/tests/postfach-test.py <ordner>` (lokaler Dovecot, 13 Test-Mails,
 alle Prüfungen bestanden). Gegen iCloud noch nicht getestet (App-Passwort fehlt). Rechtliches: Prüfliste Punkt 25.
 
+## 4d. 3D-Startbereiche (16.12.2026)
+
+Fünf Entwürfe (Übersicht: claude.ai-Seite „3D-Header: Entwürfe zur Auswahl“, Slug 7e28e0d4-84b2-414c-90c1-51b137f4d78c; Prototypen in
+`entwuerfe/3d/`). Gewählt und eingebaut: **Ruftakt R3 „Telefon“** (`werkzeuge/stage/ruftakt-stage-src.js`, bauen mit
+`werkzeuge/stage/build-ruftakt.sh` → `nalvo/assets/stage.js`, Standbilder `ruftakt-szene*` mit `ruftakt-standbild.mjs`) und **Tessaro T1
+„Baukasten“** (`werkzeuge/stage/stage-src.js`, `build.sh` → `tessaro/assets/stage.js`, Standbilder `szene-logo*`). Beide laden nur mit echter
+Grafik im Leerlauf, Standbild als Rückfall und für reduzierte Bewegung; Ruftakt mit Pause-Knopf. Das Tagesfoto `hero-tag` und `hero-gl.js` sind entfallen.
+
 ## 5. Prüfstand am Ende (Details in `audits/`)
 
 | Prüfung | Ergebnis |

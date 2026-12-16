@@ -247,6 +247,15 @@ Vollständige Liste mit Begründungen: `RECHTLICHE-PRUEFLISTE.md` (Punkte 18/19)
     bei Maus, Schriftgrößen in rem, Safe Areas, Querformat, Windows-Kontrastmodus, Druckansicht, Meta-Beschreibungen je Seite.
 25. **KI-Telefonassistent und E-Mail-Automatisierung** (16.12.2026): Vapi-Assistent (`werkzeuge/telefon/`), `nalvo/api/anruf.php`,
     Postfach-Automatisierung (`nalvo/api/postfach*.php`, `werkzeuge/postfach/`). Details in `UEBERGABE-NEUER-CHAT.md` 4b/4c.
+    **Ruftakt-Hero in 3D** (16.12.2026): Der Inhaber hat aus den Entwürfen (`entwuerfe/3d/`) „R3 Telefon“ gewählt. Eingebaut als Modul
+    `nalvo/assets/stage.js` (Quelle `werkzeuge/stage/ruftakt-stage-src.js`, bauen `sh werkzeuge/stage/build-ruftakt.sh`, three r187, ca. 150 KB gzip),
+    geladen vom Inline-Skript der Startseite im Leerlauf, nur mit echter WebGL-Grafik (keine Software-Grafik außer `?gl=1`), ohne reduzierte
+    Bewegung, ohne Datensparmodus, nicht in der App; bricht bei zu langsamer Bildrate ab. Sofort sichtbar (LCP) ist ein Standbild derselben
+    Szene (`ruftakt-szene[-dunkel]`, `ruftakt-szene-schmal[-dunkel]`, gerendert mit `node werkzeuge/stage/ruftakt-standbild.mjs` aus derselben
+    Kamera); die Szene rechnet den `object-fit: cover`-Ausschnitt nach, blendet deckungsgleich darüber und beginnt dort, wo das Standbild steht
+    (Hörer gehoben, Notiz draußen), legt auf und klingelt dann neu. Pause-Knopf (WCAG 2.2.2), Hell/Dunkel live. Tages-/Abendfoto im Hero und
+    `hero-gl.js` entfallen (`hero-tag*` gelöscht; `hero-abend` bleibt fürs Vorschaubild, `hero-abend-hoch` für den Abschluss).
+    Offen: `app_pages.py` nimmt `nalvo/assets/stage.js` noch in den Service-Worker-Precache auf (bei Tessaro ausgenommen) – dort ebenfalls ausnehmen.
 ## 8. Stil- und Textregeln in Kürze
 
 Tessaro spricht in Ich-Form (Felix), Nalvo in Wir-Form; Rechtstexte beider Seiten in Wir-Form. Keine Kicker-Zeilen über Überschriften. Keine Aussagen wie „rechtssicher“ oder „beliebt“ ohne Beleg. Sie-Form, keine Ausrufezeichen, keine Werbefloskeln („nahtlos“, „revolutionär“, „next level“ u. ä.), nichts erfinden (keine Kunden, Bewertungen, Zahlen, Preise außer den genannten). Beispieldaten in Vorschauen tragen den Hinweis „Beispiel mit Musterdaten“; Musterfirma „Muster Immobilien“. Schriften nur lokal, keine externen Skripte. Tap-Ziele mindestens 44 px, Kontrast mindestens 4,5:1, sichtbarer Fokus, Skip-Link. Kein seitliches Scrollen bis 320 px. Bewegung nur dezent und aus bei `prefers-reduced-motion`.

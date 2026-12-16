@@ -17,7 +17,6 @@ const PRECACHE = [
   "assets/main.min.js?v=877b1e92",
   "assets/motion.min.js?v=3b0fe8f3",
   "assets/pages.min.css?v=4d08387d",
-  "assets/stage.js?v=7d860ed6",
   "assets/style.min.css?v=5e6d022a",
   "assets/vendor/ScrollTrigger.min.js",
   "assets/vendor/gsap.min.js",

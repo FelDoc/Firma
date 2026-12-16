@@ -59,10 +59,17 @@ Markenfarben Navy #0F2A44 und Teal #14B8A6 bleiben im Logo unverändert.
 - Kaufschriften zum späteren Tausch: siehe Abschnitt 4.
 
 ### Komponenten und Muster
-- **Hero** `.hero-night`: im hellen Modus (Standard) Tagesfoto `hero-tag`/`hero-tag-hoch` mit dunkler Schrift und hellen Verläufen,
-  im Dunkelmodus Abendfoto `hero-abend`/`hero-abend-hoch` (lädt erst dann). Telefonposition je Foto: `data-phone(-day)(-mobile)`.
-  WebGL-Ebene `hero-gl.js` (Klingeln im deutschen Rhythmus, nach drei Rufen werden daraus die drei Schallbögen des Logos).
-  Kopfzeile liegt transparent darüber (`body.home`). Kontrast hell gemessen: Fließtext ≥ 5,5 : 1, H1 ≥ 3,7 : 1 (320–1440 px).
+- **Hero** `.hero-night`: 3D-Szene „Telefon“ (Entwurf R3, vom Inhaber gewählt): reduziertes Navy-Tischtelefon auf Eiche im Lampenlicht,
+  klingelt im deutschen Rhythmus (1 s Ton, 4 s Pause) mit flachen Teal-Schallringen; nach drei Rufen hebt sich der Hörer, die Anzeige zeigt
+  „Ruftakt“, eine Gesprächsnotiz („Beispiel mit Musterdaten“) gleitet heraus. Modul `nalvo/assets/stage.js` (Quelle
+  `werkzeuge/stage/ruftakt-stage-src.js`), nur auf geeigneten Geräten (echte WebGL-Grafik, keine reduzierte Bewegung, kein Datensparmodus,
+  nicht in der App), Abbruch bei zu langsamer Bildrate, zeichnet nur sichtbar. Text links, Szene rechts in `[data-phone3d]`, die erst hinter
+  der Textspalte beginnt (`--hn-text` = 6,1 × Display-Größe ≈ Breite der H1) und links per Maske ausläuft: die Szene liegt nie über der Schrift.
+  Bis 1023 px steht sie als eigene Fläche über dem Text. Hintergrund hell Papier mit weichem Licht, dunkel Navy-Verlauf; Kopfzeile darüber
+  hell dunkel, dunkel hell. Standbild derselben Szene (`ruftakt-szene*`, hell/dunkel, breit 7 : 10 / schmal 8 : 5) ist sofort sichtbar (LCP,
+  Rückfall, reduzierte Bewegung); die Szene rechnet dessen `object-fit: cover`-Ausschnitt nach und überblendet deckungsgleich (1,2 s).
+  Rechts unten Pause-Knopf (nur solange die Szene läuft, `aria-pressed`) und Sprung zur Erzählung, beide auf ruhigem Grund.
+  Kopfzeile liegt transparent darüber (`body.home`). Kontrast: Text auf Papier bzw. Navy, nie auf Holz (Fließtext ≥ 6 : 1).
 - **Erzählung** `.story`: „Ein Anruf, vom Klingeln bis zur Notiz“. Ab 1024 px angeheftete Bühne mit drei Zuständen (`data-stage` 1 Klingeln,
   2 Gespräch = Gesprächsdemo, 3 Gesprächsnotiz als Exposé-Datenblatt). Darunter nacheinander.
 - **Exposé** `.expose`: Raumfoto links (angeheftet), Leistungen als Objektdaten (`.xp-row`: Schlüssel in Mono, Titel, Satz, Pfeil-Knopf).
@@ -74,7 +81,8 @@ Markenfarben Navy #0F2A44 und Teal #14B8A6 bleiben im Logo unverändert.
 
 ### Bewegung (`--ease-out: cubic-bezier(.16,1,.3,1)`)
 Hero-Eintritt einmal (CSS `data-enter`), Bilder decken sich von unten auf (`clip-path`, 1,2 s), Erzählung wechselt Zustand mit 0,6 s Überblendung,
-Grundriss-Route an Scrollposition gekoppelt, Hero-Bild zieht beim Wegscrollen um 12 % zurück.
+Grundriss-Route an Scrollposition gekoppelt, Hero-Szene zieht beim Wegscrollen um 12 % zurück; die Szene selbst bewegt sich nur
+mit der Maus (leichte Parallaxe) und lässt sich anhalten.
 
 ## 3. Tessaro: „Modellbau auf der Studio-Bühne“
 
