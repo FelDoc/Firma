@@ -245,7 +245,7 @@ Vollständige Liste mit Begründungen: `RECHTLICHE-PRUEFLISTE.md` (Punkte 18/19)
     (Bestätigungsmails jetzt ohne Name/Nachricht); CSRF über fremde Seiten (`book.php` nur JSON, fremde Origins abgelehnt);
     Kalender ließ sich zubuchen (ein offener Termin pro E-Mail, `max_per_net_per_day` pro Netz – bewusst keine Grenze für alle zusammen, die ließe sich zum Aussperren missbrauchen –, IPv6 pro /64, HMAC statt Datum);
     Tessaro-Limit lag im geteilten Temp-Ordner (jetzt `tessaro/kontakt-daten/`, schlägt geschlossen fehl);
-    Buchungsspeicher wird atomar ersetzt; Statistik: Origin Pflicht, Sperre nach 10 Fehlversuchen pro Netz; Tessaro-Bestätigung höchstens einmal pro Tag und Adresse; CSP/HSTS/COOP,
+    Buchungsspeicher wird atomar ersetzt; `stats/data/` sperrt `stats/.htaccess` (Ordner bleibt außerhalb des Repositorys); Statistik: Origin Pflicht, Sperre nach 10 Fehlversuchen pro Netz; Tessaro-Bestätigung höchstens einmal pro Tag und Adresse; CSP/HSTS/COOP,
     Sperrliste für versteckte Dateien/Sicherungen, Weiterleitung nur für die eigene Domain; Service Worker cacht keine
     `no-store`-Antworten und kein `/stats/`; Apps: `allowBackup=false`, `@capacitor/cli` 9.2 (tar-Lücke). Offen (bewusst): Anti-Spam-Zeit
     `elapsed` kommt vom Browser; `css-what` in `@capacitor/assets` (nur Entwicklung, kein Fix verfügbar); Actions nicht per SHA gepinnt.
