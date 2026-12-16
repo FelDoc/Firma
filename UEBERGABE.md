@@ -236,6 +236,9 @@ Vollständige Liste mit Begründungen: `RECHTLICHE-PRUEFLISTE.md` (Punkte 18/19)
     Feinschliff Runde 2: einheitliche Abstände und Zeilenlängen, Hover/Fokus/Active-Zustände, ruhige Einblendungen, Dunkelmodus-Details,
     `prefers-color-scheme`-Doppelblöcke entfernt (das Kopf-Skript setzt den Modus immer; ohne Skript ist hell Standard), passende `sizes`.
 
+    Lighthouse-Runde (audits/lighthouse.md), Textredaktion (15 Stellen), Qualitätsrunde 3: Ruftakt-Hero 721–1023 px wie mobil, Grundriss auf
+    Weiß mit nummerierten Stationen, Tageslichtfotos im Dunkelmodus gedämpft; Tessaro-Ablauf als Zeilen mit mitlaufender Überschrift,
+    Leistungskarten mobil als Wischreihe, Bildausschnitte (Pakete, Abschlüsse) korrigiert.
 ## 8. Stil- und Textregeln in Kürze
 
 Tessaro spricht in Ich-Form (Felix), Nalvo in Wir-Form; Rechtstexte beider Seiten in Wir-Form. Keine Kicker-Zeilen über Überschriften. Keine Aussagen wie „rechtssicher“ oder „beliebt“ ohne Beleg. Sie-Form, keine Ausrufezeichen, keine Werbefloskeln („nahtlos“, „revolutionär“, „next level“ u. ä.), nichts erfinden (keine Kunden, Bewertungen, Zahlen, Preise außer den genannten). Beispieldaten in Vorschauen tragen den Hinweis „Beispiel mit Musterdaten“; Musterfirma „Muster Immobilien“. Schriften nur lokal, keine externen Skripte. Tap-Ziele mindestens 44 px, Kontrast mindestens 4,5:1, sichtbarer Fokus, Skip-Link. Kein seitliches Scrollen bis 320 px. Bewegung nur dezent und aus bei `prefers-reduced-motion`.
