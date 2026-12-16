@@ -128,9 +128,9 @@ cd tessaro && php -d sendmail_path=$PWD/../werkzeuge/tests/fakesendmail.sh -S 12
 
 | Titel | Link | Slug | Version zuletzt |
 |---|---|---|---|
-| Nalvo – Website-Vorschau | https://claude.ai/artifact/45jZ8FDUp8v8wCkoiTbAwR | 18f49da6-4ff7-416f-8dfa-ccfe721e6428 | 1797373280-b55d |
-| Tessaro – Website-Vorschau | https://claude.ai/artifact/GRNV3HogNP7onj6iSLyMrm | 7ce02b86-6949-42fd-a124-2a1b9b92d866 | 1797373281-e519 |
-| App-Vorschau: Nalvo und Tessaro | https://claude.ai/artifact/QRnDXsam2X4Rbp4xtWhK1q | bdb7e7b1-b3d1-4a9c-916b-9558bacd1ee8 | 1797373283-6fbe |
+| Nalvo – Website-Vorschau | https://claude.ai/artifact/45jZ8FDUp8v8wCkoiTbAwR | 18f49da6-4ff7-416f-8dfa-ccfe721e6428 | 1797383449-9879 |
+| Tessaro – Website-Vorschau | https://claude.ai/artifact/GRNV3HogNP7onj6iSLyMrm | 7ce02b86-6949-42fd-a124-2a1b9b92d866 | 1797383452-e701 |
+| App-Vorschau: Nalvo und Tessaro | https://claude.ai/artifact/QRnDXsam2X4Rbp4xtWhK1q | bdb7e7b1-b3d1-4a9c-916b-9558bacd1ee8 | 1797383447-63e8 |
 
 Aktualisieren:
 1. `python3 werkzeuge/vorschau-bauen.py` (für die App-Vorschau vorher in beiden App-Ordnern `npm run build:vorschau`).
