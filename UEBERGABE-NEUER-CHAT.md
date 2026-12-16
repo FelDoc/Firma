@@ -71,6 +71,8 @@ dann `list_files` + `publish_files` mit aktueller Version; Versionen vorher mit 
 
 ## 6. Offene Punkte
 
+- **Sicherheitsprüfung (16.12.2026):** Pull Request https://github.com/FelDoc/Firma/pull/1 (Branch `claude/relaxed-albattani-slo60t`) behebt die Funde eines Red-Team-Tests (Formulare, CSRF, Kalender-Flutung, CSP/HSTS, Apps). Details in `UEBERGABE.md`, Verlauf Punkt 25. Bis zum Merge gelten diese Fixes nicht auf `main`.
+
 **Vom Inhaber zu liefern oder zu entscheiden** (vollständig: `PROJEKT-BRIEF.md` „Fehlende Inhalte“, `RECHTLICHE-PRUEFLISTE.md`):
 - Umgestellt auf **Ruftakt** (`ruftakt.de`) und `tessaro-studio.de`. Offen: beide Domains bestellen (am 15.12.2026 frei) und Markenrecherche „Ruftakt“/„Tessaro“ (DPMA/EUIPO).
 - Danach Domains bestellen, ALL-INKL einrichten, vier Postfächer anlegen, dann erst `live-schalten.py`. Pakete: `werkzeuge/upload-bauen.py`, Prüfung nach dem Upload: `werkzeuge/live-pruefen.py https://<domain>/`.
