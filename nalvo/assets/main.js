@@ -16,7 +16,8 @@
   var header = document.querySelector('.site-header');
   if (header) {
     var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 8); };
-    onScroll();
+    // Erster Abgleich erst nach dem ersten Bild: scrollY sofort zu lesen erzwingt beim Laden ein Layout (forced reflow)
+    requestAnimationFrame(function () { setTimeout(onScroll, 0); });
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
@@ -191,7 +192,8 @@
     }
 
     var sentences = function (text) {
-      var parts = text.match(/[^.!?;:]+[.!?;:]*/g) || [text];
+      // Nur an Satzzeichen mit folgendem Leerraum teilen: „17:30 Uhr“ bleibt ein Stück (keine Pause mitten in der Uhrzeit)
+      var parts = text.replace(/([.!?;:])\s+/g, '$1\n').split('\n');
       return parts.map(function (p) { return p.trim(); }).filter(Boolean);
     };
 
@@ -364,7 +366,7 @@
     var render = function (focusKey, focusDay) {
       slotsEl.textContent = '';
       var days = st.days.filter(function (day) { return day.slots.some(function (s) { return s.status !== 'past'; }); });
-      if (!days.length) { note('Zurzeit sind keine Termine frei. Bitte schreiben Sie eine E-Mail oder rufen Sie an.'); return; }
+      if (!days.length) { note('Zurzeit sind keine Termine frei. Bitte schreiben Sie eine E-\u2060Mail oder rufen Sie an.'); return; }
       var cur = days.filter(function (d) { return d.date === st.day; })[0];
       if (!cur && st.selected) cur = days.filter(function (d) { return st.selected.indexOf(d.date) === 0; })[0];
       if (!cur) cur = days.filter(function (d) { return freeCount(d) > 0; })[0] || days[0];
@@ -435,9 +437,10 @@
       var done = $('b-done');
       $('b-done-title').textContent = demo ? 'Vorschau: So sieht die Bestätigung aus' : 'Ihr Termin ist gebucht';
       $('b-done-when').textContent = label + ' · 45 Minuten';
+      // E-\u2060Mail: Wortverbinder nach dem Bindestrich, damit „E-“ nicht allein am Zeilenende steht
       $('b-done-text').textContent = demo
-        ? 'Im Vorschau-Modus wurde nichts gespeichert und keine E-Mail verschickt. Auf der echten Website kommt die Bestätigung mit Kalendereintrag an ' + email + '.'
-        : 'Die Bestätigung mit Kalendereintrag kommt per E-Mail an ' + email + '.';
+        ? 'Im Vorschau-Modus wurde nichts gespeichert und keine E-\u2060Mail verschickt. Auf der echten Website kommt die Bestätigung mit Kalendereintrag an ' + email + '.'
+        : 'Die Bestätigung mit Kalendereintrag kommt per E-\u2060Mail an ' + email + '.';
       done.hidden = false;
       done.focus();
       updatePickBar();
@@ -492,7 +495,7 @@
           afterLoad();
         })
         .catch(function () {
-          if (!st.loaded) note('Die Termine konnten nicht geladen werden. Bitte laden Sie die Seite neu oder schreiben Sie eine E-Mail.');
+          if (!st.loaded) note('Die Termine konnten nicht geladen werden. Bitte laden Sie die Seite neu oder schreiben Sie eine E-\u2060Mail.');
         });
     };
 
@@ -525,7 +528,7 @@
       }
       var firstBad = null;
       if (data.name.length < 2) { fieldError($('b-name'), 'Bitte geben Sie Ihren Namen an (mindestens 2 Zeichen).'); firstBad = firstBad || $('b-name'); }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) { fieldError($('b-email'), 'Bitte geben Sie eine vollständige E-Mail-Adresse an, zum Beispiel name@firma.de.'); firstBad = firstBad || $('b-email'); }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) { fieldError($('b-email'), 'Bitte geben Sie eine vollständige E-\u2060Mail-Adresse an, zum Beispiel name@firma.de.'); firstBad = firstBad || $('b-email'); }
       if (!data.business) { fieldError($('b-business'), 'Unser Angebot richtet sich nur an Unternehmer. Bitte bestätigen Sie, dass Sie als Unternehmer buchen.'); firstBad = firstBad || $('b-business'); }
       if (!data.consent) { fieldError($('b-consent'), 'Bitte setzen Sie das Häkchen bei den Datenschutzhinweisen.'); firstBad = firstBad || $('b-consent'); }
       if (firstBad) { setMsg('Bitte prüfen Sie die markierten Angaben.', 'error'); firstBad.focus(); return; }
@@ -565,7 +568,7 @@
           }
         })
         .catch(function () {
-          setMsg('Keine Verbindung zum Server. Bitte versuchen Sie es erneut oder schreiben Sie eine E-Mail.', 'error');
+          setMsg('Keine Verbindung zum Server. Bitte versuchen Sie es erneut oder schreiben Sie eine E-\u2060Mail.', 'error');
         })
         .then(function () {
           st.busy = false;

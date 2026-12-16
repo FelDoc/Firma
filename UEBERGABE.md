@@ -129,9 +129,9 @@ cd tessaro && php -d sendmail_path=$PWD/../werkzeuge/tests/fakesendmail.sh -S 12
 
 | Titel | Link | Slug | Version zuletzt |
 |---|---|---|---|
-| Nalvo – Website-Vorschau | https://claude.ai/artifact/45jZ8FDUp8v8wCkoiTbAwR | 18f49da6-4ff7-416f-8dfa-ccfe721e6428 | 1797373280-b55d |
-| Tessaro – Website-Vorschau | https://claude.ai/artifact/GRNV3HogNP7onj6iSLyMrm | 7ce02b86-6949-42fd-a124-2a1b9b92d866 | 1797373281-e519 |
-| App-Vorschau: Nalvo und Tessaro | https://claude.ai/artifact/QRnDXsam2X4Rbp4xtWhK1q | bdb7e7b1-b3d1-4a9c-916b-9558bacd1ee8 | 1797373283-6fbe |
+| Nalvo – Website-Vorschau | https://claude.ai/artifact/45jZ8FDUp8v8wCkoiTbAwR | 18f49da6-4ff7-416f-8dfa-ccfe721e6428 | 1797383449-9879 |
+| Tessaro – Website-Vorschau | https://claude.ai/artifact/GRNV3HogNP7onj6iSLyMrm | 7ce02b86-6949-42fd-a124-2a1b9b92d866 | 1797383452-e701 |
+| App-Vorschau: Nalvo und Tessaro | https://claude.ai/artifact/QRnDXsam2X4Rbp4xtWhK1q | bdb7e7b1-b3d1-4a9c-916b-9558bacd1ee8 | 1797383447-63e8 |
 
 Aktualisieren:
 1. `python3 werkzeuge/vorschau-bauen.py` (für die App-Vorschau vorher in beiden App-Ordnern `npm run build:vorschau`).
@@ -227,6 +227,19 @@ Vollständige Liste mit Begründungen: `RECHTLICHE-PRUEFLISTE.md` (Punkte 18/19)
     Ruftakt startet hell auch im Hero (Tagesfoto `hero-tag`, Abendfoto nur im Dunkelmodus). Tessaro: Bühne ändert sich beim Scrollen
     nicht mehr, Karten/Bilder fahren ohne Drehung ein (Schrift blieb sonst schief gerastert), Überschriften etwas weiter gesperrt
     (vorher bis −0,065 em, Buchstaben berührten sich).
+    Nachbesserung: Funnel Display hat sehr schmale Vorbreiten (runde Buchstaben ~0,03 em je Seite); Überschriften jetzt höchstens
+    −0,02 em, große Schriftstufe 7,9 vw (max. 144 px); die 3D-Steine richten sich am Ende der Überschrift aus und zoomen bei Bedarf heraus.
+    CSS/JS tragen einen Inhalts-Stempel (`?v=…`, `werkzeuge/generator/versionen.py`), der Service Worker leert seinen Speicher bei jeder neuen Fassung.
+    Design-Review (25 Befunde, `/tmp`-Screenshots nicht im Repo) umgesetzt: Tessaro u. a. weicher Pakete-Kopf, Abschlusslinien nur neben
+    dem Text, Stein-Zeichen einheitlich, Portfolio-Platzhalter durch Modellfoto ersetzt, Kennzahlen mobil einspaltig, Karten-Titel gleich hoch;
+    Ruftakt u. a. Erzählung bei reduzierter Bewegung ohne Leerraum, Notiz im Dunkelmodus gedämpft, Grundriss auf gemeinsamem Raster,
+    Termin-Tagesleiste 4 Spalten, FAQ-Fragen im H3-Stil, Abschluss mit gemeinsamer Kante. Bindestrich-Vorsilben (KI-, E-) brechen nicht mehr um.
+    Feinschliff Runde 2: einheitliche Abstände und Zeilenlängen, Hover/Fokus/Active-Zustände, ruhige Einblendungen, Dunkelmodus-Details,
+    `prefers-color-scheme`-Doppelblöcke entfernt (das Kopf-Skript setzt den Modus immer; ohne Skript ist hell Standard), passende `sizes`.
+
+    Lighthouse-Runde (audits/lighthouse.md), Textredaktion (15 Stellen), Qualitätsrunde 3: Ruftakt-Hero 721–1023 px wie mobil, Grundriss auf
+    Weiß mit nummerierten Stationen, Tageslichtfotos im Dunkelmodus gedämpft; Tessaro-Ablauf als Zeilen mit mitlaufender Überschrift,
+    Leistungskarten mobil als Wischreihe, Bildausschnitte (Pakete, Abschlüsse) korrigiert.
 25. **Sicherheitsprüfung** (15.12.2026): Red-Team-Test gegen lokale Kopien (PHP-Server und Apache mit `.htaccess`), danach behoben:
     Host-Header gelangte als Argument an sendmail (`nalvo_from_email`); Kontaktformular verschickte Angreifertext an beliebige Adressen
     (Bestätigungsmails jetzt ohne Name/Nachricht); CSRF über fremde Seiten (`book.php` nur JSON, fremde Origins abgelehnt);
@@ -236,3 +249,20 @@ Vollständige Liste mit Begründungen: `RECHTLICHE-PRUEFLISTE.md` (Punkte 18/19)
     Sperrliste für versteckte Dateien/Sicherungen, Weiterleitung nur für die eigene Domain; Service Worker cacht keine
     `no-store`-Antworten und kein `/stats/`; Apps: `allowBackup=false`, `@capacitor/cli` 9.2 (tar-Lücke). Offen (bewusst): Anti-Spam-Zeit
     `elapsed` kommt vom Browser; `css-what` in `@capacitor/assets` (nur Entwicklung, kein Fix verfügbar); Actions nicht per SHA gepinnt.
+
+## 8. Stil- und Textregeln in Kürze
+
+Tessaro spricht in Ich-Form (Felix), Nalvo in Wir-Form; Rechtstexte beider Seiten in Wir-Form. Keine Kicker-Zeilen über Überschriften. Keine Aussagen wie „rechtssicher“ oder „beliebt“ ohne Beleg. Sie-Form, keine Ausrufezeichen, keine Werbefloskeln („nahtlos“, „revolutionär“, „next level“ u. ä.), nichts erfinden (keine Kunden, Bewertungen, Zahlen, Preise außer den genannten). Beispieldaten in Vorschauen tragen den Hinweis „Beispiel mit Musterdaten“; Musterfirma „Muster Immobilien“. Schriften nur lokal, keine externen Skripte. Tap-Ziele mindestens 44 px, Kontrast mindestens 4,5:1, sichtbarer Fokus, Skip-Link. Kein seitliches Scrollen bis 320 px. Bewegung nur dezent und aus bei `prefers-reduced-motion`.
+
+## 9. Hinweise für den nächsten Chat (Arbeitsumgebung)
+
+- **Node 24** wird für die Apps gebraucht; in der Cloud-Umgebung ist nur Node 22 da. Tarball von nodejs.org in den Arbeitsordner laden und per `PATH` voranstellen, dann in den App-Ordnern `npm ci`. `node_modules` liegt nicht im ZIP.
+- **Grafiken:** OG-Bilder `node werkzeuge/grafik/render-og.js` (Vorlagen `nalvo.html`, `tessaro.html`), App-Icons/Startbildschirme `node werkzeuge/grafik/appres.js` und danach `npm run icons` in den App-Ordnern. `render.js` ist überholt.
+- **Schriften beschneiden:** Newsreader ist auf wght 380–480 und opsz 16–72 reduziert (fonttools `instancer`), deshalb im CSS `font-weight: 380 480`. Schwerere Gewichte für die Serife gibt es nicht.
+- **git:** Der Projektordner ist ein lokales git-Repository mit dem Verlauf der Neugestaltung (`git log`).
+- **Python-Zwischendateien**: Generator mit `PYTHONDONTWRITEBYTECODE=1 python3 werkzeuge/generator/erzeugen.py` aufrufen. Löschbefehle mit Variablen wurden vom Sicherheitscheck blockiert.
+- **Testreste**: `mailtest.js`/`calltest.js`/`apptest.js` legen `shots/` an, Formulartests schreiben `werkzeuge/tests/mails.log`. Beides vor dem Packen aus dem Projekt nehmen. Testbuchungen nie im echten `nalvo/api/data/` machen, sondern in einer Kopie.
+- **Statistik zählt keine Test-Browser**: Playwright meldet sich als „HeadlessChrome“ und wird bewusst ignoriert; für Tests eine normale `userAgent` setzen. `stats/config.php` wird vom Generator nie überschrieben.
+- **Vorschauen**: Nur geänderte Dateien hochladen (`publish_files` mit aktueller `base_version`, vorher `get_artifact`/`list_files`). Die App-Vorschau nutzt verkleinerte Store-JPEGs aus `werkzeuge/app-vorschau/img/`.
+- **ZIPs**: Upload-Pakete `cd <site> && zip -qr -X ../upload/<site>-upload.zip . -x LIESMICH.md`; Übergabe-ZIP vom Ordner über `projekt/` aus, ohne `vorschau*`, `node_modules`, `__pycache__`, `upload/*`. Die ZIPs enthalten die Statistik-Passwörter.
+- **Design-Skill**: Für Design-Arbeit war der Skill „impeccable“ geladen (Kontext-Skript mit `sh` aufrufen; Telemetrie wurde abgeschaltet). Kicker/Eyebrows über Überschriften sind auf beiden Seiten bewusst entfernt.

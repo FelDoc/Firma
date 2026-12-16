@@ -28,12 +28,12 @@
   <link rel="preload" href="../assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <style>@view-transition{navigation:auto}</style>
-  <link rel="stylesheet" href="../assets/style.min.css">
-  <script src="../assets/config.js"></script>
-  <link rel="stylesheet" href="../assets/pages.min.css">
+  <link rel="stylesheet" href="../assets/style.min.css?v=bac02515">
+  <script src="../assets/config.js?v=6d304b03"></script>
+  <link rel="stylesheet" href="../assets/pages.min.css?v=5f495a2a">
   <script>document.documentElement.classList.add('js');(function(){var t=null;try{t=localStorage.getItem('nalvo-theme');}catch(e){}if(!t){var m=/(?:^|;)nalvo-theme=(dark|light)/.exec(window.name||'');if(m)t=m[1];}document.documentElement.setAttribute('data-mode',t==='dark'?'dark':'light');})();</script>
-  <script src="../assets/main.min.js" defer></script>
-  <script src="../assets/motion.min.js" defer></script>
+  <script src="../assets/main.min.js?v=f68ac629" defer></script>
+  <script src="../assets/motion.min.js?v=fffd9eac" defer></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -82,7 +82,7 @@
   <main id="inhalt" tabindex="-1">
     <section class="sh sh-day" aria-labelledby="t">
       <figure class="sh-photo">
-        <picture class="sh-img"><source type="image/avif" srcset="../assets/img/raum-loggia-640.avif 640w, ../assets/img/raum-loggia-1024.avif 1024w, ../assets/img/raum-loggia-1536.avif 1536w" sizes="(min-width: 1024px) 46vw, 100vw"><source type="image/webp" srcset="../assets/img/raum-loggia-640.webp 640w, ../assets/img/raum-loggia-1024.webp 1024w, ../assets/img/raum-loggia-1536.webp 1536w" sizes="(min-width: 1024px) 46vw, 100vw"><img src="../assets/img/raum-loggia-1024.webp" alt="Leere Loggia mit Holzdielen, Betonbrüstung und Geländer, Blick über Baumkronen und Dächer einer Stadt." width="1536" height="1024" fetchpriority="high" loading="eager" decoding="async"></picture><svg class="plan-corner" viewBox="0 0 220 140" aria-hidden="true" focusable="false"><path class="pc-wall" d="M4 4 V136 H216"/><path class="pc-door" d="M4 52 A44 44 0 0 1 48 96 M4 96 H48"/><path class="pc-win" d="M120 136 H184 M120 130 H184"/></svg>
+        <picture class="sh-img"><source type="image/avif" srcset="../assets/img/raum-loggia-640.avif 640w, ../assets/img/raum-loggia-1024.avif 1024w, ../assets/img/raum-loggia-1536.avif 1536w" sizes="(min-width: 1024px) max(46vw, 1290px), 100vw"><source type="image/webp" srcset="../assets/img/raum-loggia-640.webp 640w, ../assets/img/raum-loggia-1024.webp 1024w, ../assets/img/raum-loggia-1536.webp 1536w" sizes="(min-width: 1024px) max(46vw, 1290px), 100vw"><img src="../assets/img/raum-loggia-1024.webp" alt="Leere Loggia mit Holzdielen, Betonbrüstung und Geländer, Blick über Baumkronen und Dächer einer Stadt." width="1536" height="1024" fetchpriority="high" loading="eager" decoding="async"></picture><svg class="plan-corner" viewBox="0 0 220 140" aria-hidden="true" focusable="false"><path class="pc-wall" d="M4 4 V136 H216"/><path class="pc-door" d="M4 52 A44 44 0 0 1 48 96 M4 96 H48"/><path class="pc-win" d="M120 136 H184 M120 130 H184"/></svg>
       </figure>
       <div class="wrap sh-grid">
         <div class="sh-text">
@@ -95,7 +95,7 @@
 
     <section class="book-section" aria-label="Terminbuchung">
       <div class="wrap">
-        <p class="demo-note" id="demo-note" hidden><strong>Vorschau:</strong><span>Die Termine sind Beispiele. Buchungen werden nicht gespeichert und es werden keine E-Mails verschickt.</span></p>
+        <p class="demo-note" id="demo-note" hidden><strong>Vorschau:</strong><span>Die Termine sind Beispiele. Buchungen werden nicht gespeichert und es werden keine <span class="nowrap">E-Mails</span> verschickt.</span></p>
         <script>if (window.NALVO_CONFIG && window.NALVO_CONFIG.demo) document.getElementById('demo-note').hidden = false;</script>
         <div class="booker" id="booking-app">
           <ol class="book-steps" aria-label="Ablauf der Buchung">
@@ -112,8 +112,8 @@
               <p class="note">Termine werden geladen …</p>
             </div>
             <div class="book-info">
-              <p>Im Beratungstermin klären wir, welche Anrufe Ruftakt übernehmen soll und wie es in die Abläufe Ihres Büros passt. Die Bestätigung mit Kalendereintrag kommt per E-Mail.</p>
-              <p class="note note-mail">Lieber per E-Mail? Schreiben Sie an <a href="mailto:felixdocter@icloud.com" data-contact-mail>felixdocter@icloud.com</a> oder rufen Sie an: <a href="tel:+491605006190">+49 160 5006190</a>.</p>
+              <p>Im Beratungstermin klären wir, welche Anrufe Ruftakt übernehmen soll und wie es in die Abläufe Ihres Büros passt. Die Bestätigung mit Kalendereintrag kommt per <span class="nowrap">E-Mail</span>.</p>
+              <p class="note note-mail">Lieber per <span class="nowrap">E-Mail</span>? Schreiben Sie an <a href="mailto:felixdocter@icloud.com" data-contact-mail>felixdocter@icloud.com</a> oder rufen Sie an: <a href="tel:+491605006190">+49 160 5006190</a>.</p>
             </div>
           </div>
           <div class="book-side">
@@ -127,7 +127,7 @@
                 <p class="field-error" id="b-name-error" hidden></p>
               </div>
               <div class="field">
-                <label for="b-email">E-Mail</label>
+                <label for="b-email"><span class="nowrap">E-Mail</span></label>
                 <input id="b-email" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="b-email-error">
                 <p class="field-error" id="b-email-error" hidden></p>
               </div>
@@ -189,7 +189,7 @@
       <div class="footer-grid">
         <div class="footer-about">
           <a class="brand" href="../" aria-label="Ruftakt, zur Startseite"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="16" fill="#0F2A44"/><path d="M10 34 L21 24 L32 34 V47 H10 Z" fill="#14B8A6"/><path d="M38.5 26.6 A7 7 0 0 1 38.5 37.4" fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round"/><path d="M43 21.3 A14 14 0 0 1 43 42.7" fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round" opacity=".7"/><path d="M47.5 15.9 A21 21 0 0 1 47.5 48.1" fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round" opacity=".4"/></svg><span>ruftakt</span></a>
-          <p>KI-Telefonie und E-Mail-Automatisierung für Immobilienmakler und Dienstleister.</p>
+          <p><span class="nowrap">KI-Telefonie</span> und <span class="nowrap">E-Mail</span>-Automatisierung für Immobilienmakler und Dienstleister.</p>
         </div>
         <nav class="footer-col" aria-label="Ruftakt">
           <h2>Ruftakt</h2>

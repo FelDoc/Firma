@@ -21,13 +21,28 @@ def datasheet(rows, cls='', title=''):
     return f'<div class="ds {cls}">{head}<dl>{body}</dl></div>'
 
 
+def _day_width(img):
+    """sizes-Breite des Tag-Kopffotos ab 1024 px: Rahmen 46 % breit und bis 860 px hoch, Foto füllt ihn (cover).
+    Benötigte Breite = max(Rahmenbreite, Rahmenhöhe × Seitenverhältnis); Hochformate brauchen so keine 1024er-Datei."""
+    import glob, os, re
+    from nalvo_shell import OUT
+    fs = sorted((int(m.group(1)), f) for f in glob.glob(os.path.join(OUT, 'assets', 'img', img + '-*.webp'))
+                if (m := re.match(re.escape(img) + r'-(\d+)\.webp$', os.path.basename(f))))
+    if not fs:
+        return '90vw'
+    from PIL import Image
+    with Image.open(fs[-1][1]) as im:
+        w, h = im.size
+    return f'max(46vw, {round(860 * w / h)}px)'
+
+
 def sub_hero(h1, lead, img, alt, sheet='', variant='day', extra=''):
     """Seitenkopf mit eigenem Foto. day: Exposé-Tag (Foto rechts randabfallend), calm: Rechtsseiten (ruhiger, niedriger)."""
     plan = PLAN_CORNER if variant == 'day' else ''
     lead = f'\n          <p class="lead" data-enter style="--e:2">{lead}</p>' if lead else ''
     return f'''    <section class="sh sh-{variant}" aria-labelledby="t">
       <figure class="sh-photo">
-        {pic(img, alt, '(min-width: 1024px) ' + ('46vw' if variant == 'day' else '34vw') + ', 100vw', 'sh-img', eager=True)}{plan}
+        {pic(img, alt, '(min-width: 1024px) ' + (_day_width(img) if variant == 'day' else '46vw') + ', 100vw', 'sh-img', eager=True)}{plan}
       </figure>
       <div class="wrap sh-grid">
         <div class="sh-text">
@@ -46,14 +61,14 @@ def spec(items):
 
 MINI_TEL = f'''<div class="mini">
               <div class="mini-row"><span class="mini-icon ring">{I['phone']}</span><span><b>Eingehender Anruf</b><small>Ruftakt nimmt an · 00:38</small></span><span class="tag teal">Live</span></div>
-              <div class="field-line"><span>Name</span>Jonas Weber</div>
-              <div class="field-line"><span>Anliegen</span>Gewerbefläche, Bürohaus am Markt</div>
-              <div class="field-line"><span>Rückruf</span>Morgen zwischen 9 und 11 Uhr</div>
-              <div class="field-line"><span>Nächster Schritt</span>Rückruf im Kalender eingetragen</div>
+              <div class="field-line"><span>Name</span><span>Jonas Weber</span></div>
+              <div class="field-line"><span>Anliegen</span><span>Gewerbefläche, Bürohaus am Markt</span></div>
+              <div class="field-line"><span>Rückruf</span><span>Morgen zwischen 9 und 11 Uhr</span></div>
+              <div class="field-line"><span>Nächster Schritt</span><span>Rückruf im Kalender eingetragen</span></div>
             </div>'''
 
 MINI_MAIL = f'''<div class="mini">
-              <div class="crm-head"><span class="mini-icon">{I['mail']}</span>Posteingang<span class="tag">Heute</span></div>
+              <div class="crm-head"><span class="mini-icon">{I['mail']}</span><span class="crm-title">Posteingang</span><span class="tag">Heute</span></div>
               <div class="inbox-row"><b>Exposé-Anfrage Gartenstraße</b><small>Automatisch beantwortet, Exposé angehängt</small><span class="tag teal">Erledigt</span></div>
               <div class="inbox-row"><b>Frage zur Nebenkostenabrechnung</b><small>Antwortentwurf liegt bereit</small><span class="tag warn">Freigabe</span></div>
               <div class="inbox-row"><b>Besichtigung verschieben</b><small>Zwei neue Termine vorgeschlagen</small><span class="tag">Termin</span></div>
@@ -61,12 +76,12 @@ MINI_MAIL = f'''<div class="mini">
             </div>'''
 
 MINI_CRM = f'''<div class="mini">
-              <div class="crm-head"><span class="mini-icon">{I['db']}</span>Neuer Eintrag<span class="tag">CRM</span></div>
-              <div class="field-line"><span>Kontakt</span>Anna Berger, Mobil</div>
-              <div class="field-line"><span>Objekt</span>3-Zimmer-Wohnung, Gartenstraße</div>
-              <div class="field-line"><span>Notiz</span>Möchte die Wohnung diese Woche ansehen.</div>
-              <div class="field-line"><span>Termin</span>Donnerstag, 17:30 Uhr</div>
-              <div class="field-line"><span>Quelle</span>Anruf, angenommen von Ruftakt</div>
+              <div class="crm-head"><span class="mini-icon">{I['db']}</span><span class="crm-title">Neuer Eintrag</span><span class="tag">CRM</span></div>
+              <div class="field-line"><span>Kontakt</span><span>Anna Berger, Mobil</span></div>
+              <div class="field-line"><span>Objekt</span><span>3-Zimmer-Wohnung, Gartenstraße</span></div>
+              <div class="field-line"><span>Notiz</span><span>Möchte die Wohnung diese Woche ansehen.</span></div>
+              <div class="field-line"><span>Termin</span><span>Donnerstag, 17:30 Uhr</span></div>
+              <div class="field-line"><span>Quelle</span><span>Anruf, angenommen von Ruftakt</span></div>
             </div>'''
 
 
@@ -78,9 +93,9 @@ def card(mini):
           </figure>'''
 
 
-TEL_TEXT = 'Ruftakt beantwortet eingehende Anrufe rund um die Uhr. Es erfasst Name, Anliegen und Rückrufnummer, beantwortet Standardfragen und trägt Termine ein. Dringende Anliegen gehen direkt an einen Mitarbeiter.'
+TEL_TEXT = 'Ruftakt nimmt eingehende Anrufe rund um die Uhr an. Es erfasst Name, Anliegen und Rückrufnummer, beantwortet Standardfragen und trägt Termine ein. Dringende Anliegen gehen direkt an einen Mitarbeiter.'
 TEL_ITEMS = ["Begrüßung mit Ihrem Firmennamen und offenem KI-Hinweis", "Name, Objekt oder Thema und Rückrufnummer als strukturierte Notiz", "Antworten auf Standardfragen aus Ihrer Wissensbasis", "Besichtigungen und Rückrufe direkt im Kalender", "Durchstellen nach Ihren Regeln, wenn es dringend ist"]
-MAIL_TEXT = 'Eingehende E-Mails werden erkannt, nach Thema sortiert und mit einem Antwortentwurf versehen. Routinefälle lassen sich automatisch beantworten, alles Wichtige bleibt bei Ihnen zur Freigabe.'
+MAIL_TEXT = 'Ruftakt erkennt eingehende E-Mails, sortiert sie nach Thema und legt einen Antwortentwurf an. Routinefälle lassen sich automatisch beantworten, alles Wichtige bleibt bei Ihnen zur Freigabe.'
 MAIL_ITEMS = ["Sortierung nach Thema, zum Beispiel Exposé, Besichtigung, Mieteranliegen", "Antwortentwurf zu jeder Mail, in Ihrem Ton", "Automatische Antwort nur für Fälle, die Sie freigeben", "Wichtiges bleibt markiert, bis Sie es abschicken"]
 CRM_TEXT = 'Gesprächsnotizen, Kontakte und Termine landen direkt in Ihrem Kundenverwaltungssystem. Mit der geplanten Anbindung entfällt das Abtippen, und im CRM steht, wer angerufen hat und warum.'
 CRM_ITEMS = ["Neue Kontakte mit Telefonnummer und Anliegen", "Gesprächsnotiz am richtigen Objekt", "Termine im Kalender Ihres Systems", "Zusätzlich jede Notiz per E-Mail an Sie"]
@@ -91,14 +106,14 @@ index_rows = ''.join(f'<li><a href="#{a}"><span class="ds-key">{n}</span><span c
 LV_INDEX = f'''<nav class="ds ds-index" aria-label="Auf dieser Seite"><ol>{index_rows}</ol></nav>'''
 
 LEISTUNGEN = f'''{sub_hero('Telefon, Postfach und CRM: was Ruftakt übernimmt',
-    'Wir richten Telefon, Postfach und CRM-Anbindung gemeinsam mit Ihnen ein: Begrüßung, Wissen über Ihre Objekte, Gesprächsabläufe und Weiterleitungsregeln.',
+    'Wir richten Ruftakt gemeinsam mit Ihnen auf Ihr Büro ein: Begrüßung, Wissen über Ihre Objekte, Gesprächsabläufe und Weiterleitungsregeln.',
     'raum-neubau-wohnraum', 'Leerer Neubau-Wohnraum mit bodentiefer Fensterfront zu Baumkronen, hellem Eichendielenboden und Sichtbetondecke.',
     LV_INDEX)}
 
     <section class="lv lv-tel" id="telefonie" aria-labelledby="telefonie-t">
       <div class="wrap lv-grid">
         <div class="lv-media">
-          {pic('buero-schreibtisch-abend', '', '(min-width: 1024px) 42vw, 100vw', 'lv-img')}
+          {pic('buero-schreibtisch-abend', '', '(min-width: 1024px) 80vw, 100vw', 'lv-img')}
           {card(MINI_TEL)}
         </div>
         <div class="lv-text">
@@ -129,7 +144,7 @@ LEISTUNGEN = f'''{sub_hero('Telefon, Postfach und CRM: was Ruftakt übernimmt',
 
     <section class="lv-crm" id="crm" aria-labelledby="crm-t">
       <div class="crm-stage">
-        {pic('raum-kueche', '', '100vw', 'crm-img')}
+        {pic('raum-kueche', '', '(max-width: 720px) 150vw, 100vw', 'crm-img')}
         <div class="wrap crm-pin">{card(MINI_CRM)}</div>
       </div>
       <div class="wrap crm-grid">
@@ -174,16 +189,16 @@ STEPS = [
      ex_sys('00:00', 'phone', 'Eingehender Anruf, Ruftakt nimmt an')
      + ex_line('00:01', 'ai', 'Guten Tag, hier spricht der KI-Assistent von Muster Immobilien. Wie kann ich Ihnen helfen?')),
     ('Das Anliegen wird erfasst',
-     'Name, Objekt oder Thema und Rückrufnummer werden strukturiert festgehalten. Standardfragen beantwortet Ruftakt aus der Wissensbasis, die wir bei der Einrichtung mit Ihnen anlegen.',
+     'Ruftakt hält Name, Objekt oder Thema und Rückrufnummer strukturiert fest. Standardfragen beantwortet es aus der Wissensbasis, die wir bei der Einrichtung mit Ihnen anlegen.',
      ex_line('00:09', 'caller', 'Ich interessiere mich für die 3-Zimmer-Wohnung in der Gartenstraße. Kann ich sie diese Woche noch ansehen?')
      + ex_card('00:21', '''<div class="mini">
-                  <div class="field-line"><span>Name</span>Anna Berger</div>
-                  <div class="field-line"><span>Objekt</span>3-Zimmer-Wohnung, Gartenstraße</div>
-                  <div class="field-line"><span>Rückruf</span>Mobilnummer erfasst</div>
-                  <div class="field-line"><span>Wunsch</span>Besichtigung diese Woche</div>
+                  <div class="field-line"><span>Name</span><span>Anna Berger</span></div>
+                  <div class="field-line"><span>Objekt</span><span>3-Zimmer-Wohnung, Gartenstraße</span></div>
+                  <div class="field-line"><span>Rückruf</span><span>Mobilnummer erfasst</span></div>
+                  <div class="field-line"><span>Wunsch</span><span>Besichtigung diese Woche</span></div>
                 </div>''')),
     ('Termin, Nachricht oder Durchstellen',
-     'Ein Termin wird eingetragen, eine Nachricht hinterlegt oder ein Mitarbeiter angerufen. Was dringend ist und wer erreichbar sein soll, legen Sie fest.',
+     'Ruftakt trägt einen Termin ein, hinterlegt eine Nachricht oder ruft einen Mitarbeiter an. Was dringend ist und wer erreichbar sein soll, legen Sie fest.',
      ex_sys('00:58', 'search', 'Ruftakt prüft freie Besichtigungstermine')
      + ex_line('01:04', 'ai', 'Gern. Am Donnerstag um 17:30 Uhr ist noch ein Termin frei. Passt Ihnen das?')
      + ex_line('01:12', 'caller', 'Ja, Donnerstag um halb sechs passt gut.')
@@ -199,10 +214,10 @@ STEPS = [
      'Die Notiz geht per E-Mail an Sie. Mit der geplanten CRM-Anbindung erscheint sie auch im CRM, zuerst für onOffice enterprise.',
      ex_sys('02:18', 'check', 'Gespräch beendet')
      + ex_card('02:20', f'''<div class="mini">
-                  <div class="crm-head"><span class="mini-icon">{I['mail']}</span>E-Mail an Sie<span class="tag">16:44</span></div>
-                  <div class="field-line"><span>Betreff</span>Neue Besichtigung: Anna Berger</div>
-                  <div class="field-line"><span>Termin</span>Donnerstag, 17:30 Uhr</div>
-                  <div class="field-line"><span>Notiz</span>Im Anhang dieser E-Mail</div>
+                  <div class="crm-head"><span class="mini-icon">{I['mail']}</span><span class="crm-title">E-Mail an Sie</span><span class="tag">16:44</span></div>
+                  <div class="field-line"><span>Betreff</span><span>Neue Besichtigung: Anna Berger</span></div>
+                  <div class="field-line"><span>Termin</span><span>Donnerstag, 17:30 Uhr</span></div>
+                  <div class="field-line"><span>Notiz</span><span>Im Anhang dieser E-Mail</span></div>
                 </div>''')),
 ]
 steps_html = '\n'.join(f'''          <li class="tl-step" data-tl-step>
@@ -270,7 +285,7 @@ ST_SHEET = datasheet([('Vorlagen', 'Begrüßung, Terminbestätigung, Exposé-Anf
 SPRECHTEST = f'''    <div class="pult-band">
     <section class="sh sh-night" aria-labelledby="t">
       <figure class="sh-photo">
-        {pic('abend-fenster-innen', 'Tischtelefon mit türkisfarbenem Licht auf einem Schreibtisch, dahinter das Schaufenster mit leeren Aushängen und eine Straße in der Abenddämmerung.', '100vw', 'sh-img', eager=True)}
+        {pic('abend-fenster-innen', 'Tischtelefon mit türkisfarbenem Licht auf einem Schreibtisch, dahinter das Schaufenster mit leeren Aushängen und eine Straße in der Abenddämmerung.', '(max-width: 720px) 160vw, 100vw', 'sh-img', eager=True)}
       </figure>
       <div class="wrap sh-grid">
         <div class="sh-text">

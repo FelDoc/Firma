@@ -50,7 +50,7 @@ THEME_BTN = '''<button class="icon-btn theme-toggle" type="button" data-mode-tog
 NAV = [('leistungen/', 'Leistungen', 'leistungen'), ('pakete/', 'Pakete', 'pakete'), ('portfolio/', 'Stile', 'portfolio'), ('ueber-uns/', 'Über mich', 'ueber-uns')]
 
 # Abschlusssatz je Seite: Fakten bleiben gleich (Erstgespräch kostenlos, Antwort werktags in 24 Stunden, festes Angebot)
-CLOSING_TEXT = 'Das Erstgespräch ist kostenlos und unverbindlich. Ich antworte werktags innerhalb von 24 Stunden, nach dem Gespräch erhalten Sie ein festes Angebot.'
+CLOSING_TEXT = 'Das Erstgespräch ist kostenlos und unverbindlich. Ich antworte werktags innerhalb von 24 Stunden. Nach dem Gespräch erhalten Sie ein festes Angebot.'
 
 
 def closing(title='Erzählen Sie mir von Ihrem Projekt.', img='buehne-hero', text=CLOSING_TEXT, pos='50% 50%'):
@@ -58,7 +58,7 @@ def closing(title='Erzählen Sie mir von Ihrem Projekt.', img='buehne-hero', tex
     Das Foto steht ab 1024 px rechts neben dem Text und läuft nach links in die Bühne aus; Text liegt nie auf dem Foto.
     img=None: statt Foto liegen die neun Steine als Zeichnung im Licht. pos: Bildausschnitt (object-position)."""
     if img:
-        media = '<div class="closing-media" aria-hidden="true" style="--pos:' + pos + '">' + pic(img, '', '(min-width: 1024px) 80vw, 160vw', 'closing-img') + '</div>'
+        media = '<div class="closing-media" aria-hidden="true" style="--pos:' + pos + '">' + pic(img, '', '(min-width: 1024px) 52vw, 100vw', 'closing-img') + '</div>'
         cls = 'closing'
     else:
         media = '<div class="closing-media closing-stones" aria-hidden="true">' + stones((0, 1, 4, 7), (2,), cls='cs-glyph') + '</div>'
@@ -86,7 +86,7 @@ def page(slug, title, desc, main, active=None, extra_head='', body_start='', bod
     p = '' if slug == '' else '../'
     home = './' if slug == '' else '../'
     nav = '\n'.join(f'        <a href="{p}{h}"{" aria-current=\"page\"" if active == k else ""}>{t}</a>' for h, t, k in NAV)
-    mnav = '\n'.join(f'      <a href="{p}{h}">{t}{I["arrow"].replace("<svg ", "<svg width=\"22\" height=\"22\" ")}</a>' for h, t, k in NAV)
+    mnav = '\n'.join(f'      <a href="{p}{h}"{" aria-current=\"page\"" if active == k else ""}>{t}{I["arrow"].replace("<svg ", "<svg width=\"22\" height=\"22\" ")}</a>' for h, t, k in NAV)
     full_title = title if slug == '' else f'{title} · Tessaro'
     cur_cta = ' aria-current="page"' if slug == 'kontakt' else ''
     body_attr = f' class="{body_class}"' if body_class else ''
@@ -99,8 +99,8 @@ def page(slug, title, desc, main, active=None, extra_head='', body_start='', bod
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{full_title}</title>
   <meta name="description" content="{desc}">
-  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0B0F1A" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F3F2EF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#F3F2EF" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
   <meta property="og:site_name" content="Tessaro">
@@ -147,6 +147,7 @@ def page(slug, title, desc, main, active=None, extra_head='', body_start='', bod
   <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menü" hidden>
     <div class="mm-top">
       <a class="brand" href="{home}" aria-label="Tessaro, zur Startseite">{LOGO}<span>tessaro</span></a>
+      <span class="mm-theme">{THEME_BTN}</span>
       <button class="icon-btn" id="menu-close" type="button" aria-label="Menü schließen">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
@@ -200,7 +201,7 @@ def page(slug, title, desc, main, active=None, extra_head='', body_start='', bod
       </div>
       <div class="footer-bottom">
         <p>© <span id="year">2026</span> Tessaro · Felix Docter, Bessenbach</p>
-        <p>Alle Preise netto zzgl. USt. · Angebot nur für Unternehmer (§ 14 BGB)</p>
+        <p>Alle Preise netto zzgl. USt. · Angebot nur für Unternehmer (§&nbsp;14&nbsp;BGB)</p>
         <p><a href="{p}app/">Als App installieren</a></p>
       </div>
     </div>

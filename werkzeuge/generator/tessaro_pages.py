@@ -16,12 +16,14 @@ def checks(items):
     return '<ul class="checks">' + ''.join(f'<li>{I["check"]}<span>{t}</span></li>' for t in items) + '</ul>'
 
 
-def phead(word, claim, lead, img, variant='table', extra='', mobile=None):
+def phead(word, claim, lead, img, variant='table', extra='', mobile=None, pos=None):
     """Seitenkopf: Riesenwort (h1) mit Satz, eigenes Modellfoto.
     variant 'table' = heller Modellbautisch, Foto rechts; 'stage' = dunkle Bühne, Foto als Bühnenbild."""
     sizes = '100vw' if variant == 'stage' else '(min-width: 1024px) 58vw, 100vw'
     if img:
-        media = f'\n      <div class="phead-media">' + pic(img, ALT.get(img, ''), sizes, 'phead-img', eager=True, mobile=mobile) + '</div>'
+        # pos: Bildausschnitt ab 1024 px (object-position), damit das Motiv nicht am Rand abgeschnitten wird
+        style = f' style="--pos:{pos}"' if pos else ''
+        media = f'\n      <div class="phead-media"{style}>' + pic(img, ALT.get(img, ''), sizes, 'phead-img', eager=True, mobile=mobile) + '</div>'
     else:
         # Ohne Foto: kompakter Kopf (Kontakt), damit das Formular im ersten Bildschirm beginnt
         media, variant = '', variant + ' phead--compact'
@@ -49,13 +51,13 @@ def mosaic(on=(), orange=(), cls='', label=None):
 
 
 details = [
-    ('webdesign', 'Webdesign', 'Ein Design, das zu Ihrer Marke passt.', 'Ich gestalte keine Vorlage, sondern Ihre Website. Farben, Schriften und Bildsprache stimme ich auf Ihr Unternehmen und Ihre Zielgruppe ab, im Entwurf zur Abstimmung vor der Umsetzung.',
+    ('webdesign', 'Webdesign', 'Ein Design, das zu Ihrer Marke passt.', 'Ich gestalte Ihre Website von Grund auf, ohne Vorlage. Farben, Schriften und Bildsprache richte ich nach Ihrem Unternehmen und Ihrer Zielgruppe aus. Den Entwurf stimmen wir vor der Umsetzung gemeinsam ab.',
      ['Individuelles Layout statt Baukasten', 'Auswahl aus sechs Design-Stilen als Ausgangspunkt', 'Entwurf zur Abstimmung vor der Umsetzung', 'Optimiert für Smartphone, Tablet und Desktop'], *SERVICE_STONES['webdesign']),
     ('entwicklung', 'Entwicklung', 'Technisch sauber umgesetzt.', 'Ich setze Ihr Design für Smartphone, Tablet und Desktop um, mit kurzen Ladezeiten und Inhalten, die sich einfach pflegen lassen.',
      ['Responsive Umsetzung für alle Geräte', 'Kurze Ladezeiten und saubere Struktur', 'Kontaktformulare und Terminbuchung', 'Einfache Pflege von Inhalten'], *SERVICE_STONES['entwicklung']),
     ('seo', 'SEO & Sichtbarkeit', 'Gefunden werden, wo Kunden suchen.', 'Ich richte Seitentitel, Beschreibungen und Struktur so ein, dass Google Ihre Seite auslesen kann, und lege Ihr Google-Unternehmensprofil an.',
      ['Technische SEO-Grundoptimierung', 'Seitentitel, Beschreibungen und Struktur', 'Google-Unternehmensprofil einrichten', 'Einbindung von Google Maps und Bewertungen'], *SERVICE_STONES['seo']),
-    ('hosting', 'Hosting & Pflege', 'Updates, Backups und Änderungen in einer Hand.', 'Auch nach dem Livegang bleibe ich Ihr Ansprechpartner. Updates, Sicherheit, Backups und kleine Änderungen übernehme ich für Sie, für 49 € im Monat, kündbar mit einem Monat Frist zum Monatsende.',
+    ('hosting', 'Hosting & Pflege', 'Updates, Backups und Änderungen in einer Hand.', 'Auch nach dem Livegang bleibe ich Ihr Ansprechpartner. Für 49 € im Monat übernehme ich Updates, Sicherheit, Backups und kleine Änderungen, kündbar mit einem Monat Frist zum Monatsende.',
      ['Hosting auf Servern in Deutschland', 'Regelmäßige Updates und Backups', 'SSL-Zertifikat inklusive', 'Kleine Textänderungen auf Zuruf'], *SERVICE_STONES['hosting']),
 ]
 D = {d[0]: d for d in details}
@@ -76,7 +78,7 @@ def svc_text(a, body=True):
 
 
 # 01 Webdesign: über die volle Breite, drei Stil-Modelle nebeneinander auf dem Tisch
-triptych = ''.join(f'<figure class="tri-item">{pic(img, ALT.get(img, ""), "(min-width: 1024px) 31vw, (min-width: 640px) 33vw, 80vw", "tri-img")}<figcaption>{cap}</figcaption></figure>'
+triptych = ''.join(f'<figure class="tri-item">{pic(img, ALT.get(img, ""), "(min-width: 1024px) 31vw, 31vw", "tri-img")}<figcaption>{cap}</figcaption></figure>'
                    for img, cap in [('stil-editorial', 'Editorial'), ('stil-verspielt', 'Verspielt'), ('stil-luxus', 'Luxus')])
 # 02 Entwicklung: dieselbe Beispiel-Website auf Desktop und Smartphone
 dev_sample = sample('minimal', 'Weniger ist mehr.', 'Viel Weißraum und klare Typografie, dazu ein einziger ruhiger Akzent.')
@@ -184,7 +186,7 @@ def plan_cards():
         badge = '<p class="badge"><span class="stone" aria-hidden="true"></span>Meine Empfehlung</p>' if feat else ''
         btn = 'btn" data-primary="' if feat else 'btn btn-quiet'
         out.append(f'''          <article class="pcard{' featured' if feat else ''}" aria-labelledby="plan-{pid}">
-            <div class="pcard-media">{pic(img, ALT.get(img, ''), '(min-width: 1024px) 30vw, 100vw', 'pcard-img')}</div>
+            <div class="pcard-media">{pic(img, ALT.get(img, ''), '(min-width: 1024px) 30vw, (min-width: 640px) 40vw, 100vw', 'pcard-img')}</div>
             <div class="pcard-body">
               <div class="plan-top"><h2 id="plan-{pid}">{name}</h2>{badge}</div>
               <p class="tagline">{tag}</p>
@@ -202,16 +204,16 @@ faq = [
     ('Was muss ich selbst liefern?', 'Idealerweise Ihr Logo, Bilder und Informationen zu Ihrem Angebot. Fehlt etwas, helfe ich mit Texten oder Branding.'),
     ('Kann ich die Website später selbst bearbeiten?', 'Ja. Auf Wunsch zeige ich Ihnen, wie Sie Texte und Bilder selbst ändern. Oder ich übernehme das im Paket Hosting & Pflege.'),
     ('Gibt es versteckte Kosten?', 'Nein. Sie erhalten vorab ein festes Angebot. Laufende Kosten entstehen nur für Hosting und Pflege, wenn Sie das möchten.'),
-    ('Wem gehört die fertige Website?', 'Mit der vollständigen Zahlung erhalten Sie das zeitlich und räumlich unbeschränkte Recht, Ihre Website für eigene Zwecke zu nutzen und zu ändern (<a href="../agb/">AGB</a> § 7).'),
-    ('Was passiert, wenn ich ein Projekt abbreche?', 'Sie können bis zur Abnahme jederzeit kündigen. Berechnet werden nur die bis dahin erbrachten Leistungen; ist die Anzahlung höher, erhalten Sie den Rest zurück (<a href="../agb/">AGB</a> § 6).'),
-    ('Kann ich Hosting & Pflege kündigen und die Website behalten?', 'Ja. Hosting & Pflege ist mit einem Monat Frist zum Monatsende kündbar. Auf Wunsch erhalten Sie danach die Website-Dateien, zum Beispiel für einen anderen Hoster (<a href="../agb/">AGB</a> § 8).'),
+    ('Wem gehört die fertige Website?', 'Mit der vollständigen Zahlung erhalten Sie das zeitlich und räumlich unbeschränkte Recht, Ihre Website für eigene Zwecke zu nutzen und zu ändern (<a href="../agb/">AGB</a> §&nbsp;7).'),
+    ('Was passiert, wenn ich ein Projekt abbreche?', 'Sie können bis zur Abnahme jederzeit kündigen. Berechnet werden nur die bis dahin erbrachten Leistungen; ist die Anzahlung höher, erhalten Sie den Rest zurück (<a href="../agb/">AGB</a> §&nbsp;6).'),
+    ('Kann ich Hosting & Pflege kündigen und die Website behalten?', 'Ja. Hosting & Pflege ist mit einem Monat Frist zum Monatsende kündbar. Auf Wunsch erhalten Sie danach die Website-Dateien, zum Beispiel für einen anderen Hoster (<a href="../agb/">AGB</a> §&nbsp;8).'),
 ]
 faq_html = '\n'.join(f'          <div><dt>{q}</dt><dd>{a}</dd></div>' for q, a in faq)
 care_items = ['Hosting in Deutschland', 'Updates', 'Backups', 'SSL-Zertifikat', 'Kleine Änderungen']
 care_list = ''.join(f'<li>{stones((0, 1, 2, 4, 7)[:k + 1], (), cls="care-glyph")}<span>{t}</span></li>' for k, t in enumerate(care_items))
 
 PAKETE = phead('Pakete', 'Pakete mit festen Preisen', 'Wählen Sie das Paket, das zu Ihrem Vorhaben passt. Jedes Projekt startet mit einem kostenlosen Erstgespräch und einem festen Angebot.',
-               'tisch-hero', 'table') + f'''
+               'tisch-hero', 'table', pos='84% 55%') + f'''
 
     <section class="section plans-section" aria-label="Pakete">
       <div class="wrap">
@@ -239,7 +241,7 @@ PAKETE = phead('Pakete', 'Pakete mit festen Preisen', 'Wählen Sie das Paket, da
       </div>
     </section>
 
-{closing('Unsicher, welches Paket passt?', img='buehne-kante', pos='30% 50%', text='Im kostenlosen Erstgespräch finde ich mit Ihnen das passende Paket, auch wenn es das kleinere ist. Danach erhalten Sie ein festes Angebot mit Preis und Zeitplan.')}'''
+{closing('Unsicher, welches Paket passt?', img='buehne-kante', pos='100% 24%', text='Im kostenlosen Erstgespräch finde ich mit Ihnen das passende Paket, auch wenn es das kleinere ist. Danach erhalten Sie ein festes Angebot mit Preis und Zeitplan.')}'''
 
 page('pakete', 'Pakete & Preise',
      'Website-Pakete mit festen Preisen: Start 890 €, Business 1.990 €, Premium ab 3.490 €, Hosting & Pflege 49 € im Monat. Alle Preise netto, nur für Unternehmer.',
@@ -323,7 +325,7 @@ PORTFOLIO = phead('Stile', 'Sechs Design-Richtungen als Ausgangspunkt', 'Ich ges
       <div class="wrap">
         <div class="sec-head">
           <h2 id="stile-mehr-title">Drei weitere Richtungen</h2>
-          <p>Editorial, Verspielt und Luxus: dieselbe Beispiel-Website, kleiner nebeneinander. Im Entwurf passe ich jeden Stil an Ihre Farben, Ihr Logo und Ihre Inhalte an.</p>
+          <p>Editorial, Verspielt und Luxus: dieselbe Beispiel-Website, kleiner nebeneinander. Auch diese Stile passe ich im Entwurf an Ihr Unternehmen an.</p>
         </div>
         <ul class="style-row">
 {rows_small}
@@ -334,7 +336,7 @@ PORTFOLIO = phead('Stile', 'Sechs Design-Richtungen als Ausgangspunkt', 'Ich ges
     <section class="section next-section" aria-labelledby="ref-title">
       <div class="wrap">
         <div class="projects-next">
-          <div class="pn-plinth" aria-hidden="true">{stones((0, 1, 4), (), cls='pn-glyph')}</div>
+          <div class="pn-plinth" aria-hidden="true">{pic('buehne-kante', '', '(min-width: 1024px) 36vw, 100vw', 'pn-img')}</div>
           <div class="pn-text">
             <h2 id="ref-title">Erste Kundenprojekte folgen</h2>
             <p>Tessaro ist neu. Sobald die ersten Websites online sind und die Kunden zustimmen, zeige ich sie hier mit Ausgangslage, Umsetzung und Ergebnis.</p>
@@ -370,7 +372,7 @@ PORTFOLIO = phead('Stile', 'Sechs Design-Richtungen als Ausgangspunkt', 'Ich ges
       </div>
     </section>
 
-{closing('Welcher Stil passt zu Ihrem Unternehmen?', img=None, text='Im kostenlosen Erstgespräch wählen wir einen Stil als Ausgangspunkt, danach erhalten Sie ein festes Angebot. Im Entwurf kombiniere ich den Stil mit Ihren Farben, Ihrem Logo und Ihren Inhalten.')}'''
+{closing('Welcher Stil passt zu Ihrem Unternehmen?', img=None, text='Im kostenlosen Erstgespräch wählen wir gemeinsam einen Stil als Ausgangspunkt und klären, was Ihre Website können soll. Danach erhalten Sie ein festes Angebot mit Preis und Zeitplan.')}'''
 
 page('portfolio', 'Stile: sechs Design-Richtungen',
      'Die sechs Design-Stile von Tessaro als Website-Vorschau: Minimal & Clean, Bold & Laut, Dark Tech, Editorial, Verspielt und Luxus. Erste Kundenprojekte folgen.',
@@ -435,7 +437,7 @@ UEBER = phead('Über mich', 'Ein Ansprechpartner, vom ersten Gespräch bis nach 
       </div>
     </section>
 
-{closing('Lernen wir uns kennen.', img='buehne-hero', pos='58% 55%', text='Im Erstgespräch lernen Sie mich kennen, kostenlos und unverbindlich. Ich antworte werktags innerhalb von 24 Stunden.')}'''
+{closing('Lernen wir uns kennen.', img='buehne-hero', pos='80% 55%', text='Im Erstgespräch lernen Sie mich kennen, kostenlos und unverbindlich. Ich antworte werktags innerhalb von 24 Stunden.')}'''
 
 page('ueber-uns', 'Über mich',
      'Tessaro ist die Webdesign-Agentur von Felix Docter in Bessenbach. Der Name kommt von tessera, dem lateinischen Wort für Mosaikstein.',
@@ -496,7 +498,7 @@ KONTAKT = phead('Kontakt', 'Worum geht es bei Ihnen?', 'Das Erstgespräch ist ko
             <div class="form-checks">
               <label class="check" for="c-business">
                 <input id="c-business" name="business" type="checkbox" value="1" required aria-describedby="c-business-error">
-                <span>Ich frage als Unternehmer im Sinne von § 14 BGB an (gewerblich oder freiberuflich), nicht als Verbraucher.</span>
+                <span>Ich frage als Unternehmer im Sinne von §&nbsp;14&nbsp;BGB an (gewerblich oder freiberuflich), nicht als Verbraucher.</span>
               </label>
               <p class="field-error" id="c-business-error" hidden></p>
               <label class="check" for="c-consent">

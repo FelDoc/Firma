@@ -1,6 +1,6 @@
-# Übergabe an einen neuen Chat (Stand 15.12.2026, nach der Neugestaltung 2)
+# Übergabe an einen neuen Chat (Stand 16.12.2026, nach Umbenennung und drei Qualitätsrunden)
 
-Dieses Dokument ist der Einstieg. Danach in dieser Reihenfolge lesen: `UEBERGABE.md` (Arbeitsweise, Abschnitte 3–9, Verlauf Punkt 23),
+Dieses Dokument ist der Einstieg. Regeln und Arbeitsweise in Kurzform stehen in `CLAUDE.md` (lädt Claude Code automatisch); die Startnachricht für einen neuen Chat steht in `STARTNACHRICHT.txt`. Danach in dieser Reihenfolge lesen: `UEBERGABE.md` (Arbeitsweise, Abschnitte 3–9, Verlauf Punkt 23),
 `DESIGN.md` (gültiges Designsystem), `PROJEKT-BRIEF.md` (Fakten, Textregeln, TODO-Liste), `RECHTLICHE-PRUEFLISTE.md`,
 `werkzeuge/AUFTRAG-ORIGINAL.md` (Grundregeln), bei Bedarf `audits/` und `BILDNACHWEIS.md`.
 
@@ -22,9 +22,9 @@ Der Demo-Modus bei Nalvo ist an; `werkzeuge/live-schalten.py` wurde nicht ausgef
 | Repository (öffentlich) | https://github.com/FelDoc/Firma, Zweig `main` (Pages) und `claude/determined-goodall-3obmkz` |
 | Vorab-Version Nalvo | https://feldoc.github.io/Firma/nalvo/ |
 | Vorab-Version Tessaro | https://feldoc.github.io/Firma/tessaro/ |
-| claude.ai-Vorschau Ruftakt (vorher Nalvo) | https://claude.ai/artifact/45jZ8FDUp8v8wCkoiTbAwR (Slug 18f49da6-4ff7-416f-8dfa-ccfe721e6428, Version 1797373280-b55d) |
-| claude.ai-Vorschau Tessaro | https://claude.ai/artifact/GRNV3HogNP7onj6iSLyMrm (Slug 7ce02b86-6949-42fd-a124-2a1b9b92d866, Version 1797373281-e519) |
-| claude.ai App-Vorschau | https://claude.ai/artifact/QRnDXsam2X4Rbp4xtWhK1q (Slug bdb7e7b1-b3d1-4a9c-916b-9558bacd1ee8, Version 1797373283-6fbe) |
+| claude.ai-Vorschau Ruftakt (vorher Nalvo) | https://claude.ai/artifact/45jZ8FDUp8v8wCkoiTbAwR (Slug 18f49da6-4ff7-416f-8dfa-ccfe721e6428, Version 1797383449-9879) |
+| claude.ai-Vorschau Tessaro | https://claude.ai/artifact/GRNV3HogNP7onj6iSLyMrm (Slug 7ce02b86-6949-42fd-a124-2a1b9b92d866, Version 1797383452-e701) |
+| claude.ai App-Vorschau | https://claude.ai/artifact/QRnDXsam2X4Rbp4xtWhK1q (Slug bdb7e7b1-b3d1-4a9c-916b-9558bacd1ee8, Version 1797383447-63e8) |
 | Figma | https://www.figma.com/design/uZRZZAjIWWbFd1bRjuKnSI („Nalvo & Tessaro – Neugestaltung“: Entwürfe, Bilder, Variablen, Textstile, Komponenten) |
 
 Die claude.ai-Vorschauen gehören dem Inhaber. Nach Änderungen nur geänderte Dateien hochladen (`python3 werkzeuge/vorschau-bauen.py`,
@@ -50,6 +50,14 @@ dann `list_files` + `publish_files` mit aktueller Version; Versionen vorher mit 
 - Zur Laufzeit nichts von fremden Servern laden; Sie-Form, keine Ausrufezeichen, Nalvo „wir“, Tessaro „ich“, Rechtstexte „wir“.
 - KI-Bilder nie als Team, Kunden oder Felix ausgeben.
 
+## 4a. Neu seit 15.12.2026 abends (Details UEBERGABE.md, Verlauf Punkt 24)
+
+- Nalvo heißt **Ruftakt** (ruftakt.de), Tessaro läuft unter **tessaro-studio.de**; beide Domains am 16.12. frei, noch nicht bestellt.
+- CSS/JS minifiziert und mit Inhalts-Stempel (`?v=`); Werkzeuge `minifizieren.py`, `generator/versionen.py`, `upload-bauen.py`, `live-pruefen.py`, `marke-umbenennen.py`.
+- Ruftakt startet hell auch im Hero (Tagesfoto); Tessaro-Bühne ruhig beim Scrollen, Überschriften nicht mehr zu eng.
+- Design-Review (25 Befunde), zwei Feinschliff-Runden, Lighthouse-Runde, Textredaktion, Abschlussprüfung (230 Aufnahmen, 2 Fehler behoben).
+- Freie CC0-Fotos geprüft und verworfen (Begründung unten in Abschnitt 6).
+
 ## 5. Prüfstand am Ende (Details in `audits/`)
 
 | Prüfung | Ergebnis |
@@ -67,7 +75,12 @@ dann `list_files` + `publish_files` mit aktueller Version; Versionen vorher mit 
 - Umgestellt auf **Ruftakt** (`ruftakt.de`) und `tessaro-studio.de`. Offen: beide Domains bestellen (am 15.12.2026 frei) und Markenrecherche „Ruftakt“/„Tessaro“ (DPMA/EUIPO).
 - Danach Domains bestellen, ALL-INKL einrichten, vier Postfächer anlegen, dann erst `live-schalten.py`. Pakete: `werkzeuge/upload-bauen.py`, Prüfung nach dem Upload: `werkzeuge/live-pruefen.py https://<domain>/`.
 - Anwaltliche Prüfung (neu: Punkte 20–22 ff. der Prüfliste: GitHub Pages/DPF, Impressum „Schriftarten, Bilder und Bibliotheken“, entfallener Intro-Eintrag, Präzisierung Barrierefreiheit, ob der Bildnachweis verlinkt sein muss).
-- Echte Fotos statt KI-Platzhalter (Fotos aus dem Internet nur CC0/gemeinfrei aus geprüften Quellen, Wunsch des Inhabers vom 15.12.2026): vor allem ein Porträt von Felix (Tessaro „Über mich“), das eigene Büro (Nalvo-Hero), echte Kundenprojekte.
+- **Freie Fotos aus dem Internet geprüft und verworfen (15./16.12.2026):** Wunsch war „keine urheberrechtlich geschützten Bilder“, also nur CC0/gemeinfrei.
+  Ergebnis: Openverse (StockSnap, Wikimedia) liefert kaum Treffer; Flickr-„CC0“ enthielt Agentur-Renderings (Lizenzwäsche, rechtlich unsicher);
+  Wikimedia Commons liefert unter CC0/gemeinfrei für Innenräume fast nur historisches Material (Gemälde, alte S/W-Fotos). Unsplash/Pexels sind
+  nicht CC0. Die KI-Bilder bleiben deshalb, bis eigene Fotos kommen (dazu ein Fotograf vor Ort oder eigene Aufnahmen; Liste unten).
+  Werkzeuge der Suche (nur lokal, nicht im Repo): Openverse-API und Commons-API mit Filter haswbstatement:P275=Q6938433.
+- Echte Fotos statt KI-Platzhalter: vor allem ein Porträt von Felix (Tessaro „Über mich“), das eigene Büro (Nalvo-Hero), echte Kundenprojekte.
 - Markenrecherche, AVVs, Gewerbe/USt-IdNr., Versicherung, Nalvo-Preise, onOffice-Status, Bundle-IDs und Store-Konten.
 
 **Technisch möglich, noch nicht gemacht:**

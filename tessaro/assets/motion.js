@@ -32,7 +32,7 @@
   ['.svc-cards > li', '.pk-list > li', '.process > li', '.pcards > .pcard', '.tri > .tri-item', '.extras > li', '.values-line > li', '.style-row > li'].forEach(function (sel) {
     var items = gsap.utils.toArray(sel);
     if (!items.length) return;
-    gsap.from(items, { y: 40, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.09, clearProps: 'transform',
+    gsap.from(items, { y: 32, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.09, clearProps: 'transform',
       scrollTrigger: { trigger: items[0].parentNode, start: 'top 80%' } });
   });
   /* Unterseiten: Exponate werden auf den Tisch gestellt (Foto hebt sich aus der Fläche, Text folgt) */
@@ -40,15 +40,15 @@
     var media = ex.querySelector('.svc-visual, .se-model');
     var body = ex.querySelectorAll('.svc-half-body, .se-head, .se-preview');
     var tl = gsap.timeline({ scrollTrigger: { trigger: ex, start: 'top 78%' } });
-    if (media) tl.from(media, { y: 48, opacity: 0, duration: 1, ease: 'power3.out', clearProps: 'transform' });
-    if (body.length) tl.from(body, { y: 32, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.08, clearProps: 'transform' }, 0.12);
+    if (media) tl.from(media, { y: 32, opacity: 0, duration: 0.9, ease: 'power3.out', clearProps: 'transform' });
+    if (body.length) tl.from(body, { y: 24, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.09, clearProps: 'transform' }, 0.12);
   });
-  /* Steine im Wort „tessera“ legen sich nacheinander */
+  /* Steine im Wort „tessera“ legen sich nacheinander (ohne Überschwingen, damit es ruhig bleibt) */
   var letters = gsap.utils.toArray('.word span');
-  if (letters.length) gsap.from(letters, { y: -40, opacity: 0, duration: 0.7, ease: 'back.out(1.6)', stagger: 0.07, clearProps: 'transform', scrollTrigger: { trigger: letters[0].parentNode, start: 'top 82%' } });
+  if (letters.length) gsap.from(letters, { y: -24, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.07, clearProps: 'transform', scrollTrigger: { trigger: letters[0].parentNode, start: 'top 82%' } });
   /* Riesenziffer der Pflege-Leiste */
   gsap.utils.toArray('.care-price b').forEach(function (b) {
-    gsap.from(b, { yPercent: 24, opacity: 0, duration: 1.1, ease: 'power3.out', clearProps: 'transform', scrollTrigger: { trigger: b, start: 'top 88%' } });
+    gsap.from(b, { yPercent: 18, opacity: 0, duration: 1.1, ease: 'power3.out', clearProps: 'transform', scrollTrigger: { trigger: b, start: 'top 88%' } });
   });
   /* Riesenwörter fahren ein */
   gsap.utils.toArray('.mega-2, .closing h2').forEach(function (h) {

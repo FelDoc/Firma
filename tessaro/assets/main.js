@@ -10,11 +10,38 @@
   var y = $('year');
   if (y) y.textContent = String(new Date().getFullYear());
 
+  /* ---------- Zusammenhalten: „E-Mail“, „KI-…“ und „§ 14“ nicht am Bindestrich bzw. nach § umbrechen ----------
+     Nur Darstellung: Der Text bleibt gleich, die Stelle bekommt white-space: nowrap (.nowrap in style.css).
+     U+2011 scheidet aus, weil Funnel Sans das Zeichen nicht enthält. */
+  var keepRe = /(E-Mail(?:-[A-Za-zÄÖÜäöüß]+)?|KI-[A-Za-zÄÖÜäöüß]+|§ \d+[a-z]?)/;
+  var mainEl = document.querySelector('main');
+  if (mainEl && document.createTreeWalker) {
+    var walker = document.createTreeWalker(mainEl, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var p = n.parentNode;
+        if (!p || /^(SCRIPT|STYLE|TEXTAREA|OPTION|TITLE)$/.test(p.nodeName) || (p.classList && p.classList.contains('nowrap'))) return NodeFilter.FILTER_REJECT;
+        return keepRe.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+      }
+    });
+    var hits = [];
+    while (walker.nextNode()) hits.push(walker.currentNode);
+    hits.forEach(function (n) {
+      var frag = document.createDocumentFragment();
+      n.nodeValue.split(keepRe).forEach(function (part, i) {
+        if (!part) return;
+        if (i % 2) { var s = document.createElement('span'); s.className = 'nowrap'; s.textContent = part; frag.appendChild(s); }
+        else frag.appendChild(document.createTextNode(part));
+      });
+      n.parentNode.replaceChild(frag, n);
+    });
+  }
+
   /* ---------- Kopfzeile ---------- */
   var header = document.querySelector('.site-header');
   if (header) {
     var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 8); };
-    onScroll();
+    // Erster Abgleich erst nach dem ersten Bild: scrollY sofort zu lesen erzwingt beim Laden ein Layout (forced reflow)
+    requestAnimationFrame(function () { setTimeout(onScroll, 0); });
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
@@ -83,7 +110,7 @@
       b.setAttribute('aria-label', text);
       b.title = text;
     });
-    metaThemes.forEach(function (m) { m.setAttribute('content', dark ? '#0B0F1A' : '#FFFFFF'); });
+    metaThemes.forEach(function (m) { m.setAttribute('content', dark ? '#121419' : '#F3F2EF'); });
   };
   themeButtons.forEach(function (b) {
     b.addEventListener('click', function () {
@@ -205,7 +232,10 @@
       var box = $('contact-success');
       form.hidden = true;
       box.hidden = false;
-      box.focus();
+      // Fokus ohne Sprung, dann ruhig so scrollen, dass die Meldung unter der Kopfzeile steht (scroll-padding-top)
+      box.focus({ preventScroll: true });
+      var panel = box.closest ? (box.closest('.form-panel') || box) : box;
+      if (panel.scrollIntoView) panel.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' });
     }
 
     form.addEventListener('submit', function (ev) {
