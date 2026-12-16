@@ -9,8 +9,8 @@
 :root{color-scheme:light dark;--bg:light-dark(#EDEFF3,#0D1117);--card:light-dark(#FFFFFF,#161B22);--ink:light-dark(#111827,#E6EAF0);--muted:light-dark(#5B6474,#9AA4B2);--line:light-dark(#DCE0E7,#2A313C);--accent:light-dark(#0F766E,#2DD4BF);--accent-ink:light-dark(#FFFFFF,#04231F)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root.tessaro{--accent:light-dark(#3355FF,#8DA0FF);--accent-ink:light-dark(#FFFFFF,#0B1120)}
-@font-face{font-family:'Geist';src:url(nalvo/assets/fonts/geist-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
-@font-face{font-family:'Bricolage Grotesque';src:url(tessaro/assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');font-weight:200 800}
+@font-face{font-family:'Archivo';src:url(nalvo/assets/fonts/archivo-latin-standard-normal.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:'Funnel Display';src:url(tessaro/assets/fonts/funnel-display-latin-wght-normal.woff2) format('woff2');font-weight:300 800}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
@@ -144,7 +144,7 @@ dt{color:var(--muted)}dd{margin:0}
 const NSYM='<svg viewBox="0 0 64 64"><path d="M10 34 L21 24 L32 34 V47 H10 Z" fill="#14B8A6"/><path d="M38.5 26.6 A7 7 0 0 1 38.5 37.4" fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round"/><path d="M43 21.3 A14 14 0 0 1 43 42.7" fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round" opacity=".7"/><path d="M47.5 15.9 A21 21 0 0 1 47.5 48.1" fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round" opacity=".4"/></svg>';
 const TSYM='<svg viewBox="-2 -2 34 34"><rect x="0" y="0" width="8" height="8" rx="1.6" fill="#3355FF"/><rect x="11" y="0" width="8" height="8" rx="1.6" fill="#3355FF"/><rect x="22" y="0" width="8" height="8" rx="1.6" fill="#FF8A3D"/><rect x="0" y="11" width="8" height="8" rx="1.6" fill="#2A3757"/><rect x="11" y="11" width="8" height="8" rx="1.6" fill="#3355FF"/><rect x="22" y="11" width="8" height="8" rx="1.6" fill="#2A3757"/><rect x="0" y="22" width="8" height="8" rx="1.6" fill="#2A3757"/><rect x="11" y="22" width="8" height="8" rx="1.6" fill="#3355FF"/><rect x="22" y="22" width="8" height="8" rx="1.6" fill="#2A3757"/></svg>';
 const APPS={
-  nalvo:{name:'Ruftakt – KI-Telefonie',sub:'Telefonassistent für Makler',splash:'#0F2A44',sym:NSYM,word:'nalvo',
+  nalvo:{name:'Ruftakt – KI-Telefonie',sub:'Telefonassistent für Makler',splash:'#0F2A44',sym:NSYM,word:'ruftakt',
     shots:['1-start','2-anrufe','5-postfach','3-sprechtest','4-termin'],
     promo:'Hören Sie im Sprechtest, wie Ruftakt am Telefon klingt, und buchen Sie Ihren kostenlosen Beratungstermin direkt in der App.',
     data:'Name, E-Mail, Telefon (optional) und Nachricht, nur bei einer Terminbuchung',
@@ -162,7 +162,7 @@ let app='nalvo',os='ios',obs=null,splashTimer=0;
 const showSplash=()=>{
   const a=APPS[app];
   splash.style.background=a.splash;
-  splash.innerHTML=a.sym+'<b style="font-family:'+(app==='nalvo'?'\'Geist\',system-ui':'\'Bricolage Grotesque\',system-ui')+';font-weight:'+(app==='nalvo'?750:600)+'">'+a.word+'</b>';
+  splash.innerHTML=a.sym+'<b style="font-family:'+(app==='nalvo'?'\'Archivo\',system-ui':'\'Funnel Display\',system-ui')+';font-weight:'+(app==='nalvo'?700:600)+';letter-spacing:-.02em">'+a.word+'</b>';
   splash.classList.add('on');status.classList.add('dark');home.classList.add('dark');status.style.background=a.splash;
   clearTimeout(splashTimer);splashTimer=setTimeout(()=>{splash.classList.remove('on');syncBars();},1300);
 };
