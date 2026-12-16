@@ -469,6 +469,8 @@ function pf_teil_auswerten(array $kopf, string $rumpf, array &$e, int $tiefe): v
 /** Adressliste ("Name" <a@b>, c@d) → [[name, adresse], …] */
 function pf_adressen(string $wert): array {
     $wert = pf_kopf_dekodieren($wert);
+    // Kodiert eingeschleuste Zeilenumbrüche/Steuerzeichen (z. B. im Anzeigenamen) dürfen die Adresse nicht verdrängen
+    $wert = preg_replace('/[\x00-\x1f\x7f]+/', ' ', $wert) ?? $wert;
     $liste = [];
     // Kommas in Anführungszeichen nicht als Trenner werten
     preg_match_all('/(?:"(?:[^"\\\\]|\\\\.)*"|[^,"])+/', $wert, $teile);
@@ -1017,6 +1019,7 @@ function pf_lauf(array $cfg): array {
             $imap->waehlen($entwuerfe, true);
             foreach ($liste as &$info) {
                 if (in_array($info['kategorie'], ['newsletter', 'auto'], true)) { $info['ergebnis'] = 'kein Entwurf (' . PF_KATEGORIEN[$info['kategorie']] . ')'; continue; }
+                if ($info['antwort_an'] === '') { $info['ergebnis'] = 'kein Entwurf (keine gültige Absenderadresse)'; continue; }
                 if (pf_ist_noreply($info['antwort_an'])) { $info['ergebnis'] = 'kein Entwurf (Absender nimmt keine Antworten an)'; continue; }
                 if ($info['message_id'] !== '' && $imap->uidSuchen(['HEADER', 'In-Reply-To', PfImap::zitieren($info['message_id'])]) !== []) {
                     $info['ergebnis'] = 'Entwurf war schon vorhanden';
