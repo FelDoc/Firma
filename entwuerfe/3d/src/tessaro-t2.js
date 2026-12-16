@@ -149,7 +149,7 @@ function init() {
 
   const hemi = new HemisphereLight(0xffffff, 0x8a8f99, 0.5); scene.add(hemi);
   const spot = new SpotLight(0xfff2e2, 6, 0, 0.36, 0.8, 0);
-  spot.position.set(2.0, 10, 1.4); spot.target.position.set(0, 0, ZOFF * 0.5);
+  spot.position.set(1.4, 10, -1.9); spot.target.position.set(0, 0, ZOFF * 0.5);
   spot.castShadow = true; spot.shadow.mapSize.set(1024, 1024); spot.shadow.radius = 3;
   spot.shadow.bias = -0.0002; spot.shadow.normalBias = 0.02; spot.shadow.camera.near = 5; spot.shadow.camera.far = 14;
   scene.add(spot, spot.target);
@@ -203,7 +203,7 @@ function init() {
   const coneH = apex.distanceTo(foot), coneR = Math.tan(0.36) * coneH * 1.05;
   const coneGeo = new CylinderGeometry(0.08, coneR, coneH, 48, 12, true); coneGeo.translate(0, -coneH / 2, 0);
   const cone = new Mesh(coneGeo, new ShaderMaterial({
-    uniforms: { strength: { value: 0.1 }, len: { value: coneH } },
+    uniforms: { strength: { value: 0.12 }, len: { value: coneH } },
     vertexShader: `varying vec3 vN; varying vec3 vV; varying float vH; uniform float len;
       void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); vH = -position.y / len; gl_Position = projectionMatrix * mv; }`,
     fragmentShader: `varying vec3 vN; varying vec3 vV; varying float vH; uniform float strength;
@@ -237,7 +237,7 @@ function init() {
     plan.mat.uniforms.color.value.set(d ? '#7F95FF' : '#3355FF');
     hemi.intensity = d ? 0.05 : 0.55;
     scene.environmentIntensity = d ? 0.07 : 0.32;
-    spot.intensity = d ? 7.5 : 3.6; spot.shadow.intensity = d ? 0.5 : 0.34;
+    spot.intensity = d ? 7.5 : 3.6; spot.shadow.intensity = d ? 0.55 : 0.5;
     table.material.opacity = d ? 0.5 : 0.16;
     plateShadow.material.opacity = d ? 0.7 : 0.25;
     for (const sp of sprites) { sp.material.color.set(d ? 0xfff0dc : 0xffffff); sp.material.opacity = d ? 0.085 * (0.5 + 0.5 * (1 - sp.userData.t)) : 0.04 * (1 - sp.userData.t * 0.6); sp.material.needsUpdate = true; }
@@ -359,7 +359,7 @@ function init() {
       // Kontaktschatten: weich und weit, da die Steine schweben
       const wp = s.grp.getWorldPosition(new Vector3());
       const hgt = clamp01(wp.y / 1.6);
-      s.cs.position.set(wp.x - 0.04, 0.004, wp.z - 0.02);
+      s.cs.position.set(wp.x - 0.03, 0.004, wp.z + 0.06);
       const k = s.mesh.scale.x * (1.6 + hgt * 1.6); s.cs.scale.set(k, k, 1);
       s.cs.material.opacity = (dark ? 0.85 : 0.5) * (1 - hgt * 0.55);
     }
