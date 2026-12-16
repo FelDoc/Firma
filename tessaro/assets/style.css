@@ -739,4 +739,12 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
   .site-footer { border-top: 1px solid #000; padding: 3mm 0 0 !important; }
   .footer-bottom { margin-top: 0; padding-top: 0; border: 0; font-size: 9pt; }
   img { max-width: 100% !important; }
+  .footer-bottom p:last-child { display: none !important; }
+  .site-footer { break-inside: avoid; page-break-inside: avoid; }
+  .ex-mark { break-after: avoid; page-break-after: avoid; }
+  .svc-one-grid, .svc-pair-grid, .svc-care-grid { display: block !important; }
+  .svc-care { overflow: visible !important; }
+  .svc-care::before, .svc-care-mosaic { display: none !important; }
+  .svc-half + .svc-half, .svc-care-list { margin-top: 6mm; }
+  .sec-head { break-inside: avoid; page-break-inside: avoid; }
 }
