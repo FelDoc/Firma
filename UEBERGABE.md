@@ -266,6 +266,10 @@ Vollständige Liste mit Begründungen: `RECHTLICHE-PRUEFLISTE.md` (Punkte 18/19)
     Sperrliste für versteckte Dateien/Sicherungen, Weiterleitung nur für die eigene Domain; Service Worker cacht keine
     `no-store`-Antworten und kein `/stats/`; Apps: `allowBackup=false`, `@capacitor/cli` 9.2 (tar-Lücke). Offen (bewusst): Anti-Spam-Zeit
     `elapsed` kommt vom Browser; `css-what` in `@capacitor/assets` (nur Entwicklung, kein Fix verfügbar); Actions nicht per SHA gepinnt.
+    Nachtrag 16.12.: Telefonassistent (`anruf.php`: Rufnummer gefiltert, nur Texte übernommen, Host für Absender gefiltert) und
+    E-Mail-Automatisierung (Absenderadresse robust gegen kodierte Zeilenumbrüche, kein Entwurf ohne gültigen Absender) geprüft;
+    keine IMAP-Injection, keine fremden Kopfzeilen in Entwürfen, kein Absturz durch präparierte Mails. Entwürfe gehen an Reply-To,
+    falls gesetzt (wie in jedem Mailprogramm): Empfänger vor dem Senden kurz prüfen.
 
 ## 8. Stil- und Textregeln in Kürze
 
