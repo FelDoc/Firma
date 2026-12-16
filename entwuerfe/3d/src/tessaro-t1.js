@@ -203,7 +203,7 @@ function init() {
       }
     }
   };
-  const settled = s => s.landed && Math.abs(s.vy) < 0.004 && Math.abs(s.y) < 0.0015 && Math.abs(s.vx) + Math.abs(s.vz) + Math.abs(s.wx) + Math.abs(s.wz) < 0.004 && Math.abs(s.dx) + Math.abs(s.dz) + Math.abs(s.rx) + Math.abs(s.rz) < 0.003;
+  const settled = s => s.landed && Math.abs(s.vy) < 0.01 && Math.abs(s.y + 24 / 5200) < 0.003 && Math.abs(s.vx) + Math.abs(s.vz) + Math.abs(s.wx) + Math.abs(s.wz) < 0.004 && Math.abs(s.dx) + Math.abs(s.dz) + Math.abs(s.rx) + Math.abs(s.rz) < 0.003;
 
   const place = () => {
     for (const s of stones) {
@@ -248,11 +248,12 @@ function init() {
       if (s.morphStart != null && s.morphStart >= 0) {
         const p = clamp01((t - s.morphStart) / 1.15), dir = s.morphDir;
         s.morphT = s.morphFrom + ((dir ? 1 : 0) - s.morphFrom) * p;
-        if (p >= 1) { s.morphStart = -1; s.vy = -2.6; s.y = 0; } // Landung: kurz einfedern
+        if (p >= 1) { s.morphStart = -1; s.vy = -2.6; s.y = 0; s.rest = false; } // Landung: kurz einfedern
         busy = true;
       }
+      if (s.rest) continue;
       physics(s, dt);
-      if (!settled(s)) busy = true; else { s.y = 0; s.vy = 0; s.dx = s.dz = s.rx = s.rz = 0; }
+      if (!settled(s)) busy = true; else { s.y = 0; s.vy = 0; s.vx = s.vz = s.wx = s.wz = 0; s.dx = s.dz = s.rx = s.rz = 0; s.rest = true; dirty = true; }
     }
     if (camStart >= 0) { const p = clamp01((t - camStart) / 2.1); camT = camFrom + (mode - camFrom) * ease.inOutSine(p); if (p >= 1) camStart = -1; busy = true; }
     // Mausneigung als gedämpfte Feder

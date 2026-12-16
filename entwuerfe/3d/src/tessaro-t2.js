@@ -273,11 +273,14 @@ function init() {
   const tilt = { x: 0, vx: 0, z: 0, vz: 0 }; let px = 0, py = 0, hovered = -1, pointerIn = false;
   const ray = new Raycaster(), ndc = new Vector2();
   const goal = () => Math.max(clickGoal, scrollGoal);
+  const syncBtn = () => {
+    if (!btn) return; const on = goal() >= 0.999;
+    if (btn.getAttribute('aria-pressed') !== String(on)) { btn.setAttribute('aria-pressed', String(on)); btn.textContent = on ? 'Bauplan wegwischen' : 'Bauplan zeichnen'; }
+  };
 
   const toggle = () => {
     clickGoal = goal() >= 0.999 ? 0 : 1; if (clickGoal === 0) scrollGoal = 0;
-    btn && btn.setAttribute('aria-pressed', String(clickGoal === 1));
-    if (btn) btn.textContent = clickGoal ? 'Bauplan wegwischen' : 'Bauplan zeichnen';
+    syncBtn();
     announce(clickGoal ? 'Der orange Stein zeichnet den Bauplan einer Website auf die Platte.' : 'Der Bauplan wird entfernt.');
     if (reduceMotion) progress = clickGoal;
     idleAt = now; dirty = true; loop.kick();
@@ -293,7 +296,7 @@ function init() {
       pointerIn = e.pointerType === 'mouse'; idleAt = now; loop.kick();
     });
     hero.addEventListener('pointerleave', () => { px = py = 0; pointerIn = false; hovered = -1; hero.style.cursor = ''; loop.kick(); });
-    const onScroll = () => { const p = clamp01(window.scrollY / (hero.offsetHeight * 0.4)); if (p > scrollGoal || clickGoal === 0) scrollGoal = p; idleAt = now; loop.kick(); };
+    const onScroll = () => { const p = clamp01(window.scrollY / (hero.offsetHeight * 0.4)); if (p > scrollGoal || clickGoal === 0) scrollGoal = p; syncBtn(); idleAt = now; loop.kick(); };
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 

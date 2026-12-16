@@ -206,13 +206,13 @@ boot((ctx) => {
 
   function frame(v) {
     const fov = 24, tanH = Math.tan(THREE.MathUtils.degToRad(fov / 2)), asp = v.w / v.h;
-    const dir = new THREE.Vector3(0.18, 0.82, 0.74).normalize();
+    const dir = new THREE.Vector3(0.22, 0.74, 0.8).normalize();
     if (v.desktop) {
-      const dist = Math.max(3.9 / tanH, 4.4 / (tanH * asp * 0.5));
-      return { fov, position: dir.multiplyScalar(dist), target: new THREE.Vector3(0.25, 0.1, 0.25), cx: 0.755, cy: 0.5 };
+      const dist = Math.max(3.7 / tanH, 4.05 / (tanH * asp * 0.5));
+      return { fov, position: dir.multiplyScalar(dist), target: new THREE.Vector3(0.25, 0.1, 0.25), cx: 0.76, cy: 0.5 };
     }
-    const dist = Math.max(2.9 / tanH, 3.95 / (tanH * asp));
-    return { fov, position: dir.multiplyScalar(dist), target: new THREE.Vector3(0.1, 0.15, 0.3) };
+    const dist = Math.max(2.9 / tanH, 4.3 / (tanH * asp));
+    return { fov, position: dir.multiplyScalar(dist), target: new THREE.Vector3(0.1, 0.3, -0.25) };
   }
 
   return { update, setTheme, frame, still: 17, loop: LOOP, loopFrom: 2.4, ready };

@@ -92,12 +92,17 @@ export function boot(build) {
     ctx.view = { w, h, desktop };
     renderer.setPixelRatio(maxDpr);
     renderer.setSize(w, h, false);
-    camera.aspect = w / h;
+    // Desktop: die Zeichenfläche beginnt erst rechts vom Text (spart Pixel), projiziert wird aber wie über den ganzen Hero
+    const hr = hero.getBoundingClientRect();
+    const fullW = desktop ? Math.max(w, Math.round(hr.width)) : w;
+    const left = desktop ? Math.round(r.left - hr.left) : 0;
+    ctx.view.w = fullW;
+    camera.aspect = fullW / h;
     const f = s.frame(ctx.view); // { cx, cy } Zielposition des Objekts in Anteilen der Fläche, fov, position, target
     camera.fov = f.fov;
     camera.position.copy(f.position);
     camera.lookAt(f.target);
-    if (f.cx !== undefined) camera.setViewOffset(w, h, -(f.cx - 0.5) * w, -(f.cy - 0.5) * h, w, h);
+    if (f.cx !== undefined) camera.setViewOffset(fullW, h, left - (f.cx - 0.5) * fullW, -(f.cy - 0.5) * h, w, h);
     else camera.clearViewOffset();
     camera.updateProjectionMatrix();
     ctx.basePos = f.position.clone(); ctx.baseTarget = f.target.clone();
