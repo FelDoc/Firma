@@ -281,3 +281,15 @@ gleich, mit diesen Ausnahmen:
   diese Seiten einmal gegenlesen. Die technischen Speicher-Einträge heißen weiter `nalvo-theme` und `nalvo-stats-off`;
   die Datenschutzerklärung nennt sie unter diesen Namen und bleibt damit korrekt.
 - **Stand 15.12.2026 abends:** Umgestellt auf **Ruftakt** (ruftakt.de) und **tessaro-studio.de**. Bitte Markenrecherche für „Ruftakt“ und die geänderten Rechtsseiten gegenlesen (nur Name und Adressen wurden ersetzt).
+
+## 24. KI-Telefonassistent (Vapi), angelegt am 16.12.2026
+
+Technik und Einrichtung: `werkzeuge/telefon/ANLEITUNG.md`. Noch ohne Rufnummer, also noch nicht erreichbar.
+- **Auftragsverarbeiter:** Vapi (USA), OpenAI (Sprachmodell gpt-4.1, USA), Microsoft Azure (Sprachausgabe), Deepgram (Spracherkennung, USA).
+  Vor dem Betrieb AVVs abschließen und die Übermittlung in die USA (DPF/Standardvertragsklauseln) prüfen; Datenschutzerklärung von Ruftakt
+  und der Maklerbüros, die Ruftakt einsetzen, um den Telefonassistenten ergänzen.
+- **Transparenz:** Der Assistent nennt sich im ersten Satz „digitaler Assistent … künstliche Intelligenz“ (KI-Verordnung Art. 50 Abs. 1).
+  Bitte prüfen, ob zusätzlich ein Hinweis auf die Verarbeitung (Link/Ansage zur Datenschutzerklärung) nötig ist.
+- **Aufzeichnung:** Vapi zeichnet standardmäßig auf; laut Anleitung Schritt 1 wird das im Dashboard ausgeschaltet. Es entsteht ein
+  Text-Transkript, das per E-Mail an das Büro geht (`nalvo/api/anruf.php`) und bei Vapi gespeichert wird. Speicherdauer bei Vapi festlegen.
+- **Weiterleitung:** Dringende Anrufe werden an eine Mobilnummer durchgestellt (derzeit die des Inhabers).

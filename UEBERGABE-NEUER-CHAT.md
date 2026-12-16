@@ -58,6 +58,15 @@ dann `list_files` + `publish_files` mit aktueller Version; Versionen vorher mit 
 - Design-Review (25 Befunde), Feinschliff-Runden 1–4 (zuletzt Bewegung, Mikrointeraktionen, App-Seiten), Lighthouse-Runde, Textredaktion, Abschlussprüfung (230 Aufnahmen).
 - Freie CC0-Fotos geprüft und verworfen (Begründung unten in Abschnitt 6).
 
+## 4b. KI-Telefonassistent (16.12.2026)
+
+In Vapi angelegt: Assistent „Ruftakt Makler-Assistent (Demo)“ (`822c5d3c-c4a1-4a74-9fc1-75d7efe8d66e`), Werkzeuge Durchstellen
+(an +49 160 5006190) und Gesprächsende, drei Testfälle (Ordner `ruftakt/demo`). Systemanweisung als Quelle: `werkzeuge/telefon/prompt.md`
+(bei Änderungen dort pflegen und per `update_assistant` übertragen). Gesprächsnotiz per E-Mail: `nalvo/api/anruf.php`
+(Geheimnis-Datei `nalvo/api/anruf-geheimnis.php`, nie im Repository). **Offen:** Telefonnummer (kostenlose Vapi-Nummer = US, nur
+eingehend; deutsche Nummer über Telnyx/Twilio/DIDWW kostet), Aufzeichnung im Dashboard ausschalten, Server-URL setzen. Alles in
+`werkzeuge/telefon/ANLEITUNG.md`. Test-Anruf auf das Handy erst mit importierter Nummer möglich.
+
 ## 5. Prüfstand am Ende (Details in `audits/`)
 
 | Prüfung | Ergebnis |

@@ -1,5 +1,5 @@
-# Nur slots.php und book.php sind von außen erreichbar.
-<FilesMatch "^(config|lib)\.php$">
+# Von außen erreichbar: slots.php, book.php und anruf.php (Gesprächsnotiz von Vapi, mit Geheimnis).
+<FilesMatch "^(config|lib|anruf-geheimnis)\.php$">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>
