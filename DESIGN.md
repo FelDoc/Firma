@@ -99,9 +99,18 @@ Orange nur am Logo-Stein (3D-Szene, Logo), höchstens ein Akzent pro Seite.
 - Bricolage Grotesque, Instrument Sans und Fraunces nur noch innerhalb der Stil-Vorschauen (dort stehen sie für andere Stile).
 
 ### Komponenten und Muster
-- **Hero** `.hero-stage`: 3D-Bühne `stage.js` (Quelle `werkzeuge/stage/stage-src.js`, gebaut mit esbuild, three.js 0.187 MIT). Steine kommen
-  verstreut an und fügen sich zum Logo; Scrollen verändert die Szene nicht (Wunsch des Inhabers, 15.12.2026); Klick oder Knopf
-  „Zwischen Logo und Website wechseln“ wechselt zur Website-Skizze. Ersatz: Foto `tisch-hero`. Ersetzt Partikel-Logo und Intro.
+- **Hero** `.hero-stage`: 3D-Bühne „Baukasten“ (Entwurf T1, vom Inhaber gewählt 16.12.2026) `stage.js` (Quelle
+  `werkzeuge/stage/stage-src.js`, gebaut mit `werkzeuge/stage/build.sh`, esbuild, three.js 0.187 MIT). Neun Schaumstoff-Steine
+  fallen nacheinander federnd auf eine Kartonplatte (Schneidraster, Passmarken) und rasten im Logo ein. Klick auf die Bühne
+  oder Knopf „Steine zu einer Website bauen“ / „Zurück zum Logo“ baut sie zur Website-Maquette um (Überschrift, Bild, Knopf
+  in Orange, Fußband); die Kamera fährt dabei in die Draufsicht. Ansage für Bildschirmleser über `[data-live]`.
+  Scrollen verändert die Szene nicht (Wunsch des Inhabers, 15.12.2026).
+  Ausrichtung: breit (ab 1024 px) rechts neben dem gemessenen Textende der H1 (+40 px) bis kurz vor den rechten Rand,
+  über Zoom und View-Offset eingepasst; schmal oben über dem Text. Die Steine stehen nie über der Überschrift, auch bei 1920 px.
+  Laden nur mit echter Grafik (nicht Software-Rendering außer `?gl=1`, nicht bei reduzierter Bewegung, Datensparmodus oder
+  in der App), Abbruch bei zu langsamer Bildrate, Zeichnen nur bei Sichtbarkeit und Bewegung, Hell/Dunkel live.
+  Ersatz: Standbild der Szene im Logo-Zustand `szene-logo` / `szene-logo-dunkel` (freigestellt, AVIF/WebP), liegt in
+  derselben Fläche und blendet in 1 s zur laufenden Szene über.
 - **Leistungen** `.svc-cards`: vier Modellfotos mit Sockel (Stein-Icon, Titel, Satz).
 - **Stil-Wähler** `#stile` auf `.stage-dark` mit Riesenwort-Überschrift (`.mega-2`).
 - **Ablauf**: Riesenziffern 01–04, Steine legen sich.
@@ -110,7 +119,8 @@ Orange nur am Logo-Stein (3D-Szene, Logo), höchstens ein Akzent pro Seite.
 - Radien 14 px (Karten), 8 px (Felder, Buttons). Schatten groß und weich nur beim Anheben (Hover).
 
 ### Bewegung
-Steine: Ankunft 2,2 s (kubisch), Umordnen am Scroll gekoppelt mit Nachlauf; Karten legen sich beim Erscheinen (y 48 px, ±1,2° Drehung,
+Steine: fallen ab 0,45 s im Abstand von 0,17 s (Spalte für Spalte, Orange zuletzt) mit Federkontakt (Stauchen, Einrasten);
+Umbau zur Maquette je Stein 1,15 s versetzt um 0,1 s, Kamera 2,1 s (Sinus), nur per Klick oder Knopf; Karten legen sich beim Erscheinen (y 48 px, ±1,2° Drehung,
 versetzt 0,09 s); Riesenwörter fahren 18 % ein. Hover: Karte hebt sich 6 px, Foto skaliert 1,04 in 1,2 s.
 
 ## 4. Schriften zum Kaufen (optional, später tauschbar)

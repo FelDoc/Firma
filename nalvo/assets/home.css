@@ -1,12 +1,12 @@
 /* Ruftakt – Startseite, Welt „Abendbüro mit Exposé“ (DESIGN.md, Abschnitt Ruftakt)
-   Aufbau: Kopf über dem Hero · Hero (Bildplatte + WebGL) · Erzählung (angeheftet) · Exposé (Leistungen) ·
+   Aufbau: Kopf über dem Hero · Hero (3D-Szene „Telefon“ mit Standbild) · Erzählung (angeheftet) · Exposé (Leistungen) ·
    Postfach · Grundriss (Ablauf) · Rechtsband am Abend · Fragen · Abschluss am Abend */
 
 /* Bilder: Höhe folgt dem Seitenverhältnis, nicht dem height-Attribut */
 .home picture { display: block; }
 .xp-photo img, .faq-img img { height: auto; }
 
-/* ---------- Kopfzeile über dem dunklen Hero ---------- */
+/* ---------- Kopfzeile über dem Hero: im Dunkelmodus helle Schrift (hier), im hellen Modus dunkle (weiter unten) ---------- */
 .home .site-header { position: fixed; inset: 0 0 auto; background: transparent; color: var(--night-ink); transition: background-color var(--t-ui), border-color var(--t-ui), color var(--t-ui), backdrop-filter var(--t-ui); }
 .home .site-header:not(.scrolled) .brand, .home .site-header:not(.scrolled) .nav a, .home .site-header:not(.scrolled) .icon-btn { color: var(--night-ink); }
 .home .site-header:not(.scrolled) .icon-btn { border-color: var(--night-line); }
@@ -18,46 +18,64 @@
 .home .site-header.scrolled { background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); }
 .home main { padding-top: 0; }
 
-/* ---------- Hero: Schaufenster zur blauen Stunde ---------- */
-.hero-night { position: relative; isolation: isolate; min-height: max(640px, 100svh); display: grid; align-content: end; color: var(--night-ink); background: var(--night); overflow: hidden; }
-.hn-media { position: absolute; inset: 0; z-index: -1; }
-.hn-media picture, .hn-media img, .hn-gl { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hn-media img { object-fit: cover; object-position: 62% 50%; }
-.hn-gl { pointer-events: none; opacity: 0; transition: opacity 1.2s var(--ease-out); }
-.hn-gl.is-on { opacity: 1; }
-/* Lesbarkeit: Nacht von links und unten, das Fenster bleibt frei */
-.hn-media::after { content: ""; position: absolute; inset: 0; background:
-  linear-gradient(90deg, rgba(10, 26, 43, .92) 0%, rgba(10, 26, 43, .78) 36%, rgba(10, 26, 43, .4) 52%, rgba(10, 26, 43, .1) 64%, rgba(10, 26, 43, 0) 80%),
-  linear-gradient(0deg, rgba(10, 26, 43, .85) 0%, rgba(10, 26, 43, 0) 38%); }
-.hn-content { position: relative; padding-top: calc(var(--header-h) + 40px); padding-bottom: clamp(88px, 12vh, 140px); display: grid; gap: 24px; }
+/* ---------- Hero: Telefon auf dem Schreibtisch (3D-Szene, DESIGN.md Abschnitt 2) ----------
+   Text links, Szene rechts daneben. Die Fläche [data-phone3d] beginnt hinter der Textspalte (--hn-text ≈ Breite der H1), das
+   Standbild liegt darin mit object-fit: cover; stage.js rechnet denselben Ausschnitt nach und blendet darüber ein (.is-live). */
+.hero-night { --hn-text: calc(6.1 * var(--fs-display)); position: relative; isolation: isolate; min-height: max(640px, 100svh); display: grid; align-content: end; color: var(--night-ink); background: radial-gradient(90% 80% at 72% 40%, #18324D 0%, #0F2A44 36%, var(--paper) 84%); overflow: hidden; }
+.hn-media { --hn-left: calc(max(var(--gutter), (100vw - var(--wrap)) / 2) + var(--hn-text) + 8px); position: absolute; z-index: 0; right: 0; bottom: 0; left: var(--hn-left);
+  height: min(100%, calc((100vw - var(--hn-left)) / .6)); /* höchstens 3 : 5, sonst würde das Standbild auf hohen Bildschirmen zu stark vergrößert */
+  /* links läuft die Platte vor dem Text aus, unten in den Seitengrund */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 64px), linear-gradient(180deg, #000 82%, transparent 100%); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 64px), linear-gradient(180deg, #000 82%, transparent 100%); mask-composite: intersect; }
+.hn-still, .hn-still picture, .hn-still img, .hn-gl { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hn-still img { object-fit: cover; object-position: 30% 100%; }
+.hn-gl { display: block; pointer-events: none; opacity: 0; transition: opacity 1.2s var(--ease-out); }
+/* Szene läuft: Standbild erst nach der Überblendung ausblenden (beide zeigen dasselbe Bild, daher kein Doppelbild) */
+.hn-media.is-live .hn-gl { opacity: 1; }
+.hn-media.is-live .hn-still { opacity: 0; transition: opacity 0s linear 1.25s; }
+.hn-content { position: relative; z-index: 1; padding-top: calc(var(--header-h) + 40px); padding-bottom: clamp(88px, 12vh, 140px); display: grid; gap: 24px; }
+.hn-content > * { max-width: max(var(--hn-text), 20rem); }
 .hero-night h1 { font-size: var(--fs-display); line-height: .92; letter-spacing: -.035em; font-weight: 660; font-stretch: 72%; max-width: 9.5em; color: #FFFFFF; text-wrap: wrap; word-spacing: .08em; }
-.hero-night .lead { color: var(--night-ink); opacity: .9; max-width: 31em; }
+.hero-night .lead { color: var(--night-ink); opacity: .9; max-width: min(31em, max(var(--hn-text), 20rem)); }
 .hero-night .btn-row { align-items: center; gap: 14px 28px; margin-top: 8px; }
 .hero-night .text-link { color: var(--night-ink); }
 @media (hover: hover) { .hero-night .text-link:hover { color: #FFFFFF; } }
 .hero-night :focus-visible { outline-color: var(--lamp); }
-.hero-night .hero-facts { border-top-color: var(--night-line); color: var(--night-muted); max-width: 40em; padding-top: 16px; margin-top: 8px; }
-.hn-scroll { position: absolute; right: max(var(--gutter), calc((100% - var(--wrap)) / 2)); bottom: 28px; display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-family: var(--mono); font-size: var(--fs-micro); color: var(--night-muted); text-decoration: none; }
+.hero-night .hero-facts { border-top-color: var(--night-line); color: var(--night-muted); padding-top: 16px; margin-top: 8px; }
+/* Fußleiste rechts unten: Pause der Szene (WCAG 2.2.2, nur sichtbar, solange sie läuft) und Sprung zur Erzählung, beide auf ruhigem Grund über dem Holz */
+.hn-foot { position: absolute; z-index: 2; right: max(var(--gutter), calc((100% - var(--wrap)) / 2)); bottom: 28px; display: flex; align-items: center; gap: 10px; }
+.hn-scroll, .hn-pause { background: color-mix(in srgb, var(--paper) 86%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid var(--night-line); }
+.hn-scroll { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 16px; border-radius: var(--pill, 999px); font-family: var(--mono); font-size: var(--fs-micro); color: var(--night-muted); text-decoration: none; }
 .hn-scroll svg { width: 16px; height: 16px; transform: rotate(90deg); }
 @media (hover: hover) { .hn-scroll:hover { color: #FFFFFF; } }
-/* Bis 1023 px steht das Foto über dem Text: auf Tablets bleibt das Schaufenster ganz sichtbar, statt unter einem Verlauf zu verschwinden */
+.hn-pause { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; color: var(--night-muted); cursor: pointer; opacity: 1; transition: color var(--t-fast) ease, border-color var(--t-fast) ease, transform var(--t-fast) var(--ease-out); -webkit-tap-highlight-color: transparent; }
+.hn-pause[hidden] { display: none; }
+.hn-pause svg { width: 18px; height: 18px; }
+.hn-pause .i-play, .hn-pause[aria-pressed="true"] .i-pause { display: none; }
+.hn-pause[aria-pressed="true"] .i-play { display: block; }
+@media (hover: hover) { .hn-pause:hover { color: #FFFFFF; border-color: currentColor; } }
+.hn-pause:active { transform: scale(.96); }
+/* Zusagen: zwei Spalten, sobald sie neben der H1-Breite Platz haben */
+@media (min-width: 1280px) { .hero-night .hero-facts { display: grid; grid-template-columns: auto auto; justify-content: start; } }
+/* Bis 1023 px steht die Szene über dem Text (eigene Bildfläche), darunter der Text auf ruhigem Grund */
 @media (max-width: 1023px) {
-  .hero-night { min-height: 0; align-content: start; }
-  .hn-media { position: relative; inset: auto; height: 60svh; min-height: 380px; z-index: 0; }
-  .hn-media img { object-position: 50% 72%; }
-  /* Unten wird das Bild zur Nacht, bevor die H1 beginnt: Reflexe im Pflaster liegen nie unter der Schrift (Kontrast ≥ 4,5 : 1) */
-  .hn-media::after { background: linear-gradient(0deg, var(--night) 0%, var(--night) 9%, rgba(10, 26, 43, .82) 20%, rgba(10, 26, 43, 0) 46%), linear-gradient(180deg, rgba(10, 26, 43, .55) 0%, rgba(10, 26, 43, 0) 22%); }
-  .hn-content { padding-top: 8px; padding-bottom: 40px; gap: 18px; margin-top: -40px; }
+  .hero-night { --hn-media-h: clamp(340px, 50svh, 520px); min-height: 0; align-content: start; }
+  .hn-media { position: relative; left: auto; right: auto; bottom: auto; height: var(--hn-media-h); margin-top: calc(var(--header-h) - 8px);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 7%, #000 80%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 7%, #000 80%, transparent 100%); }
+  .hn-still img { object-position: 50% 55%; }
+  .hn-content { padding-top: 4px; padding-bottom: 40px; gap: 18px; }
+  .hn-content > * { max-width: none; }
+  .hero-night .lead { max-width: 31em; }
+  .hn-foot { right: var(--gutter); bottom: auto; top: calc(var(--header-h) - 8px + var(--hn-media-h) - 64px); }
   .hn-scroll { display: none; }
 }
 @media (max-width: 720px) { .hero-night .btn-row .btn { width: 100%; } }
-/* Tablet: Querformat-Foto, Ausschnitt mit Fenster und Telefon */
 @media (min-width: 721px) and (max-width: 1023px) {
-  .hn-media { height: min(62svh, 620px); min-height: 440px; }
-  .hn-media img { object-position: 78% 62%; }
+  .hero-night { --hn-media-h: clamp(440px, 56svh, 600px); }
   .hn-content { padding-bottom: 64px; gap: 22px; }
 }
 @media (max-width: 380px) { .hero-night h1 { font-size: 2.5rem; } }
+@media (prefers-reduced-motion: reduce) { .hn-gl, .hn-pause { transition: none; } }
 
 /* ---------- Erzählung: ein Anruf über drei Bildschirme ---------- */
 .story { padding: var(--section) 0; background: var(--paper); }
@@ -224,31 +242,20 @@
   .story-stage > * { transition: none; }
 }
 
-/* Heller Modus (Standard, auch ohne Skript): Tagesfoto, dunkle Schrift, helle Verläufe. Das Abendfoto erscheint nur im Dunkelmodus
-   und wird erst dann geladen (loading="lazy" in einem ausgeblendeten <picture>). */
+/* Heller Modus (Standard, auch ohne Skript): Papiergrund, dunkle Schrift, helles Standbild. Das dunkle Standbild erscheint nur im
+   Dunkelmodus und wird erst dann geladen (loading="lazy" in einem ausgeblendeten Block). */
 .hn-media .hn-nightimg { display: none; }
 :root[data-mode="dark"] .hn-media .hn-day { display: none; }
 :root[data-mode="dark"] .hn-media .hn-nightimg { display: block; }
-:root:not([data-mode="dark"]) .hero-night { color: var(--ink); background: var(--paper); }
-:root:not([data-mode="dark"]) .hn-media::after { background:
-  linear-gradient(180deg, rgba(243, 244, 241, .9) 0%, rgba(243, 244, 241, .55) 9%, rgba(243, 244, 241, 0) 18%),
-  linear-gradient(90deg, rgba(243, 244, 241, .96) 0%, rgba(243, 244, 241, .9) 38%, rgba(243, 244, 241, .6) 52%, rgba(243, 244, 241, .15) 66%, rgba(243, 244, 241, 0) 80%),
-  linear-gradient(0deg, rgba(243, 244, 241, .9) 0%, rgba(243, 244, 241, 0) 36%); }
-/* Mittlere Breiten: der Text nimmt mehr Fläche ein, das Foto tritt stärker zurück */
-@media (min-width: 1024px) and (max-width: 1180px) {
-  :root:not([data-mode="dark"]) .hn-media::after { background:
-    linear-gradient(180deg, rgba(243, 244, 241, .9) 0%, rgba(243, 244, 241, .55) 9%, rgba(243, 244, 241, 0) 18%),
-    linear-gradient(90deg, rgba(243, 244, 241, .96) 0%, rgba(243, 244, 241, .92) 55%, rgba(243, 244, 241, .55) 72%, rgba(243, 244, 241, .1) 90%),
-    linear-gradient(0deg, rgba(243, 244, 241, .92) 0%, rgba(243, 244, 241, 0) 45%); }
-}
+:root:not([data-mode="dark"]) .hero-night { color: var(--ink); background: radial-gradient(100% 90% at 74% 44%, #FBFAF6 0%, var(--paper) 62%); }
 :root:not([data-mode="dark"]) .hero-night h1 { color: var(--ink); }
 :root:not([data-mode="dark"]) .hero-night .lead { color: var(--ink); opacity: .88; }
 :root:not([data-mode="dark"]) .hero-night .text-link { color: var(--ink); }
 @media (hover: hover) { :root:not([data-mode="dark"]) .hero-night .text-link:hover { color: var(--link); } }
 :root:not([data-mode="dark"]) .hero-night :focus-visible { outline-color: var(--focus); }
 :root:not([data-mode="dark"]) .hero-night .hero-facts { border-top-color: var(--line-strong); color: var(--muted); }
-:root:not([data-mode="dark"]) .hn-scroll { color: var(--muted); }
-@media (hover: hover) { :root:not([data-mode="dark"]) .hn-scroll:hover { color: var(--ink); } }
+:root:not([data-mode="dark"]) .hn-scroll, :root:not([data-mode="dark"]) .hn-pause { color: var(--muted); border-color: var(--line-strong); }
+@media (hover: hover) { :root:not([data-mode="dark"]) .hn-scroll:hover, :root:not([data-mode="dark"]) .hn-pause:hover { color: var(--ink); } }
 :root:not([data-mode="dark"]) .home .site-header:not(.scrolled) .brand,
 :root:not([data-mode="dark"]) .home .site-header:not(.scrolled) .nav a,
 :root:not([data-mode="dark"]) .home .site-header:not(.scrolled) .icon-btn,
@@ -261,30 +268,10 @@
 }
 :root:not([data-mode="dark"]) .home .site-header:not(.scrolled) .brand svg { box-shadow: none; }
 :root:not([data-mode="dark"]) .home .site-header:not(.scrolled) :focus-visible { outline-color: var(--focus); }
-@media (max-width: 1023px) {
-  :root:not([data-mode="dark"]) .hn-media::after { background: linear-gradient(0deg, var(--paper) 0%, var(--paper) 9%, rgba(243, 244, 241, .82) 20%, rgba(243, 244, 241, 0) 46%), linear-gradient(180deg, rgba(243, 244, 241, .6) 0%, rgba(243, 244, 241, 0) 22%); }
-}
 
-/* Dunkelmodus: der Hero geht unten in den Seitengrund über (wie hell ins Papier), statt mit einer Kante zu enden */
-:root[data-mode="dark"] .hn-media::after { background:
-  linear-gradient(90deg, rgba(10, 26, 43, .92) 0%, rgba(10, 26, 43, .78) 36%, rgba(10, 26, 43, .4) 52%, rgba(10, 26, 43, .1) 64%, rgba(10, 26, 43, 0) 80%),
-  linear-gradient(0deg, var(--paper) 0%, rgba(14, 34, 53, .85) 12%, rgba(14, 34, 53, 0) 40%); }
-@media (max-width: 1023px) {
-  :root[data-mode="dark"] .hero-night { background: var(--paper); }
-  :root[data-mode="dark"] .hn-media::after { background: linear-gradient(0deg, var(--paper) 0%, var(--paper) 9%, rgba(14, 34, 53, .82) 20%, rgba(14, 34, 53, 0) 46%), linear-gradient(180deg, rgba(10, 26, 43, .55) 0%, rgba(10, 26, 43, 0) 22%); }
-}
 /* Dunkelmodus: Wände des Grundrisses in gedämpftem Papierton statt reinem Weiß */
 :root[data-mode="dark"] .plan-walls path, :root[data-mode="dark"] .plan-windows path:not(.pw-gap) { stroke: #B9C4CF; }
-/* Hell: das Tagesfoto liegt hinter Schaufensterglas und wirkt milchig. Etwas mehr Tiefe und Farbe, damit Schreibtisch und Telefon tragen
-   (die Textzone liegt unter dem hellen Verlauf, ihr Kontrast ändert sich dadurch kaum). */
-:root:not([data-mode="dark"]) .hn-media .hn-day img { filter: contrast(1.08) saturate(1.12); }
-/* Drei Zusagen unter den Knöpfen: zwei Spalten statt 1 + 2 umbrochener Zeilen, gleich breit wie der Einleitungstext */
-@media (min-width: 1024px) {
-  .hero-night .hero-facts { display: grid; grid-template-columns: auto auto; justify-content: start; max-width: 48em; }
-}
-
-/* Handy quer (niedriger Bildschirm): Foto kürzer, damit die Überschrift im ersten Bild sichtbar ist */
+/* Handy quer (niedriger Bildschirm): Szene kürzer, damit die Überschrift im ersten Bild sichtbar ist */
 @media (max-width: 1023px) and (orientation: landscape) and (max-height: 540px) {
-  .hn-media { height: 52svh; min-height: 180px; }
-  .hn-content { margin-top: -24px; }
+  .hero-night { --hn-media-h: max(200px, 52svh); }
 }
