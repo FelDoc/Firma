@@ -59,10 +59,17 @@ Markenfarben Navy #0F2A44 und Teal #14B8A6 bleiben im Logo unverändert.
 - Kaufschriften zum späteren Tausch: siehe Abschnitt 4.
 
 ### Komponenten und Muster
-- **Hero** `.hero-night`: im hellen Modus (Standard) Tagesfoto `hero-tag`/`hero-tag-hoch` mit dunkler Schrift und hellen Verläufen,
-  im Dunkelmodus Abendfoto `hero-abend`/`hero-abend-hoch` (lädt erst dann). Telefonposition je Foto: `data-phone(-day)(-mobile)`.
-  WebGL-Ebene `hero-gl.js` (Klingeln im deutschen Rhythmus, nach drei Rufen werden daraus die drei Schallbögen des Logos).
-  Kopfzeile liegt transparent darüber (`body.home`). Kontrast hell gemessen: Fließtext ≥ 5,5 : 1, H1 ≥ 3,7 : 1 (320–1440 px).
+- **Hero** `.hero-night`: 3D-Szene „Telefon“ (Entwurf R3, vom Inhaber gewählt): reduziertes Navy-Tischtelefon auf Eiche im Lampenlicht,
+  klingelt im deutschen Rhythmus (1 s Ton, 4 s Pause) mit flachen Teal-Schallringen; nach drei Rufen hebt sich der Hörer, die Anzeige zeigt
+  „Ruftakt“, eine Gesprächsnotiz („Beispiel mit Musterdaten“) gleitet heraus. Modul `nalvo/assets/stage.js` (Quelle
+  `werkzeuge/stage/ruftakt-stage-src.js`), nur auf geeigneten Geräten (echte WebGL-Grafik, keine reduzierte Bewegung, kein Datensparmodus,
+  nicht in der App), Abbruch bei zu langsamer Bildrate, zeichnet nur sichtbar. Text links, Szene rechts in `[data-phone3d]`, die erst hinter
+  der Textspalte beginnt (`--hn-text` = 6,1 × Display-Größe ≈ Breite der H1) und links per Maske ausläuft: die Szene liegt nie über der Schrift.
+  Bis 1023 px steht sie als eigene Fläche über dem Text. Hintergrund hell Papier mit weichem Licht, dunkel Navy-Verlauf; Kopfzeile darüber
+  hell dunkel, dunkel hell. Standbild derselben Szene (`ruftakt-szene*`, hell/dunkel, breit 7 : 10 / schmal 8 : 5) ist sofort sichtbar (LCP,
+  Rückfall, reduzierte Bewegung); die Szene rechnet dessen `object-fit: cover`-Ausschnitt nach und überblendet deckungsgleich (1,2 s).
+  Rechts unten Pause-Knopf (nur solange die Szene läuft, `aria-pressed`) und Sprung zur Erzählung, beide auf ruhigem Grund.
+  Kopfzeile liegt transparent darüber (`body.home`). Kontrast: Text auf Papier bzw. Navy, nie auf Holz (Fließtext ≥ 6 : 1).
 - **Erzählung** `.story`: „Ein Anruf, vom Klingeln bis zur Notiz“. Ab 1024 px angeheftete Bühne mit drei Zuständen (`data-stage` 1 Klingeln,
   2 Gespräch = Gesprächsdemo, 3 Gesprächsnotiz als Exposé-Datenblatt). Darunter nacheinander.
 - **Exposé** `.expose`: Raumfoto links (angeheftet), Leistungen als Objektdaten (`.xp-row`: Schlüssel in Mono, Titel, Satz, Pfeil-Knopf).
@@ -74,7 +81,8 @@ Markenfarben Navy #0F2A44 und Teal #14B8A6 bleiben im Logo unverändert.
 
 ### Bewegung (`--ease-out: cubic-bezier(.16,1,.3,1)`)
 Hero-Eintritt einmal (CSS `data-enter`), Bilder decken sich von unten auf (`clip-path`, 1,2 s), Erzählung wechselt Zustand mit 0,6 s Überblendung,
-Grundriss-Route an Scrollposition gekoppelt, Hero-Bild zieht beim Wegscrollen um 12 % zurück.
+Grundriss-Route an Scrollposition gekoppelt, Hero-Szene zieht beim Wegscrollen um 12 % zurück; die Szene selbst bewegt sich nur
+mit der Maus (leichte Parallaxe) und lässt sich anhalten.
 
 ## 3. Tessaro: „Modellbau auf der Studio-Bühne“
 
@@ -99,9 +107,18 @@ Orange nur am Logo-Stein (3D-Szene, Logo), höchstens ein Akzent pro Seite.
 - Bricolage Grotesque, Instrument Sans und Fraunces nur noch innerhalb der Stil-Vorschauen (dort stehen sie für andere Stile).
 
 ### Komponenten und Muster
-- **Hero** `.hero-stage`: 3D-Bühne `stage.js` (Quelle `werkzeuge/stage/stage-src.js`, gebaut mit esbuild, three.js 0.187 MIT). Steine kommen
-  verstreut an und fügen sich zum Logo; Scrollen verändert die Szene nicht (Wunsch des Inhabers, 15.12.2026); Klick oder Knopf
-  „Zwischen Logo und Website wechseln“ wechselt zur Website-Skizze. Ersatz: Foto `tisch-hero`. Ersetzt Partikel-Logo und Intro.
+- **Hero** `.hero-stage`: 3D-Bühne „Baukasten“ (Entwurf T1, vom Inhaber gewählt 16.12.2026) `stage.js` (Quelle
+  `werkzeuge/stage/stage-src.js`, gebaut mit `werkzeuge/stage/build.sh`, esbuild, three.js 0.187 MIT). Neun Schaumstoff-Steine
+  fallen nacheinander federnd auf eine Kartonplatte (Schneidraster, Passmarken) und rasten im Logo ein. Klick auf die Bühne
+  oder Knopf „Steine zu einer Website bauen“ / „Zurück zum Logo“ baut sie zur Website-Maquette um (Überschrift, Bild, Knopf
+  in Orange, Fußband); die Kamera fährt dabei in die Draufsicht. Ansage für Bildschirmleser über `[data-live]`.
+  Scrollen verändert die Szene nicht (Wunsch des Inhabers, 15.12.2026).
+  Ausrichtung: breit (ab 1024 px) rechts neben dem gemessenen Textende der H1 (+40 px) bis kurz vor den rechten Rand,
+  über Zoom und View-Offset eingepasst; schmal oben über dem Text. Die Steine stehen nie über der Überschrift, auch bei 1920 px.
+  Laden nur mit echter Grafik (nicht Software-Rendering außer `?gl=1`, nicht bei reduzierter Bewegung, Datensparmodus oder
+  in der App), Abbruch bei zu langsamer Bildrate, Zeichnen nur bei Sichtbarkeit und Bewegung, Hell/Dunkel live.
+  Ersatz: Standbild der Szene im Logo-Zustand `szene-logo` / `szene-logo-dunkel` (freigestellt, AVIF/WebP), liegt in
+  derselben Fläche und blendet in 1 s zur laufenden Szene über.
 - **Leistungen** `.svc-cards`: vier Modellfotos mit Sockel (Stein-Icon, Titel, Satz).
 - **Stil-Wähler** `#stile` auf `.stage-dark` mit Riesenwort-Überschrift (`.mega-2`).
 - **Ablauf**: Riesenziffern 01–04, Steine legen sich.
@@ -110,7 +127,8 @@ Orange nur am Logo-Stein (3D-Szene, Logo), höchstens ein Akzent pro Seite.
 - Radien 14 px (Karten), 8 px (Felder, Buttons). Schatten groß und weich nur beim Anheben (Hover).
 
 ### Bewegung
-Steine: Ankunft 2,2 s (kubisch), Umordnen am Scroll gekoppelt mit Nachlauf; Karten legen sich beim Erscheinen (y 48 px, ±1,2° Drehung,
+Steine: fallen ab 0,45 s im Abstand von 0,17 s (Spalte für Spalte, Orange zuletzt) mit Federkontakt (Stauchen, Einrasten);
+Umbau zur Maquette je Stein 1,15 s versetzt um 0,1 s, Kamera 2,1 s (Sinus), nur per Klick oder Knopf; Karten legen sich beim Erscheinen (y 48 px, ±1,2° Drehung,
 versetzt 0,09 s); Riesenwörter fahren 18 % ein. Hover: Karte hebt sich 6 px, Foto skaliert 1,04 in 1,2 s.
 
 ## 4. Schriften zum Kaufen (optional, später tauschbar)

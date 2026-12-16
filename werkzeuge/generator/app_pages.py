@@ -232,8 +232,8 @@ def build(site):
         # Die Rechtstexte sind klein und gehören dazu, damit Impressum und Datenschutz auch offline erreichbar sind.
         if any(k in rel for k in ('fraunces', 'icon-512', 'icon-maskable', 'apple-touch', 'OFL')) or rel.endswith(('.jpg', '.jpeg', '.webp', '.avif')):
             continue
-        # Tessaro: die 3D-Bühne (three.js) lädt die Startseite nur auf geeigneten Geräten; die Muster-Schriften braucht nur der Stil-Wähler
-        if site == 'tessaro' and any(k in rel for k in ('stage.js', 'bricolage', 'instrument')):
+        # 3D-Szenen (three.js) beider Websites lädt die Startseite nur auf geeigneten Geräten; Tessaros Muster-Schriften braucht nur der Stil-Wähler
+        if rel.endswith('stage.js') or (site == 'tessaro' and any(k in rel for k in ('bricolage', 'instrument'))):
             continue
         # Lesbare CSS/JS-Quellen nicht vorab speichern, ausgeliefert werden die .min-Fassungen (werkzeuge/minifizieren.py)
         stamm, endung = os.path.splitext(p)

@@ -58,7 +58,7 @@ Options -Indexes
   Header always set Permissions-Policy "camera=(), geolocation=(), payment=()"
   # BEGIN Sicherheits-Header (erzeugt von werkzeuge/generator/sicherheit_header.py, nicht von Hand ändern)
   # Nur eigene Dateien laden; erlaubte Inline-Skripte per Hash (siehe werkzeuge/generator/sicherheit_header.py)
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-2AyV0a+ioNw+xvkgHOQQs+Jq78QbHi+9nOAWmODLRtY=' 'sha256-HGUfdqFKM7tFuU+CC75hO1KabAYmS0ADLA+pCMvS34w='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-2AyV0a+ioNw+xvkgHOQQs+Jq78QbHi+9nOAWmODLRtY=' 'sha256-7ImCNb9uV2bbzW62t6GhaZRwcqmBmlPZNO+HA/fJUtI=' 'sha256-HGUfdqFKM7tFuU+CC75hO1KabAYmS0ADLA+pCMvS34w='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
   # Browser merken sich für ein Jahr, die Seite nur über HTTPS aufzurufen (nur über HTTPS gesendet; ohne Subdomains)
   Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
   Header always set Cross-Origin-Opener-Policy "same-origin"

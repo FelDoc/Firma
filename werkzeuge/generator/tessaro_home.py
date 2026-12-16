@@ -130,12 +130,15 @@ if __name__ == '__main__':
           </li>''')
     pk_items = '\n'.join(pk)
 
+    # Standbild der 3D-Szene (Logo-Zustand), hell und dunkel; steht, bis die Szene läuft, und bei reduzierter Bewegung
+    STAGE_ALT = 'Neun Modellbau-Steine auf einer Kartonplatte bilden das Tessaro-Logo: ein blaues T mit einem orangen Stein oben rechts, daneben graue Steine.'
     MAIN = f'''    <section class="hero-stage" aria-labelledby="hero-title">
       <div class="hs-scene" data-stage3d>
-        <div class="stage-fallback">{pic('tisch-hero', 'Neun Modellbau-Steine auf einer Kartonplatte bilden das Tessaro-Logo, dahinter stehen weiße Karton-Modelle von Webseiten.', '100vw', 'hs-img', eager=True, mobile='tisch-hero-hoch')}</div>
+        <div class="stage-fallback">{pic('szene-logo', STAGE_ALT, '(min-width: 1024px) 40vw, 100vw', 'sf-hell', eager=True)}{pic('szene-logo-dunkel', STAGE_ALT, '(min-width: 1024px) 40vw, 100vw', 'sf-dunkel')}</div>
         <canvas aria-hidden="true"></canvas>
-        <button class="hs-toggle" type="button" hidden>Zwischen Logo und Website wechseln</button>
+        <button class="hs-toggle" type="button" hidden>Steine zu einer Website bauen</button>
       </div>
+      <p class="sr-only" aria-live="polite" data-live></p>
       <div class="wrap hs-copy">
         <h1 id="hero-title" class="mega" data-enter style="--e:1">Websites, <span class="nowrap">Stein für Stein</span> gebaut</h1>
         <p class="lead" data-enter style="--e:2">Tessaro ist die Webdesign-Agentur von Felix Docter in Bessenbach. Ich gestalte und entwickle individuelle Websites für Unternehmen und kümmere mich aus einer Hand auch um SEO-Grundlagen, Hosting und Pflege.</p>

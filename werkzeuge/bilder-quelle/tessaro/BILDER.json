@@ -6,7 +6,8 @@
     "Originale max. 1536 px (Hero) bzw. 1280/1024 px breit; Hero-Varianten bis Faktor 1,35 hochskaliert (2048 = 1,33×, 1080 hoch = 1,25×).",
     "Maquetten (Original 1024 px) ohne Hochskalierung: statt 1200 wird 1024 ausgeliefert.",
     "Texturen nur als WebP 512 px.",
-    "AVIF Qualität 50, WebP Qualität 72 (Pillow)."
+    "AVIF Qualität 50, WebP Qualität 72 (Pillow).",
+    "Hero-Ersatzbilder szene-logo und szene-logo-dunkel: gerenderte 3D-Szene (kein KI-Bild), PNG mit Alphakanal, 640/960/1288 px."
   ],
   "bilder": [
     {
@@ -34,26 +35,44 @@
       "prompt_eingebettet": "ja, PNG-tEXt-Schlüssel 'impeccable:prompt' im Original; AVIF/WebP ohne (Werkzeug würde nur Sidecar-JSON anlegen)"
     },
     {
-      "name": "tisch-hero-hoch",
-      "motiv": "Hero Tisch, Hochformat fürs Handy: gleiches 3×3-Logo-Motiv mit Maquetten, oben freie helle Fläche",
-      "alt": "Neun Schaumstoff-Klötze im Tessaro-Raster auf einer Kartonplatte vor weißen Webseiten-Modellen aus Karton, im Tageslicht von schräg oben.",
-      "breite": 864,
-      "hoehe": 1536,
-      "seitenverhaeltnis": "9:16",
-      "farbe": "#C6C5C9",
-      "original": "werkzeuge/bilder-quelle/tessaro/tisch-hero-hoch.png",
+      "name": "szene-logo",
+      "motiv": "Ersatzbild des Hero (hell): die 3D-Szene im Logo-Zustand, neun Schaumstoff-Steine im 3×3-Raster auf der Kartonplatte, freigestellt",
+      "alt": "Neun Modellbau-Steine auf einer Kartonplatte bilden das Tessaro-Logo: ein blaues T mit einem orangen Stein oben rechts, daneben graue Steine.",
+      "breite": 1288,
+      "hoehe": 818,
+      "seitenverhaeltnis": "frei (freigestellt, transparenter Hintergrund)",
+      "farbe": "#B8B9DA",
+      "original": "werkzeuge/bilder-quelle/tessaro/szene-logo.png",
       "dateien": [
-        "tessaro/assets/img/tisch-hero-hoch-480.webp",
-        "tessaro/assets/img/tisch-hero-hoch-480.avif",
-        "tessaro/assets/img/tisch-hero-hoch-800.webp",
-        "tessaro/assets/img/tisch-hero-hoch-800.avif",
-        "tessaro/assets/img/tisch-hero-hoch-1080.webp",
-        "tessaro/assets/img/tisch-hero-hoch-1080.avif"
+        "tessaro/assets/img/szene-logo-640.webp",
+        "tessaro/assets/img/szene-logo-640.avif",
+        "tessaro/assets/img/szene-logo-960.webp",
+        "tessaro/assets/img/szene-logo-960.avif",
+        "tessaro/assets/img/szene-logo-1288.webp",
+        "tessaro/assets/img/szene-logo-1288.avif"
       ],
-      "quelle": "KI-generiert mit Figma generate_image (Modell gpt-image-2.5-sunburst), 2026-12-15",
-      "versuche": 1,
-      "prompt": "Vertical portrait composition for a phone screen. Photographic architectural-model photography on a bright model-making table in soft daylight, seen from a higher angle. In the lower half of the frame, on a thick white cardboard base plate, sit exactly nine matte foam blocks, cube-shaped, arranged in a tight 3 by 3 square grid with small gaps. Exact color layout seen from the front: back row from left to right: saturated mosaic blue #3355FF, mosaic blue, and ONE orange #FF8A3D block at the back right corner. Middle row: light grey foam, mosaic blue, light grey foam. Front row: light grey foam, mosaic blue, light grey foam. The blue blocks form a letter-T shape (full back row plus center column). Behind the grid stand two or three upright white cardboard maquettes of web pages made only from blank rectangles and raised bars of white card, no text, no pictures. The upper third of the image is a calm, bright, empty area of white table and wall for headline space. Lighting mood 'table': bright model-making table in daylight.\nLook: photographic product and architectural-model photography, macro to 50mm lens, raking light from upper left, soft long shadows, matte surfaces, foam with fine pore structure, cardboard with clean cut edges, cool neutral color grading, blue is saturated mosaic blue #3355FF, at most one orange #FF8A3D block, no people, no hands, no text, no letters, no numbers, no logos, no screens, no plastic gloss, no kitschy symmetry.",
-      "prompt_eingebettet": "ja, PNG-tEXt-Schlüssel 'impeccable:prompt' im Original; AVIF/WebP ohne (Werkzeug würde nur Sidecar-JSON anlegen)"
+      "quelle": "3D-Szene von Tessaro, gerendert (Entwurf T1 „Baukasten“, entwuerfe/3d/tessaro-t1.html, three.js 0.187), per Playwright mit transparentem Hintergrund aufgenommen und auf die Szene zugeschnitten, 2026-12-16",
+      "versuche": 1
+    },
+    {
+      "name": "szene-logo-dunkel",
+      "motiv": "Ersatzbild des Hero (dunkel): dieselbe 3D-Szene mit dunkler Platte und dunkelgrauen Steinen, freigestellt",
+      "alt": "Neun Modellbau-Steine auf einer Kartonplatte bilden das Tessaro-Logo: ein blaues T mit einem orangen Stein oben rechts, daneben graue Steine.",
+      "breite": 1288,
+      "hoehe": 818,
+      "seitenverhaeltnis": "frei (freigestellt, transparenter Hintergrund)",
+      "farbe": "#2F355F",
+      "original": "werkzeuge/bilder-quelle/tessaro/szene-logo-dunkel.png",
+      "dateien": [
+        "tessaro/assets/img/szene-logo-dunkel-640.webp",
+        "tessaro/assets/img/szene-logo-dunkel-640.avif",
+        "tessaro/assets/img/szene-logo-dunkel-960.webp",
+        "tessaro/assets/img/szene-logo-dunkel-960.avif",
+        "tessaro/assets/img/szene-logo-dunkel-1288.webp",
+        "tessaro/assets/img/szene-logo-dunkel-1288.avif"
+      ],
+      "quelle": "3D-Szene von Tessaro, gerendert (Entwurf T1 „Baukasten“, entwuerfe/3d/tessaro-t1.html, three.js 0.187), per Playwright mit transparentem Hintergrund aufgenommen und auf die Szene zugeschnitten, 2026-12-16",
+      "versuche": 1
     },
     {
       "name": "buehne-hero",

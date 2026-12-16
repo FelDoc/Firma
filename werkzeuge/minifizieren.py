@@ -1,6 +1,6 @@
 """Minifiziert CSS und JavaScript beider Websites.
 
-Quellen (lesbar, werden direkt bearbeitet):   */assets/style.css, home.css, pages.css, main.js, motion.js (+ Ruftakt hero-gl.js)
+Quellen (lesbar, werden direkt bearbeitet):   */assets/style.css, home.css, pages.css, main.js, motion.js
 Ausgabe (wird ausgeliefert und eingebunden):   dieselben Namen mit .min davor, z. B. style.min.css, main.min.js
 
 Aufruf aus dem Projektordner:  python3 werkzeuge/minifizieren.py
@@ -8,14 +8,14 @@ esbuild wird gesucht über ESBUILD=<pfad>, NODE_MODULES=<pfad zu node_modules> o
 Ohne esbuild prüft das Skript nur, ob alle .min-Dateien zu ihren Quellen passen (Stand in werkzeuge/min-stand.json),
 und bricht mit Fehler ab, wenn eine Quelle geändert wurde. erzeugen.py ruft dieses Skript am Anfang auf.
 
-Nicht minifiziert: config.js (wird von live-schalten.py und pages-bauen.py per Muster geändert), stage.js (baut
-werkzeuge/stage/build.sh bereits minifiziert), vendor/ (liegt minifiziert vor)."""
+Nicht minifiziert: config.js (wird von live-schalten.py und pages-bauen.py per Muster geändert), stage.js (bauen
+werkzeuge/stage/build.sh und build-ruftakt.sh bereits minifiziert), vendor/ (liegt minifiziert vor)."""
 import hashlib, json, os, shutil, subprocess, sys
 
 ROOT = os.environ.get('PROJEKT_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STAND = os.path.join(ROOT, 'werkzeuge', 'min-stand.json')
 DATEIEN = {
-    'nalvo': ['style.css', 'home.css', 'pages.css', 'main.js', 'motion.js', 'hero-gl.js'],
+    'nalvo': ['style.css', 'home.css', 'pages.css', 'main.js', 'motion.js'],
     'tessaro': ['style.css', 'home.css', 'pages.css', 'main.js', 'motion.js'],
 }
 

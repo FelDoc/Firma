@@ -89,11 +89,15 @@ STEPS = [
 ]
 step_items = '\n'.join(f'''          <li class="room room-{i}"><span class="room-no">{i}</span><h3>{t}</h3><p>{d}</p></li>''' for i, (t, d) in enumerate(STEPS, 1))
 
-MAIN = f'''    <section class="hero-night" aria-labelledby="hero-title" data-hero data-phone="0.902,0.62" data-phone-mobile="0.493,0.635" data-phone-day="0.898,0.675" data-phone-day-mobile="0.513,0.612">
-      <div class="hn-media">
-        {pic('hero-tag', 'Blick von der Straße durch das Schaufenster eines Maklerbüros am Tag, auf dem leeren Schreibtisch steht ein Telefon.', '100vw', 'hn-img hn-day', eager=True, mobile='hero-tag-hoch')}
-        {pic('hero-abend', 'Blick durch das beleuchtete Schaufenster eines Maklerbüros zur blauen Stunde, auf dem leeren Schreibtisch leuchtet ein Telefon.', '100vw', 'hn-img hn-nightimg', mobile='hero-abend-hoch')}
-        <canvas class="hn-gl" aria-hidden="true" data-gl></canvas>
+# Hero: 3D-Szene „Telefon“ (nalvo/assets/stage.js, Quelle werkzeuge/stage/ruftakt-stage-src.js). Sofort sichtbar ist das Standbild
+# derselben Szene (hell/dunkel, breit/schmal); die Szene blendet nur auf geeigneten Geräten darüber (Inline-Skript unten).
+STILL_ALT = 'Dunkelblaues Tischtelefon auf einem Eichentisch, der Hörer ist abgehoben, davor liegt eine Gesprächsnotiz (3D-Darstellung).'
+STILL_SIZES = '(min-width: 1024px) 55vw, 100vw'
+MAIN = f'''    <section class="hero-night" aria-labelledby="hero-title" data-hero>
+      <div class="hn-media" data-phone3d>
+        <div class="hn-still hn-day">{pic('ruftakt-szene', STILL_ALT, STILL_SIZES, 'hn-img', eager=True, mobile='ruftakt-szene-schmal', mq='(max-width: 1023px)')}</div>
+        <div class="hn-still hn-nightimg">{pic('ruftakt-szene-dunkel', STILL_ALT, STILL_SIZES, 'hn-img', mobile='ruftakt-szene-schmal-dunkel', mq='(max-width: 1023px)')}</div>
+        <canvas class="hn-gl" aria-hidden="true"></canvas>
       </div>
       <div class="wrap hn-content">
         <h1 id="hero-title" data-enter style="--e:1">KI-Telefonie für <span class="nowrap">Immobilienmakler</span></h1>
@@ -108,7 +112,10 @@ MAIN = f'''    <section class="hero-night" aria-labelledby="hero-title" data-her
           <li>Ihre Rufnummer bleibt</li>
         </ul>
       </div>
-      <a class="hn-scroll" href="#anruf" data-enter style="--e:5"><span>Ein Anruf, vom Klingeln bis zur Notiz</span>{I['arrow']}</a>
+      <div class="hn-foot" data-enter style="--e:5">
+        <button class="hn-pause" type="button" data-phone3d-pause hidden aria-pressed="false" aria-label="Animation anhalten" title="Animation anhalten"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1"/><rect x="13.9" y="5" width="3.6" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.4-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z"/></svg></button>
+        <a class="hn-scroll" href="#anruf"><span>Ein Anruf, vom Klingeln bis zur Notiz</span>{I['arrow']}</a>
+      </div>
     </section>
 
     <section class="story" id="anruf" aria-labelledby="story-title" data-story>
@@ -253,4 +260,7 @@ page('', 'KI-Telefonie für Immobilienmakler',
      'Ruftakt nimmt Anrufe an, erfasst Name, Objekt und Rückrufnummer, trägt Besichtigungen ein und sortiert E-Mails – für Immobilienmakler und Dienstleister.',
      MAIN, body_class='home',
      extra_head='\n  <link rel="stylesheet" href="assets/home.min.css">',
-     extra_scripts='\n  <script src="assets/hero-gl.min.js" defer></script>')
+     # 3D-Szene nur mit echter WebGL-Grafik (keine Software-Grafik außer ?gl=1), ohne reduzierte Bewegung, ohne Datensparmodus, nicht in der App;
+     # geladen im Leerlauf, damit sie das Standbild (LCP) nicht verzögert
+     extra_scripts="""
+  <script>(function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||window.Capacitor)return;var c=document.createElement('canvas'),g=c.getContext('webgl2')||c.getContext('webgl');if(!g)return;var d=g.getExtension('WEBGL_debug_renderer_info');if(!/[?&]gl=1/.test(location.search)&&d&&/swiftshader|llvmpipe|software|basic render/i.test(g.getParameter(d.UNMASKED_RENDERER_WEBGL)))return;if(navigator.connection&&navigator.connection.saveData)return;var go=function(){import('./assets/stage.js');};if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:1500});else setTimeout(go,600);}catch(e){}})();</script>""")

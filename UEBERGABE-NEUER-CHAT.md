@@ -22,8 +22,8 @@ Der Demo-Modus bei Nalvo ist an; `werkzeuge/live-schalten.py` wurde nicht ausgef
 | Repository (öffentlich) | https://github.com/FelDoc/Firma, Zweig `main` (Pages) und `claude/determined-goodall-3obmkz` |
 | Vorab-Version Nalvo | https://feldoc.github.io/Firma/nalvo/ |
 | Vorab-Version Tessaro | https://feldoc.github.io/Firma/tessaro/ |
-| claude.ai-Vorschau Ruftakt (vorher Nalvo) | https://claude.ai/artifact/45jZ8FDUp8v8wCkoiTbAwR (Slug 18f49da6-4ff7-416f-8dfa-ccfe721e6428, Version 1797406757-b727) |
-| claude.ai-Vorschau Tessaro | https://claude.ai/artifact/GRNV3HogNP7onj6iSLyMrm (Slug 7ce02b86-6949-42fd-a124-2a1b9b92d866, Version 1797406760-ab38) |
+| claude.ai-Vorschau Ruftakt (vorher Nalvo) | https://claude.ai/artifact/45jZ8FDUp8v8wCkoiTbAwR (Slug 18f49da6-4ff7-416f-8dfa-ccfe721e6428, Version 1797447909-72af) |
+| claude.ai-Vorschau Tessaro | https://claude.ai/artifact/GRNV3HogNP7onj6iSLyMrm (Slug 7ce02b86-6949-42fd-a124-2a1b9b92d866, Version 1797447911-d5d3) |
 | claude.ai App-Vorschau | https://claude.ai/artifact/QRnDXsam2X4Rbp4xtWhK1q (Slug bdb7e7b1-b3d1-4a9c-916b-9558bacd1ee8, Version 1797406763-7b07) |
 | Figma | https://www.figma.com/design/uZRZZAjIWWbFd1bRjuKnSI („Nalvo & Tessaro – Neugestaltung“: Entwürfe, Bilder, Variablen, Textstile, Komponenten) |
 
@@ -76,6 +76,14 @@ erkennt Dringendes (Fähnchen), zieht Telefon/Objekt/Adresse/Terminwünsche hera
 `nalvo/api/postfach-config.php` (aus der Vorlage, nie im Repository) nur E-Mail, App-Passwort und Cron-Schlüssel eintragen; der
 IMAP-Server folgt aus der Domain. Test: `python3 werkzeuge/tests/postfach-test.py <ordner>` (lokaler Dovecot, 13 Test-Mails,
 alle Prüfungen bestanden). Gegen iCloud noch nicht getestet (App-Passwort fehlt). Rechtliches: Prüfliste Punkt 25.
+
+## 4d. 3D-Startbereiche (16.12.2026)
+
+Fünf Entwürfe (Übersicht: claude.ai-Seite „3D-Header: Entwürfe zur Auswahl“, Slug 7e28e0d4-84b2-414c-90c1-51b137f4d78c; Prototypen in
+`entwuerfe/3d/`). Gewählt und eingebaut: **Ruftakt R3 „Telefon“** (`werkzeuge/stage/ruftakt-stage-src.js`, bauen mit
+`werkzeuge/stage/build-ruftakt.sh` → `nalvo/assets/stage.js`, Standbilder `ruftakt-szene*` mit `ruftakt-standbild.mjs`) und **Tessaro T1
+„Baukasten“** (`werkzeuge/stage/stage-src.js`, `build.sh` → `tessaro/assets/stage.js`, Standbilder `szene-logo*`). Beide laden nur mit echter
+Grafik im Leerlauf, Standbild als Rückfall und für reduzierte Bewegung; Ruftakt mit Pause-Knopf. Das Tagesfoto `hero-tag` und `hero-gl.js` sind entfallen.
 
 ## 5. Prüfstand am Ende (Details in `audits/`)
 

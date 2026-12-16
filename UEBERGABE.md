@@ -129,8 +129,8 @@ cd tessaro && php -d sendmail_path=$PWD/../werkzeuge/tests/fakesendmail.sh -S 12
 
 | Titel | Link | Slug | Version zuletzt |
 |---|---|---|---|
-| Nalvo – Website-Vorschau | https://claude.ai/artifact/45jZ8FDUp8v8wCkoiTbAwR | 18f49da6-4ff7-416f-8dfa-ccfe721e6428 | 1797406757-b727 |
-| Tessaro – Website-Vorschau | https://claude.ai/artifact/GRNV3HogNP7onj6iSLyMrm | 7ce02b86-6949-42fd-a124-2a1b9b92d866 | 1797406760-ab38 |
+| Nalvo – Website-Vorschau | https://claude.ai/artifact/45jZ8FDUp8v8wCkoiTbAwR | 18f49da6-4ff7-416f-8dfa-ccfe721e6428 | 1797447909-72af |
+| Tessaro – Website-Vorschau | https://claude.ai/artifact/GRNV3HogNP7onj6iSLyMrm | 7ce02b86-6949-42fd-a124-2a1b9b92d866 | 1797447911-d5d3 |
 | App-Vorschau: Nalvo und Tessaro | https://claude.ai/artifact/QRnDXsam2X4Rbp4xtWhK1q | bdb7e7b1-b3d1-4a9c-916b-9558bacd1ee8 | 1797406763-7b07 |
 
 Aktualisieren:
@@ -248,6 +248,15 @@ Vollständige Liste mit Begründungen: `RECHTLICHE-PRUEFLISTE.md` (Punkte 18/19)
     bei Maus, Schriftgrößen in rem, Safe Areas, Querformat, Windows-Kontrastmodus, Druckansicht, Meta-Beschreibungen je Seite.
 25. **KI-Telefonassistent und E-Mail-Automatisierung** (16.12.2026): Vapi-Assistent (`werkzeuge/telefon/`), `nalvo/api/anruf.php`,
     Postfach-Automatisierung (`nalvo/api/postfach*.php`, `werkzeuge/postfach/`). Details in `UEBERGABE-NEUER-CHAT.md` 4b/4c.
+    **Ruftakt-Hero in 3D** (16.12.2026): Der Inhaber hat aus den Entwürfen (`entwuerfe/3d/`) „R3 Telefon“ gewählt. Eingebaut als Modul
+    `nalvo/assets/stage.js` (Quelle `werkzeuge/stage/ruftakt-stage-src.js`, bauen `sh werkzeuge/stage/build-ruftakt.sh`, three r187, ca. 150 KB gzip),
+    geladen vom Inline-Skript der Startseite im Leerlauf, nur mit echter WebGL-Grafik (keine Software-Grafik außer `?gl=1`), ohne reduzierte
+    Bewegung, ohne Datensparmodus, nicht in der App; bricht bei zu langsamer Bildrate ab. Sofort sichtbar (LCP) ist ein Standbild derselben
+    Szene (`ruftakt-szene[-dunkel]`, `ruftakt-szene-schmal[-dunkel]`, gerendert mit `node werkzeuge/stage/ruftakt-standbild.mjs` aus derselben
+    Kamera); die Szene rechnet den `object-fit: cover`-Ausschnitt nach, blendet deckungsgleich darüber und beginnt dort, wo das Standbild steht
+    (Hörer gehoben, Notiz draußen), legt auf und klingelt dann neu. Pause-Knopf (WCAG 2.2.2), Hell/Dunkel live. Tages-/Abendfoto im Hero und
+    `hero-gl.js` entfallen (`hero-tag*` gelöscht; `hero-abend` bleibt fürs Vorschaubild, `hero-abend-hoch` für den Abschluss).
+    Offen: `app_pages.py` nimmt `nalvo/assets/stage.js` noch in den Service-Worker-Precache auf (bei Tessaro ausgenommen) – dort ebenfalls ausnehmen.
 26. **Sicherheitsprüfung** (15./16.12.2026): Red-Team-Test gegen lokale Kopien (PHP-Server und Apache mit `.htaccess`), danach behoben:
     Host-Header gelangte als Argument an sendmail (`nalvo_from_email`); Kontaktformular verschickte Angreifertext an beliebige Adressen
     (Bestätigungsmails jetzt ohne Name/Nachricht); CSRF über fremde Seiten (`book.php` nur JSON, fremde Origins abgelehnt);
