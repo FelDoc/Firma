@@ -129,9 +129,9 @@ cd tessaro && php -d sendmail_path=$PWD/../werkzeuge/tests/fakesendmail.sh -S 12
 
 | Titel | Link | Slug | Version zuletzt |
 |---|---|---|---|
-| Nalvo – Website-Vorschau | https://claude.ai/artifact/45jZ8FDUp8v8wCkoiTbAwR | 18f49da6-4ff7-416f-8dfa-ccfe721e6428 | 1797447909-72af |
-| Tessaro – Website-Vorschau | https://claude.ai/artifact/GRNV3HogNP7onj6iSLyMrm | 7ce02b86-6949-42fd-a124-2a1b9b92d866 | 1797447911-d5d3 |
-| App-Vorschau: Nalvo und Tessaro | https://claude.ai/artifact/QRnDXsam2X4Rbp4xtWhK1q | bdb7e7b1-b3d1-4a9c-916b-9558bacd1ee8 | 1797406763-7b07 |
+| Nalvo – Website-Vorschau | https://claude.ai/artifact/45jZ8FDUp8v8wCkoiTbAwR | 18f49da6-4ff7-416f-8dfa-ccfe721e6428 | 1797455410-1d70 |
+| Tessaro – Website-Vorschau | https://claude.ai/artifact/GRNV3HogNP7onj6iSLyMrm | 7ce02b86-6949-42fd-a124-2a1b9b92d866 | 1797455412-7544 |
+| App-Vorschau: Nalvo und Tessaro | https://claude.ai/artifact/QRnDXsam2X4Rbp4xtWhK1q | bdb7e7b1-b3d1-4a9c-916b-9558bacd1ee8 | 1797455516-9a22 |
 
 Aktualisieren:
 1. `python3 werkzeuge/vorschau-bauen.py` (für die App-Vorschau vorher in beiden App-Ordnern `npm run build:vorschau`).
@@ -259,7 +259,11 @@ Vollständige Liste mit Begründungen: `RECHTLICHE-PRUEFLISTE.md` (Punkte 18/19)
     `stage.js` ist bei beiden Websites vom Service-Worker-Precache ausgenommen. Tessaro: „T1 Baukasten“ (`werkzeuge/stage/stage-src.js`).
 26. **Übergabe an neuen Chat** (16.12.2026 abends): `UEBERGABE-NEUER-CHAT.md` vollständig neu gefasst; neuer Chat startet mit `STARTNACHRICHT.txt`
     und liest alles aus dem Repository (`CLAUDE.md` wird automatisch geladen).
-27. **Sicherheitsprüfung** (15./16.12.2026): Red-Team-Test gegen lokale Kopien (PHP-Server und Apache mit `.htaccess`), danach behoben:
+27. **Druckansicht und App-Vorschau** (16.12.2026 spätabends): Druck-CSS beider Websites: Fußzeile ungeteilt (Ruftakt kompakt,
+    Leistungen/Barrierefreiheit je eine Seite kürzer), Tessaro ohne „Als App installieren“ im Druck, Leistungsseite einspaltig ohne
+    Abschneiden. App-Vorschau-Bilder aus den aktuellen Store-Screenshots (3D-Startbereiche), Startbildschirm der Vorschau „ruftakt“ in
+    Archivo/Funnel Display; `storeshots.js` startet Chromium mit `--no-proxy-server`. Prüfung: PDFs aller 23 Seiten mit Playwright.
+28. **Sicherheitsprüfung** (15./16.12.2026): Red-Team-Test gegen lokale Kopien (PHP-Server und Apache mit `.htaccess`), danach behoben:
     Host-Header gelangte als Argument an sendmail (`nalvo_from_email`); Kontaktformular verschickte Angreifertext an beliebige Adressen
     (Bestätigungsmails jetzt ohne Name/Nachricht); CSRF über fremde Seiten (`book.php` nur JSON, fremde Origins abgelehnt);
     Kalender ließ sich zubuchen (ein offener Termin pro E-Mail, `max_per_net_per_day` pro Netz – bewusst keine Grenze für alle zusammen, die ließe sich zum Aussperren missbrauchen –, IPv6 pro /64, HMAC statt Datum);
@@ -272,7 +276,6 @@ Vollständige Liste mit Begründungen: `RECHTLICHE-PRUEFLISTE.md` (Punkte 18/19)
     E-Mail-Automatisierung (Absenderadresse robust gegen kodierte Zeilenumbrüche, kein Entwurf ohne gültigen Absender) geprüft;
     keine IMAP-Injection, keine fremden Kopfzeilen in Entwürfen, kein Absturz durch präparierte Mails. Entwürfe gehen an Reply-To,
     falls gesetzt (wie in jedem Mailprogramm): Empfänger vor dem Senden kurz prüfen.
-
 ## 8. Stil- und Textregeln in Kürze
 
 Tessaro spricht in Ich-Form (Felix), Nalvo in Wir-Form; Rechtstexte beider Seiten in Wir-Form. Keine Kicker-Zeilen über Überschriften. Keine Aussagen wie „rechtssicher“ oder „beliebt“ ohne Beleg. Sie-Form, keine Ausrufezeichen, keine Werbefloskeln („nahtlos“, „revolutionär“, „next level“ u. ä.), nichts erfinden (keine Kunden, Bewertungen, Zahlen, Preise außer den genannten). Beispieldaten in Vorschauen tragen den Hinweis „Beispiel mit Musterdaten“; Musterfirma „Muster Immobilien“. Schriften nur lokal, keine externen Skripte. Tap-Ziele mindestens 44 px, Kontrast mindestens 4,5:1, sichtbarer Fokus, Skip-Link. Kein seitliches Scrollen bis 320 px. Bewegung nur dezent und aus bei `prefers-reduced-motion`.

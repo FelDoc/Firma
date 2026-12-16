@@ -28,7 +28,7 @@ const SETS = {
 };
 
 (async () => {
-  const b = await chromium.launch();
+  const b = await chromium.launch({ args: ['--no-proxy-server'] });
   for (const [site, s] of Object.entries(SETS)) {
     for (const [dir, w, h, dsf] of [['ios-6.9', 440, 956, 3], ['android', 360, 720, 3]]) {
       const out = path.join(ROOT, 'apps', 'store', site, dir);

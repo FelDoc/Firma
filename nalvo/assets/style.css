@@ -652,4 +652,8 @@ p, li, dd, figcaption { -webkit-hyphens: auto; hyphens: auto; -webkit-hyphenate-
   .site-footer { background: #FFF !important; color: #000 !important; padding: 12pt 0 0 !important; border-top: 1px solid #000; }
   .site-footer .footer-grid { display: block; }
   .site-footer .brand svg { display: none; }
+  .site-footer { break-inside: avoid; page-break-inside: avoid; }
+  .footer-about { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10pt; }
+  .footer-about p { margin: 0 !important; font-size: 9pt; }
+  .footer-bottom { margin-top: 4pt !important; padding-top: 0 !important; border: 0 !important; font-size: 9pt; }
 }
