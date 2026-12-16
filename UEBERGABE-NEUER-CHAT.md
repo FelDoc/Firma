@@ -22,9 +22,9 @@ Der Demo-Modus bei Nalvo ist an; `werkzeuge/live-schalten.py` wurde nicht ausgef
 | Repository (öffentlich) | https://github.com/FelDoc/Firma, Zweig `main` (Pages) und `claude/determined-goodall-3obmkz` |
 | Vorab-Version Nalvo | https://feldoc.github.io/Firma/nalvo/ |
 | Vorab-Version Tessaro | https://feldoc.github.io/Firma/tessaro/ |
-| claude.ai-Vorschau Ruftakt (vorher Nalvo) | https://claude.ai/artifact/45jZ8FDUp8v8wCkoiTbAwR (Slug 18f49da6-4ff7-416f-8dfa-ccfe721e6428, Version 1797402585-ad2e) |
-| claude.ai-Vorschau Tessaro | https://claude.ai/artifact/GRNV3HogNP7onj6iSLyMrm (Slug 7ce02b86-6949-42fd-a124-2a1b9b92d866, Version 1797402587-0c29) |
-| claude.ai App-Vorschau | https://claude.ai/artifact/QRnDXsam2X4Rbp4xtWhK1q (Slug bdb7e7b1-b3d1-4a9c-916b-9558bacd1ee8, Version 1797402591-a7bf) |
+| claude.ai-Vorschau Ruftakt (vorher Nalvo) | https://claude.ai/artifact/45jZ8FDUp8v8wCkoiTbAwR (Slug 18f49da6-4ff7-416f-8dfa-ccfe721e6428, Version 1797406757-b727) |
+| claude.ai-Vorschau Tessaro | https://claude.ai/artifact/GRNV3HogNP7onj6iSLyMrm (Slug 7ce02b86-6949-42fd-a124-2a1b9b92d866, Version 1797406760-ab38) |
+| claude.ai App-Vorschau | https://claude.ai/artifact/QRnDXsam2X4Rbp4xtWhK1q (Slug bdb7e7b1-b3d1-4a9c-916b-9558bacd1ee8, Version 1797406763-7b07) |
 | Figma | https://www.figma.com/design/uZRZZAjIWWbFd1bRjuKnSI („Nalvo & Tessaro – Neugestaltung“: Entwürfe, Bilder, Variablen, Textstile, Komponenten) |
 
 Die claude.ai-Vorschauen gehören dem Inhaber. Nach Änderungen nur geänderte Dateien hochladen (`python3 werkzeuge/vorschau-bauen.py`,
