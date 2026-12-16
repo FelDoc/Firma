@@ -129,9 +129,9 @@ cd tessaro && php -d sendmail_path=$PWD/../werkzeuge/tests/fakesendmail.sh -S 12
 
 | Titel | Link | Slug | Version zuletzt |
 |---|---|---|---|
-| Nalvo – Website-Vorschau | https://claude.ai/artifact/45jZ8FDUp8v8wCkoiTbAwR | 18f49da6-4ff7-416f-8dfa-ccfe721e6428 | 1797402585-ad2e |
-| Tessaro – Website-Vorschau | https://claude.ai/artifact/GRNV3HogNP7onj6iSLyMrm | 7ce02b86-6949-42fd-a124-2a1b9b92d866 | 1797402587-0c29 |
-| App-Vorschau: Nalvo und Tessaro | https://claude.ai/artifact/QRnDXsam2X4Rbp4xtWhK1q | bdb7e7b1-b3d1-4a9c-916b-9558bacd1ee8 | 1797402591-a7bf |
+| Nalvo – Website-Vorschau | https://claude.ai/artifact/45jZ8FDUp8v8wCkoiTbAwR | 18f49da6-4ff7-416f-8dfa-ccfe721e6428 | 1797406757-b727 |
+| Tessaro – Website-Vorschau | https://claude.ai/artifact/GRNV3HogNP7onj6iSLyMrm | 7ce02b86-6949-42fd-a124-2a1b9b92d866 | 1797406760-ab38 |
+| App-Vorschau: Nalvo und Tessaro | https://claude.ai/artifact/QRnDXsam2X4Rbp4xtWhK1q | bdb7e7b1-b3d1-4a9c-916b-9558bacd1ee8 | 1797406763-7b07 |
 
 Aktualisieren:
 1. `python3 werkzeuge/vorschau-bauen.py` (für die App-Vorschau vorher in beiden App-Ordnern `npm run build:vorschau`).
@@ -244,7 +244,11 @@ Vollständige Liste mit Begründungen: `RECHTLICHE-PRUEFLISTE.md` (Punkte 18/19)
     Hell/Dunkel per View Transition, Terminauswahl ohne Neuaufbau, Stil-Wähler ohne Höhensprung); App-Seiten mit glaubwürdigem
     Startbildschirm (eigenes Symbol, keine fremden Apps); CRM-Abschnitt mit Schlüsselbrett statt Küche; App-Abschluss eigenes Foto.
     `werkzeuge/tests/functest.js` wartet jetzt die Animationen ab (Hell/Dunkel 500 ms, Menü 400 ms).
-25. **Sicherheitsprüfung** (15.12.2026): Red-Team-Test gegen lokale Kopien (PHP-Server und Apache mit `.htaccess`), danach behoben:
+    Feinschliff Runde 5: Typografie-Filter `typo()` in beiden Shells (geschützte Leerzeichen, Striche; nicht auf Rechtsseiten), Hover nur
+    bei Maus, Schriftgrößen in rem, Safe Areas, Querformat, Windows-Kontrastmodus, Druckansicht, Meta-Beschreibungen je Seite.
+25. **KI-Telefonassistent und E-Mail-Automatisierung** (16.12.2026): Vapi-Assistent (`werkzeuge/telefon/`), `nalvo/api/anruf.php`,
+    Postfach-Automatisierung (`nalvo/api/postfach*.php`, `werkzeuge/postfach/`). Details in `UEBERGABE-NEUER-CHAT.md` 4b/4c.
+26. **Sicherheitsprüfung** (15./16.12.2026): Red-Team-Test gegen lokale Kopien (PHP-Server und Apache mit `.htaccess`), danach behoben:
     Host-Header gelangte als Argument an sendmail (`nalvo_from_email`); Kontaktformular verschickte Angreifertext an beliebige Adressen
     (Bestätigungsmails jetzt ohne Name/Nachricht); CSRF über fremde Seiten (`book.php` nur JSON, fremde Origins abgelehnt);
     Kalender ließ sich zubuchen (ein offener Termin pro E-Mail, `max_per_net_per_day` pro Netz – bewusst keine Grenze für alle zusammen, die ließe sich zum Aussperren missbrauchen –, IPv6 pro /64, HMAC statt Datum);

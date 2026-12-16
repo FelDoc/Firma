@@ -75,7 +75,7 @@ def legal(slug, title, desc, h1, lead, body):
     page(slug, title, desc, main, extra_head=PAGES_CSS)
 
 
-legal('impressum', 'Impressum', 'Impressum von Tessaro, Inhaber Felix Docter, Bessenbach: Angaben nach § 5 DDG.', 'Impressum',
+legal('impressum', 'Impressum', 'Impressum von Tessaro, Inhaber Felix Docter, Bessenbach: Anbieter, Kontakt, Umsatzsteuer, Verantwortlicher nach § 18 MStV und Haftung für Links nach § 5 DDG.', 'Impressum',
       'Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG).', '''
           <h2>Anbieter</h2>
           <address>
@@ -117,7 +117,7 @@ legal('impressum', 'Impressum', 'Impressum von Tessaro, Inhaber Felix Docter, Be
           <p class="stand">Stand: Dezember 2026</p>''')
 
 
-legal('datenschutz', 'Datenschutzerklärung', 'Datenschutzerklärung von Tessaro: welche Daten beim Besuch der Website und bei einer Anfrage verarbeitet werden.', 'Datenschutzerklärung',
+legal('datenschutz', 'Datenschutzerklärung', 'Datenschutzerklärung von Tessaro: welche Daten beim Besuch, über das Kontaktformular und bei Verträgen verarbeitet werden und welche Rechte Sie haben.', 'Datenschutzerklärung',
       'Welche Daten wir verarbeiten, wofür und auf welcher Rechtsgrundlage, nach Art. 13 DSGVO.', '''
           <h2>1. Verantwortlicher</h2>
           <p>Tessaro, Inhaber Felix Docter, Haidstraße 5, 63856 Bessenbach, Deutschland<br>
@@ -190,7 +190,7 @@ legal('datenschutz', 'Datenschutzerklärung', 'Datenschutzerklärung von Tessaro
           <p class="stand">Stand: Dezember 2026</p>''')
 
 
-legal('agb', 'Allgemeine Geschäftsbedingungen', 'AGB von Tessaro für Verträge mit Unternehmern über Websites, Hosting und Pflege.', 'Allgemeine Geschäftsbedingungen',
+legal('agb', 'Allgemeine Geschäftsbedingungen', 'Allgemeine Geschäftsbedingungen von Tessaro für Verträge mit Unternehmern über Websites, Hosting und Pflege: Vertragsschluss, Abnahme, Vergütung und Haftung.', 'Allgemeine Geschäftsbedingungen',
       'Für Verträge mit Unternehmern über Websites, Hosting und Pflege.', '''
           <h2>§ 1 Geltungsbereich</h2>
           <p>(1) Diese AGB gelten für alle Verträge zwischen Tessaro, Inhaber Felix Docter, Haidstraße 5, 63856 Bessenbach („Tessaro“), und seinen Kunden über die Konzeption, Gestaltung und Umsetzung von Websites sowie über Hosting und Pflege.</p>

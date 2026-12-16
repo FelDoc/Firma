@@ -22,9 +22,9 @@ Der Demo-Modus bei Nalvo ist an; `werkzeuge/live-schalten.py` wurde nicht ausgef
 | Repository (öffentlich) | https://github.com/FelDoc/Firma, Zweig `main` (Pages) und `claude/determined-goodall-3obmkz` |
 | Vorab-Version Nalvo | https://feldoc.github.io/Firma/nalvo/ |
 | Vorab-Version Tessaro | https://feldoc.github.io/Firma/tessaro/ |
-| claude.ai-Vorschau Ruftakt (vorher Nalvo) | https://claude.ai/artifact/45jZ8FDUp8v8wCkoiTbAwR (Slug 18f49da6-4ff7-416f-8dfa-ccfe721e6428, Version 1797402585-ad2e) |
-| claude.ai-Vorschau Tessaro | https://claude.ai/artifact/GRNV3HogNP7onj6iSLyMrm (Slug 7ce02b86-6949-42fd-a124-2a1b9b92d866, Version 1797402587-0c29) |
-| claude.ai App-Vorschau | https://claude.ai/artifact/QRnDXsam2X4Rbp4xtWhK1q (Slug bdb7e7b1-b3d1-4a9c-916b-9558bacd1ee8, Version 1797402591-a7bf) |
+| claude.ai-Vorschau Ruftakt (vorher Nalvo) | https://claude.ai/artifact/45jZ8FDUp8v8wCkoiTbAwR (Slug 18f49da6-4ff7-416f-8dfa-ccfe721e6428, Version 1797406757-b727) |
+| claude.ai-Vorschau Tessaro | https://claude.ai/artifact/GRNV3HogNP7onj6iSLyMrm (Slug 7ce02b86-6949-42fd-a124-2a1b9b92d866, Version 1797406760-ab38) |
+| claude.ai App-Vorschau | https://claude.ai/artifact/QRnDXsam2X4Rbp4xtWhK1q (Slug bdb7e7b1-b3d1-4a9c-916b-9558bacd1ee8, Version 1797406763-7b07) |
 | Figma | https://www.figma.com/design/uZRZZAjIWWbFd1bRjuKnSI („Nalvo & Tessaro – Neugestaltung“: Entwürfe, Bilder, Variablen, Textstile, Komponenten) |
 
 Die claude.ai-Vorschauen gehören dem Inhaber. Nach Änderungen nur geänderte Dateien hochladen (`python3 werkzeuge/vorschau-bauen.py`,
@@ -55,8 +55,27 @@ dann `list_files` + `publish_files` mit aktueller Version; Versionen vorher mit 
 - Nalvo heißt **Ruftakt** (ruftakt.de), Tessaro läuft unter **tessaro-studio.de**; beide Domains am 16.12. frei, noch nicht bestellt.
 - CSS/JS minifiziert und mit Inhalts-Stempel (`?v=`); Werkzeuge `minifizieren.py`, `generator/versionen.py`, `upload-bauen.py`, `live-pruefen.py`, `marke-umbenennen.py`.
 - Ruftakt startet hell auch im Hero (Tagesfoto); Tessaro-Bühne ruhig beim Scrollen, Überschriften nicht mehr zu eng.
-- Design-Review (25 Befunde), Feinschliff-Runden 1–4 (zuletzt Bewegung, Mikrointeraktionen, App-Seiten), Lighthouse-Runde, Textredaktion, Abschlussprüfung (230 Aufnahmen).
+- Design-Review (25 Befunde), Feinschliff-Runden 1–5 (zuletzt deutsche Typografie, Geräte hoch/quer, Kontrastmodus, Druck, Meta je Seite), Lighthouse-Runde, Textredaktion, Abschlussprüfung (230 Aufnahmen).
 - Freie CC0-Fotos geprüft und verworfen (Begründung unten in Abschnitt 6).
+
+## 4b. KI-Telefonassistent (16.12.2026)
+
+In Vapi angelegt: Assistent „Ruftakt Makler-Assistent (Demo)“ (`822c5d3c-c4a1-4a74-9fc1-75d7efe8d66e`), Werkzeuge Durchstellen
+(an +49 160 5006190) und Gesprächsende, drei Testfälle (Ordner `ruftakt/demo`). Systemanweisung als Quelle: `werkzeuge/telefon/prompt.md`
+(bei Änderungen dort pflegen und per `update_assistant` übertragen). Gesprächsnotiz per E-Mail: `nalvo/api/anruf.php`
+(Geheimnis-Datei `nalvo/api/anruf-geheimnis.php`, nie im Repository). **Offen:** Telefonnummer (kostenlose Vapi-Nummer = US, nur
+eingehend; deutsche Nummer über Telnyx/Twilio/DIDWW kostet), Aufzeichnung im Dashboard ausschalten, Server-URL setzen. Alles in
+`werkzeuge/telefon/ANLEITUNG.md`. Test-Anruf auf das Handy erst mit importierter Nummer möglich.
+
+## 4c. E-Mail-Automatisierung (16.12.2026)
+
+`nalvo/api/postfach.php` (+ `postfach-lib.php`): liest ein Postfach per IMAP (eigener Client, keine PHP-Erweiterung nötig), sortiert neue
+Mails regelbasiert nach Thema (Besichtigung, Verkauf/Bewertung, Mieter, Rückruf, Termin, Unterlagen, Sonstiges, Newsletter, Abwesenheit),
+erkennt Dringendes (Fähnchen), zieht Telefon/Objekt/Adresse/Terminwünsche heraus, legt Antwortentwürfe im Entwürfe-Ordner ab
+(nie automatisch senden) und schickt eine Übersicht per Mail. Einrichtung: `werkzeuge/postfach/ANLEITUNG.md` – in
+`nalvo/api/postfach-config.php` (aus der Vorlage, nie im Repository) nur E-Mail, App-Passwort und Cron-Schlüssel eintragen; der
+IMAP-Server folgt aus der Domain. Test: `python3 werkzeuge/tests/postfach-test.py <ordner>` (lokaler Dovecot, 13 Test-Mails,
+alle Prüfungen bestanden). Gegen iCloud noch nicht getestet (App-Passwort fehlt). Rechtliches: Prüfliste Punkt 25.
 
 ## 5. Prüfstand am Ende (Details in `audits/`)
 
@@ -71,7 +90,7 @@ dann `list_files` + `publish_files` mit aktueller Version; Versionen vorher mit 
 
 ## 6. Offene Punkte
 
-- **Sicherheitsprüfung (16.12.2026):** Pull Request https://github.com/FelDoc/Firma/pull/1 (Branch `claude/relaxed-albattani-slo60t`) behebt die Funde eines Red-Team-Tests (Formulare, CSRF, Kalender-Flutung, CSP/HSTS, Apps). Details in `UEBERGABE.md`, Verlauf Punkt 25. Bis zum Merge gelten diese Fixes nicht auf `main`.
+- **Sicherheitsprüfung (16.12.2026):** Pull Request https://github.com/FelDoc/Firma/pull/1 (Branch `claude/relaxed-albattani-slo60t`) behebt die Funde eines Red-Team-Tests (Formulare, CSRF, Kalender-Flutung, CSP/HSTS, Apps). Details in `UEBERGABE.md`, Verlauf Punkt 26. Bis zum Merge gelten diese Fixes nicht auf `main`.
 
 **Vom Inhaber zu liefern oder zu entscheiden** (vollständig: `PROJEKT-BRIEF.md` „Fehlende Inhalte“, `RECHTLICHE-PRUEFLISTE.md`):
 - Umgestellt auf **Ruftakt** (`ruftakt.de`) und `tessaro-studio.de`. Offen: beide Domains bestellen (am 15.12.2026 frei) und Markenrecherche „Ruftakt“/„Tessaro“ (DPMA/EUIPO).

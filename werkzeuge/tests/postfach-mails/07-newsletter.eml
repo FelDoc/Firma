@@ -1,0 +1,15 @@
+From: Wohnwelt Shop <newsletter@shop.example.net>
+To: makler@example.com
+Subject: =?UTF-8?B?TnVyIGhldXRlOiAzMCAlIFJhYmF0dCBhdWYgTcO2YmVs?=
+Date: Mon, 14 Dec 2026 06:00:00 +0100
+Message-ID: <test07.news@shop.example.net>
+List-Unsubscribe: <https://shop.example.net/abmelden?id=test>
+List-Id: Wohnwelt Newsletter <news.shop.example.net>
+Precedence: bulk
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<html><body><h1>Sonderangebot der Woche</h1><p>TESTMAIL. Jetzt sichern: 30 =
+% Rabatt auf alle Sofas. Sofort lieferbar.</p><p><a href=3D"https://shop.ex=
+ample.net/abmelden">Newsletter abbestellen</a></p></body></html>

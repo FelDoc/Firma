@@ -281,3 +281,29 @@ gleich, mit diesen Ausnahmen:
   diese Seiten einmal gegenlesen. Die technischen Speicher-Einträge heißen weiter `nalvo-theme` und `nalvo-stats-off`;
   die Datenschutzerklärung nennt sie unter diesen Namen und bleibt damit korrekt.
 - **Stand 15.12.2026 abends:** Umgestellt auf **Ruftakt** (ruftakt.de) und **tessaro-studio.de**. Bitte Markenrecherche für „Ruftakt“ und die geänderten Rechtsseiten gegenlesen (nur Name und Adressen wurden ersetzt).
+
+## 24. KI-Telefonassistent (Vapi), angelegt am 16.12.2026
+
+Technik und Einrichtung: `werkzeuge/telefon/ANLEITUNG.md`. Noch ohne Rufnummer, also noch nicht erreichbar.
+- **Auftragsverarbeiter:** Vapi (USA), OpenAI (Sprachmodell gpt-4.1, USA), Microsoft Azure (Sprachausgabe), Deepgram (Spracherkennung, USA).
+  Vor dem Betrieb AVVs abschließen und die Übermittlung in die USA (DPF/Standardvertragsklauseln) prüfen; Datenschutzerklärung von Ruftakt
+  und der Maklerbüros, die Ruftakt einsetzen, um den Telefonassistenten ergänzen.
+- **Transparenz:** Der Assistent nennt sich im ersten Satz „digitaler Assistent … künstliche Intelligenz“ (KI-Verordnung Art. 50 Abs. 1).
+  Bitte prüfen, ob zusätzlich ein Hinweis auf die Verarbeitung (Link/Ansage zur Datenschutzerklärung) nötig ist.
+- **Aufzeichnung:** Vapi zeichnet standardmäßig auf; laut Anleitung Schritt 1 wird das im Dashboard ausgeschaltet. Es entsteht ein
+  Text-Transkript, das per E-Mail an das Büro geht (`nalvo/api/anruf.php`) und bei Vapi gespeichert wird. Speicherdauer bei Vapi festlegen.
+- **Weiterleitung:** Dringende Anrufe werden an eine Mobilnummer durchgestellt (derzeit die des Inhabers).
+
+## 25. E-Mail-Automatisierung (Postfach-Auswertung), angelegt am 16.12.2026
+
+Technik und Einrichtung: `werkzeuge/postfach/ANLEITUNG.md`, Programm `nalvo/api/postfach.php`. Noch nicht in Betrieb.
+- **Verarbeitung von E-Mails Dritter:** Das Programm liest eingehende E-Mails (Interessenten, Mieter, Eigentümer) automatisiert aus,
+  ordnet sie zu und zieht Name, Telefonnummer, Objektnummer, Adresse und Terminwünsche heraus. Bitte prüfen, ob die Rechtsgrundlage
+  (Art. 6 Abs. 1 lit. b/f DSGVO) ausreicht und ob die Datenschutzerklärung (Ruftakt bzw. der Maklerbüros, die das einsetzen) einen
+  Hinweis auf die automatisierte Vorsortierung braucht. Es gibt keine automatisierte Entscheidung: Ein Mensch prüft und sendet jeden Entwurf.
+- **Speicherung:** Auf dem Webspace nur Hashwerte der Message-IDs und Ordner-/UID-Nummern mit Datum (`api/data/postfach-stand.php`,
+  Löschung nach 60 Tagen), keine Inhalte. Das Postfach-Passwort (App-Passwort) liegt in `api/postfach-config.php` auf dem Server.
+- **Entwürfe und Übersicht:** Entwürfe liegen im eigenen Postfach (z. B. iCloud). Die Übersicht geht per E-Mail an den Inhaber und
+  enthält Absender, Betreff und erkannte Telefonnummern/Adressen, keine Mailtexte.
+- **Keine Weitergabe:** keine externen Dienste, keine KI-Anbieter. Beim Einsatz für Kunden (Maklerbüros) wäre Ruftakt
+  Auftragsverarbeiter: AVV mit dem jeweiligen Büro nötig, Hoster (ALL-INKL) als Unterauftragsverarbeiter nennen.

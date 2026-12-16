@@ -1,0 +1,35 @@
+From: Sophie Probst <sophie.probst@example.com>
+To: makler@example.com
+Subject: =?UTF-8?Q?Besichtigung_Einfamilienhaus_=E2=80=93_Expos=C3=A9?=
+Date: Mon, 14 Dec 2026 18:10:00 +0100
+Message-ID: <test12.besicht@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+	boundary="=_alt12"
+
+--=_alt12
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<html><head><style>p{color:#333}</style></head><body><p>Guten Tag,</p><p>(T=
+ESTMAIL) ich habe Ihr Expos=C3=A9 zum Einfamilienhaus (Objekt-Nr. EFH-0815)=
+ gesehen und m=C3=B6chte es mir gern ansehen.</p><p>W=C3=A4re ein Besichtig=
+ungstermin am 21.12. um 15:30 Uhr m=C3=B6glich? Sie erreichen mich unter 02=
+21&nbsp;9876543.</p><p>Viele Gr=C3=BC=C3=9Fe<br>Sophie Probst</p></body></h=
+tml>
+--=_alt12
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Guten Tag,
+
+(TESTMAIL) ich habe Ihr Expos=C3=A9 zum Einfamilienhaus (Objekt-Nr. EFH-081=
+5) gesehen und m=C3=B6chte es mir gern ansehen.
+
+W=C3=A4re ein Besichtigungstermin am 21.12. um 15:30 Uhr m=C3=B6glich? Sie =
+erreichen mich unter 0221 9876543.
+
+Viele Gr=C3=BC=C3=9Fe
+Sophie Probst
+
+--=_alt12--

@@ -456,24 +456,24 @@ KONTAKT = phead('Kontakt', 'Worum geht es bei Ihnen?', 'Das Erstgespräch ist ko
             <div class="field-row">
               <div class="field">
                 <label for="c-name">Name</label>
-                <input id="c-name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="c-name-error">
+                <input id="c-name" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" required maxlength="80" aria-describedby="c-name-error">
                 <p class="field-error" id="c-name-error" hidden></p>
               </div>
               <div class="field">
                 <label for="c-company">Unternehmen <span class="optional">(optional)</span></label>
-                <input id="c-company" name="company" type="text" autocomplete="organization" maxlength="120" aria-describedby="c-company-error">
+                <input id="c-company" name="company" type="text" autocomplete="organization" autocapitalize="words" enterkeyhint="next" maxlength="120" aria-describedby="c-company-error">
                 <p class="field-error" id="c-company-error" hidden></p>
               </div>
             </div>
             <div class="field-row">
               <div class="field">
                 <label for="c-email">E-Mail</label>
-                <input id="c-email" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="c-email-error">
+                <input id="c-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" required maxlength="120" aria-describedby="c-email-error">
                 <p class="field-error" id="c-email-error" hidden></p>
               </div>
               <div class="field">
                 <label for="c-phone">Telefon <span class="optional">(optional)</span></label>
-                <input id="c-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+                <input id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" maxlength="40">
               </div>
             </div>
             <div class="field">
@@ -487,7 +487,7 @@ KONTAKT = phead('Kontakt', 'Worum geht es bei Ihnen?', 'Das Erstgespräch ist ko
             </div>
             <div class="field">
               <label for="c-message">Nachricht</label>
-              <textarea id="c-message" name="message" required maxlength="3000" rows="6" placeholder="Was macht Ihr Unternehmen, was soll die Website leisten, gibt es schon eine?" aria-describedby="c-message-error"></textarea>
+              <textarea id="c-message" name="message" required maxlength="3000" rows="6" enterkeyhint="enter" placeholder="Was macht Ihr Unternehmen, was soll die Website leisten, gibt es schon eine?" aria-describedby="c-message-error"></textarea>
               <p class="field-error" id="c-message-error" hidden></p>
             </div>
             <div class="hp" aria-hidden="true">

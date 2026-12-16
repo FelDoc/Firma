@@ -466,7 +466,7 @@
           if (!free) b.title = 'Bereits belegt';
           b.addEventListener('click', function () {
             st.selected = s.key;
-            st.label = dateLabel(cur.date) + ', ' + s.time + ' Uhr';
+            st.label = dateLabel(cur.date) + ', ' + s.time + '\u00a0Uhr';
             setMsg('', '');
             render(s.key);
             updateSummary();

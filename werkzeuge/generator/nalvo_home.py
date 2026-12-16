@@ -249,8 +249,8 @@ from nalvo_mail import section as mail_section
 MAIN = MAIN.replace('    <section class="plan-section"', mail_section(LOGO_SMALL) + '\n\n    <section class="plan-section"', 1)
 assert 'id="postfach"' in MAIN
 
-page('', 'Ruftakt · KI-Telefonie für Immobilienmakler',
-     'Ruftakt nimmt Anrufe an, erfasst Name, Objekt und Rückrufnummer, trägt Besichtigungen ein und sortiert E-Mails. Für Immobilienmakler und Dienstleister mit viel Anrufaufkommen.',
+page('', 'KI-Telefonie für Immobilienmakler',
+     'Ruftakt nimmt Anrufe an, erfasst Name, Objekt und Rückrufnummer, trägt Besichtigungen ein und sortiert E-Mails – für Immobilienmakler und Dienstleister.',
      MAIN, body_class='home',
      extra_head='\n  <link rel="stylesheet" href="assets/home.min.css">',
      extra_scripts='\n  <script src="assets/hero-gl.min.js" defer></script>')

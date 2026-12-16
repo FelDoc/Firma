@@ -1,5 +1,6 @@
 # Gemeinsamer Rahmen aller Tessaro-Seiten (nur zum Erzeugen der statischen HTML-Dateien).
 import os
+import re
 from domain import url as site_url, KONTAKT
 
 ROOT = os.environ.get('PROJEKT_ROOT') or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -82,6 +83,40 @@ def closing(title='Erzählen Sie mir von Ihrem Projekt.', img='buehne-hero', tex
 CLOSING = closing()
 
 
+# Deutsche Typografie im sichtbaren Text: geschützte Leerzeichen zwischen Zahl und Einheit, in Abkürzungen und vor §-Nummern.
+# Wirkt nur auf Textknoten (nicht auf Attribute, Skripte, Styles) und nicht auf Rechtsseiten (deren Texte bleiben unverändert).
+LEGAL_SLUGS = {'impressum', 'datenschutz', 'agb', 'cookies', 'barrierefreiheit'}
+_NB = '\u00a0'
+_TYPO = [
+    (re.compile(r'(\d) (€|Euro|Stunden|Wochen|Woche|Monate|Monat|Minuten|Tage|Uhr|Unterseiten|Seiten|Jahre|px)\b|(\d) (€)'), lambda m: (m.group(1) or m.group(3)) + _NB + (m.group(2) or m.group(4))),
+    (re.compile(r'\b(ca|Nr|Abs|Art)\. (?=\d)'), lambda m: m.group(1) + '.' + _NB),
+    (re.compile(r'\b(z|d|u)\. ?(B|h|a)\.'), lambda m: m.group(1) + '.\u202f' + m.group(2) + '.'),
+    (re.compile(r'(§§?) (?=\d)'), lambda m: m.group(1) + _NB),
+    (re.compile(r'(?<=\d)-(?=\d+\s?(Uhr|Wochen|Tage|Stunden|€))'), lambda m: '–'),
+    # Spannen wie „3–4 Wochen“ nicht am Strich umbrechen (Wortverbinder um den Bis-Strich)
+    (re.compile(r'(?<=\d)–(?=\d)'), lambda m: '\u2060–\u2060'),
+]
+
+
+def typo(html):
+    out, skip = [], False
+    for part in re.split(r'(<[^>]+>)', html):
+        if part.startswith('<'):
+            low = part[:8].lower()
+            if low.startswith('<script') or low.startswith('<style'):
+                skip = True
+            elif low.startswith('</scrip') or low.startswith('</style'):
+                skip = False
+            out.append(part)
+        elif skip or not part.strip():
+            out.append(part)
+        else:
+            for rx, fn in _TYPO:
+                part = rx.sub(fn, part)
+            out.append(part)
+    return ''.join(out)
+
+
 def page(slug, title, desc, main, active=None, extra_head='', body_start='', body_class='', extra_scripts=''):
     p = '' if slug == '' else '../'
     home = './' if slug == '' else '../'
@@ -160,7 +195,7 @@ def page(slug, title, desc, main, active=None, extra_head='', body_start='', bod
   </div>
 
   <main id="inhalt" tabindex="-1">
-{main.replace('{P}', p)}
+{(main if slug in LEGAL_SLUGS else typo(main)).replace('{P}', p)}
   </main>
 
   <footer class="site-footer">
