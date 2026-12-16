@@ -25,6 +25,9 @@ PLAN = '''<svg class="plan-svg" viewBox="0 0 600 400" aria-hidden="true" focusab
   <g class="plan-pins">
     <circle cx="64" cy="190" r="7"/><circle cx="318" cy="200" r="7"/><circle cx="250" cy="324" r="7"/><circle cx="505" cy="352" r="7"/>
   </g>
+  <g class="plan-nums">
+    <text x="64" y="190">1</text><text x="318" y="200">2</text><text x="250" y="324">3</text><text x="505" y="352">4</text>
+  </g>
 </svg>'''
 
 CLOSING_TEXT = 'Im Beratungstermin klären wir, welche Anrufe Ruftakt übernehmen soll und wie es in die Abläufe Ihres Büros passt. Kostenlos und unverbindlich.'
@@ -195,7 +198,7 @@ MAIN = f'''    <section class="hero-night" aria-labelledby="hero-title" data-her
       <div class="wrap">
         <div class="plan-head">
           <h2 id="ablauf-title">Ein Anruf in vier Schritten</h2>
-          <p>Vom Klingeln bis zur fertigen Notiz in Ihrem System.</p>
+          <p>Der Weg eines Anrufs durch Ihr Büro, Raum für Raum.</p>
           <a class="text-link" href="ablauf/"><span>Ablauf im Detail</span>{I['arrow']}</a>
         </div>
         <div class="plan" data-plan>

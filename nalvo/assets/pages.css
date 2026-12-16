@@ -350,11 +350,11 @@
 .book-form .book-step { margin-bottom: 16px; }
 .book-form .btn { width: 100%; }
 .book-form textarea { min-height: 104px; }
-.summary { margin: 0 0 24px; padding: 12px 14px; border-radius: 4px; background: var(--paper-2); font-family: var(--mono); font-size: 14px; font-weight: 500; border-left: 2px solid var(--line-strong); }
-.summary.set { background: var(--signal-soft); color: var(--ink); border-left-color: var(--link); }
-.summary.is-error { background: var(--danger-soft); color: var(--danger); border-left-color: var(--danger); }
+.summary { margin: 0 0 24px; padding: 12px 14px; border-radius: 4px; background: var(--paper-2); font-family: var(--mono); font-size: 14px; font-weight: 500; border: 1px solid var(--line); }
+.summary.set { background: var(--signal-soft); color: var(--ink); border-color: color-mix(in srgb, var(--link) 40%, transparent); }
+.summary.is-error { background: var(--danger-soft); color: var(--danger); border-color: color-mix(in srgb, var(--danger) 45%, transparent); }
 #b-consent-error { margin: -12px 0 16px; }
-.demo-note { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 14px 18px; border-radius: 4px; background: var(--warn-soft); border-left: 2px solid var(--warn-ink); font-size: 15px; margin-bottom: 24px; }
+.demo-note { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 14px 18px; border-radius: 4px; background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn-ink) 30%, transparent); font-size: 15px; margin-bottom: 24px; }
 .demo-note strong { white-space: nowrap; font-weight: 600; }
 /* Bestätigung ersetzt das Formular */
 .book-done { display: grid; justify-items: start; }

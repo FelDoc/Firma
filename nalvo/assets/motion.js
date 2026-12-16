@@ -69,6 +69,7 @@
     gsap.set(route, { strokeDasharray: len + ' ' + len, strokeDashoffset: len });
     gsap.to(route, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '[data-plan]', start: 'top 75%', end: 'bottom 60%', scrub: 0.6 } });
     gsap.from('.plan-pins circle', { scale: 0, transformOrigin: '50% 50%', stagger: 0.2, duration: 0.5, ease: 'back.out(2)', scrollTrigger: { trigger: '[data-plan]', start: 'top 65%' } });
+    gsap.from('.plan-nums text', { opacity: 0, stagger: 0.2, delay: 0.25, duration: 0.4, ease: 'power2.out', scrollTrigger: { trigger: '[data-plan]', start: 'top 65%' } });
     gsap.from('.room', { y: 16, opacity: 0, stagger: 0.12, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '[data-plan]', start: 'top 70%' } });
   }
 

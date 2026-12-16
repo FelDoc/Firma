@@ -39,7 +39,7 @@
   .phead--table { display: grid; align-items: end; min-height: min(840px, calc(100svh - var(--header-h))); padding-top: clamp(96px, 10vw, 160px); }
   .phead--table .phead-media { position: absolute; inset: 0 0 0 auto; width: 58%; margin: 0; aspect-ratio: auto;
     -webkit-mask-image: var(--phead-fade); mask-image: var(--phead-fade); }
-  .phead--table .phead-media img { object-position: 50% 55%; }
+  .phead--table .phead-media img { object-position: var(--pos, 50% 55%); }
   .phead.phead--table h1 { grid-column: 1 / span 6; }
   /* Dunkles Design: Foto gedämpft und weicher ausgeblendet, damit heller Text nie auf hellem Foto steht */
   :root[data-mode="dark"] .phead--table .phead-media { -webkit-mask-image: var(--phead-fade-dark); mask-image: var(--phead-fade-dark); }

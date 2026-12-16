@@ -10,6 +10,7 @@
 .hero-stage { position: relative; isolation: isolate; min-height: max(680px, 100svh); display: grid; align-items: end; background: radial-gradient(90% 70% at 72% 38%, rgba(255, 255, 255, .7) 0%, rgba(233, 232, 228, .55) 55%, rgba(222, 221, 216, .85) 100%), var(--table); overflow: hidden; }
 :root[data-mode="dark"] .hero-stage { background: radial-gradient(60% 60% at 70% 40%, #1C1F27 0%, var(--studio) 70%); }
 .hs-scene { position: absolute; inset: 0; z-index: 0; cursor: pointer; }
+.hero-stage::after { content: ""; position: absolute; inset: auto 0 0; height: clamp(64px, 10vh, 120px); z-index: 0; pointer-events: none; background: linear-gradient(180deg, transparent, var(--ground)); }
 .hs-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1s var(--ease-out); }
 .hs-scene.is-live canvas { opacity: 1; }
 .stage-fallback { position: absolute; inset: 0; transition: opacity 1s var(--ease-out); }
@@ -22,10 +23,10 @@
 @media (max-width: 1023px) { :root[data-mode="dark"] .stage-fallback::before { background: linear-gradient(0deg, rgba(7, 8, 9, .95) 0%, rgba(7, 8, 9, .45) 60%, rgba(7, 8, 9, .3) 100%); } }
 :root[data-mode="dark"] .stage-fallback::after { background: linear-gradient(0deg, var(--studio), transparent); }
 .stage-fallback .img-missing { display: none; }
-.hs-toggle { position: absolute; right: max(var(--gutter), calc((100% - var(--wrap)) / 2)); bottom: 28px; z-index: 2; min-height: 44px; padding: 0 16px; border-radius: var(--pill); border: 1px solid var(--line-strong); background: color-mix(in srgb, var(--surface) 70%, transparent); backdrop-filter: blur(8px); color: var(--text); font: 500 14px/1 var(--body); cursor: pointer; opacity: 0; transition: opacity var(--t-ui); }
+.hs-toggle { position: absolute; right: max(var(--gutter), calc((100% - var(--wrap)) / 2)); bottom: 28px; z-index: 2; min-height: 44px; padding: 0 16px; border-radius: var(--pill); border: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 55%, transparent); backdrop-filter: blur(8px); color: var(--muted); font: 500 13px/1 var(--body); cursor: pointer; opacity: 0; transition: opacity var(--t-ui); }
 .hs-scene.is-live .hs-toggle { opacity: 1; }
 .hs-toggle { transition: opacity var(--t-ui), border-color var(--t-fast), transform var(--t-fast) var(--ease-out); }
-.hs-toggle:hover { border-color: var(--text); }
+.hs-toggle:hover { border-color: var(--text); color: var(--text); }
 .hs-toggle:active { transform: scale(.98); }
 .hs-copy { position: relative; z-index: 1; padding-top: calc(var(--header-h) + 32px); padding-bottom: clamp(40px, 6vh, 72px); pointer-events: none; display: grid; gap: 22px; }
 .hs-copy > * { pointer-events: auto; }
@@ -61,16 +62,27 @@
 
 /* ---------- Leistungen als Modell-Sockel ---------- */
 .svc-section { background: var(--ground); }
-.svc-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.svc-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+/* Zwei oder vier Spalten, nie drei plus eine verwaiste Karte (1024 px) */
+@media (min-width: 640px) { .svc-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .svc-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .svc-card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; height: 100%; color: var(--text); text-decoration: none; background: var(--surface); border-radius: var(--r3); overflow: hidden; transition: transform var(--t-ui) var(--ease-out), box-shadow var(--t-ui); }
 .svc-card picture { display: block; overflow: hidden; }
 .svc-card picture, .svc-card img, .svc-card .img-missing { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
-@media (max-width: 559px) { .svc-card picture, .svc-card img, .svc-card .img-missing { aspect-ratio: 16 / 11; } }
+@media (max-width: 639px) {
+  /* Handy: vier Karten nebeneinander zum Wischen, die nächste schaut an, statt vier Bildschirme Karten untereinander */
+  .svc-cards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(80%, 320px); gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter) 16px; scrollbar-width: thin; }
+  .svc-cards > li { scroll-snap-align: start; }
+  .svc-card picture, .svc-card img, .svc-card .img-missing { aspect-ratio: 4 / 3; }
+  .svc-cards .svc-card:hover, .svc-cards .svc-card:focus-visible { transform: none; }
+  .svc-cards .svc-card:focus-visible { outline-offset: -3px; }
+}
 .svc-plinth { display: grid; gap: 10px; align-content: start; padding: 22px 22px 26px; border-top: 1px solid var(--line); }
 .svc-plinth .glyph { width: 30px; height: 30px; }
 .svc-plinth h3 { font-size: clamp(24px, 2.1vw, 30px); }
-/* Mehrspaltig: Titel immer zwei Zeilen hoch, damit die Sätze darunter auf einer Linie beginnen */
-@media (min-width: 640px) { .svc-plinth h3 { min-height: 2.2em; min-height: 2lh; } }
+@media (min-width: 640px) and (max-width: 1099px) { .svc-card picture, .svc-card img, .svc-card .img-missing { aspect-ratio: 16 / 10; } }
+/* Vierspaltig: Titel immer zwei Zeilen hoch, damit die Sätze darunter auf einer Linie beginnen */
+@media (min-width: 1100px) { .svc-plinth h3 { min-height: 2.2em; min-height: 2lh; } }
 .svc-plinth p { color: var(--muted); font-size: 16px; }
 .svc-card:hover, .svc-card:focus-visible { transform: translateY(-6px); box-shadow: var(--shadow-lg); color: var(--text); }
 .svc-card:active { transform: translateY(-2px); transition-duration: var(--t-fast); }
@@ -84,7 +96,6 @@
 
 /* ---------- Ablauf: Riesenziffern, die Steine legen sich ---------- */
 .process-section { background: var(--ground); }
-.process-section .num { font-family: var(--head); font-size: clamp(72px, 9vw, 148px); line-height: .8; letter-spacing: -.02em; font-weight: 500; color: var(--text); }
 
 /* ---------- Pakete mit Modellfotos ---------- */
 .pk-section { background: var(--ground-2); }
@@ -97,6 +108,7 @@
 .pk-name { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-height: 28px; font-weight: 600; font-size: 17px; }
 .pk-price { margin-top: 4px; font-family: var(--head); font-size: clamp(40px, 4vw, 60px); font-weight: 560; letter-spacing: -.01em; line-height: 1; }
 .pk-note { color: var(--muted); font-size: 15px; }
+.pk-price .from { font-size: .38em; letter-spacing: 0; margin-right: .06em; }
 .pk a:hover, .pk a:focus-visible { transform: translateY(-6px); box-shadow: var(--shadow-lg); color: var(--text); }
 .pk.featured a:hover, .pk.featured a:focus-visible { box-shadow: 0 0 0 1px var(--primary), var(--shadow-lg); }
 .pk a:active { transform: translateY(-2px); transition-duration: var(--t-fast); }
@@ -114,6 +126,8 @@
 .pk-care:focus-visible { outline-color: var(--focus); outline-offset: 4px; border-radius: var(--r3); }
 @media (min-width: 900px) { .pk-care { grid-template-columns: 14em 1fr auto; } }
 .pk-section .fine { margin-top: 20px; }
+/* Handy: Paketfotos flacher, damit Preis und Name früher im Bild sind */
+@media (max-width: 639px) { .pk picture, .pk img, .pk .img-missing { aspect-ratio: 16 / 9; } .pk:last-child img { object-position: 50% 0%; } }
 
 /* Dunkles Design: helle Studiofotos gedämpft, damit sie nicht aus der dunklen Seite herausstrahlen */
 :root[data-mode="dark"] :is(.svc-card, .pk) img { filter: brightness(.8) contrast(1.04); }

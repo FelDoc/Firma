@@ -120,6 +120,8 @@ if __name__ == '__main__':
     pk = []
     for (pid, name, tag, price, items, dur, feat), img in zip(PLANS_DATA, ['paket-start', 'paket-business', 'paket-premium']):
         badge = '<span class="badge">Meine Empfehlung</span>' if feat else ''
+        # wie auf /pakete/: „ab“ klein, der Betrag bleibt groß
+        price = f'<span class="from">ab</span> {price[3:]}' if price.startswith('ab ') else price
         pk.append(f'''          <li class="pk{' featured' if feat else ''}">
             <a href="pakete/#plan-{pid}">
               {pic(img, '', '(min-width: 1024px) 30vw, 100vw', 'pk-img')}
@@ -188,16 +190,16 @@ if __name__ == '__main__':
     </section>
 
     <section class="section process-section" aria-labelledby="ablauf-title">
-      <div class="wrap">
-        <div class="sec-head">
+      <div class="wrap process-grid">
+        <div class="process-head">
           <h2 id="ablauf-title">In vier Schritten online</h2>
           <p>Sie wissen bei jedem Schritt, was als Nächstes passiert und was es kostet.</p>
         </div>
         <ol class="process" data-process>
-          <li style="--n:1"><span class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="num">01</span><h3>Erstgespräch</h3><p>Ich lerne Ihr Unternehmen, Ihre Ziele und Ihre Kunden kennen. Kostenlos und unverbindlich.</p></li>
-          <li style="--n:2"><span class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="num">02</span><h3>Design-Entwurf</h3><p>Sie wählen den Stil, ich gestalte den ersten Entwurf und stimme ihn mit Ihnen ab.</p></li>
-          <li style="--n:3"><span class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="num">03</span><h3>Umsetzung</h3><p>Entwicklung, Einbau Ihrer Texte und Bilder, Feinschliff, jeweils mit Ihrem Feedback.</p></li>
-          <li style="--n:4"><span class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="num">04</span><h3>Livegang</h3><p>Ihre Website geht online. Auf Wunsch übernehme ich danach Hosting und Pflege.</p></li>
+          <li style="--n:1"><span class="num">01</span><div class="step-body"><span class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h3>Erstgespräch</h3><p>Ich lerne Ihr Unternehmen, Ihre Ziele und Ihre Kunden kennen. Kostenlos und unverbindlich.</p></div></li>
+          <li style="--n:2"><span class="num">02</span><div class="step-body"><span class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h3>Design-Entwurf</h3><p>Sie wählen den Stil, ich gestalte den ersten Entwurf und stimme ihn mit Ihnen ab.</p></div></li>
+          <li style="--n:3"><span class="num">03</span><div class="step-body"><span class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h3>Umsetzung</h3><p>Entwicklung, Einbau Ihrer Texte und Bilder, Feinschliff, jeweils mit Ihrem Feedback.</p></div></li>
+          <li style="--n:4"><span class="num">04</span><div class="step-body"><span class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h3>Livegang</h3><p>Ihre Website geht online. Auf Wunsch übernehme ich danach Hosting und Pflege.</p></div></li>
         </ol>
       </div>
     </section>
@@ -217,7 +219,7 @@ if __name__ == '__main__':
       </div>
     </section>
 
-{closing('Erzählen Sie mir von Ihrem Projekt.', img='buehne-hero', pos='62% 55%')}'''
+{closing('Erzählen Sie mir von Ihrem Projekt.', img='buehne-hero', pos='80% 55%')}'''
 
     page('', 'Tessaro · Webdesign-Agentur: Websites, die wirken',
          'Tessaro gestaltet und entwickelt individuelle Websites für Unternehmen: Design, Entwicklung, SEO, Hosting und Pflege aus einer Hand. Websites ab 890 € netto, Erstgespräch kostenlos.',

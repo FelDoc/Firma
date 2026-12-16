@@ -299,22 +299,24 @@ svg .or { fill: var(--orange); }
 .picker .browser .sv-inner { flex: 1; }
 
 
-/* ---------- Ablauf ---------- */
-.process { display: grid; gap: 48px; list-style: none; margin: 0; padding: 0; }
-.process li { position: relative; display: grid; gap: 12px; align-content: start; }
-.process .steps { display: flex; gap: 4px; margin-bottom: 20px; }
+/* ---------- Ablauf: Kopf als Spalte, Schritte als Zeilen (bricht das Kopf-rechts-Text-Muster der Nachbarabschnitte) ---------- */
+.process-grid { display: grid; gap: clamp(40px, 6vw, 72px); }
+.process-head { display: grid; gap: 20px; align-content: start; }
+.process-head p { color: var(--muted); font-size: var(--fs-lead); line-height: 1.5; max-width: 26em; }
+.process { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+.process li { display: grid; grid-template-columns: clamp(64px, 12vw, 176px) minmax(0, 1fr); column-gap: clamp(16px, 2.4vw, 32px); align-items: start; padding: clamp(24px, 3vw, 40px) 0; border-top: 1px solid var(--line); }
+.process .step-body { display: grid; gap: 10px; align-content: start; }
+.process .steps { display: flex; gap: 4px; margin-bottom: 6px; }
 .process .steps i { width: 14px; height: 14px; border-radius: 3px; background: var(--stone); }
 .process li:nth-child(1) .steps i:nth-child(-n+1), .process li:nth-child(2) .steps i:nth-child(-n+2),
 .process li:nth-child(3) .steps i:nth-child(-n+3), .process li:nth-child(4) .steps i { background: var(--blue); }
-.process .num { font-family: var(--head); font-size: clamp(56px, 5.6vw, 80px); font-weight: 600; letter-spacing: -.02em; line-height: .9; color: var(--text); font-variant-numeric: tabular-nums; }
-.process h3 { margin-top: 12px; }
-.process p { color: var(--muted); font-size: 16.5px; }
-@media (min-width: 640px) { .process { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; } }
-@media (min-width: 640px) and (max-width: 1199px) { .process { row-gap: 64px; } }
-@media (min-width: 1200px) {
-  .process { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 0; }
-  .process li { padding: 0 24px; border-left: 1px solid var(--line); }
-  .process li:first-child { padding-left: 0; border-left: 0; }
+.process .num { font-family: var(--head); font-size: clamp(44px, 7vw, 112px); font-weight: 500; letter-spacing: -.02em; line-height: .8; color: var(--text); font-variant-numeric: tabular-nums; }
+.process h3 { margin-top: 0; }
+.process p { color: var(--muted); font-size: 16.5px; max-width: 34em; }
+@media (min-width: 1024px) {
+  .process-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
+  .process-head { grid-column: 1 / span 5; position: sticky; top: calc(var(--header-h) + 40px); }
+  .process { grid-column: 6 / -1; }
 }
 
 .badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: var(--pill); border: 1px solid var(--blue); color: var(--link); font-family: var(--body); font-size: 13px; font-weight: 600; letter-spacing: 0; }

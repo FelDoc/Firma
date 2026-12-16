@@ -16,12 +16,14 @@ def checks(items):
     return '<ul class="checks">' + ''.join(f'<li>{I["check"]}<span>{t}</span></li>' for t in items) + '</ul>'
 
 
-def phead(word, claim, lead, img, variant='table', extra='', mobile=None):
+def phead(word, claim, lead, img, variant='table', extra='', mobile=None, pos=None):
     """Seitenkopf: Riesenwort (h1) mit Satz, eigenes Modellfoto.
     variant 'table' = heller Modellbautisch, Foto rechts; 'stage' = dunkle Bühne, Foto als Bühnenbild."""
     sizes = '100vw' if variant == 'stage' else '(min-width: 1024px) 58vw, 100vw'
     if img:
-        media = f'\n      <div class="phead-media">' + pic(img, ALT.get(img, ''), sizes, 'phead-img', eager=True, mobile=mobile) + '</div>'
+        # pos: Bildausschnitt ab 1024 px (object-position), damit das Motiv nicht am Rand abgeschnitten wird
+        style = f' style="--pos:{pos}"' if pos else ''
+        media = f'\n      <div class="phead-media"{style}>' + pic(img, ALT.get(img, ''), sizes, 'phead-img', eager=True, mobile=mobile) + '</div>'
     else:
         # Ohne Foto: kompakter Kopf (Kontakt), damit das Formular im ersten Bildschirm beginnt
         media, variant = '', variant + ' phead--compact'
@@ -211,7 +213,7 @@ care_items = ['Hosting in Deutschland', 'Updates', 'Backups', 'SSL-Zertifikat', 
 care_list = ''.join(f'<li>{stones((0, 1, 2, 4, 7)[:k + 1], (), cls="care-glyph")}<span>{t}</span></li>' for k, t in enumerate(care_items))
 
 PAKETE = phead('Pakete', 'Pakete mit festen Preisen', 'Wählen Sie das Paket, das zu Ihrem Vorhaben passt. Jedes Projekt startet mit einem kostenlosen Erstgespräch und einem festen Angebot.',
-               'tisch-hero', 'table') + f'''
+               'tisch-hero', 'table', pos='84% 55%') + f'''
 
     <section class="section plans-section" aria-label="Pakete">
       <div class="wrap">
@@ -435,7 +437,7 @@ UEBER = phead('Über mich', 'Ein Ansprechpartner, vom ersten Gespräch bis nach 
       </div>
     </section>
 
-{closing('Lernen wir uns kennen.', img='buehne-stein', pos='40% 62%', text='Im Erstgespräch lernen Sie mich kennen, kostenlos und unverbindlich. Ich antworte werktags innerhalb von 24 Stunden.')}'''
+{closing('Lernen wir uns kennen.', img='buehne-hero', pos='80% 55%', text='Im Erstgespräch lernen Sie mich kennen, kostenlos und unverbindlich. Ich antworte werktags innerhalb von 24 Stunden.')}'''
 
 page('ueber-uns', 'Über mich',
      'Tessaro ist die Webdesign-Agentur von Felix Docter in Bessenbach. Der Name kommt von tessera, dem lateinischen Wort für Mosaikstein.',

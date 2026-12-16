@@ -554,4 +554,4 @@ a[href^="tel:"] { white-space: nowrap; }
 
 
 /* Dunkles Design: Tageslichtfotos (Exposé-Tag) leicht dämpfen, damit sie nicht grell aus der dunklen Seite springen */
-:root[data-mode="dark"] :is(.xp-photo, .faq-img, .sh-day .sh-photo, .sh-calm .sh-photo, .lv-mail .lv-media, .crm-stage) img { filter: brightness(.86); }
+:root[data-mode="dark"] :is(.xp-photo, .faq-img, .sh-day .sh-photo, .sh-calm .sh-photo, .lv-mail .lv-media, .crm-stage) img { filter: brightness(.8) saturate(.9); }
