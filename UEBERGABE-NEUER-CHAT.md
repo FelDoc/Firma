@@ -55,7 +55,7 @@ dann `list_files` + `publish_files` mit aktueller Version; Versionen vorher mit 
 - Nalvo heißt **Ruftakt** (ruftakt.de), Tessaro läuft unter **tessaro-studio.de**; beide Domains am 16.12. frei, noch nicht bestellt.
 - CSS/JS minifiziert und mit Inhalts-Stempel (`?v=`); Werkzeuge `minifizieren.py`, `generator/versionen.py`, `upload-bauen.py`, `live-pruefen.py`, `marke-umbenennen.py`.
 - Ruftakt startet hell auch im Hero (Tagesfoto); Tessaro-Bühne ruhig beim Scrollen, Überschriften nicht mehr zu eng.
-- Design-Review (25 Befunde), Feinschliff-Runden 1–4 (zuletzt Bewegung, Mikrointeraktionen, App-Seiten), Lighthouse-Runde, Textredaktion, Abschlussprüfung (230 Aufnahmen).
+- Design-Review (25 Befunde), Feinschliff-Runden 1–5 (zuletzt deutsche Typografie, Geräte hoch/quer, Kontrastmodus, Druck, Meta je Seite), Lighthouse-Runde, Textredaktion, Abschlussprüfung (230 Aufnahmen).
 - Freie CC0-Fotos geprüft und verworfen (Begründung unten in Abschnitt 6).
 
 ## 4b. KI-Telefonassistent (16.12.2026)
@@ -66,6 +66,16 @@ In Vapi angelegt: Assistent „Ruftakt Makler-Assistent (Demo)“ (`822c5d3c-c4a
 (Geheimnis-Datei `nalvo/api/anruf-geheimnis.php`, nie im Repository). **Offen:** Telefonnummer (kostenlose Vapi-Nummer = US, nur
 eingehend; deutsche Nummer über Telnyx/Twilio/DIDWW kostet), Aufzeichnung im Dashboard ausschalten, Server-URL setzen. Alles in
 `werkzeuge/telefon/ANLEITUNG.md`. Test-Anruf auf das Handy erst mit importierter Nummer möglich.
+
+## 4c. E-Mail-Automatisierung (16.12.2026)
+
+`nalvo/api/postfach.php` (+ `postfach-lib.php`): liest ein Postfach per IMAP (eigener Client, keine PHP-Erweiterung nötig), sortiert neue
+Mails regelbasiert nach Thema (Besichtigung, Verkauf/Bewertung, Mieter, Rückruf, Termin, Unterlagen, Sonstiges, Newsletter, Abwesenheit),
+erkennt Dringendes (Fähnchen), zieht Telefon/Objekt/Adresse/Terminwünsche heraus, legt Antwortentwürfe im Entwürfe-Ordner ab
+(nie automatisch senden) und schickt eine Übersicht per Mail. Einrichtung: `werkzeuge/postfach/ANLEITUNG.md` – in
+`nalvo/api/postfach-config.php` (aus der Vorlage, nie im Repository) nur E-Mail, App-Passwort und Cron-Schlüssel eintragen; der
+IMAP-Server folgt aus der Domain. Test: `python3 werkzeuge/tests/postfach-test.py <ordner>` (lokaler Dovecot, 13 Test-Mails,
+alle Prüfungen bestanden). Gegen iCloud noch nicht getestet (App-Passwort fehlt). Rechtliches: Prüfliste Punkt 25.
 
 ## 5. Prüfstand am Ende (Details in `audits/`)
 

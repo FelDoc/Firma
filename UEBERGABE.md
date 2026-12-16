@@ -243,6 +243,10 @@ Vollständige Liste mit Begründungen: `RECHTLICHE-PRUEFLISTE.md` (Punkte 18/19)
     Hell/Dunkel per View Transition, Terminauswahl ohne Neuaufbau, Stil-Wähler ohne Höhensprung); App-Seiten mit glaubwürdigem
     Startbildschirm (eigenes Symbol, keine fremden Apps); CRM-Abschnitt mit Schlüsselbrett statt Küche; App-Abschluss eigenes Foto.
     `werkzeuge/tests/functest.js` wartet jetzt die Animationen ab (Hell/Dunkel 500 ms, Menü 400 ms).
+    Feinschliff Runde 5: Typografie-Filter `typo()` in beiden Shells (geschützte Leerzeichen, Striche; nicht auf Rechtsseiten), Hover nur
+    bei Maus, Schriftgrößen in rem, Safe Areas, Querformat, Windows-Kontrastmodus, Druckansicht, Meta-Beschreibungen je Seite.
+25. **KI-Telefonassistent und E-Mail-Automatisierung** (16.12.2026): Vapi-Assistent (`werkzeuge/telefon/`), `nalvo/api/anruf.php`,
+    Postfach-Automatisierung (`nalvo/api/postfach*.php`, `werkzeuge/postfach/`). Details in `UEBERGABE-NEUER-CHAT.md` 4b/4c.
 ## 8. Stil- und Textregeln in Kürze
 
 Tessaro spricht in Ich-Form (Felix), Nalvo in Wir-Form; Rechtstexte beider Seiten in Wir-Form. Keine Kicker-Zeilen über Überschriften. Keine Aussagen wie „rechtssicher“ oder „beliebt“ ohne Beleg. Sie-Form, keine Ausrufezeichen, keine Werbefloskeln („nahtlos“, „revolutionär“, „next level“ u. ä.), nichts erfinden (keine Kunden, Bewertungen, Zahlen, Preise außer den genannten). Beispieldaten in Vorschauen tragen den Hinweis „Beispiel mit Musterdaten“; Musterfirma „Muster Immobilien“. Schriften nur lokal, keine externen Skripte. Tap-Ziele mindestens 44 px, Kontrast mindestens 4,5:1, sichtbarer Fokus, Skip-Link. Kein seitliches Scrollen bis 320 px. Bewegung nur dezent und aus bei `prefers-reduced-motion`.
