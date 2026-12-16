@@ -1,6 +1,6 @@
 # Übergabe an einen neuen Chat (Stand 16.12.2026, nach Umbenennung und drei Qualitätsrunden)
 
-Dieses Dokument ist der Einstieg. Danach in dieser Reihenfolge lesen: `UEBERGABE.md` (Arbeitsweise, Abschnitte 3–9, Verlauf Punkt 23),
+Dieses Dokument ist der Einstieg. Regeln und Arbeitsweise in Kurzform stehen in `CLAUDE.md` (lädt Claude Code automatisch); die Startnachricht für einen neuen Chat steht in `STARTNACHRICHT.txt`. Danach in dieser Reihenfolge lesen: `UEBERGABE.md` (Arbeitsweise, Abschnitte 3–9, Verlauf Punkt 23),
 `DESIGN.md` (gültiges Designsystem), `PROJEKT-BRIEF.md` (Fakten, Textregeln, TODO-Liste), `RECHTLICHE-PRUEFLISTE.md`,
 `werkzeuge/AUFTRAG-ORIGINAL.md` (Grundregeln), bei Bedarf `audits/` und `BILDNACHWEIS.md`.
 
