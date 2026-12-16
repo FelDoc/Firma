@@ -1,4 +1,4 @@
-# Übergabe an einen neuen Chat (Stand 16.12.2026 abends)
+# Übergabe an einen neuen Chat (Stand 16.12.2026 spätabends)
 
 Dieses Dokument ist der Einstieg; alles Nötige liegt im Repository **FelDoc/Firma, Zweig `main`**. Kurzregeln lädt Claude Code automatisch
 aus `CLAUDE.md`. Danach bei Bedarf: `UEBERGABE.md` (Arbeitsweise Abschnitte 3–9, Verlauf Punkte 1–25), `DESIGN.md` (Designsystem),
@@ -22,9 +22,9 @@ Hell ist Standard; der Demo-Modus der Terminbuchung ist an, `werkzeuge/live-scha
 |---|---|
 | Repository (öffentlich) | https://github.com/FelDoc/Firma – Zweig `main` (veröffentlicht automatisch auf Pages); Arbeitszweige `claude/…` nur für Zwischenstände |
 | Vorab-Version | https://feldoc.github.io/Firma/nalvo/ und https://feldoc.github.io/Firma/tessaro/ (noindex) |
-| claude.ai-Vorschau Ruftakt | https://claude.ai/artifact/45jZ8FDUp8v8wCkoiTbAwR (Slug 18f49da6-4ff7-416f-8dfa-ccfe721e6428, Version 1797447909-72af) |
-| claude.ai-Vorschau Tessaro | https://claude.ai/artifact/GRNV3HogNP7onj6iSLyMrm (Slug 7ce02b86-6949-42fd-a124-2a1b9b92d866, Version 1797447911-d5d3) |
-| claude.ai App-Vorschau | https://claude.ai/artifact/QRnDXsam2X4Rbp4xtWhK1q (Slug bdb7e7b1-b3d1-4a9c-916b-9558bacd1ee8, Version 1797406763-7b07 – **noch ohne 3D-Startbereiche**) |
+| claude.ai-Vorschau Ruftakt | https://claude.ai/artifact/45jZ8FDUp8v8wCkoiTbAwR (Slug 18f49da6-4ff7-416f-8dfa-ccfe721e6428, Version 1797455410-1d70) |
+| claude.ai-Vorschau Tessaro | https://claude.ai/artifact/GRNV3HogNP7onj6iSLyMrm (Slug 7ce02b86-6949-42fd-a124-2a1b9b92d866, Version 1797455412-7544) |
+| claude.ai App-Vorschau | https://claude.ai/artifact/QRnDXsam2X4Rbp4xtWhK1q (Slug bdb7e7b1-b3d1-4a9c-916b-9558bacd1ee8, Version 1797455516-9a22, mit 3D-Startbereichen als Standbild) |
 | claude.ai 3D-Entwürfe | https://claude.ai/artifact/GaZsBic7bYZcVDB547TLM9 (Slug 7e28e0d4-84b2-414c-90c1-51b137f4d78c; fünf Prototypen, Quelle `entwuerfe/3d/`) |
 | Figma | https://www.figma.com/design/uZRZZAjIWWbFd1bRjuKnSI (Entwürfe, Bilder, Variablen, Komponenten; Stand vor der Umbenennung) |
 | Vapi (Telefonassistent) | Assistent `822c5d3c-c4a1-4a74-9fc1-75d7efe8d66e`, Werkzeuge `b0d94796-…` (Durchstellen an +49 160 5006190) und `82098727-…` (Ende), Simulationen Ordner `ruftakt/demo`; Konnektor „Vapi MCP“ |
@@ -90,8 +90,8 @@ veraltet sein), dann `python3 werkzeuge/vorschau-bauen.py` und nur geänderte Da
 - Bitte die 3D-Szenen einmal auf echter Hardware (Rechner, Handy) ansehen; im Test lief nur Software-Grafik.
 
 **Technisch offen:**
-- App-Vorschau (claude.ai) zeigt noch den Startbereich vor der 3D-Szene; in den Apps läuft keine 3D-Szene (Standbild).
-- Druckansicht Ruftakt: letzte Seite oft nur Fußzeile.
+- In den Apps läuft keine 3D-Szene (Standbild); App-Vorschau und Store-Bilder sind auf dem Stand mit 3D-Startbereich.
+- Druckansicht: Fußzeile bleibt ungeteilt; bei sehr vollen Seiten (Ruftakt Start, Datenschutz) steht sie allein auf der letzten Seite.
 - Figma-Datei ist auf dem Stand vor Umbenennung und 3D (bei Bedarf nachziehen).
 - Kaufschriften als Option (`DESIGN.md` Abschnitt 4); Gate-Befunde „Hausregeln“ nur auf ausdrücklichen Wunsch (`audits/gate.md`).
 - E-Mail-Sortierung ist regelbasiert (keine KI); Outlook-Konten brauchen evtl. OAuth.
