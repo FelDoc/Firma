@@ -9,7 +9,7 @@ const PRECACHE = [
   "assets/favicon.svg",
   "assets/fonts/funnel-display-latin-wght-normal.woff2",
   "assets/fonts/funnel-sans-latin-wght-normal.woff2",
-  "assets/home.min.css?v=0ec38f58",
+  "assets/home.min.css?v=7def7db4",
   "assets/icon-192.png",
   "assets/logo.svg",
   "assets/main.min.js?v=997e6ffc",

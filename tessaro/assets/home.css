@@ -33,7 +33,7 @@
 .hs-toggle:focus-visible { outline-offset: 3px; border-radius: var(--pill); }
 :root[data-mode="dark"] .hs-toggle { background: color-mix(in srgb, var(--studio) 60%, transparent); }
 /* Desktop: Knopf bleibt im ersten Bildschirm, auch wenn der Hero höher als das Fenster ist */
-@media (min-width: 1024px) { .hs-toggle { bottom: auto; top: min(calc(100% - 72px), calc(100svh - 72px)); } }
+@media (min-width: 1024px) { .hs-toggle { bottom: auto; top: min(calc(100% - 72px), calc(100svh - var(--header-h) - 72px)); } }
 .hs-copy { position: relative; z-index: 1; padding-top: calc(var(--header-h) + 32px); padding-bottom: clamp(40px, 6vh, 72px); pointer-events: none; display: grid; gap: 22px; }
 .hs-copy > * { pointer-events: auto; }
 .mega { margin-bottom: .14em; font-size: var(--fs-mega); line-height: .86; letter-spacing: -.018em; font-weight: 560; max-width: 7.2em; }
