@@ -285,7 +285,7 @@ svg .or { fill: var(--orange); }
 .sv-items div { padding: clamp(10px, 2.4cqi, 20px); border-radius: var(--sv-r); background: var(--sv-card); color: var(--sv-card-fg); transition: background-color .4s, border-radius .4s, color .4s; }
 .sv-items b { display: block; font-family: var(--sv-font); font-weight: var(--sv-w); font-style: var(--sv-fs); text-transform: var(--sv-tt); letter-spacing: var(--sv-ls); font-size: clamp(13px, 2.4cqi, 19px); line-height: 1.15; }
 .sv-items span { display: block; margin-top: 4px; font-size: clamp(12px, 1.8cqi, 14px); line-height: 1.4; opacity: .8; }
-@container (max-width: 459px) { .sv-items { grid-template-columns: 1fr; } .sv-items div { display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; } .sv-items span { margin-top: 0; } }
+@container (max-width: 459px) { .sv[data-style="playful"] .sv-items div { transform: none; } .sv-items { grid-template-columns: 1fr; } .sv-items div { display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; } .sv-items span { margin-top: 0; } }
 .sv-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin-top: clamp(18px, 4cqi, 32px); padding-top: clamp(12px, 2.4cqi, 18px); border-top: 1px solid color-mix(in srgb, var(--sv-fg) 16%, transparent); font-size: clamp(12px, 1.8cqi, 14px); opacity: .75; }
 
 .sv[data-style="minimal"]   { --sv-bg: #FFFFFF; --sv-fg: #0F172A; --sv-acc: #3355FF; --sv-btn: #FFFFFF; --sv-card: #F1F5F9; --sv-font: "Instrument Sans", sans-serif; --sv-w: 600; --sv-r: 10px; }
@@ -546,7 +546,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 /* Verspielt: versetzte, runde Karten in drei Tönen */
 .sv[data-style="playful"] .sv-art i:nth-child(1) { inset: 22% 4% 4% 22%; border-radius: 40% 60% 55% 45%; }
 .sv[data-style="playful"] .sv-items div:nth-child(2) { transform: translateY(clamp(6px, 2cqi, 14px)); background: var(--sv-acc); color: #FFFFFF; }
-.sv[data-style="playful"] .sv-items div:nth-child(3) { transform: translateY(clamp(-4px, -1cqi, -8px)); background: #FDE68A; color: var(--sv-fg); }
+.sv[data-style="playful"] .sv-items div:nth-child(3) { transform: translateY(max(-8px, -1cqi)); background: #FDE68A; color: var(--sv-fg); }
 /* Luxus: schmale, mittige Achse, feine Goldlinien, viel Ruhe */
 .sv[data-style="luxury"] .sv-inner { text-align: center; }
 .sv[data-style="luxury"] .sv-nav { justify-content: center; flex-wrap: wrap; }
@@ -574,6 +574,9 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 @media (max-width: 960px) { .header-actions .header-cta { display: inline-flex; padding: 0 14px; } .header-cta .cta-long { display: none; } .header-cta .cta-short { display: inline; } }
 @media (max-width: 420px) { .header-actions { gap: 6px; } .header-actions .header-cta { margin-left: 2px; padding: 0 12px; font-size: 14.5px; } }
 @media (max-width: 360px) { .header-actions .theme-toggle { display: none; } }
+/* Bis 360 px sitzt der Hell/Dunkel-Schalter im Menü (in der Kopfzeile ist dafür kein Platz) */
+.mm-theme { display: none; margin-left: auto; margin-right: 8px; }
+@media (max-width: 360px) { .mm-theme { display: inline-flex; } }
 .btn[aria-busy="true"][disabled] { opacity: 1; }
 .nowrap { white-space: nowrap; }
 @media (max-width: 360px) { .closing h2 { font-size: 40px; } }

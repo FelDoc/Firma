@@ -147,6 +147,7 @@ def page(slug, title, desc, main, active=None, extra_head='', body_start='', bod
   <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menü" hidden>
     <div class="mm-top">
       <a class="brand" href="{home}" aria-label="Tessaro, zur Startseite">{LOGO}<span>tessaro</span></a>
+      <span class="mm-theme">{THEME_BTN}</span>
       <button class="icon-btn" id="menu-close" type="button" aria-label="Menü schließen">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
