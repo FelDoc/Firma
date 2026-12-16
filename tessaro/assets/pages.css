@@ -230,8 +230,9 @@
 .pcard.featured { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary), var(--shadow-lg); }
 .pcard-media { overflow: hidden; background: var(--ground-2); }
 .pcard-media picture, .pcard-media img, .pcard-media .img-missing { display: block; width: 100%; height: auto; aspect-ratio: 16 / 11; object-fit: cover; }
-.pcard-media img { transition: transform 1.2s var(--ease-out); }
-.pcard:hover .pcard-media img, .pcard:focus-within .pcard-media img { transform: scale(1.04); }
+.pcard-media img { transition: transform var(--t-zoom) var(--ease-out); }
+.pcard:focus-within .pcard-media img { transform: scale(1.04); }
+@media (hover: hover) and (pointer: fine) { .pcard:hover .pcard-media img { transform: scale(1.04); } }
 :root[data-mode="dark"] :is(.pcard-media, .se-model, .pn-plinth) img { filter: brightness(.82) contrast(1.04); }
 .pcard-body { display: flex; flex-direction: column; flex: 1; padding: 28px clamp(20px, 2.4vw, 32px) 32px; }
 .plan-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
@@ -493,7 +494,7 @@
 .pwa-steps .panel > * { max-width: 40em; }
 
 /* ---------- Bewegung ---------- */
-.se-model img, .tri-item img { transition: transform 1.2s var(--ease-out); }
-.style-ex:hover .se-model img, .tri-item:hover img { transform: scale(1.03); }
+.se-model img, .tri-item img { transition: transform var(--t-zoom) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .style-ex:hover .se-model img, .tri-item:hover img { transform: scale(1.03); } }
 @media (prefers-reduced-motion: reduce) { .style-ex:hover .se-model img, .tri-item:hover img, .pcard:hover .pcard-media img, .pcard:focus-within .pcard-media img { transform: none; } .style-nav a:active { transform: none; } }
 @media (max-width: 639px) { .legal { margin: 0 calc(-1 * var(--gutter)); border-radius: 0; box-shadow: none; padding: 32px var(--gutter) 40px; } }

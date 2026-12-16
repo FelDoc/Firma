@@ -68,7 +68,7 @@
     // Strich und Lücke je eine ganze Länge: sonst setzt sich das Muster aus home.css („2 10“) fort und reißt die Linie mittendrin auf
     gsap.set(route, { strokeDasharray: len + ' ' + len, strokeDashoffset: len });
     gsap.to(route, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '[data-plan]', start: 'top 75%', end: 'bottom 60%', scrub: 0.6 } });
-    gsap.from('.plan-pins circle', { scale: 0, transformOrigin: '50% 50%', stagger: 0.2, duration: 0.5, ease: 'back.out(2)', scrollTrigger: { trigger: '[data-plan]', start: 'top 65%' } });
+    gsap.from('.plan-pins circle', { scale: 0.3, opacity: 0, transformOrigin: '50% 50%', stagger: 0.2, duration: 0.5, ease: 'back.out(1.4)', scrollTrigger: { trigger: '[data-plan]', start: 'top 65%' } });
     gsap.from('.plan-nums text', { opacity: 0, stagger: 0.2, delay: 0.25, duration: 0.4, ease: 'power2.out', scrollTrigger: { trigger: '[data-plan]', start: 'top 65%' } });
     gsap.from('.room', { y: 16, opacity: 0, stagger: 0.12, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '[data-plan]', start: 'top 70%' } });
   }
@@ -90,7 +90,7 @@
   if (tlRoute) {
     gsap.fromTo(tlRoute, { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '[data-tl]', start: 'top 70%', end: 'bottom 70%', scrub: 0.6 } });
     gsap.utils.toArray('.tl-pin').forEach(function (pin) {
-      gsap.from(pin, { scale: 0.4, opacity: 0, duration: 0.5, ease: 'back.out(2)', scrollTrigger: { trigger: pin, start: 'top 72%' } });
+      gsap.from(pin, { scale: 0.6, opacity: 0, duration: 0.5, ease: 'back.out(1.4)', scrollTrigger: { trigger: pin, start: 'top 72%' } });
     });
   }
 

@@ -161,6 +161,7 @@ if __name__ == '__main__':
         <ul class="svc-cards">
 {svc_cards}
         </ul>
+        <div class="svc-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></div>
       </div>
     </section>
 

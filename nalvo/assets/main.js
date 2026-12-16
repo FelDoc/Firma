@@ -43,16 +43,23 @@
   var menuClose = $('menu-close');
   if (menu && menuOpen && menuClose) {
     var openMenu = function () {
+      clearTimeout(closeTimer);
+      menu.classList.remove('is-closing');
       menu.hidden = false;
       menuOpen.setAttribute('aria-expanded', 'true');
       document.body.style.overflow = 'hidden';
       menuClose.focus();
     };
+    var closeTimer = 0;
     var closeMenu = function (restoreFocus) {
-      menu.hidden = true;
       menuOpen.setAttribute('aria-expanded', 'false');
       document.body.style.overflow = '';
       if (restoreFocus !== false) menuOpen.focus();
+      // Kurz ausblenden (180 ms, style.css .is-closing), dann verbergen; bei reduzierter Bewegung sofort
+      var done = function () { clearTimeout(closeTimer); menu.classList.remove('is-closing'); menu.hidden = true; };
+      if (reduceMotion || menu.hidden) { done(); return; }
+      menu.classList.add('is-closing');
+      closeTimer = setTimeout(done, 200);
     };
     menuOpen.addEventListener('click', openMenu);
     menuClose.addEventListener('click', function () { closeMenu(); });
@@ -60,7 +67,7 @@
       if (e.target.closest && e.target.closest('a')) closeMenu(false);
     });
     document.addEventListener('keydown', function (e) {
-      if (menu.hidden) return;
+      if (menu.hidden || menu.classList.contains('is-closing')) return;
       if (e.key === 'Escape') { closeMenu(); return; }
       if (e.key === 'Tab') {
         var f = menu.querySelectorAll('a[href], button:not([disabled])');
@@ -93,14 +100,40 @@
     // Browserleiste folgt der Wahl: beide Metas (hell/dunkel) bekommen die gewählte Farbe
     metaThemes.forEach(function (m) { m.setAttribute('content', dark ? '#0B1A29' : '#F4F5F1'); });
   };
+  /* Wechsel ruhig überblenden: View Transition (320 ms, style.css .theme-vt). Die Startseite wartet dabei kurz auf das Abendfoto
+     des Heros (lädt erst im Dunkelmodus), damit beim ersten Wechsel keine leere Fläche aufblitzt. Ohne View Transitions
+     springen alle Farben gleichzeitig um (Übergänge für einen Moment aus), statt einzeln nachzuziehen. */
+  var applyTheme = function (next) {
+    root.setAttribute('data-mode', next);
+    try { localStorage.setItem('nalvo-theme', next); } catch (e) {}
+    try { window.name = 'nalvo-theme=' + next; } catch (e) {}
+    syncToggle();
+  };
+  var waitHeroImage = function () {
+    var img = document.querySelector('.hn-nightimg img');
+    if (!img || root.getAttribute('data-mode') !== 'dark' || (img.complete && img.naturalWidth)) return Promise.resolve();
+    return Promise.race([
+      (img.decode ? img.decode() : new Promise(function (r) { img.addEventListener('load', r, { once: true }); })).catch(function () {}),
+      new Promise(function (r) { setTimeout(r, 700); })
+    ]);
+  };
   themeButtons.forEach(function (b) {
     b.addEventListener('click', function () {
       var next = currentTheme() === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-mode', next);
-      try { localStorage.setItem('nalvo-theme', next); } catch (e) {}
-      try { window.name = 'nalvo-theme=' + next; } catch (e) {}
-      syncToggle();
+      // Symbol dreht sich im neuen Zustand ein (in der Überblendung also schon sichtbar, nicht im eingefrorenen alten Bild)
+      var turn = function () { if (reduceMotion) return; b.classList.remove('is-turning'); void b.offsetWidth; b.classList.add('is-turning'); };
+      if (!reduceMotion && document.startViewTransition) {
+        root.classList.add('theme-vt');
+        var vt = document.startViewTransition(function () { applyTheme(next); turn(); return waitHeroImage(); });
+        vt.finished.then(function () { root.classList.remove('theme-vt'); }, function () { root.classList.remove('theme-vt'); });
+        return;
+      }
+      root.classList.add('theme-switching');
+      applyTheme(next);
+      turn();
+      requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove('theme-switching'); }); });
     });
+    b.addEventListener('animationend', function () { b.classList.remove('is-turning'); });
   });
   if (mq && mq.addEventListener) mq.addEventListener('change', syncToggle);
   syncToggle();
@@ -362,9 +395,10 @@
 
     var freeCount = function (day) { return day.slots.filter(function (s) { return s.status === 'free'; }).length; };
 
-    // Erst den Tag wählen, dann die Uhrzeit (statt alle Termine auf einmal)
+    // Erst den Tag wählen, dann die Uhrzeit (statt alle Termine auf einmal).
+    // Tagesleiste und Uhrzeiten werden nur neu aufgebaut, wenn sich ihr Inhalt ändert; sonst wechselt nur aria-pressed,
+    // damit die Auswahl weich übergeht (CSS-Übergänge) statt mit neuen Knöpfen hart umzuspringen.
     var render = function (focusKey, focusDay) {
-      slotsEl.textContent = '';
       var days = st.days.filter(function (day) { return day.slots.some(function (s) { return s.status !== 'past'; }); });
       if (!days.length) { note('Zurzeit sind keine Termine frei. Bitte schreiben Sie eine E-\u2060Mail oder rufen Sie an.'); return; }
       var cur = days.filter(function (d) { return d.date === st.day; })[0];
@@ -372,65 +406,82 @@
       if (!cur) cur = days.filter(function (d) { return freeCount(d) > 0; })[0] || days[0];
       st.day = cur.date;
 
-      var bar = document.createElement('div');
-      bar.className = 'daybar';
-      bar.setAttribute('role', 'group');
-      bar.setAttribute('aria-label', 'Tag wählen');
-      days.forEach(function (day) {
-        var n = freeCount(day);
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'daybtn';
-        b.setAttribute('data-day', day.date);
-        b.setAttribute('aria-pressed', String(day.date === st.day));
-        b.disabled = !n;
-        var p = dateLabel(day.date).split(', ');
-        var w = document.createElement('b'); w.textContent = p[0];
-        var d = document.createElement('span'); d.textContent = p[1];
-        var c = document.createElement('small'); c.textContent = n ? (n === 1 ? '1 frei' : n + ' frei') : 'ausgebucht';
-        b.appendChild(w); b.appendChild(d); b.appendChild(c);
-        b.setAttribute('title', dateLong(day.date));
-        b.addEventListener('click', function () { st.day = day.date; render(null, day.date); });
-        bar.appendChild(b);
-      });
-      slotsEl.appendChild(bar);
-
-      var box = document.createElement('div');
-      box.className = 'day';
-      box.setAttribute('role', 'group');
-      var h = document.createElement('h3');
-      h.textContent = dateLong(cur.date);
-      h.id = 'day-' + cur.date;
-      box.setAttribute('aria-labelledby', h.id);
-      box.appendChild(h);
-      var row = document.createElement('div');
-      row.className = 'times';
-      cur.slots.filter(function (s) { return s.status !== 'past'; }).forEach(function (s) {
-        var b = document.createElement('button');
-        var free = s.status === 'free';
-        b.type = 'button';
-        b.className = 'slot';
-        b.textContent = s.time;
-        b.setAttribute('data-key', s.key);
-        b.disabled = !free;
-        b.setAttribute('aria-pressed', String(st.selected === s.key));
-        b.setAttribute('aria-label', dateLabel(cur.date) + ', ' + s.time + ' Uhr, ' + (free ? 'frei' : 'belegt'));
-        if (!free) b.title = 'Bereits belegt';
-        b.addEventListener('click', function () {
-          st.selected = s.key;
-          st.label = dateLabel(cur.date) + ', ' + s.time + ' Uhr';
-          setMsg('', '');
-          render(s.key);
-          updateSummary();
+      var barSig = days.map(function (d) { return d.date + ':' + freeCount(d); }).join('|');
+      var bar = slotsEl.querySelector('.daybar');
+      if (!bar || bar.getAttribute('data-sig') !== barSig) {
+        slotsEl.textContent = '';
+        bar = document.createElement('div');
+        bar.className = 'daybar';
+        bar.setAttribute('role', 'group');
+        bar.setAttribute('aria-label', 'Tag wählen');
+        bar.setAttribute('data-sig', barSig);
+        days.forEach(function (day) {
+          var n = freeCount(day);
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'daybtn';
+          b.setAttribute('data-day', day.date);
+          b.disabled = !n;
+          var p = dateLabel(day.date).split(', ');
+          var w = document.createElement('b'); w.textContent = p[0];
+          var d = document.createElement('span'); d.textContent = p[1];
+          var c = document.createElement('small'); c.textContent = n ? (n === 1 ? '1 frei' : n + ' frei') : 'ausgebucht';
+          b.appendChild(w); b.appendChild(d); b.appendChild(c);
+          b.setAttribute('title', dateLong(day.date));
+          b.addEventListener('click', function () { if (st.day === day.date) return; st.day = day.date; render(null, day.date); });
+          bar.appendChild(b);
         });
-        row.appendChild(b);
-      });
-      box.appendChild(row);
-      slotsEl.appendChild(box);
+        slotsEl.appendChild(bar);
+      }
+      bar.querySelectorAll('.daybtn').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-day') === st.day)); });
+
+      var open = cur.slots.filter(function (s) { return s.status !== 'past'; });
+      var boxSig = cur.date + '|' + open.map(function (s) { return s.key + ':' + s.status; }).join(',');
+      var box = slotsEl.querySelector('.day');
+      if (!box || box.getAttribute('data-sig') !== boxSig) {
+        var dayChanged = !!box && box.getAttribute('data-date') !== cur.date;
+        if (box) box.remove();
+        box = document.createElement('div');
+        box.className = 'day' + (dayChanged ? ' day-in' : '');
+        box.setAttribute('role', 'group');
+        box.setAttribute('data-sig', boxSig);
+        box.setAttribute('data-date', cur.date);
+        var h = document.createElement('h3');
+        h.textContent = dateLong(cur.date);
+        h.id = 'day-' + cur.date;
+        box.setAttribute('aria-labelledby', h.id);
+        box.appendChild(h);
+        var row = document.createElement('div');
+        row.className = 'times';
+        open.forEach(function (s, i) {
+          var b = document.createElement('button');
+          var free = s.status === 'free';
+          b.type = 'button';
+          b.className = 'slot';
+          b.style.setProperty('--i', i);
+          b.textContent = s.time;
+          b.setAttribute('data-key', s.key);
+          b.disabled = !free;
+          b.setAttribute('aria-label', dateLabel(cur.date) + ', ' + s.time + ' Uhr, ' + (free ? 'frei' : 'belegt'));
+          if (!free) b.title = 'Bereits belegt';
+          b.addEventListener('click', function () {
+            st.selected = s.key;
+            st.label = dateLabel(cur.date) + ', ' + s.time + ' Uhr';
+            setMsg('', '');
+            render(s.key);
+            updateSummary();
+          });
+          row.appendChild(b);
+        });
+        box.appendChild(row);
+        slotsEl.appendChild(box);
+      }
+      box.querySelectorAll('.slot').forEach(function (b) { b.setAttribute('aria-pressed', String(st.selected === b.getAttribute('data-key'))); });
       var again = focusKey ? slotsEl.querySelector('[data-key="' + CSS.escape(focusKey) + '"]') : (focusDay ? slotsEl.querySelector('[data-day="' + CSS.escape(focusDay) + '"]') : null);
-      if (again) again.focus();
+      if (again && document.activeElement !== again) again.focus();
     };
 
+    form.addEventListener('animationend', function (e) { if (e.target === form) form.classList.remove('swap-in'); });
     // Bestätigung statt kleiner Textzeile: Formular wird durch eine Karte ersetzt
     var showDone = function (label, email, demo) {
       form.hidden = true;
@@ -448,6 +499,7 @@
     $('b-again').addEventListener('click', function () {
       $('b-done').hidden = true;
       form.hidden = false;
+      if (!reduceMotion) { form.classList.remove('swap-in'); void form.offsetWidth; form.classList.add('swap-in'); }
       setMsg('', '');
       var first = slotsEl.querySelector('.daybtn[aria-pressed="true"]') || slotsEl.querySelector('.daybtn');
       if (first) first.focus();

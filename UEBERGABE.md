@@ -129,9 +129,9 @@ cd tessaro && php -d sendmail_path=$PWD/../werkzeuge/tests/fakesendmail.sh -S 12
 
 | Titel | Link | Slug | Version zuletzt |
 |---|---|---|---|
-| Nalvo – Website-Vorschau | https://claude.ai/artifact/45jZ8FDUp8v8wCkoiTbAwR | 18f49da6-4ff7-416f-8dfa-ccfe721e6428 | 1797383449-9879 |
-| Tessaro – Website-Vorschau | https://claude.ai/artifact/GRNV3HogNP7onj6iSLyMrm | 7ce02b86-6949-42fd-a124-2a1b9b92d866 | 1797383452-e701 |
-| App-Vorschau: Nalvo und Tessaro | https://claude.ai/artifact/QRnDXsam2X4Rbp4xtWhK1q | bdb7e7b1-b3d1-4a9c-916b-9558bacd1ee8 | 1797383447-63e8 |
+| Nalvo – Website-Vorschau | https://claude.ai/artifact/45jZ8FDUp8v8wCkoiTbAwR | 18f49da6-4ff7-416f-8dfa-ccfe721e6428 | 1797402585-ad2e |
+| Tessaro – Website-Vorschau | https://claude.ai/artifact/GRNV3HogNP7onj6iSLyMrm | 7ce02b86-6949-42fd-a124-2a1b9b92d866 | 1797402587-0c29 |
+| App-Vorschau: Nalvo und Tessaro | https://claude.ai/artifact/QRnDXsam2X4Rbp4xtWhK1q | bdb7e7b1-b3d1-4a9c-916b-9558bacd1ee8 | 1797402591-a7bf |
 
 Aktualisieren:
 1. `python3 werkzeuge/vorschau-bauen.py` (für die App-Vorschau vorher in beiden App-Ordnern `npm run build:vorschau`).
@@ -240,6 +240,10 @@ Vollständige Liste mit Begründungen: `RECHTLICHE-PRUEFLISTE.md` (Punkte 18/19)
     Lighthouse-Runde (audits/lighthouse.md), Textredaktion (15 Stellen), Qualitätsrunde 3: Ruftakt-Hero 721–1023 px wie mobil, Grundriss auf
     Weiß mit nummerierten Stationen, Tageslichtfotos im Dunkelmodus gedämpft; Tessaro-Ablauf als Zeilen mit mitlaufender Überschrift,
     Leistungskarten mobil als Wischreihe, Bildausschnitte (Pakete, Abschlüsse) korrigiert.
+    Feinschliff Runde 4 (16.12.2026): Bewegung und Mikrointeraktionen nach „web-animation-design“ (Druck-Feedback, Menü blendet ein/aus,
+    Hell/Dunkel per View Transition, Terminauswahl ohne Neuaufbau, Stil-Wähler ohne Höhensprung); App-Seiten mit glaubwürdigem
+    Startbildschirm (eigenes Symbol, keine fremden Apps); CRM-Abschnitt mit Schlüsselbrett statt Küche; App-Abschluss eigenes Foto.
+    `werkzeuge/tests/functest.js` wartet jetzt die Animationen ab (Hell/Dunkel 500 ms, Menü 400 ms).
 25. **Sicherheitsprüfung** (15.12.2026): Red-Team-Test gegen lokale Kopien (PHP-Server und Apache mit `.htaccess`), danach behoben:
     Host-Header gelangte als Argument an sendmail (`nalvo_from_email`); Kontaktformular verschickte Angreifertext an beliebige Adressen
     (Bestätigungsmails jetzt ohne Name/Nachricht); CSRF über fremde Seiten (`book.php` nur JSON, fremde Origins abgelehnt);

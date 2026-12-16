@@ -1,4 +1,5 @@
-# Erzeugt je Website: Seite /app/, manifest.webmanifest, sw.js (Offline-Cache). Das CSS der App-Seite steht in assets/style.css (Abschnitt „App-Seite (pwa-)“).
+# Erzeugt je Website: Seite /app/, manifest.webmanifest, sw.js (Offline-Cache). CSS der App-Seite: Ruftakt nalvo/assets/pages.css,
+# Tessaro tessaro/assets/style.css (jeweils Abschnitt „App-Seite (pwa-)“).
 import json, os, glob, importlib
 
 SITES = {
@@ -30,8 +31,45 @@ DOTS = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle 
 DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>'
 
 
+# Handy-Attrappe: stilisierter Startbildschirm. Eigene Marke als Hintergrund (Farben und Formen des Logos), fremde Apps nur als
+# unscharfe Glasflächen ohne Symbol oder Namen; das eigene Symbol liegt auf dem nächsten freien Platz, wie nach dem Hinzufügen.
+WALL = {
+    # Ruftakt: Abendbüro in Navy, die drei Schallbögen des Logos in Teal, warmes Lampenlicht oben rechts
+    'nalvo': '<svg class="pwa-wall" viewBox="0 0 100 210" preserveAspectRatio="xMidYMid slice" focusable="false">'
+             '<defs><radialGradient id="pw-lamp" cx="88%" cy="8%" r="60%"><stop offset="0" stop-color="#F2C38B" stop-opacity=".34"/>'
+             '<stop offset="1" stop-color="#F2C38B" stop-opacity="0"/></radialGradient></defs>'
+             '<rect width="100" height="210" fill="url(#pw-lamp)"/>'
+             '<g fill="none" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round"><path d="M-4 150 A28 28 0 0 1 -4 206" opacity=".42"/>'
+             '<path d="M-4 122 A56 56 0 0 1 -4 234" opacity=".24"/>'
+             '<path d="M-4 94 A84 84 0 0 1 -4 262" opacity=".12"/></g></svg>',
+    # Tessaro: die neun Steine des Logos, groß und schräg angeschnitten, auf der dunklen Studio-Bühne
+    'tessaro': '<svg class="pwa-wall" viewBox="0 0 100 210" preserveAspectRatio="xMidYMid slice" focusable="false">'
+               '<g transform="translate(20 126) rotate(-12)">'
+               '<rect x="0" y="0" width="20" height="20" rx="4" fill="#3355FF" opacity=".4"/><rect x="26" y="0" width="20" height="20" rx="4" fill="#3355FF" opacity=".4"/><rect x="52" y="0" width="20" height="20" rx="4" fill="#FF8A3D" opacity=".62"/>'
+               '<rect x="0" y="26" width="20" height="20" rx="4" fill="#E2E6EE" opacity=".1"/><rect x="26" y="26" width="20" height="20" rx="4" fill="#3355FF" opacity=".4"/><rect x="52" y="26" width="20" height="20" rx="4" fill="#E2E6EE" opacity=".1"/>'
+               '<rect x="0" y="52" width="20" height="20" rx="4" fill="#E2E6EE" opacity=".1"/><rect x="26" y="52" width="20" height="20" rx="4" fill="#3355FF" opacity=".4"/><rect x="52" y="52" width="20" height="20" rx="4" fill="#E2E6EE" opacity=".1"/>'
+               '</g></svg>',
+}
+SIGNAL = '<svg viewBox="0 0 18 12" fill="currentColor" focusable="false"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>'
+BATTERY = '<svg viewBox="0 0 27 12" fill="currentColor" focusable="false"><rect x=".6" y=".6" width="22.8" height="10.8" rx="3" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".4"/><rect x="2.4" y="2.4" width="15" height="7.2" rx="1.6"/><rect x="24.6" y="4" width="1.8" height="4" rx=".9" opacity=".4"/></svg>'
+
+
+def phone(site, c):
+    other = '<span class="pwa-app"><i></i><u></u></span>'
+    own = f'<span class="pwa-app pwa-own"><img src="../assets/icon-192.png" alt="" width="64" height="64"><b>{c["short"]}</b></span>'
+    return f'''<div class="pwa-phone" aria-hidden="true" data-enter style="--e:2">
+          <div class="pwa-screen">
+            {WALL[site]}
+            <div class="pwa-bar"><span class="pwa-time">9:41</span><span class="pwa-island"></span><span class="pwa-sys">{SIGNAL}{BATTERY}</span></div>
+            <div class="pwa-grid">{other * 9}{own}</div>
+            <div class="pwa-dots"><i></i><i></i><i></i></div>
+            <div class="pwa-dock">{'<i></i>' * 4}</div>
+            <div class="pwa-home"></div>
+          </div>
+        </div>'''
+
+
 def app_main(site, c, checks):
-    phone_apps = ''.join('<i></i>' for _ in range(19))
     return f'''    <section class="page-hero" aria-labelledby="t">
       <div class="wrap pwa-hero">
         <div>
@@ -43,13 +81,7 @@ def app_main(site, c, checks):
             <p class="pwa-status" id="install-status" role="status" aria-live="polite"></p>
           </div>
         </div>
-        <div class="pwa-phone" aria-hidden="true" data-enter style="--e:2">
-          <div class="pwa-screen">
-            <div class="pwa-time">9:41</div>
-            <div class="pwa-grid">{phone_apps[:4 * 7]}<span class="pwa-icon"><img src="../assets/icon-192.png" alt="" width="64" height="64"><b>{c['short']}</b></span>{phone_apps[4 * 7:]}</div>
-            <div class="pwa-dock"><i></i><i></i><i></i><i></i></div>
-          </div>
-        </div>
+        {phone(site, c)}
       </div>
     </section>
 
@@ -158,7 +190,7 @@ def build(site):
         # Abschluss wie auf den übrigen Unterseiten statt eines einzelnen leisen Knopfs
         import re
         main = re.sub(r'\n        <p class="pwa-more">.*?</p>', '', main, count=1)
-        main += '\n\n' + pages.closing('Sprechen wir über Ihre Anrufe.', 'abend-strasse')
+        main += '\n\n' + pages.closing('Sprechen wir über Ihre Anrufe.', 'buero-telefon-nah')
         extra_head = pages.HEAD_CSS
     elif site == 'tessaro':
         # Tessaro: Seitenkopf und Anleitung im Stil der übrigen Unterseiten (assets/pages.css)

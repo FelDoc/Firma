@@ -27,14 +27,14 @@ const { chromium } = require('playwright');
     await p.waitForTimeout(3100); await p.click('#c-submit'); await p.waitForTimeout(1500);
     out.push('Tessaro: Erfolg sichtbar ' + await p.locator('#contact-success').isVisible() + ', Formular versteckt ' + !(await p.locator('#contact-form').isVisible()));
     out.push('Tessaro JS-Fehler: ' + errs.length); await p.close(); }
-  // 4) Theme + menu
+  // 4) Theme + menu (Wartezeiten: Hell/Dunkel per View Transition, Menü blendet in 180 ms aus)
   for (const base of ['http://127.0.0.1:8803/','http://127.0.0.1:8804/']) {
     const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await ctx.newPage();
     await p.goto(base, { waitUntil: 'networkidle' });
-    await p.click('[data-mode-toggle]'); const t1 = await p.evaluate(()=>document.documentElement.getAttribute('data-mode'));
+    await p.click('[data-mode-toggle]'); await p.waitForTimeout(500); const t1 = await p.evaluate(()=>document.documentElement.getAttribute('data-mode'));
     await p.reload(); const t2 = await p.evaluate(()=>document.documentElement.getAttribute('data-mode'));
     await p.click('#menu-open'); const vis = await p.locator('#mobile-menu').isVisible(); const exp = await p.getAttribute('#menu-open','aria-expanded');
-    await p.keyboard.press('Escape'); const closed = !(await p.locator('#mobile-menu').isVisible());
+    await p.keyboard.press('Escape'); await p.waitForTimeout(400); const closed = !(await p.locator('#mobile-menu').isVisible());
     await p.keyboard.press('Tab'); await p.reload(); await p.keyboard.press('Tab'); const first = await p.evaluate(()=>document.activeElement.textContent.trim());
     out.push(base + ' Theme ' + t1 + '/' + t2 + ', Menü offen ' + vis + ' expanded=' + exp + ', Esc schließt ' + closed + ', erster Tab: ' + first);
     await ctx.close(); }
