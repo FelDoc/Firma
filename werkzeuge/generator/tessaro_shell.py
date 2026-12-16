@@ -50,7 +50,7 @@ THEME_BTN = '''<button class="icon-btn theme-toggle" type="button" data-mode-tog
 NAV = [('leistungen/', 'Leistungen', 'leistungen'), ('pakete/', 'Pakete', 'pakete'), ('portfolio/', 'Stile', 'portfolio'), ('ueber-uns/', 'Über mich', 'ueber-uns')]
 
 # Abschlusssatz je Seite: Fakten bleiben gleich (Erstgespräch kostenlos, Antwort werktags in 24 Stunden, festes Angebot)
-CLOSING_TEXT = 'Das Erstgespräch ist kostenlos und unverbindlich. Ich antworte werktags innerhalb von 24 Stunden, nach dem Gespräch erhalten Sie ein festes Angebot.'
+CLOSING_TEXT = 'Das Erstgespräch ist kostenlos und unverbindlich. Ich antworte werktags innerhalb von 24 Stunden. Nach dem Gespräch erhalten Sie ein festes Angebot.'
 
 
 def closing(title='Erzählen Sie mir von Ihrem Projekt.', img='buehne-hero', text=CLOSING_TEXT, pos='50% 50%'):

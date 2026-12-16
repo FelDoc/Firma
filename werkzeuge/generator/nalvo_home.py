@@ -65,7 +65,7 @@ SERVICES = [
     ('e-mail', 'Postfach', 'E-Mails sortieren',
      'Eingehende Mails bekommen ein Thema und einen Antwortentwurf. Routinefälle beantwortet Ruftakt automatisch, wenn Sie das freigegeben haben.'),
     ('telefonie', 'Regeln', 'Dringendes durchstellen',
-     'Was nicht warten kann, verbindet Ruftakt direkt mit einem Mitarbeiter. Welche Anliegen als dringend gelten, legen wir bei der Einrichtung gemeinsam mit Ihnen fest.'),
+     'Anrufer mit dringenden Anliegen verbindet Ruftakt direkt mit einem Mitarbeiter. Welche Anliegen als dringend gelten, legen wir bei der Einrichtung gemeinsam mit Ihnen fest.'),
     ('crm', 'System', 'Notizen ins CRM',
      'Gesprächsnotizen, Kontakte und Termine landen in Ihrem Kundenverwaltungssystem. Der erste Anschluss ist für onOffice enterprise geplant.'),
 ]
@@ -80,9 +80,9 @@ service_rows = '\n'.join(f'''            <li>
 
 STEPS = [
     ('Der Anruf kommt an', 'Ruftakt meldet sich mit Ihrem Firmennamen und sagt offen, dass ein KI-Assistent spricht.'),
-    ('Das Anliegen wird erfasst', 'Name, Objekt oder Thema und Rückrufnummer werden festgehalten. Standardfragen beantwortet Ruftakt direkt.'),
-    ('Termin, Nachricht oder Durchstellen', 'Ein Termin wird eingetragen, eine Nachricht hinterlegt oder der Anruf an Sie durchgestellt.'),
-    ('Die Notiz kommt bei Ihnen an', 'Die Notiz kommt per E-Mail an Sie, mit der geplanten CRM-Anbindung direkt ins System.'),
+    ('Das Anliegen wird erfasst', 'Ruftakt hält Name, Objekt oder Thema und Rückrufnummer fest und beantwortet Standardfragen direkt.'),
+    ('Termin, Nachricht oder Durchstellen', 'Ruftakt trägt einen Termin ein, hinterlegt eine Nachricht oder stellt den Anruf zu Ihnen durch.'),
+    ('Die Notiz kommt bei Ihnen an', 'Sie erhalten sie per E-Mail, mit der geplanten CRM-Anbindung auch direkt im System.'),
 ]
 step_items = '\n'.join(f'''          <li class="room room-{i}"><span class="room-no">{i}</span><h3>{t}</h3><p>{d}</p></li>''' for i, (t, d) in enumerate(STEPS, 1))
 

@@ -93,9 +93,9 @@ def card(mini):
           </figure>'''
 
 
-TEL_TEXT = 'Ruftakt beantwortet eingehende Anrufe rund um die Uhr. Es erfasst Name, Anliegen und Rückrufnummer, beantwortet Standardfragen und trägt Termine ein. Dringende Anliegen gehen direkt an einen Mitarbeiter.'
+TEL_TEXT = 'Ruftakt nimmt eingehende Anrufe rund um die Uhr an. Es erfasst Name, Anliegen und Rückrufnummer, beantwortet Standardfragen und trägt Termine ein. Dringende Anliegen gehen direkt an einen Mitarbeiter.'
 TEL_ITEMS = ["Begrüßung mit Ihrem Firmennamen und offenem KI-Hinweis", "Name, Objekt oder Thema und Rückrufnummer als strukturierte Notiz", "Antworten auf Standardfragen aus Ihrer Wissensbasis", "Besichtigungen und Rückrufe direkt im Kalender", "Durchstellen nach Ihren Regeln, wenn es dringend ist"]
-MAIL_TEXT = 'Eingehende E-Mails werden erkannt, nach Thema sortiert und mit einem Antwortentwurf versehen. Routinefälle lassen sich automatisch beantworten, alles Wichtige bleibt bei Ihnen zur Freigabe.'
+MAIL_TEXT = 'Ruftakt erkennt eingehende E-Mails, sortiert sie nach Thema und legt einen Antwortentwurf an. Routinefälle lassen sich automatisch beantworten, alles Wichtige bleibt bei Ihnen zur Freigabe.'
 MAIL_ITEMS = ["Sortierung nach Thema, zum Beispiel Exposé, Besichtigung, Mieteranliegen", "Antwortentwurf zu jeder Mail, in Ihrem Ton", "Automatische Antwort nur für Fälle, die Sie freigeben", "Wichtiges bleibt markiert, bis Sie es abschicken"]
 CRM_TEXT = 'Gesprächsnotizen, Kontakte und Termine landen direkt in Ihrem Kundenverwaltungssystem. Mit der geplanten Anbindung entfällt das Abtippen, und im CRM steht, wer angerufen hat und warum.'
 CRM_ITEMS = ["Neue Kontakte mit Telefonnummer und Anliegen", "Gesprächsnotiz am richtigen Objekt", "Termine im Kalender Ihres Systems", "Zusätzlich jede Notiz per E-Mail an Sie"]
@@ -106,7 +106,7 @@ index_rows = ''.join(f'<li><a href="#{a}"><span class="ds-key">{n}</span><span c
 LV_INDEX = f'''<nav class="ds ds-index" aria-label="Auf dieser Seite"><ol>{index_rows}</ol></nav>'''
 
 LEISTUNGEN = f'''{sub_hero('Telefon, Postfach und CRM: was Ruftakt übernimmt',
-    'Wir richten Telefon, Postfach und CRM-Anbindung gemeinsam mit Ihnen ein: Begrüßung, Wissen über Ihre Objekte, Gesprächsabläufe und Weiterleitungsregeln.',
+    'Wir richten Ruftakt gemeinsam mit Ihnen auf Ihr Büro ein: Begrüßung, Wissen über Ihre Objekte, Gesprächsabläufe und Weiterleitungsregeln.',
     'raum-neubau-wohnraum', 'Leerer Neubau-Wohnraum mit bodentiefer Fensterfront zu Baumkronen, hellem Eichendielenboden und Sichtbetondecke.',
     LV_INDEX)}
 
@@ -189,7 +189,7 @@ STEPS = [
      ex_sys('00:00', 'phone', 'Eingehender Anruf, Ruftakt nimmt an')
      + ex_line('00:01', 'ai', 'Guten Tag, hier spricht der KI-Assistent von Muster Immobilien. Wie kann ich Ihnen helfen?')),
     ('Das Anliegen wird erfasst',
-     'Name, Objekt oder Thema und Rückrufnummer werden strukturiert festgehalten. Standardfragen beantwortet Ruftakt aus der Wissensbasis, die wir bei der Einrichtung mit Ihnen anlegen.',
+     'Ruftakt hält Name, Objekt oder Thema und Rückrufnummer strukturiert fest. Standardfragen beantwortet es aus der Wissensbasis, die wir bei der Einrichtung mit Ihnen anlegen.',
      ex_line('00:09', 'caller', 'Ich interessiere mich für die 3-Zimmer-Wohnung in der Gartenstraße. Kann ich sie diese Woche noch ansehen?')
      + ex_card('00:21', '''<div class="mini">
                   <div class="field-line"><span>Name</span><span>Anna Berger</span></div>
@@ -198,7 +198,7 @@ STEPS = [
                   <div class="field-line"><span>Wunsch</span><span>Besichtigung diese Woche</span></div>
                 </div>''')),
     ('Termin, Nachricht oder Durchstellen',
-     'Ein Termin wird eingetragen, eine Nachricht hinterlegt oder ein Mitarbeiter angerufen. Was dringend ist und wer erreichbar sein soll, legen Sie fest.',
+     'Ruftakt trägt einen Termin ein, hinterlegt eine Nachricht oder ruft einen Mitarbeiter an. Was dringend ist und wer erreichbar sein soll, legen Sie fest.',
      ex_sys('00:58', 'search', 'Ruftakt prüft freie Besichtigungstermine')
      + ex_line('01:04', 'ai', 'Gern. Am Donnerstag um 17:30 Uhr ist noch ein Termin frei. Passt Ihnen das?')
      + ex_line('01:12', 'caller', 'Ja, Donnerstag um halb sechs passt gut.')

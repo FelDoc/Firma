@@ -136,7 +136,7 @@ if __name__ == '__main__':
       </div>
       <div class="wrap hs-copy">
         <h1 id="hero-title" class="mega" data-enter style="--e:1">Websites, <span class="nowrap">Stein für Stein</span> gebaut</h1>
-        <p class="lead" data-enter style="--e:2">Tessaro ist die Webdesign-Agentur von Felix Docter in Bessenbach. Ich gestalte und entwickle individuelle Websites für Unternehmen und übernehme Design, Entwicklung, SEO-Grundlagen, Hosting und Pflege aus einer Hand.</p>
+        <p class="lead" data-enter style="--e:2">Tessaro ist die Webdesign-Agentur von Felix Docter in Bessenbach. Ich gestalte und entwickle individuelle Websites für Unternehmen und kümmere mich aus einer Hand auch um SEO-Grundlagen, Hosting und Pflege.</p>
         <div class="btn-row" data-enter style="--e:3">
           <a class="btn btn-lg" href="kontakt/">{CTA} {I['arrow']}</a>
           <a class="text-link" href="#stile"><span>Design-Stile ansehen</span>{I['arrow']}</a>

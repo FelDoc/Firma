@@ -49,13 +49,13 @@ def mosaic(on=(), orange=(), cls='', label=None):
 
 
 details = [
-    ('webdesign', 'Webdesign', 'Ein Design, das zu Ihrer Marke passt.', 'Ich gestalte keine Vorlage, sondern Ihre Website. Farben, Schriften und Bildsprache stimme ich auf Ihr Unternehmen und Ihre Zielgruppe ab, im Entwurf zur Abstimmung vor der Umsetzung.',
+    ('webdesign', 'Webdesign', 'Ein Design, das zu Ihrer Marke passt.', 'Ich gestalte Ihre Website von Grund auf, ohne Vorlage. Farben, Schriften und Bildsprache richte ich nach Ihrem Unternehmen und Ihrer Zielgruppe aus. Den Entwurf stimmen wir vor der Umsetzung gemeinsam ab.',
      ['Individuelles Layout statt Baukasten', 'Auswahl aus sechs Design-Stilen als Ausgangspunkt', 'Entwurf zur Abstimmung vor der Umsetzung', 'Optimiert für Smartphone, Tablet und Desktop'], *SERVICE_STONES['webdesign']),
     ('entwicklung', 'Entwicklung', 'Technisch sauber umgesetzt.', 'Ich setze Ihr Design für Smartphone, Tablet und Desktop um, mit kurzen Ladezeiten und Inhalten, die sich einfach pflegen lassen.',
      ['Responsive Umsetzung für alle Geräte', 'Kurze Ladezeiten und saubere Struktur', 'Kontaktformulare und Terminbuchung', 'Einfache Pflege von Inhalten'], *SERVICE_STONES['entwicklung']),
     ('seo', 'SEO & Sichtbarkeit', 'Gefunden werden, wo Kunden suchen.', 'Ich richte Seitentitel, Beschreibungen und Struktur so ein, dass Google Ihre Seite auslesen kann, und lege Ihr Google-Unternehmensprofil an.',
      ['Technische SEO-Grundoptimierung', 'Seitentitel, Beschreibungen und Struktur', 'Google-Unternehmensprofil einrichten', 'Einbindung von Google Maps und Bewertungen'], *SERVICE_STONES['seo']),
-    ('hosting', 'Hosting & Pflege', 'Updates, Backups und Änderungen in einer Hand.', 'Auch nach dem Livegang bleibe ich Ihr Ansprechpartner. Updates, Sicherheit, Backups und kleine Änderungen übernehme ich für Sie, für 49 € im Monat, kündbar mit einem Monat Frist zum Monatsende.',
+    ('hosting', 'Hosting & Pflege', 'Updates, Backups und Änderungen in einer Hand.', 'Auch nach dem Livegang bleibe ich Ihr Ansprechpartner. Für 49 € im Monat übernehme ich Updates, Sicherheit, Backups und kleine Änderungen, kündbar mit einem Monat Frist zum Monatsende.',
      ['Hosting auf Servern in Deutschland', 'Regelmäßige Updates und Backups', 'SSL-Zertifikat inklusive', 'Kleine Textänderungen auf Zuruf'], *SERVICE_STONES['hosting']),
 ]
 D = {d[0]: d for d in details}
@@ -323,7 +323,7 @@ PORTFOLIO = phead('Stile', 'Sechs Design-Richtungen als Ausgangspunkt', 'Ich ges
       <div class="wrap">
         <div class="sec-head">
           <h2 id="stile-mehr-title">Drei weitere Richtungen</h2>
-          <p>Editorial, Verspielt und Luxus: dieselbe Beispiel-Website, kleiner nebeneinander. Im Entwurf passe ich jeden Stil an Ihre Farben, Ihr Logo und Ihre Inhalte an.</p>
+          <p>Editorial, Verspielt und Luxus: dieselbe Beispiel-Website, kleiner nebeneinander. Auch diese Stile passe ich im Entwurf an Ihr Unternehmen an.</p>
         </div>
         <ul class="style-row">
 {rows_small}
@@ -370,7 +370,7 @@ PORTFOLIO = phead('Stile', 'Sechs Design-Richtungen als Ausgangspunkt', 'Ich ges
       </div>
     </section>
 
-{closing('Welcher Stil passt zu Ihrem Unternehmen?', img=None, text='Im kostenlosen Erstgespräch wählen wir einen Stil als Ausgangspunkt, danach erhalten Sie ein festes Angebot. Im Entwurf kombiniere ich den Stil mit Ihren Farben, Ihrem Logo und Ihren Inhalten.')}'''
+{closing('Welcher Stil passt zu Ihrem Unternehmen?', img=None, text='Im kostenlosen Erstgespräch wählen wir gemeinsam einen Stil als Ausgangspunkt und klären, was Ihre Website können soll. Danach erhalten Sie ein festes Angebot mit Preis und Zeitplan.')}'''
 
 page('portfolio', 'Stile: sechs Design-Richtungen',
      'Die sechs Design-Stile von Tessaro als Website-Vorschau: Minimal & Clean, Bold & Laut, Dark Tech, Editorial, Verspielt und Luxus. Erste Kundenprojekte folgen.',
