@@ -144,7 +144,7 @@ LEISTUNGEN = f'''{sub_hero('Telefon, Postfach und CRM: was Ruftakt übernimmt',
 
     <section class="lv-crm" id="crm" aria-labelledby="crm-t">
       <div class="crm-stage">
-        {pic('raum-kueche', '', '(max-width: 720px) 150vw, 100vw', 'crm-img')}
+        {pic('schluesselbrett', 'Hausschlüssel mit leeren Anhängern an Messinghaken auf einer Eichenleiste, daneben ein gerahmtes Hausbild.', '(max-width: 720px) 150vw, 100vw', 'crm-img')}
         <div class="wrap crm-pin">{card(MINI_CRM)}</div>
       </div>
       <div class="wrap crm-grid">

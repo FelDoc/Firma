@@ -65,21 +65,29 @@
   /* ---------- Menü auf dem Handy ---------- */
   var menu = $('mobile-menu'), menuOpen = $('menu-open'), menuClose = $('menu-close');
   if (menu && menuOpen && menuClose) {
+    var closeTimer = 0;
     var openMenu = function () {
+      clearTimeout(closeTimer);
+      menu.classList.remove('is-closing');
       menu.hidden = false;
       menuOpen.setAttribute('aria-expanded', 'true');
       document.body.style.overflow = 'hidden';
       menuClose.focus();
     };
-    var closeMenu = function (restoreFocus) {
-      menu.hidden = true;
+    var closeMenu = function (restoreFocus, instant) {
+      if (menu.hidden) return;
       menuOpen.setAttribute('aria-expanded', 'false');
       document.body.style.overflow = '';
       if (restoreFocus !== false) menuOpen.focus();
+      // Kurz ausblenden (style.css: .is-closing), dann verbergen; bei reduzierter Bewegung oder Seitenwechsel sofort
+      var done = function () { clearTimeout(closeTimer); menu.classList.remove('is-closing'); menu.hidden = true; };
+      if (reduceMotion || instant) { done(); return; }
+      menu.classList.add('is-closing');
+      closeTimer = setTimeout(done, 200);
     };
     menuOpen.addEventListener('click', openMenu);
     menuClose.addEventListener('click', function () { closeMenu(); });
-    menu.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a')) closeMenu(false); });
+    menu.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a')) closeMenu(false, true); });
     document.addEventListener('keydown', function (e) {
       if (menu.hidden) return;
       if (e.key === 'Escape') { closeMenu(); return; }
@@ -90,7 +98,7 @@
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     });
-    window.addEventListener('resize', function () { if (!menu.hidden && window.innerWidth > 960) closeMenu(false); });
+    window.addEventListener('resize', function () { if (!menu.hidden && window.innerWidth > 960) closeMenu(false, true); });
   }
 
   /* ---------- Hell/Dunkel ---------- */
@@ -115,7 +123,11 @@
   themeButtons.forEach(function (b) {
     b.addEventListener('click', function () {
       var next = currentTheme() === 'dark' ? 'light' : 'dark';
+      // Alle Flächen wechseln im selben Bild: Übergänge kurz aus, sonst blenden manche Farben nach und andere springen
+      root.classList.add('mode-switch');
       root.setAttribute('data-mode', next);
+      b.setAttribute('data-anim', '');
+      requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove('mode-switch'); }); });
       try { localStorage.setItem('tessaro-theme', next); } catch (e) {}
       try { window.name = 'tessaro-theme=' + next; } catch (e) {}
       syncToggle();
@@ -171,18 +183,79 @@
         desc: 'Zurückhaltend gesetzt, mit Gold als einzigem Akzent.' }
     ];
     var sv = $('sv-preview');
+    var info = picker.querySelector('.style-info');
     var chips = picker.querySelectorAll('.style-chip');
-    var set = function (i, focus) {
-      var s = STYLES[i];
-      sv.setAttribute('data-style', s.id);
-      $('sv-h').textContent = s.headline;
-      $('sv-p').textContent = s.sub;
-      $('si-count').textContent = 'Stil ' + (i + 1) + ' von 6';
-      $('si-name').textContent = s.name;
-      $('si-desc').textContent = s.desc;
-      $('si-fit').textContent = s.fit;
-      var sw = $('si-swatches').children;
+    var current = 0;
+    // Inhalt eines Stils in eine Vorschau (Original oder Messkopie) schreiben
+    var fill = function (svEl, infoEl, s, i) {
+      var q = function (box, sel) { return box && box.querySelector(sel); };
+      svEl.setAttribute('data-style', s.id);
+      q(svEl, '.sv-h').textContent = s.headline;
+      q(svEl, '.sv-hero p:not(.sv-h)').textContent = s.sub;
+      if (!infoEl) return;
+      q(infoEl, '.count').textContent = 'Stil ' + (i + 1) + ' von 6';
+      q(infoEl, 'h3').textContent = s.name;
+      q(infoEl, '.si-desc').textContent = s.desc;
+      q(infoEl, 'dd').textContent = s.fit;
+      var sw = q(infoEl, '.swatches').children;
       for (var k = 0; k < sw.length; k++) sw[k].style.backgroundColor = s.colors[k];
+    };
+    // Höhe für alle sechs Stile reservieren: Beim Wechsel springt nichts darunter (Messung an unsichtbaren Kopien, gleiche Breite)
+    var reserve = function () {
+      sv.style.minHeight = ''; info.style.minHeight = '';
+      var mk = function (el) {
+        var c = el.cloneNode(true);
+        c.removeAttribute('id'); c.removeAttribute('aria-live');
+        Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
+        c.setAttribute('aria-hidden', 'true');
+        c.style.cssText += ';position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;width:' + el.offsetWidth + 'px';
+        el.parentNode.appendChild(c);
+        return c;
+      };
+      var svC = mk(sv), infoC = mk(info), hs = 0, hi = 0;
+      infoC.style.position = 'absolute';
+      STYLES.forEach(function (s, i) {
+        fill(svC, infoC, s, i);
+        hs = Math.max(hs, Math.ceil(svC.getBoundingClientRect().height)); hi = Math.max(hi, Math.ceil(infoC.getBoundingClientRect().height));
+      });
+      svC.remove(); infoC.remove();
+      sv.style.minHeight = hs + 'px';
+      // Ab 1280 px steht die Beschreibung daneben (sticky): dort keine Mindesthöhe nötig
+      if (window.innerWidth < 1280) info.style.minHeight = hi + 'px';
+    };
+    var lastW = 0, rTimer = 0;
+    var reserveIfWider = function () {
+      var w = picker.offsetWidth;
+      if (w === lastW) return;
+      lastW = w; reserve();
+    };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserveIfWider); else reserveIfWider();
+    window.addEventListener('resize', function () { clearTimeout(rTimer); rTimer = setTimeout(reserveIfWider, 120); });
+
+    var set = function (i, focus) {
+      if (i === current) { if (focus) chips[i].focus(); return; }
+      // Weiche Überblendung: Abzug des alten Stils liegt darüber und blendet aus (nur opacity, style.css .sv-ghost)
+      if (!reduceMotion) {
+        Array.prototype.forEach.call(sv.parentNode.querySelectorAll('.sv-ghost'), function (g) { g.remove(); });
+        var ghost = sv.cloneNode(true);
+        ghost.removeAttribute('id');
+        Array.prototype.forEach.call(ghost.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
+        ghost.setAttribute('aria-hidden', 'true');
+        ghost.classList.remove('is-swapped');
+        ghost.classList.add('sv-ghost');
+        ghost.style.top = sv.offsetTop + 'px';
+        ghost.style.width = sv.offsetWidth + 'px';
+        ghost.style.height = sv.offsetHeight + 'px';
+        var drop = function () { if (ghost.parentNode) ghost.remove(); };
+        ghost.addEventListener('animationend', drop);
+        setTimeout(drop, 800);
+        sv.parentNode.appendChild(ghost);
+        sv.classList.remove('is-swapped'); info.classList.remove('is-swapped');
+        void info.offsetWidth;
+        sv.classList.add('is-swapped'); info.classList.add('is-swapped');
+      }
+      current = i;
+      fill(sv, info, STYLES[i], i);
       chips.forEach(function (c, j) {
         c.setAttribute('aria-pressed', String(i === j));
         if (i === j && focus) c.focus();
@@ -197,6 +270,21 @@
         if (n !== null) { e.preventDefault(); set(n, true); }
       });
     });
+  }
+
+  /* ---------- Leistungen auf dem Handy: Steine zeigen, welche Karte gerade im Blick ist ---------- */
+  var svcRow = document.querySelector('.svc-cards'), svcDots = document.querySelector('.svc-dots');
+  if (svcRow && svcDots) {
+    var dots = svcDots.children, cards = svcRow.children, dotsRaf = 0;
+    var markDot = function () {
+      dotsRaf = 0;
+      var max = svcRow.scrollWidth - svcRow.clientWidth;
+      if (max <= 0) return;
+      // Anteil des Weges auf die Kartenzahl abbilden: auch die letzte Karte wird erreicht, obwohl sie nie ganz links steht
+      var k = Math.round(svcRow.scrollLeft / max * (cards.length - 1));
+      for (var d = 0; d < dots.length; d++) dots[d].classList.toggle('is-on', d === k);
+    };
+    svcRow.addEventListener('scroll', function () { if (!dotsRaf) dotsRaf = requestAnimationFrame(markDot); }, { passive: true });
   }
 
   /* ---------- Anfrageformular ---------- */
