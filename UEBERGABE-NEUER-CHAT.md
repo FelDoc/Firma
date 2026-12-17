@@ -78,7 +78,7 @@ veraltet sein), dann `python3 werkzeuge/vorschau-bauen.py` und nur geänderte Da
 
 ## 6. Offene Punkte
 
-- **Sicherheitsprüfung (16.12.2026):** Pull Request https://github.com/FelDoc/Firma/pull/1 (Branch `claude/relaxed-albattani-slo60t`) behebt die Funde eines Red-Team-Tests (Formulare, CSRF, Kalender-Flutung, CSP/HSTS, Apps). Details in `UEBERGABE.md`, Verlauf Punkt 28. Bis zum Merge gelten diese Fixes nicht auf `main`.
+- **Sicherheitsprüfung (16.12.2026):** Pull Request https://github.com/FelDoc/Firma/pull/1 (Branch `claude/relaxed-albattani-slo60t`) behebt die Funde eines Red-Team-Tests (Formulare, CSRF, Kalender-Flutung, CSP/HSTS, Apps). Details in `UEBERGABE.md`, Verlauf Punkt 29. Bis zum Merge gelten diese Fixes nicht auf `main`.
 
 **Vom Inhaber:**
 - Domains ruftakt.de und tessaro-studio.de bestellen, Markenrecherche „Ruftakt“ (DPMA/EUIPO), ALL-INKL einrichten (`HOSTING-ALL-INKL.md`).
@@ -94,7 +94,8 @@ veraltet sein), dann `python3 werkzeuge/vorschau-bauen.py` und nur geänderte Da
 **Technisch offen:**
 - In den Apps läuft keine 3D-Szene (Standbild); App-Vorschau und Store-Bilder sind auf dem Stand mit 3D-Startbereich.
 - Druckansicht: Fußzeile bleibt ungeteilt; bei sehr vollen Seiten (Ruftakt Start, Datenschutz) steht sie allein auf der letzten Seite.
-- Figma-Datei ist auf dem Stand vor Umbenennung und 3D (bei Bedarf nachziehen).
+- Figma-Datei ist auf dem Stand vor Umbenennung und 3D. Aktualisierung ist vorbereitet (`werkzeuge/figma/ANLEITUNG.md`, rund 6 Aufrufe),
+  scheiterte am 17.12. am Aufruflimit des Figma-Starter-Tarifs.
 - Kaufschriften als Option (`DESIGN.md` Abschnitt 4); Gate-Befunde „Hausregeln“ nur auf ausdrücklichen Wunsch (`audits/gate.md`).
 - E-Mail-Sortierung ist regelbasiert (keine KI); Outlook-Konten brauchen evtl. OAuth.
 

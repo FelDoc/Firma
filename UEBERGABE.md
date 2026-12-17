@@ -263,7 +263,9 @@ Vollständige Liste mit Begründungen: `RECHTLICHE-PRUEFLISTE.md` (Punkte 18/19)
     Leistungen/Barrierefreiheit je eine Seite kürzer), Tessaro ohne „Als App installieren“ im Druck, Leistungsseite einspaltig ohne
     Abschneiden. App-Vorschau-Bilder aus den aktuellen Store-Screenshots (3D-Startbereiche), Startbildschirm der Vorschau „ruftakt“ in
     Archivo/Funnel Display; `storeshots.js` startet Chromium mit `--no-proxy-server`. Prüfung: PDFs aller 23 Seiten mit Playwright.
-28. **Sicherheitsprüfung** (15./16.12.2026): Red-Team-Test gegen lokale Kopien (PHP-Server und Apache mit `.htaccess`), danach behoben:
+28. **Figma-Aktualisierung vorbereitet** (17.12.2026): `werkzeuge/figma/` (Skript für Umbenennung Nalvo→Ruftakt und Farbvariablen
+    aus dem CSS, Seitenansichten mit `ansichten.js`, Anleitung). Nicht ausgeführt: Figma-Konnektor im Starter-Tarif nach wenigen Aufrufen am Limit.
+29. **Sicherheitsprüfung** (15./16.12.2026): Red-Team-Test gegen lokale Kopien (PHP-Server und Apache mit `.htaccess`), danach behoben:
     Host-Header gelangte als Argument an sendmail (`nalvo_from_email`); Kontaktformular verschickte Angreifertext an beliebige Adressen
     (Bestätigungsmails jetzt ohne Name/Nachricht); CSRF über fremde Seiten (`book.php` nur JSON, fremde Origins abgelehnt);
     Kalender ließ sich zubuchen (ein offener Termin pro E-Mail, `max_per_net_per_day` pro Netz – bewusst keine Grenze für alle zusammen, die ließe sich zum Aussperren missbrauchen –, IPv6 pro /64, HMAC statt Datum);
