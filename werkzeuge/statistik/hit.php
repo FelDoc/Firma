@@ -7,16 +7,21 @@
 $CFG = require __DIR__ . '/config.php';
 date_default_timezone_set('Europe/Berlin');
 header('Cache-Control: no-store');
+header_remove('X-Powered-By');
 header('X-Content-Type-Options: nosniff');
 
 function done(int $status = 204): void { http_response_code($status); exit; }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') done(405);
 
-// Nur Aufrufe von der eigenen Website zählen
+// Nur Aufrufe von der eigenen Website zählen. Browser schicken bei sendBeacon/fetch (POST) immer
+// einen Origin-Header mit; fehlt er, kommt der Aufruf nicht vom Skript der Website und wird nicht gezählt.
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 $host = $_SERVER['HTTP_HOST'] ?? '';
-if ($origin !== '' && parse_url($origin, PHP_URL_HOST) !== preg_replace('/:\d+$/', '', $host)) done();
+if ($origin === '' || parse_url($origin, PHP_URL_HOST) !== preg_replace('/:\d+$/', '', $host)) done();
+// Zusätzlich: Fetch-Metadaten, falls vorhanden, müssen "same-origin" sein
+$fetchSite = $_SERVER['HTTP_SEC_FETCH_SITE'] ?? '';
+if ($fetchSite !== '' && $fetchSite !== 'same-origin') done();
 
 // Bots und Vorschau-Programme grob ausschließen (der Browser-Typ wird nur geprüft, nicht gespeichert)
 $ua = $_SERVER['HTTP_USER_AGENT'] ?? '';
@@ -27,13 +32,13 @@ $in = json_decode((string) file_get_contents('php://input', false, null, 0, 2048
 if (!is_array($in)) done();
 
 // Seite: Ordnername relativ zur Website, nur wenn es die Seite wirklich gibt
-$page = strtolower(trim((string) ($in['p'] ?? ''), '/'));
+$page = strtolower(trim(is_string($in['p'] ?? null) ? $in['p'] : '', '/'));
 if (!preg_match('/^[a-z0-9-]{0,40}$/', $page)) done();
 $site = dirname(__DIR__);
 if (!is_file($site . '/' . ($page === '' ? '' : $page . '/') . 'index.html')) done();
 
 // Herkunft: nur der Domainname einer fremden Website
-$ref = strtolower((string) ($in['r'] ?? ''));
+$ref = strtolower(is_string($in['r'] ?? null) ? $in['r'] : '');
 $ref = preg_replace('/^www\./', '', $ref);
 if (!preg_match('/^[a-z0-9.-]{3,80}$/', $ref) || strpos($ref, '.') === false) $ref = '';
 

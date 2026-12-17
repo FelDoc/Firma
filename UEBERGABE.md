@@ -121,6 +121,7 @@ cd tessaro && php -d sendmail_path=$PWD/../werkzeuge/tests/fakesendmail.sh -S 12
 - `tests/a11y.js`: axe-core auf allen Seiten (axe-core außerhalb des Projekts installieren, Pfad per `AXE=`)
 - `tests/formtest.js`: beide Formulare live mit Unternehmer-Häkchen und Statistik-Schalter (8805 = nalvo-Kopie mit `demo: false`, 8804 mit fakesendmail)
 - Store-Screenshots: `node werkzeuge/grafik/storeshots.js` (App-Pakete auf 8811/8812), PWA-Screenshots: `node werkzeuge/grafik/icons.js --nur-screenshots` (8803/8804)
+- Sicherheits-Header (CSP mit Hashes der Inline-Skripte, HSTS, COOP) und die https/ohne-www-Weiterleitung in `nalvo/.htaccess` und `tessaro/.htaccess` schreibt `werkzeuge/generator/sicherheit_header.py` bei jedem `erzeugen.py`-Lauf zwischen `# BEGIN …`/`# END …`; diese Bereiche nicht von Hand ändern. Neues Inline-Skript = nach `erzeugen.py` automatisch erlaubt.
 - `.htaccess`-Regeln lassen sich nur in echtem Apache prüfen (`apt-get install apache2`, eigener vHost mit `AllowOverride All`); `php -S` ignoriert sie.
 - Einige ältere Skripte enthalten feste Ports oder Pfade. Vor dem Einsatz prüfen.
 
@@ -264,6 +265,19 @@ Vollständige Liste mit Begründungen: `RECHTLICHE-PRUEFLISTE.md` (Punkte 18/19)
     Archivo/Funnel Display; `storeshots.js` startet Chromium mit `--no-proxy-server`. Prüfung: PDFs aller 23 Seiten mit Playwright.
 28. **Figma-Aktualisierung vorbereitet** (17.12.2026): `werkzeuge/figma/` (Skript für Umbenennung Nalvo→Ruftakt und Farbvariablen
     aus dem CSS, Seitenansichten mit `ansichten.js`, Anleitung). Nicht ausgeführt: Figma-Konnektor im Starter-Tarif nach wenigen Aufrufen am Limit.
+29. **Sicherheitsprüfung** (15./16.12.2026): Red-Team-Test gegen lokale Kopien (PHP-Server und Apache mit `.htaccess`), danach behoben:
+    Host-Header gelangte als Argument an sendmail (`nalvo_from_email`); Kontaktformular verschickte Angreifertext an beliebige Adressen
+    (Bestätigungsmails jetzt ohne Name/Nachricht); CSRF über fremde Seiten (`book.php` nur JSON, fremde Origins abgelehnt);
+    Kalender ließ sich zubuchen (ein offener Termin pro E-Mail, `max_per_net_per_day` pro Netz – bewusst keine Grenze für alle zusammen, die ließe sich zum Aussperren missbrauchen –, IPv6 pro /64, HMAC statt Datum);
+    Tessaro-Limit lag im geteilten Temp-Ordner (jetzt `tessaro/kontakt-daten/`, schlägt geschlossen fehl);
+    Buchungsspeicher wird atomar ersetzt; `stats/data/` sperrt `stats/.htaccess` (Ordner bleibt außerhalb des Repositorys); Statistik: Origin Pflicht, Sperre nach 10 Fehlversuchen pro Netz; Tessaro-Bestätigung höchstens einmal pro Tag und Adresse; CSP/HSTS/COOP,
+    Sperrliste für versteckte Dateien/Sicherungen, Weiterleitung nur für die eigene Domain; Service Worker cacht keine
+    `no-store`-Antworten und kein `/stats/`; Apps: `allowBackup=false`, `@capacitor/cli` 9.2 (tar-Lücke). Offen (bewusst): Anti-Spam-Zeit
+    `elapsed` kommt vom Browser; `css-what` in `@capacitor/assets` (nur Entwicklung, kein Fix verfügbar); Actions nicht per SHA gepinnt.
+    Nachtrag 16.12.: Telefonassistent (`anruf.php`: Rufnummer gefiltert, nur Texte übernommen, Host für Absender gefiltert) und
+    E-Mail-Automatisierung (Absenderadresse robust gegen kodierte Zeilenumbrüche, kein Entwurf ohne gültigen Absender) geprüft;
+    keine IMAP-Injection, keine fremden Kopfzeilen in Entwürfen, kein Absturz durch präparierte Mails. Entwürfe gehen an Reply-To,
+    falls gesetzt (wie in jedem Mailprogramm): Empfänger vor dem Senden kurz prüfen.
 ## 8. Stil- und Textregeln in Kürze
 
 Tessaro spricht in Ich-Form (Felix), Nalvo in Wir-Form; Rechtstexte beider Seiten in Wir-Form. Keine Kicker-Zeilen über Überschriften. Keine Aussagen wie „rechtssicher“ oder „beliebt“ ohne Beleg. Sie-Form, keine Ausrufezeichen, keine Werbefloskeln („nahtlos“, „revolutionär“, „next level“ u. ä.), nichts erfinden (keine Kunden, Bewertungen, Zahlen, Preise außer den genannten). Beispieldaten in Vorschauen tragen den Hinweis „Beispiel mit Musterdaten“; Musterfirma „Muster Immobilien“. Schriften nur lokal, keine externen Skripte. Tap-Ziele mindestens 44 px, Kontrast mindestens 4,5:1, sichtbarer Fokus, Skip-Link. Kein seitliches Scrollen bis 320 px. Bewegung nur dezent und aus bei `prefers-reduced-motion`.

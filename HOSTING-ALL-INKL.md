@@ -68,9 +68,9 @@ und private Kontaktadresse aktiv sind). Nach `live-schalten.py` die Pakete neu b
 
 1. Im KAS unter **FTP** die Zugangsdaten nachsehen oder einen FTP-Benutzer anlegen (Server ist z. B. `wXXXXXXX.kasserver.com`).
 2. ZIP auf dem eigenen Rechner entpacken und den **Inhalt** mit FileZilla in den Zielordner hochladen.
-   Versteckte Dateien mit hochladen (`.htaccess`, `api/.htaccess`, `api/data/.htaccess`).
+   Versteckte Dateien mit hochladen (alle `.htaccess`, auch in `api/`, `api/data/`, `stats/`, `stats/data/` und bei Tessaro `kontakt-daten/`).
    In FileZilla: **Server → Versteckte Dateien anzeigen**.
-3. Bei Ruftakt muss `api/data/` für PHP beschreibbar sein. Bei ALL-INKL ist das normalerweise schon so;
+3. Bei Ruftakt muss `api/data/` für PHP beschreibbar sein (dort entstehen `bookings.php`, `bookings.php.lock` und kurz `bookings.php.tmp`), bei Tessaro ebenso `kontakt-daten/` (Spam-Limit; ist der Ordner nicht beschreibbar, nimmt das Formular aus Sicherheitsgründen nichts an), bei beiden `stats/data/`. Bei ALL-INKL ist das normalerweise schon so;
    sonst per FileZilla Rechte 755 setzen.
 
 ## 2a. Statistik-Passwort

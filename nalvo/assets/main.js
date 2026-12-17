@@ -477,7 +477,7 @@
         slotsEl.appendChild(box);
       }
       box.querySelectorAll('.slot').forEach(function (b) { b.setAttribute('aria-pressed', String(st.selected === b.getAttribute('data-key'))); });
-      var again = focusKey ? slotsEl.querySelector('[data-key="' + focusKey + '"]') : (focusDay ? slotsEl.querySelector('[data-day="' + focusDay + '"]') : null);
+      var again = focusKey ? slotsEl.querySelector('[data-key="' + CSS.escape(focusKey) + '"]') : (focusDay ? slotsEl.querySelector('[data-day="' + CSS.escape(focusDay) + '"]') : null);
       if (again && document.activeElement !== again) again.focus();
     };
 

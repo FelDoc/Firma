@@ -310,7 +310,7 @@
     var m = /[?&]paket=([a-z]+)/.exec(window.location.search);
     if (m) {
       var map = { start: 'Start', business: 'Business', premium: 'Premium' };
-      if (map[m[1]]) $('c-package').value = map[m[1]];
+      if (Object.prototype.hasOwnProperty.call(map, m[1])) $('c-package').value = map[m[1]];
     }
     // Rückmeldung nach Versand ohne JavaScript (kontakt.php leitet hierher zurück)
     if (/[?&]gesendet=1/.test(window.location.search)) showSuccess();

@@ -8,6 +8,9 @@ werkzeuge/tests/mails.log
 */stats/config.php
 */stats/data/
 nalvo/api/data/bookings.php
+nalvo/api/data/bookings.php.lock
+nalvo/api/data/bookings.php.tmp
+tessaro/kontakt-daten/limit.php
 pages-build/
 recherche-2/nalvo/
 recherche-2/tessaro/

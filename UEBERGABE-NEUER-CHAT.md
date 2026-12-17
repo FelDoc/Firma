@@ -78,6 +78,8 @@ veraltet sein), dann `python3 werkzeuge/vorschau-bauen.py` und nur geänderte Da
 
 ## 6. Offene Punkte
 
+- **Sicherheitsprüfung (16.12.2026):** Pull Request https://github.com/FelDoc/Firma/pull/1 (Branch `claude/relaxed-albattani-slo60t`) behebt die Funde eines Red-Team-Tests (Formulare, CSRF, Kalender-Flutung, CSP/HSTS, Apps). Details in `UEBERGABE.md`, Verlauf Punkt 29. Bis zum Merge gelten diese Fixes nicht auf `main`.
+
 **Vom Inhaber:**
 - Domains ruftakt.de und tessaro-studio.de bestellen, Markenrecherche „Ruftakt“ (DPMA/EUIPO), ALL-INKL einrichten (`HOSTING-ALL-INKL.md`).
 - Telefon: im Vapi-Dashboard **Aufzeichnung ausschalten** (Pflicht, ging über die Schnittstelle nicht), Telefonnummer besorgen (kostenlose Vapi-Nummer

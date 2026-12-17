@@ -33,6 +33,10 @@ Options -Indexes
 <IfModule mod_headers.c>
   Header set X-Robots-Tag "noindex, nofollow"
 </IfModule>
+# Datenordner sperren, auch wenn data/.htaccess (nicht im Repository) beim Hochladen fehlt
+<IfModule mod_alias.c>
+  RedirectMatch 404 "/stats/data(/|$)"
+</IfModule>
 '''
 
 for site, name in [('nalvo', 'Ruftakt'), ('tessaro', 'Tessaro')]:
