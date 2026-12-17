@@ -92,7 +92,8 @@ veraltet sein), dann `python3 werkzeuge/vorschau-bauen.py` und nur geänderte Da
 **Technisch offen:**
 - In den Apps läuft keine 3D-Szene (Standbild); App-Vorschau und Store-Bilder sind auf dem Stand mit 3D-Startbereich.
 - Druckansicht: Fußzeile bleibt ungeteilt; bei sehr vollen Seiten (Ruftakt Start, Datenschutz) steht sie allein auf der letzten Seite.
-- Figma-Datei ist auf dem Stand vor Umbenennung und 3D (bei Bedarf nachziehen).
+- Figma-Datei ist auf dem Stand vor Umbenennung und 3D. Aktualisierung ist vorbereitet (`werkzeuge/figma/ANLEITUNG.md`, rund 6 Aufrufe),
+  scheiterte am 17.12. am Aufruflimit des Figma-Starter-Tarifs.
 - Kaufschriften als Option (`DESIGN.md` Abschnitt 4); Gate-Befunde „Hausregeln“ nur auf ausdrücklichen Wunsch (`audits/gate.md`).
 - E-Mail-Sortierung ist regelbasiert (keine KI); Outlook-Konten brauchen evtl. OAuth.
 

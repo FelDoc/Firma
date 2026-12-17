@@ -262,6 +262,8 @@ Vollständige Liste mit Begründungen: `RECHTLICHE-PRUEFLISTE.md` (Punkte 18/19)
     Leistungen/Barrierefreiheit je eine Seite kürzer), Tessaro ohne „Als App installieren“ im Druck, Leistungsseite einspaltig ohne
     Abschneiden. App-Vorschau-Bilder aus den aktuellen Store-Screenshots (3D-Startbereiche), Startbildschirm der Vorschau „ruftakt“ in
     Archivo/Funnel Display; `storeshots.js` startet Chromium mit `--no-proxy-server`. Prüfung: PDFs aller 23 Seiten mit Playwright.
+28. **Figma-Aktualisierung vorbereitet** (17.12.2026): `werkzeuge/figma/` (Skript für Umbenennung Nalvo→Ruftakt und Farbvariablen
+    aus dem CSS, Seitenansichten mit `ansichten.js`, Anleitung). Nicht ausgeführt: Figma-Konnektor im Starter-Tarif nach wenigen Aufrufen am Limit.
 ## 8. Stil- und Textregeln in Kürze
 
 Tessaro spricht in Ich-Form (Felix), Nalvo in Wir-Form; Rechtstexte beider Seiten in Wir-Form. Keine Kicker-Zeilen über Überschriften. Keine Aussagen wie „rechtssicher“ oder „beliebt“ ohne Beleg. Sie-Form, keine Ausrufezeichen, keine Werbefloskeln („nahtlos“, „revolutionär“, „next level“ u. ä.), nichts erfinden (keine Kunden, Bewertungen, Zahlen, Preise außer den genannten). Beispieldaten in Vorschauen tragen den Hinweis „Beispiel mit Musterdaten“; Musterfirma „Muster Immobilien“. Schriften nur lokal, keine externen Skripte. Tap-Ziele mindestens 44 px, Kontrast mindestens 4,5:1, sichtbarer Fokus, Skip-Link. Kein seitliches Scrollen bis 320 px. Bewegung nur dezent und aus bei `prefers-reduced-motion`.
